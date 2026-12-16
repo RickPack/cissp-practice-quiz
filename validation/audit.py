@@ -36,20 +36,27 @@ SYSTEM_PROMPT = (
     "a factual error, or a clue that gives the answer away."
 )
 
+# "rationale" comes before "answer" so the model writes its reasoning before it
+# commits to a letter. With the answer first, it once picked A and then reasoned
+# its way to B in the rationale (D1-0010).
 RESPONSE_SCHEMA = {
     "type": "object",
     "properties": {
+        "rationale": {"type": "string", "description": "Two or three sentences of reasoning, written before choosing"},
         "answer": {"type": "string", "enum": list(LETTERS)},
         "confidence": {"type": "integer", "description": "0-100: how sure you are the chosen answer is the single best one"},
-        "rationale": {"type": "string", "description": "Two or three sentences explaining the choice"},
         "other_defensible": {
             "type": "array",
             "items": {"type": "string", "enum": list(LETTERS)},
             "description": "Other options a well-prepared candidate could reasonably defend; empty if none",
         },
-        "item_issue": {"type": "string", "description": "Any flaw in the question itself; empty string if none"},
+        "item_issue": {
+            "type": "string",
+            "description": "A flaw worth fixing in the question itself. Use an empty string if there is none; "
+                           "do not write 'None' or 'No significant flaw'.",
+        },
     },
-    "required": ["answer", "confidence", "rationale", "other_defensible", "item_issue"],
+    "required": ["rationale", "answer", "confidence", "other_defensible", "item_issue"],
     "additionalProperties": False,
 }
 
@@ -174,6 +181,16 @@ def audit_batch(client, questions: list[dict], model: str, effort: str, poll_sec
     return results
 
 
+NO_ISSUE_PREFIXES = ("none", "no significant", "no flaw", "no issue", "no major", "n/a", "not applicable")
+
+
+def has_item_issue(text: str) -> bool:
+    """True when the model reported a real flaw. Models often answer "None significant." instead
+    of leaving the field empty; counting that as an issue flagged 643 sound items in the first audit."""
+    t = (text or "").strip().lower()
+    return bool(t) and not t.startswith(NO_ISSUE_PREFIXES)
+
+
 def make_flags(questions: list[dict], results: dict, model: str, threshold: int = DEFAULT_THRESHOLD) -> list[dict]:
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     flags = []
@@ -190,7 +207,7 @@ def make_flags(questions: list[dict], results: dict, model: str, threshold: int 
             others = [L for L in r.get("other_defensible", []) if L != r["answer"]]
             if others:
                 reasons.append("another option also defensible")
-            if r.get("item_issue", "").strip():
+            if has_item_issue(r.get("item_issue", "")):
                 reasons.append("item issue noted")
         if reasons:
             flags.append({

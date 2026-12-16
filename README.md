@@ -48,7 +48,7 @@ Questions you miss come back on a schedule until you get them right.
 - **Clear review deck** on the start screen removes every card after a confirmation.
 - **Dates:** due dates are local calendar dates (YYYY-MM-DD), so a card becomes due at midnight where you are, and daylight-saving changes do not move it. If the device clock moves backwards, dates in the future are pulled back so cards are not stranded.
 - **Privacy:** the deck is stored only in this browser (localStorage key `cissp-diagnostic:review`): question IDs, a box number, and dates. No question text, answers, or scores. Nothing is sent anywhere. Corrupt or unexpected stored data is ignored, and questions no longer in the bank are dropped.
-- **The deck repeats what the answer key says.** The independent answer-key audit (below) has not been run yet, so a wrong key would be drilled as if it were right.
+- **The deck repeats what the answer key says.** The independent answer-key audit (below) agreed with 999 of 1,000 keys, but its flagged items have not all been reviewed by a person yet, so a wrong key would still be drilled as if it were right.
 - **Changing the intervals:** edit `INTERVALS` in `lib/review-deck.js` (days for box 1, 2, 3, ...). Add or remove entries to change the number of boxes; cards in a box past the end of a shorter list are treated as being in the last box. Update the expected list in `tests/review-deck.test.mjs`.
 
 ### Commute mode
@@ -72,7 +72,7 @@ A second question bank for learning Python from the code that runs this project.
 
 - **What it covers:** 60 original questions (v0.1), 10 in each of six topics: collections and dataclasses, regular expressions and formatting, files/JSON/errors, functions and the command line, the validator's algorithms (TF-IDF, cosine similarity, largest-remainder allocation), and calling an API safely. Every question is about [`validation/validate.py`](validation/validate.py) or [`validation/audit.py`](validation/audit.py), and names the function it comes from.
 - **Code in questions:** 37 questions show a short snippet in a code block and ask what it prints. Options and stems can contain `inline code`. Code is always shown as plain text, never as HTML.
-- **Answer keys that check themselves:** every "what does this print?" question is run by the validator (see below), and the build fails unless the code prints exactly the keyed option and no other option. The other 23 questions are reviewed by hand; they have not yet had the independent audit.
+- **Answer keys that check themselves:** every "what does this print?" question is run by the validator (see below), and the build fails unless the code prints exactly the keyed option and no other option. The other 23 questions are reviewed by hand. In the independent audit (October 2026), the model agreed with all 60 keys.
 - **Same app, separate data:** the sampler, scoring, report, review deck, read-aloud, voice answers, and commute mode all work as for CISSP. Sessions and the review deck are stored under their own keys (`cissp-diagnostic:python:session`, `cissp-diagnostic:python:review`), so switching tracks never touches the other track's progress. The CISSP keys are unchanged from earlier versions.
 - **Differences in the report:** results are grouped by topic (T1–T6) instead of domain, there is no exam-weight score and no "think like a manager" note, and question types are knowledge and application only.
 - **Read-aloud and commute mode:** code read aloud is noise, so a question with code is read as its stem plus "This question has code. Read the code and the options on screen, then answer." Commute mode uses only the questions without code.
@@ -192,6 +192,15 @@ Each question has an `id` (for example `D3-0042`), `domain`, `domain_name`, `sub
 3. Set `MODEL` (default `claude-sonnet-5`), `TARGET` (`"all"` or one batch file), and `MODE` (`"batch"` is half price and asynchronous; `"sync"` is immediate and resumable). Try `LIMIT = 5` first.
 4. Run all cells, download `flags.csv`, and copy it into `validation/`.
 5. For each flagged row, correct or replace the question and record what you did in the `resolution` column. Re-run the validator and commit.
+
+**Results of the first audit (October 2026):**
+
+| Bank | Model agreed with the key | Rows in the flags file | Notes |
+|---|---|---|---|
+| CISSP (1,000) | 999 | 997 (`flags.csv`) | 643 rows were flagged only because the model wrote "None significant" in the item-issue field, which the first version counted as an issue. 354 rows say another option is also defensible; those are the ones worth a human review. The single disagreement (D1-0010) looks like an audit slip: the model's own rationale works out the keyed answer. |
+| Python (60) | 60 | 38 (`flags-python.csv`) | |
+
+The `resolution` column is still empty in both files. Since that run, `audit.py` asks for the rationale before the answer, and no longer counts "None" or "No significant flaw" as an item issue, so a re-run produces a much shorter list.
 
 The same audit runs locally with `ANTHROPIC_API_KEY` set in your environment: `python validation/audit.py --target data/batches/D4_3.json` (install `validation/requirements-audit.txt` first).
 
