@@ -48,7 +48,7 @@ Questions you miss come back on a schedule until you get them right.
 - **Clear review deck** on the start screen removes every card after a confirmation.
 - **Dates:** due dates are local calendar dates (YYYY-MM-DD), so a card becomes due at midnight where you are, and daylight-saving changes do not move it. If the device clock moves backwards, dates in the future are pulled back so cards are not stranded.
 - **Privacy:** the deck is stored only in this browser (localStorage key `cissp-diagnostic:review`): question IDs, a box number, and dates. No question text, answers, or scores. Nothing is sent anywhere. Corrupt or unexpected stored data is ignored, and questions no longer in the bank are dropped.
-- **The deck repeats what the answer key says.** The independent answer-key audit (below) agreed with 999 of 1,000 keys, but its flagged items have not all been reviewed by a person yet, so a wrong key would still be drilled as if it were right.
+- **The deck repeats what the answer key says.** The independent answer-key audit (below) agreed with all 1,000 keys, but its flagged items have not all been reviewed by a person yet, so a wrong key would still be drilled as if it were right.
 - **Changing the intervals:** edit `INTERVALS` in `lib/review-deck.js` (days for box 1, 2, 3, ...). Add or remove entries to change the number of boxes; cards in a box past the end of a shorter list are treated as being in the last box. Update the expected list in `tests/review-deck.test.mjs`.
 
 ### Commute mode
@@ -193,14 +193,14 @@ Each question has an `id` (for example `D3-0042`), `domain`, `domain_name`, `sub
 4. Run all cells, download `flags.csv`, and copy it into `validation/`.
 5. For each flagged row, correct or replace the question and record what you did in the `resolution` column. Re-run the validator and commit.
 
-**Results of the first audit (October 2026):**
+**Latest audit results:**
 
-| Bank | Model agreed with the key | Rows in the flags file | Notes |
-|---|---|---|---|
-| CISSP (1,000) | 999 | 997 (`flags.csv`) | 643 rows were flagged only because the model wrote "None significant" in the item-issue field, which the first version counted as an issue. 354 rows say another option is also defensible; those are the ones worth a human review. The single disagreement (D1-0010) looks like an audit slip: the model's own rationale works out the keyed answer. |
-| Python (60) | 60 | 38 (`flags-python.csv`) | |
+| Bank | Run | Model agreed with the key | Rows in the flags file | Notes |
+|---|---|---|---|---|
+| CISSP (1,000) | December 2026, `claude-sonnet-5`, batch mode | 1,000 | 495 (`flags.csv`) | First run with the rationale asked before the answer. 222 rows say another option is also defensible; those are the ones worth a human review (31 of them with confidence below 85). The other 273 note only an item issue, mostly wording. The October run's one disagreement (D1-0010) is gone. |
+| Python (60) | October 2026 | 60 | 38 (`flags-python.csv`) | Not yet re-run with the current `audit.py`. |
 
-The `resolution` column is still empty in both files. Since that run, `audit.py` asks for the rationale before the answer, and no longer counts "None" or "No significant flaw" as an item issue, so a re-run produces a much shorter list.
+The October CISSP run flagged 997 rows, 643 of them only because the model wrote "None significant" in the item-issue field; `audit.py` no longer counts that as an issue. The `resolution` column is still empty in both files.
 
 The same audit runs locally with `ANTHROPIC_API_KEY` set in your environment: `python validation/audit.py --target data/batches/D4_3.json` (install `validation/requirements-audit.txt` first).
 
