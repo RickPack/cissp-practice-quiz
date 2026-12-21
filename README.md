@@ -202,6 +202,18 @@ Each question has an `id` (for example `D3-0042`), `domain`, `domain_name`, `sub
 
 The October CISSP run flagged 997 rows, 643 of them only because the model wrote "None significant" in the item-issue field; `audit.py` no longer counts that as an issue. The `resolution` column is still empty in both files.
 
+**Review order:** `validation/review-defensible.csv` lists the 222 "another option also defensible" rows from `flags.csv`, riskiest first: lowest model confidence, then the most alternatives defended, then ID, with a `rank` column in front. Start at rank 1; ranks 1–31 are the rows with confidence below 85.
+
+| Model confidence | Rows |
+|---|---|
+| Below 70 | 1 |
+| 70–79 | 13 |
+| 80–84 | 17 |
+| 85–89 | 61 |
+| 90 and up | 130 |
+
+It is a generated view: record resolutions in `flags.csv`, and regenerate it after a new audit with `python validation/sort_defensible.py` (pass `--flags validation/flags-python.csv --out validation/review-defensible-python.csv` for the Python track).
+
 The same audit runs locally with `ANTHROPIC_API_KEY` set in your environment: `python validation/audit.py --target data/batches/D4_3.json` (install `validation/requirements-audit.txt` first).
 
 For the Python track, set `DATA_DIR = "data-python"` in the notebook (or pass `--data-dir data-python` to `audit.py`). The model then gets a Python reviewer's prompt and sees each question's code, still without the key or explanations, and flags go to `validation/flags-python.csv`.
@@ -225,7 +237,7 @@ lib/rich-text.js                 **bold** and `code` runs for question text, wit
 sw.js                            offline cache
 data/                            CISSP question bank (CC BY 4.0)
 data-python/                     Python question bank about this repository's code (CC BY 4.0)
-validation/                      validate.py, snippets.py (code checker), audit.py, Colab notebook, reports, flags
+validation/                      validate.py, snippets.py (code checker), audit.py, sort_defensible.py, Colab notebook, reports, flags, review list
 tests/                           Node unit tests
 .github/workflows/ci.yml         validate, test, and deploy to GitHub Pages from main
 ```
