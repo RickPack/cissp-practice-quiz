@@ -80,7 +80,7 @@ body {
   overflow-wrap: anywhere;
 }
 
-.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
 
 h1 { font-size: 1.6rem; line-height: 1.25; margin: 1.25rem 0 .75rem; }
 h2 { font-size: 1.2rem; margin: 2rem 0 .75rem; }
@@ -99,9 +99,9 @@ main:focus { outline: none; }
 .skip-link { position: absolute; left: -9999px; top: 0; background: var(--surface); color: var(--text); padding: 8px 12px; z-index: 10; }
 .skip-link:focus { left: 8px; top: 8px; }
 
-.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header { padding-top: env(safe-area-inset-top); border-bottom: 1px solid var(--border); background: var(--surface); }
 .brand { margin: 0; padding: 12px 0; font-weight: 650; }
-.site-footer { border-top: 1px solid var(--border); margin-top: 3rem; padding: 1rem 0 2rem; color: var(--text-2); font-size: .875rem; }
+.site-footer { border-top: 1px solid var(--border); margin-top: 3rem; padding: 1rem 0 calc(2rem + env(safe-area-inset-bottom)); color: var(--text-2); font-size: .875rem; }
 .site-footer p { margin: .25rem 0; }
 
 .loading { color: var(--text-2); margin-top: 2rem; }
@@ -419,3 +419,41 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", m
 .update-banner { display: block; width: 100%; min-height: 44px; margin: 1rem 0 0; padding: 10px 14px; font: inherit; font-weight: 600; text-align: left; color: var(--text); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--radius); cursor: pointer; }
 #backup-status { margin: .75rem 0 0; }
 #backup-status:empty { display: none; }
+
+/* Touch: everything tappable is at least 44px tall */
+.track-toggle label, .feedback-toggle label, .speech-auto { min-height: 44px; }
+.feedback-toggle label { display: inline-flex; align-items: center; gap: 6px; }
+.track-toggle input, .feedback-toggle input, .speech-auto input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+details summary { padding: 10px 0; }
+details[open] summary { margin-bottom: 0; }
+input[type="range"] { height: 44px; margin: 0; }
+input[type="number"], input[type="text"], select { min-height: 44px; }
+.filters select { font-size: 1rem; } /* under 16px, iOS zooms the page in when the menu opens */
+.site-footer a { display: inline-block; padding: 12px 0; }
+.option { touch-action: manipulation; }
+.option:has(input:disabled) { cursor: default; }
+
+.streak { margin: 0 0 .75rem; font-weight: 600; }
+
+/* Phones: Previous, Flag, and Next stay in one row within thumb reach. The page gets the same height of clearance at the
+   bottom, so option D and the explanations always scroll clear of the bar. */
+@media (max-width: 480px) {
+  :root { --nav-clear: calc(76px + env(safe-area-inset-bottom)); }
+  html:has(#quiz:not([hidden])) { scroll-padding-bottom: var(--nav-clear); }
+  body:has(#quiz:not([hidden])) .site-footer { padding-bottom: calc(1rem + var(--nav-clear)); }
+  #quiz .quiz-nav {
+    position: fixed;
+    z-index: 4;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 0;
+    padding: 10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  #quiz .quiz-nav .btn { flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 8px 6px; font-size: .9rem; white-space: nowrap; }
+}
+@media print { #quiz .quiz-nav { position: static; } }
