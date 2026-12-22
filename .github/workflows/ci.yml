@@ -60,8 +60,14 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir _site
-          cp index.html app.js styles.css sw.js _site/
+          cp index.html app.js styles.css sw.js manifest.json silence.wav _site/
           cp -r lib data data-python _site/
+          cp -r icons _site/
+      - name: Stamp the offline cache with a hash of the site's files
+        run: |
+          hash=$(cd _site && find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -c1-12)
+          sed -i "s/^const VERSION = 'dev';/const VERSION = '$hash';/" _site/sw.js
+          grep -q "^const VERSION = '$hash';" _site/sw.js
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

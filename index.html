@@ -7,6 +7,14 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Unofficial CISSP practice exam with a per-domain diagnostic report. Original questions.">
   <title>CISSP Practice Diagnostic</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CISSP Quiz">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1a19" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5cab'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
@@ -25,7 +33,9 @@
 
     <!-- Start screen -->
     <section id="start" hidden aria-labelledby="start-title">
+      <button type="button" class="update-banner" id="update-banner" hidden>Update available. Tap to refresh.</button>
       <h1 id="start-title">Practice exam and domain diagnostic</h1>
+      <p class="offline-status hint" id="offline-status" role="status"></p>
       <fieldset class="track-toggle" id="track-toggle">
         <legend>Question bank</legend>
         <label><input type="radio" name="track" value="cissp" checked> CISSP</label>

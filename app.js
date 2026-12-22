@@ -13,6 +13,7 @@ import { createCommute } from './lib/commute.js';
 import { createMediaKeys, isSupported as mediaKeysSupported } from './lib/media-keys.js';
 import { TRACKS, loadTrack, saveTrack, sanitizeTrack, trackKeys, unitLabel } from './lib/tracks.js';
 import { inlineRuns } from './lib/rich-text.js';
+import { createOffline, offlineLine } from './lib/offline.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -244,6 +245,7 @@ function setupStart() {
     $('last-report-text').textContent = `Submitted ${new Date(saved.submittedAt).toLocaleString()}, ${core.answeredCount(saved)} of ${saved.items.length} answered.`;
   }
   renderDeckCard();
+  renderOffline();
   show('start');
 }
 
@@ -1059,15 +1061,19 @@ function reviewItem(row, number) {
   );
 }
 
-function exportJSON() {
-  const data = core.exportResults(state.session, state.report, { tool: track().exportTool, track: state.track, exported_at: new Date().toISOString() });
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = el('a', { href: url, download: `${track().exportPrefix}-${(state.session.submittedAt || '').slice(0, 10)}-${state.session.seed}.json` });
+function downloadFile(file) {
+  const url = URL.createObjectURL(file);
+  const a = el('a', { href: url, download: file.name });
   document.body.append(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportJSON() {
+  const data = core.exportResults(state.session, state.report, { tool: track().exportTool, track: state.track, exported_at: new Date().toISOString() });
+  const name = `${track().exportPrefix}-${(state.session.submittedAt || '').slice(0, 10)}-${state.session.seed}.json`;
+  downloadFile(new File([JSON.stringify(data, null, 2)], name, { type: 'application/json' }));
 }
 
 function retakeFocused() {
@@ -1267,6 +1273,36 @@ function setupCommute() {
   window.addEventListener('pagehide', () => commute.pause());
 }
 
+// ---------- Offline copy and updates ----------
+
+let offline = null;
+let offlineState = { name: 'unknown', status: null };
+
+function renderOffline() {
+  const { name, status } = offlineState;
+  $('offline-status').textContent = {
+    saving: 'Saving questions for offline use\u2026',
+    failed: 'The offline copy could not be saved. Reopen this page online to try again.',
+    ready: offlineLine(status, track().dataDir),
+  }[name] || '';
+}
+
+function setupOffline() {
+  if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
+  offline = createOffline({
+    container: navigator.serviceWorker,
+    reload: () => location.reload(),
+    onStatus: (name, status) => {
+      offlineState = { name, status };
+      renderOffline();
+    },
+    onUpdate: () => { $('update-banner').hidden = false; }, // inside the start screen, so it never interrupts a quiz
+  });
+  $('update-banner').addEventListener('click', () => offline.apply());
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) offline.check(); });
+  offline.start('sw.js');
+}
+
 // ---------- Wiring ----------
 
 function wire() {
@@ -1353,9 +1389,7 @@ async function main() {
   } else {
     setupStart();
   }
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
+  setupOffline();
 }
 
 main();
