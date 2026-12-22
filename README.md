@@ -20,6 +20,7 @@ Results are for study planning only. They do not predict your result on the real
 - **Read aloud** (optional): Read aloud / Pause / Stop buttons, an auto-read toggle (off by default), and `R` to start or stop. See below.
 - **Voice answers** (optional, off by default): speak A–D, confirm by voice, and use voice commands. See below.
 - **Spaced review deck**: questions you miss come back after 1, 3, 7, and 14 days until you get them right. See below.
+- **Quick Sprint**: 10 questions with the answer after each one. **Daily streak**: one answered question a day keeps it going. See below.
 - **Commute mode** (separate study mode): eyes-free questions read aloud, answered by voice, with the verdict and explanation read straight back. Never scored. See below.
 - **Python track** (second question bank): 60 questions about this site's own Python code, chosen with a **CISSP | Python** switch on the start screen. See below.
 
@@ -34,7 +35,7 @@ Results are for study planning only. They do not predict your result on the real
 
 ### Progress backup
 
-- **Covers** both review decks, the saved session or last report of each bank, your settings, and the chosen bank. It holds question IDs, answers, and dates, never question text.
+- **Covers** both review decks, the saved session or last report of each bank, unfinished sprints, your streak, your settings, and the chosen bank. It holds question IDs, answers, and dates, never question text.
 - **Copy progress / Import pasted progress** is the quickest way to move between Safari and the Home Screen app. **Export progress** opens the share sheet on a phone or tablet and downloads a `.json` file elsewhere; **Import from file** reads it back.
 - **Importing** first shows what the backup holds and what is on this device, then asks. It replaces only what the backup holds. Every value is checked, unknown data is ignored, and if a write fails the old data is put back.
 - Nothing is sent to this site. A shared file goes only where you send it.
@@ -54,6 +55,12 @@ Uses the browser's built-in speech synthesis. No network calls, keys, or depende
 
 Off by default, so the practice stays blind and results appear only in the report. Tick **Show feedback after each answer** and each answered question shows Correct or Not correct, the correct answer, the explanation, and why your choice was wrong. With auto-read or hands-free on, it is also read aloud: the verdict, "The correct answer is C.", then the explanation. Hands-free waits for it to finish before moving on; press Stop or Next to cut it short. Changing an answer is still allowed and updates the feedback; scoring uses your final answer. The choice is remembered across reloads and does not change scoring or the report.
 
+### Quick Sprint and daily streak
+
+- **Quick Sprint** is 10 questions with feedback on. The first answer to each question locks, so a miss always reaches the review deck. There are no lives or lockouts.
+- **Separate from the practice exam:** a sprint has its own saved slot, leaves out the questions of an unfinished exam, and does not change the exam's feedback setting. Its report is shown once and does not replace your last report.
+- **Streak:** one answered question in any mode, in either bank, counts the day. Skipped commute questions do not. Days are local calendar dates, so daylight saving and late nights do not break a run, and flying west does not count a day twice.
+
 ### Spaced review deck
 
 Questions you miss come back on a schedule until you get them right.
@@ -61,6 +68,7 @@ Questions you miss come back on a schedule until you get them right.
 - **What goes in:** when you submit a session, every question you answered wrongly, and every flagged question you left unanswered, is added to the deck. A question already in the deck that you miss again goes back to box 1.
 - **The schedule** (Leitner boxes): a new card waits 1 day. Each correct answer on a due card moves it to the next box: 3 days, then 7, then 14. A correct answer in the last box graduates the card and removes it. A miss at any point sends it back to box 1 (1 day). Answering a card correctly before it is due changes nothing, so it cannot skip a step.
 - **Reviewing:** the start screen shows "N due today" and a **Review due questions** button. It starts a normal session built only from due questions (up to 100, most overdue first), with the usual one-question-at-a-time screen, no feedback until the end, and the usual report. Submitting it updates the deck.
+- **Top up to 10:** when 1 to 9 questions are due, this adds questions from your weakest domains: those under 70% in your last report, then those with the most cards in the deck. Added questions do not change any due date, and any you miss join the deck.
 - **Report line:** right after you submit, the report says how many new cards were added, how many moved up, how many graduated, and how many went back to box 1. Reopening an old report does not update the deck again.
 - **Clear review deck** on the start screen removes every card after a confirmation.
 - **Dates:** due dates are local calendar dates (YYYY-MM-DD), so a card becomes due at midnight where you are, and daylight-saving changes do not move it. If the device clock moves backwards, dates in the future are pulled back so cards are not stranded.
@@ -265,7 +273,8 @@ lib/commute.js                   commute-mode loop, built on the voice controlle
 lib/tracks.js                    CISSP and Python track settings and storage keys (no DOM)
 lib/rich-text.js                 **bold** and `code` runs for question text, without HTML (no DOM)
 lib/offline.js                   offline status and updates, page side (service worker injectable)
-lib/store.js                     list of saved keys, and progress export and import (no DOM)
+lib/store.js                     list of saved keys, upgrades of older data, and progress export and import (no DOM)
+lib/streak.js                    daily streak (no DOM)
 sw.js                            offline cache (service worker)
 manifest.json, icons/            name, icons, and colours for the installed app
 data/                            CISSP question bank (CC BY 4.0)
