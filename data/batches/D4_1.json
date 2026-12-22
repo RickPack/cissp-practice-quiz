@@ -150,7 +150,7 @@
     "subtopic": "Remote access and VPN",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A company's remote workers use a full-tunnel VPN, and the VPN concentrator is saturated by video-conferencing traffic to a sanctioned SaaS provider. Management wants to relieve the load without weakening protection of internal resources. Which approach is BEST?",
+    "stem": "A company's remote workers use a full-tunnel VPN, and the VPN concentrator is saturated by video-conferencing traffic to a sanctioned SaaS provider. Management wants to relieve the load without buying new VPN hardware, weakening protection of internal resources, or bypassing corporate inspection of general internet traffic. Which approach is BEST?",
     "options": {
       "A": "Split-tunnel only the sanctioned SaaS traffic; tunnel everything else",
       "B": "Upgrade the concentrator and keep full tunneling for all traffic",
@@ -160,8 +160,8 @@
     "answer": "A",
     "explanation": "Selective split tunneling for one trusted, high-bandwidth SaaS destination removes that traffic from the concentrator while internal resources remain reachable only through the tunnel. It can be paired with endpoint and cloud security controls.",
     "distractor_rationales": {
-      "B": "A bigger concentrator works but costs more and sends trusted SaaS traffic through the corporate stack for little security benefit.",
-      "C": "Splitting all internet traffic removes inspection of general browsing, weakening protection more than needed.",
+      "B": "A bigger concentrator means buying new VPN hardware, which management wants to avoid, and still sends trusted SaaS traffic through the corporate stack.",
+      "C": "Splitting all internet traffic bypasses corporate inspection of general browsing, which management wants to keep.",
       "D": "Blocking video harms the business and works around the problem rather than solving it."
     },
     "references_topic": "Split tunneling trade-offs",

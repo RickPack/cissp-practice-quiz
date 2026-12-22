@@ -1,0 +1,8 @@
+priority,id,key,why,answer_a,answer_b,defensible_a,defensible_b,confidence_a,confidence_b
+review first,D2-0028,A,both: another option defensible,A,A,B,B,90,90
+review first,D3-0009,A,both: another option defensible,A,A,C,C,90,85
+review first,D4-0007,A,both: another option defensible,A,A,B,B,85,88
+review first,D5-0030,C,both: another option defensible,C,C,B,B,82,82
+review first,D7-0121,C,both: another option defensible,C,C,D,B,90,78
+review first,D7-0130,D,both: another option defensible,D,D,A,A,88,92
+review later,D3-0102,D,only b: another option defensible,D,D,,A,92,88

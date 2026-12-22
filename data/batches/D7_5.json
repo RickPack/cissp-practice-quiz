@@ -558,7 +558,7 @@
     "subtopic": "Physical security operations",
     "difficulty": "medium",
     "type": "application",
-    "stem": "An employee realizes on Monday that they lost their access badge on Friday but did not report it. What control would have reduced the exposure?",
+    "stem": "An employee realizes on Monday morning that their access badge was lost on Friday, but waits until Tuesday afternoon to notify security. Which control would MOST directly reduce the window of unauthorized use?",
     "options": {
       "A": "Badges that expire automatically once every year",
       "B": "A photo on each badge so that guards can check it",
@@ -568,7 +568,7 @@
     "answer": "C",
     "explanation": "The faster a lost badge is reported and deactivated, the shorter the window for misuse. Clear reporting requirements and an easy process make this happen.",
     "distractor_rationales": {
-      "A": "Yearly expiry does nothing for a badge lost on Friday.",
+      "A": "Yearly expiry does nothing for a badge lost on Friday and still active on Tuesday.",
       "B": "Photos help only where guards check them. Unattended readers still accept the badge.",
       "D": "A weekly report finds misuse after the fact."
     },
@@ -776,13 +776,13 @@
     "type": "managerial_best_first_most",
     "stem": "Technicians often work alone overnight at remote substations with poor phone coverage. What is the BEST safety control?",
     "options": {
-      "A": "Give each technician a satellite phone to use in emergencies",
-      "B": "Send technicians a safety reminder before each shift",
-      "C": "Have technicians call in when they finish their work",
-      "D": "Timed check-ins with escalation if missed, plus a man-down alarm"
+      "A": "Give each lone technician a satellite phone to use in emergencies",
+      "B": "Send each technician a safety reminder before every shift",
+      "C": "Have technicians call the control room when they finish",
+      "D": "Satellite-linked man-down alarm with missed check-in escalation"
     },
     "answer": "D",
-    "explanation": "Lone worker programs use regular check-ins, escalation when someone does not respond, and alarms that summon help automatically.",
+    "explanation": "Lone worker programs use regular check-ins, escalation when someone does not respond, and alarms that summon help automatically. Where phone coverage is poor, they need a link that works there, such as satellite.",
     "distractor_rationales": {
       "A": "A phone helps only if the technician can use it. An incapacitated worker needs automatic escalation.",
       "B": "Reminders do not get help to someone who is injured.",

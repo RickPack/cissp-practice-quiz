@@ -185,24 +185,27 @@ Each question has an `id` (for example `D3-0042`), `domain`, `domain_name`, `sub
 
 ### Independent answer-key audit (Colab)
 
-`validation/validate_bank.ipynb` runs the same validator in Google Colab and adds an optional audit: a Claude model answers each question **without** seeing the key, explanation, or rationales. Items where the model disagrees with the key, answers with low confidence, thinks another option is also defensible, or notes a flaw in the item are written to `validation/flags.csv` for human review.
+`validation/validate_bank.ipynb` runs the same validator in Google Colab and adds an optional audit: a Claude or Gemini model answers each question **without** seeing the key, explanation, rationales, or domain (the real exam never names the domain), with the four options in a shuffled order. Answers are mapped back to the bank's letters before comparing; the `shown_order` column records what the model saw (`CADB` means its A was the bank's C), and letters inside `model_rationale` and `item_issue` are the shown letters. Items where the model disagrees with the key, answers with low confidence, thinks another option is also defensible, or notes a flaw in the item are written for human review: Claude to `validation/flags.csv`, Gemini to `validation/flags-gemini.csv`, so neither run overwrites the other.
 
 1. Open the notebook in Colab: https://colab.research.google.com/github/RickPack/cissp-practice-quiz/blob/main/validation/validate_bank.ipynb
-2. Add your Anthropic API key in **Colab Secrets** (key icon) as `ANTHROPIC_API_KEY` and allow notebook access. Never paste the key into a cell or commit it.
-3. Set `MODEL` (default `claude-sonnet-5`), `TARGET` (`"all"` or one batch file), and `MODE` (`"batch"` is half price and asynchronous; `"sync"` is immediate and resumable). Try `LIMIT = 5` first.
-4. Run all cells, download `flags.csv`, and copy it into `validation/`.
-5. For each flagged row, correct or replace the question and record what you did in the `resolution` column. Re-run the validator and commit.
+2. Add your keys in **Colab Secrets** (key icon) as `ANTHROPIC_API_KEY` and/or `GEMINI_API_KEY`, and allow notebook access for each. Never paste a key into a cell or commit it.
+3. Set `PROVIDER` (`"gemini"` or `"anthropic"`), `MODEL` (`None` picks `gemini-4-neon` or `claude-sonnet-5`), `THINKING_LEVEL` (Gemini) or `EFFORT` (Claude), `TARGET` (`"all"` or one batch file), and `MODE` (`"batch"` is half price and asynchronous; `"sync"` is immediate and resumable). Try `LIMIT = 10` first: Gemini prints the projected cost of 1,000 questions at each pricing tier.
+4. Run all cells and download the flags file into `validation/`. With both files present, the comparison cell lists what to review: **review first** (an audit error, either model disagrees with the key, or both see another defensible option) and **review later** (only Gemini sees another defensible option or answers below the confidence threshold).
+5. For each flagged row, correct or replace the question and record what you did in the `resolution` column. A re-audit keeps a non-empty `resolution`. Re-run the validator and commit.
 
 **Latest audit results:**
 
 | Bank | Run | Model agreed with the key | Rows in the flags file | Notes |
 |---|---|---|---|---|
 | CISSP (1,000) | December 2026, `claude-sonnet-5`, batch mode | 1,000 | 495 (`flags.csv`) | First run with the rationale asked before the answer. 222 rows say another option is also defensible; those are the ones worth a human review (31 of them with confidence below 85). The other 273 note only an item issue, mostly wording. The October run's one disagreement (D1-0010) is gone. |
+| CISSP (1,000) | December 2026, `gemini-4-neon` (high thinking), batch mode, blind and shuffled | 1,000 | 606 (`flags-gemini.csv`) | A second model family. 7 rows say another option is also defensible; 6 of them overlap with Claude's list (5 name the same alternative letter). All 606 note an item issue, mostly wording that gives the answer away. Cost $6.33. |
 | Python (60) | October 2026 | 60 | 38 (`flags-python.csv`) | Not yet re-run with the current `audit.py`. |
 
 The October CISSP run flagged 997 rows, 643 of them only because the model wrote "None significant" in the item-issue field; `audit.py` no longer counts that as an issue. The `resolution` column is still empty in both files.
 
-**Review order:** `validation/review-defensible.csv` lists the 222 "another option also defensible" rows from `flags.csv`, riskiest first: lowest model confidence, then the most alternatives defended, then ID, with a `rank` column in front. Start at rank 1; ranks 1–31 are the rows with confidence below 85.
+**Cross-model review:** `validation/review-cross-model.csv` (from `compare_flags`) lists the 7 questions both audits care about most. All 7 were reworded with their keys unchanged; a Gemini re-audit of just those 7 found no other defensible option, and the `resolution` column in both flags files says what changed. `python validation/review_sheet.py` turns such a list into `validation/review-sheet.html`: stem, options with the key and each model's alternative marked, the explanation, and both models' reasoning side by side. `validation/accuracy-backlog.md` lists 3 possible factual fixes from Gemini's comments, not yet made.
+
+**Review order (Claude only):** `validation/review-defensible.csv` lists the 222 "another option also defensible" rows from `flags.csv`, riskiest first: lowest model confidence, then the most alternatives defended, then ID, with a `rank` column in front. Start at rank 1; ranks 1–31 are the rows with confidence below 85.
 
 | Model confidence | Rows |
 |---|---|
@@ -214,7 +217,17 @@ The October CISSP run flagged 997 rows, 643 of them only because the model wrote
 
 It is a generated view: record resolutions in `flags.csv`, and regenerate it after a new audit with `python validation/sort_defensible.py` (pass `--flags validation/flags-python.csv --out validation/review-defensible-python.csv` for the Python track).
 
-The same audit runs locally with `ANTHROPIC_API_KEY` set in your environment: `python validation/audit.py --target data/batches/D4_3.json` (install `validation/requirements-audit.txt` first).
+The same audit runs locally (install `validation/requirements-audit.txt` first, and set the key in your environment):
+
+```bash
+python validation/audit.py --target data/batches/D4_3.json                         # Claude, needs ANTHROPIC_API_KEY
+python validation/audit.py --provider gemini --limit 10 --thinking-level high      # Gemini smoke test, needs GEMINI_API_KEY
+python validation/audit.py --provider gemini --mode batch                          # full bank, Batch API at half price
+python validation/audit.py --provider gemini --resume-batch batches/NAME           # collect a batch after a disconnect
+python validation/audit.py --provider gemini --ids D2-0028 D7-0121                 # re-audit edited questions, asked fresh
+```
+
+Gemini options: `--thinking-level low|medium|high|xhigh` (default `high`), `--tier flex` for half-price one-at-a-time calls, `--show-unit` to tell the model the domain, `--no-shuffle` for the bank's own option order. No temperature, top-p, top-k, or output-token cap is sent. Every Gemini answer, rationale, and confidence is kept in a local cache, `validation/.audit_cache-gemini-<model>-<level>.json` (not committed); a sync rerun at the same level retries only the questions that failed.
 
 For the Python track, set `DATA_DIR = "data-python"` in the notebook (or pass `--data-dir data-python` to `audit.py`). The model then gets a Python reviewer's prompt and sees each question's code, still without the key or explanations, and flags go to `validation/flags-python.csv`.
 

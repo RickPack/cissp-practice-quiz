@@ -54,17 +54,17 @@
     "subtopic": "Asset handling and labeling",
     "difficulty": "easy",
     "type": "application",
-    "stem": "A printed report marked Confidential is found left on a shared printer. Which handling rule was MOST likely violated?",
+    "stem": "Policy permits Confidential printing on shared office printers. A printed report marked Confidential is found left on one of them. Which handling rule was MOST likely violated?",
     "options": {
-      "A": "Collect classified printouts promptly and secure them",
-      "B": "Classified reports must be printed only in a secure room",
-      "C": "Classified printing must be logged by the print server",
-      "D": "Classified reports must be shredded after use"
+      "A": "Confidential printouts must be collected promptly and secured",
+      "B": "Confidential reports must be printed only in a secure room",
+      "C": "Confidential print jobs must be logged by the print server",
+      "D": "Confidential reports must be cross-cut shredded after each use"
     },
     "answer": "A",
-    "explanation": "Handling rules for classified output typically require prompt collection, often with secure print release, and secure storage so the material is not exposed to people without a need to know.",
+    "explanation": "Handling rules for Confidential output typically require prompt collection, often with secure print release, and secure storage so the material is not exposed to people without a need to know.",
     "distractor_rationales": {
-      "B": "A secure room is one possible rule, but the failure shown is a printout left unattended on a shared printer.",
+      "B": "Policy already permits shared printers, and the failure shown is a printout left unattended on one.",
       "C": "Logging records the job but does nothing about the printout sitting unattended.",
       "D": "Shredding governs disposal later. The failure here is leaving the printout unattended."
     },
