@@ -70,3 +70,16 @@ test('headphone buttons: silence.wav is cached offline and allowed by the CSP, a
   assert.match(app, /function startCommute\(\)[\s\S]*?mediaKeys\?\.start\(\);[\s\S]*?commute\.start\(/);
   assert.match(app, /phase === 'done' \|\| phase === 'idle'\) mediaKeys\?\.stop\(\)/);
 });
+
+test('the update banner sits inside the start screen, so it never appears during a quiz or commute run', () => {
+  const html = read('index.html');
+  const start = html.indexOf('<section id="start"');
+  const banner = html.indexOf('id="update-banner"');
+  assert.ok(start < banner && banner < html.indexOf('<section id="quiz"'));
+});
+
+test('after an import the page stops saving its old settings and reloads', () => {
+  const block = app.slice(app.indexOf('function confirmImport'), app.indexOf('function setupBackup'));
+  assert.match(block, /prefsReady = false/);
+  assert.match(app, /'close', \(\) => \{ if \(imported\) location\.reload\(\); \}/);
+});

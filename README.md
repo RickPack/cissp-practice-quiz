@@ -15,12 +15,29 @@ Results are for study planning only. They do not predict your result on the real
 - **One question at a time**, with previous/next, flag for review, a progress bar, keyboard shortcuts (`1`–`4` or `A`–`D`, arrow keys, `F`, `R`, `V`), and no feedback until the end.
 - **Submit and Finish** unlocks after 20 answers. Unanswered questions are excluded from scoring and listed separately.
 - **Progress is saved** in your browser (localStorage), so a refresh does not lose your place or your answers. A resumed session opens on the question you were on if it is unanswered, otherwise on the next unanswered one (wrapping to the first unanswered one). Nothing is sent to this site; there is no backend. (The optional voice feature has its own privacy note below.)
-- **Works offline** after the first visit.
+- **Works offline**, and installs on a phone's Home Screen. The start screen says "Offline ready: 1,000 questions cached" once everything is saved. See below.
+- **Progress backup**: copy, export, and import your review decks, saved session, and settings. See below.
 - **Read aloud** (optional): Read aloud / Pause / Stop buttons, an auto-read toggle (off by default), and `R` to start or stop. See below.
 - **Voice answers** (optional, off by default): speak A–D, confirm by voice, and use voice commands. See below.
 - **Spaced review deck**: questions you miss come back after 1, 3, 7, and 14 days until you get them right. See below.
 - **Commute mode** (separate study mode): eyes-free questions read aloud, answered by voice, with the verdict and explanation read straight back. Never scored. See below.
 - **Python track** (second question bank): 60 questions about this site's own Python code, chosen with a **CISSP | Python** switch on the start screen. See below.
+
+### Offline use and installing on iPhone
+
+- **Install:** open the site in Safari, then Share → **Add to Home Screen**. Open the new icon once while online and wait for **Offline ready: 1,000 questions cached**. After that it works in Airplane Mode.
+- **Separate storage:** iOS keeps the Home Screen app's data apart from Safari's, so the app starts empty even if you have a review deck in Safari. Use **Copy progress** in Safari and **Import pasted progress** in the app.
+- **What is saved:** the whole site and every batch of both question banks (about 1.5 MB). The download is all or nothing: if any file fails, the previous copy stays in use. The status line counts what is really in the cache, and files the phone has evicted are downloaded again the next time you are online.
+- **Updates:** a new version downloads in the background and waits. The start screen then shows **Update available. Tap to refresh.** Nothing changes until you tap it (or fully close the app), and it never appears during a quiz or commute run. Saved progress is kept.
+- **Read aloud and commute mode offline:** voices installed on the device keep working. Voice recognition usually needs a connection. If it drops out, tap A to D instead; commute mode carries on by itself, and your voice setting is kept for next time.
+- **For developers:** the deploy step replaces `VERSION` in `sw.js` with a hash of the site's files, so every content change reaches installed copies without anyone editing the file. Unstamped (`'dev'`, local work), the network is tried first so edits show at once.
+
+### Progress backup
+
+- **Covers** both review decks, the saved session or last report of each bank, your settings, and the chosen bank. It holds question IDs, answers, and dates, never question text.
+- **Copy progress / Import pasted progress** is the quickest way to move between Safari and the Home Screen app. **Export progress** opens the share sheet on a phone or tablet and downloads a `.json` file elsewhere; **Import from file** reads it back.
+- **Importing** first shows what the backup holds and what is on this device, then asks. It replaces only what the backup holds. Every value is checked, unknown data is ignored, and if a write fails the old data is put back.
+- Nothing is sent to this site. A shared file goes only where you send it.
 
 ### Read aloud
 
@@ -158,7 +175,7 @@ python -m unittest discover -s validation -p "test_*.py"   # tests for the code 
 
 **How question code is checked** (`validation/snippets.py`): each snippet must parse, and a lint rejects imports outside a short standard-library allowlist (`collections`, `re`, `json`, `csv`, `io`, `pathlib`, `argparse`, `dataclasses`, `math`, and a few more) and names such as `open`, `eval`, `exec`, and file-writing `Path` methods. A "what does this print?" snippet then runs in a separate Python process with no site packages, an empty temporary working folder, a minimal environment, and a 5-second timeout, twice with different hash seeds so output that depends on set order is caught. It must exit cleanly and print one line equal to the keyed option. This is a lint plus isolation, not a sandbox: the snippets are written and reviewed in this repository, and the checker should never be pointed at code nobody has read. CI runs it on Python 3.12.
 
-Unit tests cover the voice parser (letters, homophones, aliases, filler, ambiguity), the confirmation state machine, the no-correctness-leak rule, and the controller against mocked `SpeechRecognition` and `speechSynthesis` (the mic never opens while speech plays; the mic stops on navigate, submit, and unload). The track tests check that the CISSP storage keys are unchanged, that each track's session and deck stay separate, that hostile stored values fall back to CISSP, inline-code parsing, and that the Python bank runs through the unchanged sampler and scorer. The commute-mode tests drive the loop with mocked `SpeechRecognition`, `speechSynthesis`, timers, and clock: answer, verdict, next question, the 8-second skip, repeat/next/skip/stop, play-only mode without recognition, pausing on a hidden tab, and review-deck updates. The review deck tests use an injectable clock and storage and cover the box schedule, day boundaries, daylight-saving dates, a clock moving backwards, corrupt and hostile stored data, and review-session building. They also cover sampling proportions and graceful degradation, answer remapping after shuffling, the 20-answer gate, scoring, and the Wilson interval math. They run against synthetic banks of 80, 250, and 1,000 questions, plus a 1,000-session simulation that checks per-domain draw proportions stay within ±3 points of the targets.
+The offline tests run the real `sw.js` against the real site files: all-or-nothing install, cache-first answers, byte ranges, repair, and a check that the deploy step copies every file the worker needs. The backup tests cover round trips, damaged and hostile files, and rollback. Unit tests also cover the voice parser (letters, homophones, aliases, filler, ambiguity), the confirmation state machine, the no-correctness-leak rule, and the controller against mocked `SpeechRecognition` and `speechSynthesis` (the mic never opens while speech plays; the mic stops on navigate, submit, and unload). The track tests check that the CISSP storage keys are unchanged, that each track's session and deck stay separate, that hostile stored values fall back to CISSP, inline-code parsing, and that the Python bank runs through the unchanged sampler and scorer. The commute-mode tests drive the loop with mocked `SpeechRecognition`, `speechSynthesis`, timers, and clock: answer, verdict, next question, the 8-second skip, repeat/next/skip/stop, play-only mode without recognition, pausing on a hidden tab, and review-deck updates. The review deck tests use an injectable clock and storage and cover the box schedule, day boundaries, daylight-saving dates, a clock moving backwards, corrupt and hostile stored data, and review-session building. They also cover sampling proportions and graceful degradation, answer remapping after shuffling, the 20-answer gate, scoring, and the Wilson interval math. They run against synthetic banks of 80, 250, and 1,000 questions, plus a 1,000-session simulation that checks per-domain draw proportions stay within ±3 points of the targets.
 
 ## Question bank
 
@@ -247,7 +264,10 @@ lib/review-deck.js               spaced review deck: schedule, storage, review s
 lib/commute.js                   commute-mode loop, built on the voice controller (no DOM)
 lib/tracks.js                    CISSP and Python track settings and storage keys (no DOM)
 lib/rich-text.js                 **bold** and `code` runs for question text, without HTML (no DOM)
-sw.js                            offline cache
+lib/offline.js                   offline status and updates, page side (service worker injectable)
+lib/store.js                     list of saved keys, and progress export and import (no DOM)
+sw.js                            offline cache (service worker)
+manifest.json, icons/            name, icons, and colours for the installed app
 data/                            CISSP question bank (CC BY 4.0)
 data-python/                     Python question bank about this repository's code (CC BY 4.0)
 validation/                      validate.py, snippets.py (code checker), audit.py, sort_defensible.py, Colab notebook, reports, flags, review list

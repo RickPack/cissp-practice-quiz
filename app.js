@@ -13,6 +13,8 @@ import { createCommute } from './lib/commute.js';
 import { createMediaKeys, isSupported as mediaKeysSupported } from './lib/media-keys.js';
 import { TRACKS, loadTrack, saveTrack, sanitizeTrack, trackKeys, unitLabel } from './lib/tracks.js';
 import { inlineRuns } from './lib/rich-text.js';
+import { createOffline, offlineLine } from './lib/offline.js';
+import { makeBackup, parseBackup, applyBackup, collect, describe, sendFile, MAX_BACKUP_CHARS } from './lib/store.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -244,6 +246,7 @@ function setupStart() {
     $('last-report-text').textContent = `Submitted ${new Date(saved.submittedAt).toLocaleString()}, ${core.answeredCount(saved)} of ${saved.items.length} answered.`;
   }
   renderDeckCard();
+  renderOffline();
   show('start');
 }
 
@@ -703,8 +706,8 @@ const MIC_LABELS = { idle: 'Mic idle', listening: 'Listening', processing: 'Proc
 function persistPrefs() {
   const v = activeVoice();
   savePrefs({
-    voiceEnabled: v ? v.enabled : false,
-    handsFree: v && v !== voice ? loadPrefs().handsFree : v ? v.handsFree : false,
+    voiceEnabled: v ? v.saved.enabled : false,
+    handsFree: v && v !== voice ? loadPrefs().handsFree : v ? v.saved.handsFree : false,
     confirm: v ? v.confirmAnswers : true,
     bargeIn: v ? v.bargeIn : false,
     autoRead: autoReadOn,
@@ -1059,15 +1062,19 @@ function reviewItem(row, number) {
   );
 }
 
-function exportJSON() {
-  const data = core.exportResults(state.session, state.report, { tool: track().exportTool, track: state.track, exported_at: new Date().toISOString() });
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = el('a', { href: url, download: `${track().exportPrefix}-${(state.session.submittedAt || '').slice(0, 10)}-${state.session.seed}.json` });
+function downloadFile(file) {
+  const url = URL.createObjectURL(file);
+  const a = el('a', { href: url, download: file.name });
   document.body.append(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportJSON() {
+  const data = core.exportResults(state.session, state.report, { tool: track().exportTool, track: state.track, exported_at: new Date().toISOString() });
+  const name = `${track().exportPrefix}-${(state.session.submittedAt || '').slice(0, 10)}-${state.session.seed}.json`;
+  downloadFile(new File([JSON.stringify(data, null, 2)], name, { type: 'application/json' }));
 }
 
 function retakeFocused() {
@@ -1267,6 +1274,129 @@ function setupCommute() {
   window.addEventListener('pagehide', () => commute.pause());
 }
 
+// ---------- Offline copy and updates ----------
+
+let offline = null;
+let offlineState = { name: 'unknown', status: null };
+
+function renderOffline() {
+  const { name, status } = offlineState;
+  $('offline-status').textContent = {
+    saving: 'Saving questions for offline use\u2026',
+    failed: 'The offline copy could not be saved. Reopen this page online to try again.',
+    ready: offlineLine(status, track().dataDir),
+  }[name] || '';
+}
+
+function setupOffline() {
+  if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
+  offline = createOffline({
+    container: navigator.serviceWorker,
+    reload: () => location.reload(),
+    onStatus: (name, status) => {
+      offlineState = { name, status };
+      renderOffline();
+    },
+    onUpdate: () => { $('update-banner').hidden = false; }, // inside the start screen, so it never interrupts a quiz
+  });
+  $('update-banner').addEventListener('click', () => offline.apply());
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) offline.check(); });
+  offline.start('sw.js');
+}
+
+// ---------- Progress backup ----------
+
+let importing = null; // checked data waiting for the person to confirm
+let imported = false;
+
+const backupStatus = (text) => { $('backup-status').textContent = text; };
+
+async function exportProgress() {
+  const file = new File([makeBackup(browserStorage())], `cissp-progress-${today()}.json`, { type: 'application/json' });
+  // The share sheet is for phones and tablets. A computer gets a plain download.
+  const nav = window.matchMedia('(pointer: coarse)').matches ? navigator : null;
+  const result = await sendFile({ file, nav, download: downloadFile });
+  backupStatus({ shared: 'Progress exported.', downloaded: `Progress exported as ${file.name}.`, cancelled: '' }[result]);
+}
+
+async function copyProgress() {
+  const text = makeBackup(browserStorage());
+  try {
+    await navigator.clipboard.writeText(text);
+    backupStatus('Progress copied. Open the other copy of this site, paste it into the box there, and import it.');
+  } catch {
+    const box = $('paste-progress');
+    box.value = text;
+    box.focus();
+    box.select();
+    backupStatus('This browser blocked copying. Your progress is selected in the box above: copy it from there.');
+  }
+}
+
+function askImport(text) {
+  const { data, exportedAt, error } = parseBackup(text);
+  if (error) {
+    backupStatus(error);
+    return;
+  }
+  backupStatus('');
+  importing = data;
+  const list = (lines, none) => el('ul', { class: 'plain-list' }, (lines.length ? lines : [none]).map((line) => el('li', { text: line })));
+  $('import-text').replaceChildren(
+    el('p', { text: `In the backup${exportedAt ? `, saved ${new Date(exportedAt).toLocaleString()}` : ''}:` }),
+    list(describe(data), 'Settings only'),
+    el('p', { text: 'On this device now:' }),
+    list(describe(collect(browserStorage())), 'No saved progress'),
+    el('p', { text: 'Importing replaces each deck, session, and setting that the backup holds. It cannot be undone.' }),
+  );
+  $('import-dialog').showModal();
+}
+
+async function importFile(e) {
+  const file = e.target.files[0];
+  e.target.value = ''; // so choosing the same file again still counts as a change
+  if (!file) return;
+  if (file.size > MAX_BACKUP_CHARS * 4) {
+    backupStatus('That file is too large to be a progress backup.');
+    return;
+  }
+  try {
+    askImport(await file.text());
+  } catch {
+    backupStatus('That file could not be read. Try choosing it again.');
+  }
+}
+
+function confirmImport() {
+  if (imported) {
+    $('import-dialog').close();
+    return;
+  }
+  if (!applyBackup(browserStorage(), importing)) {
+    $('import-dialog').close();
+    backupStatus('This browser could not save the import (its storage is full or blocked). Your progress here is unchanged.');
+    return;
+  }
+  imported = true;
+  prefsReady = false; // the page still holds the old settings, so stop it saving them over the imported ones
+  $('import-title').textContent = 'Progress imported';
+  $('import-text').replaceChildren(el('p', { text: 'Continue to load it.' }));
+  $('import-cancel').hidden = true;
+  $('import-ok').textContent = 'Continue';
+}
+
+function setupBackup() {
+  $('export-progress').addEventListener('click', exportProgress);
+  $('copy-progress').addEventListener('click', copyProgress);
+  $('import-progress').addEventListener('click', () => $('import-file').click());
+  $('import-file').addEventListener('change', importFile);
+  $('import-pasted').addEventListener('click', () => askImport($('paste-progress').value));
+  $('import-cancel').addEventListener('click', () => $('import-dialog').close());
+  $('import-ok').addEventListener('click', confirmImport);
+  // However the dialog is closed (Continue or Escape), an import that went through needs a fresh start.
+  $('import-dialog').addEventListener('close', () => { if (imported) location.reload(); });
+}
+
 // ---------- Wiring ----------
 
 function wire() {
@@ -1275,6 +1405,7 @@ function wire() {
   restoreFeedback();
   setupVoice();
   setupCommute();
+  setupBackup();
   const warm = () => {
     if (!coldStart) return;
     coldStart = false;
@@ -1353,9 +1484,7 @@ async function main() {
   } else {
     setupStart();
   }
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
+  setupOffline();
 }
 
 main();
