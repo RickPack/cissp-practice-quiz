@@ -130,9 +130,9 @@ Browser support (as of v0.3; engines change, so check your own browser):
 | Browser | Voice answers | Notes |
 |---|---|---|
 | Chrome / Edge (desktop and Android) | Yes | Speech goes to the vendor's cloud service. Sessions end on their own, so hands-free reopens the mic. |
-| Safari (macOS, iOS) | Partly | Starting the mic needs a tap or key press. If hands-free cannot restart it, the page asks you to press Talk. |
+| Safari (macOS, iOS) | Partly | On iOS 27, a [WebKit bug](https://bugs.webkit.org/show_bug.cgi?id=321436) can leave the mic "listening" but hearing nothing after a session is cut short, for example by tapping an answer or Next while it listens. The app lets sessions end by themselves where it can, and says so when nothing is heard. Waiting a minute or two, or closing the app fully and opening it again, resets the mic. Starting the mic needs a tap or key press. If hands-free cannot restart it, the page asks you to press Talk. |
 | Firefox | No | No `SpeechRecognition`; the controls are hidden. Commute mode still plays without voice answers. |
-| iPhone Safari | Untested by the author | Commute mode and hands-free have not been tried on an iPhone. Expect the first start to need a tap. |
+| iPhone Home Screen app | Works, with the bug above | Hands-free has been used on an iPhone. If it stops hearing you, tap your answers: reading aloud carries on. |
 
 Other quirks handled: a listen timeout, the `no-speech` error (counts as a miss), permission denial, a missing microphone, and network errors (each turns voice off with a plain message).
 

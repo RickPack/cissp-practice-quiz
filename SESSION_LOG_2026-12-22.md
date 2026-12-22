@@ -65,3 +65,12 @@ Session 1 was merged and confirmed on a real iPhone: the installed app loads in 
 3. Scroll to the end of a long question. Option D and the explanation should clear the bar.
 4. Finish the sprint, go back to the start screen, and check the streak line.
 5. Turn on Airplane Mode and start another sprint.
+
+# Follow-up: hands-free stuck on "Listening" on iPhone
+
+- **Report:** the installed app sat on "Listening" in hands-free, then worked on a second try.
+- **Likely cause:** WebKit bug 321436. After a page cuts a recognition session short, later ones start but hear nothing until the app is closed or left idle. The app cut a session after every answer and after 12 quiet seconds, then silently reopened the mic up to three times.
+- **Fix:** sessions end by themselves after an answer; the quiet limit is 30 seconds, with a hint at 8; words with no final result are used after 2.5 seconds; a missing end event no longer blocks anything; and a silent session says so instead of reopening.
+- **Also fixed:** unreadable "Stop listening" label, and voice status lines hidden under the phone's bottom bar.
+- **Cannot be avoided:** tapping an answer or Next while the mic is open still cuts the session, as does an 8-second skip in commute mode.
+- **Verified** against a simulated recogniser that goes deaf as the bug describes. **Not confirmed on a real iPhone.**

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createVoice, isSupported, recognitionCtor, SETTLE_MS, LISTEN_TIMEOUT_MS, MAX_SILENT_RESTARTS } from '../lib/voice.js';
+import { createVoice, isSupported, recognitionCtor, SETTLE_MS, LISTEN_TIMEOUT_MS, HINT_MS, INTERIM_MS, END_GRACE_MS, MAX_SILENT_RESTARTS } from '../lib/voice.js';
 import { createSpeech } from '../lib/speech.js';
 import { MESSAGES } from '../lib/voice-flow.js';
 
@@ -886,4 +886,69 @@ test('losing the connection turns voice off for now but keeps the saved choice',
   denied.voice.pushToTalk();
   denied.recs[0].fail('not-allowed', { started: false });
   assert.deepEqual(denied.voice.saved, { enabled: false, handsFree: false });
+});
+
+// ---------- iOS: a session that is cut short can leave later ones deaf, and end events can go missing ----------
+
+const handsFree = () => {
+  const h = harness();
+  h.voice.enable();
+  h.voice.setConfirm(false);
+  h.voice.setHandsFree(true);
+  h.settle();
+  h.recs[0].onstart();
+  return h;
+};
+
+test('a session that ends by itself after a final result is never cut short', () => {
+  const h = handsFree();
+  h.recs[0].onresult(makeResult([['bee', 0.9]], true));
+  assert.equal(h.recs[0].stopped, false);
+  h.recs[0].onend();
+  assert.deepEqual(h.calls.recorded, ['B']);
+  h.timers.run(LISTEN_TIMEOUT_MS);
+  assert.equal(h.recs[0].stopped, false);
+  assert.equal(h.recs[0].aborted, false);
+});
+
+test('a final result still counts when the browser never reports the end', () => {
+  const h = handsFree();
+  h.recs[0].onresult(makeResult([['bee', 0.9]], true));
+  h.timers.run(END_GRACE_MS);
+  assert.equal(h.recs[0].stopped, true, 'asked to stop first');
+  h.timers.run(END_GRACE_MS);
+  assert.deepEqual(h.calls.recorded, ['B']);
+  assert.equal(h.recs[0].aborted, true);
+});
+
+test('words with no final result are used after a short pause', () => {
+  const h = handsFree();
+  h.recs[0].onresult(makeResult([['bee', 0.9]], false));
+  h.timers.run(INTERIM_MS);
+  h.recs[0].onend();
+  assert.deepEqual(h.calls.recorded, ['B']);
+});
+
+test('nothing heard: a hint first, then it stops and says so, even if the browser never reports the end', () => {
+  const h = handsFree();
+  h.timers.run(HINT_MS);
+  assert.equal(h.voice.view.message, MESSAGES.stillListening);
+  assert.equal(h.recs[0].stopped, false, 'time to think does not cut the session');
+  h.timers.run(LISTEN_TIMEOUT_MS);
+  h.timers.run(END_GRACE_MS);
+  assert.equal(h.voice.view.mic, 'idle');
+  assert.equal(h.voice.view.message, MESSAGES.notHearing);
+  assert.equal(h.spokenTexts().at(-1), MESSAGES.notHearingSpoken);
+  h.settle();
+  assert.equal(h.recs.length, 1, 'the mic is not quietly reopened');
+  assert.equal(h.voice.handsFree, true);
+  h.voice.answeredByHand(null);
+  assert.equal(h.calls.next, 1, 'a tapped answer carries on');
+});
+
+test('the hint goes away once something is heard', () => {
+  const h = handsFree();
+  h.timers.run(HINT_MS);
+  h.recs[0].onresult(makeResult([['bee', 0.9]], false));
+  assert.equal(h.voice.view.message, '');
 });
