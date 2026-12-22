@@ -13,6 +13,7 @@ import { createCommute } from './lib/commute.js';
 import { createMediaKeys, isSupported as mediaKeysSupported } from './lib/media-keys.js';
 import { TRACKS, loadTrack, saveTrack, sanitizeTrack, trackKeys, sprintKey, unitLabel } from './lib/tracks.js';
 import { inlineRuns } from './lib/rich-text.js';
+import { glossaryFor } from './lib/glossary.js';
 import { createOffline, offlineLine } from './lib/offline.js';
 import { makeBackup, parseBackup, applyBackup, collect, describe, sendFile, upgradeStore, MAX_BACKUP_CHARS } from './lib/store.js';
 import { loadStreak, saveStreak, recordDay, streakLine } from './lib/streak.js';
@@ -79,6 +80,13 @@ function richText(node, text) {
 // A question's code block, shown as plain text (textContent), never as HTML.
 function codeBlock(code, label) {
   return el('pre', { class: 'code-block', tabindex: '0', 'aria-label': label }, el('code', { text: code }));
+}
+
+// The abbreviations used in an explanation, spelled out. Only ever shown next to the explanation, so after answering.
+function glossaryList(q, ...texts) {
+  const terms = track().glossary ? glossaryFor(texts, q.domain) : [];
+  if (!terms.length) return null;
+  return el('ul', { class: 'glossary', 'aria-label': 'Abbreviations' }, terms.map((g) => el('li', {}, el('strong', { text: `${g.abbr}: ` }), `${g.name}. ${g.meaning}`)));
 }
 
 const fmtPct = (v) => (v == null ? '–' : `${Math.round(v * 100)}%`);
@@ -539,6 +547,7 @@ function renderFeedback() {
     ok ? null : answerLine,
     el('p', {}, el('strong', { text: `Why ${view.correct} is correct: ` }), q.explanation),
     ok ? null : el('p', { class: 'why', text: `Why ${chosen} is not: ${view.rationales[chosen]}` }),
+    glossaryList(q, q.explanation, ok ? '' : view.rationales[chosen]),
     speech
       ? el('button', {
           type: 'button',
@@ -1166,6 +1175,7 @@ function reviewItem(row, number) {
     options,
     el('p', { text: `Your answer: ${chosen || 'none'}. Correct answer: ${view.correct}.` }),
     el('p', { class: 'review-expl' }, el('strong', { text: `Why ${view.correct} is correct: ` }), q.explanation),
+    glossaryList(q, q.explanation, ...Object.values(view.rationales)),
     speech
       ? el('button', {
           type: 'button',
@@ -1276,8 +1286,7 @@ function commuteResult(i, letter) {
   box.className = `feedback ${outcome === 'correct' ? 'feedback-ok' : 'feedback-miss'}`;
   box.replaceChildren(
     el('p', { class: 'feedback-verdict', text: letter ? `${verdict} (you said ${letter})` : verdict }),
-    answerLine,
-    el('p', { text: q.explanation }),
+    ...[answerLine, el('p', { text: q.explanation }), glossaryList(q, q.explanation)].filter(Boolean),
   );
   box.hidden = false;
   return letter

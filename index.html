@@ -189,7 +189,9 @@
           <p class="hint"><strong>Voice answers (optional).</strong> Speak your answer instead of tapping it. In some browsers, such as Chrome, your speech is sent to the browser vendor's cloud service for transcription, and this site cannot control that. Nothing is sent to this site, and voice stays off unless you enable it.</p>
           <button type="button" class="btn" id="voice-enable">Enable voice answers</button>
         </div>
+        <p class="hint voice-status" id="voice-message"></p>
         <div id="voice-active" hidden>
+          <p class="hint voice-status" id="voice-heard"></p>
           <div class="voice-row">
             <button type="button" class="btn btn-primary" id="voice-talk" aria-keyshortcuts="V" aria-pressed="false">Talk</button>
             <span class="voice-indicator" id="voice-indicator" data-state="idle"><span class="voice-dot" aria-hidden="true"></span><span id="voice-state-text">Mic idle</span></span>
@@ -198,9 +200,7 @@
             <label class="speech-auto"><input type="checkbox" id="voice-barge"> Let me say yes or no while it is still speaking (use headphones)</label>
             <button type="button" class="btn btn-quiet" id="voice-disable">Turn voice off</button>
           </div>
-          <p class="hint" id="voice-heard"></p>
         </div>
-        <p class="hint" id="voice-message"></p>
         <p class="sr-only" id="voice-live" role="status" aria-live="polite"></p>
       </div>
 

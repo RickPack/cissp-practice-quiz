@@ -169,7 +169,7 @@ details[open] summary { margin-bottom: .5rem; }
   cursor: not-allowed;
   filter: none;
 }
-.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
 
 /* Quiz */
 .quiz-status { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 1.25rem; }
@@ -378,6 +378,7 @@ dialog h2 { margin-top: 0; }
 .voice-controls[hidden], #voice-intro[hidden], #voice-active[hidden] { display: none; }
 .voice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .voice-indicator { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; font-weight: 600; min-width: 8rem; }
+.voice-status:empty { display: none; }
 .voice-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--text-2); background: transparent; box-sizing: border-box; }
 .voice-indicator[data-state="listening"] .voice-dot { background: var(--critical); border-color: var(--critical); }
 .voice-indicator[data-state="processing"] .voice-dot { background: var(--accent); border-color: var(--accent); border-radius: 3px; }
@@ -457,3 +458,8 @@ input[type="number"], input[type="text"], select { min-height: 44px; }
   #quiz .quiz-nav .btn { flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 8px 6px; font-size: .9rem; white-space: nowrap; }
 }
 @media print { #quiz .quiz-nav { position: static; } }
+
+/* Abbreviations spelled out under an explanation */
+.glossary { list-style: none; margin: .6rem 0; padding: .5rem 0 0; border-top: 1px solid var(--border); font-size: .9rem; color: var(--text-2); }
+.glossary li { margin: .25rem 0; }
+.glossary strong { color: var(--text); }
