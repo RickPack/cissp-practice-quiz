@@ -77,3 +77,9 @@ test('the update banner sits inside the start screen, so it never appears during
   const banner = html.indexOf('id="update-banner"');
   assert.ok(start < banner && banner < html.indexOf('<section id="quiz"'));
 });
+
+test('after an import the page stops saving its old settings and reloads', () => {
+  const block = app.slice(app.indexOf('function confirmImport'), app.indexOf('function setupBackup'));
+  assert.match(block, /prefsReady = false/);
+  assert.match(app, /'close', \(\) => \{ if \(imported\) location\.reload\(\); \}/);
+});

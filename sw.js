@@ -31,6 +31,7 @@ const SHELL = [
   'lib/commute.js',
   'lib/media-keys.js',
   'lib/offline.js',
+  'lib/store.js',
   'silence.wav',
   'lib/tracks.js',
   'lib/rich-text.js',

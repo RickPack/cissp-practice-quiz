@@ -107,6 +107,23 @@
           <button type="submit" class="btn btn-primary" id="start-btn">Start practice exam</button>
         </div>
       </form>
+
+      <div id="backup-card" class="card">
+        <h2>Back up or move your progress</h2>
+        <p class="hint">Covers your review decks, your saved session or last report, and your settings. On iPhone, the Home Screen app and Safari keep separate progress: copy it in one, then paste it in the other.</p>
+        <div class="actions">
+          <button type="button" class="btn" id="copy-progress">Copy progress</button>
+          <button type="button" class="btn" id="export-progress">Export progress</button>
+          <button type="button" class="btn" id="import-progress">Import from file</button>
+          <input type="file" id="import-file" accept=".json,application/json" aria-label="Progress backup file" hidden>
+        </div>
+        <div class="field">
+          <label for="paste-progress">Paste copied progress</label>
+          <textarea id="paste-progress" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+        </div>
+        <button type="button" class="btn" id="import-pasted">Import pasted progress</button>
+        <p class="hint" id="backup-status" role="status"></p>
+      </div>
     </section>
 
     <!-- Quiz screen -->
@@ -352,6 +369,15 @@
       <div class="actions">
         <button type="button" class="btn" id="clear-deck-cancel" autofocus>Keep it</button>
         <button type="button" class="btn btn-primary" id="clear-deck-ok">Clear deck</button>
+      </div>
+    </dialog>
+
+    <dialog id="import-dialog" aria-labelledby="import-title" aria-describedby="import-text">
+      <h2 id="import-title">Import this progress?</h2>
+      <div id="import-text"></div>
+      <div class="actions">
+        <button type="button" class="btn" id="import-cancel" autofocus>Cancel</button>
+        <button type="button" class="btn btn-primary" id="import-ok">Import</button>
       </div>
     </dialog>
   </main>

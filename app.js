@@ -14,6 +14,7 @@ import { createMediaKeys, isSupported as mediaKeysSupported } from './lib/media-
 import { TRACKS, loadTrack, saveTrack, sanitizeTrack, trackKeys, unitLabel } from './lib/tracks.js';
 import { inlineRuns } from './lib/rich-text.js';
 import { createOffline, offlineLine } from './lib/offline.js';
+import { makeBackup, parseBackup, applyBackup, collect, describe, sendFile, MAX_BACKUP_CHARS } from './lib/store.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -1303,6 +1304,99 @@ function setupOffline() {
   offline.start('sw.js');
 }
 
+// ---------- Progress backup ----------
+
+let importing = null; // checked data waiting for the person to confirm
+let imported = false;
+
+const backupStatus = (text) => { $('backup-status').textContent = text; };
+
+async function exportProgress() {
+  const file = new File([makeBackup(browserStorage())], `cissp-progress-${today()}.json`, { type: 'application/json' });
+  // The share sheet is for phones and tablets. A computer gets a plain download.
+  const nav = window.matchMedia('(pointer: coarse)').matches ? navigator : null;
+  const result = await sendFile({ file, nav, download: downloadFile });
+  backupStatus({ shared: 'Progress exported.', downloaded: `Progress exported as ${file.name}.`, cancelled: '' }[result]);
+}
+
+async function copyProgress() {
+  const text = makeBackup(browserStorage());
+  try {
+    await navigator.clipboard.writeText(text);
+    backupStatus('Progress copied. Open the other copy of this site, paste it into the box there, and import it.');
+  } catch {
+    const box = $('paste-progress');
+    box.value = text;
+    box.focus();
+    box.select();
+    backupStatus('This browser blocked copying. Your progress is selected in the box above: copy it from there.');
+  }
+}
+
+function askImport(text) {
+  const { data, exportedAt, error } = parseBackup(text);
+  if (error) {
+    backupStatus(error);
+    return;
+  }
+  backupStatus('');
+  importing = data;
+  const list = (lines, none) => el('ul', { class: 'plain-list' }, (lines.length ? lines : [none]).map((line) => el('li', { text: line })));
+  $('import-text').replaceChildren(
+    el('p', { text: `In the backup${exportedAt ? `, saved ${new Date(exportedAt).toLocaleString()}` : ''}:` }),
+    list(describe(data), 'Settings only'),
+    el('p', { text: 'On this device now:' }),
+    list(describe(collect(browserStorage())), 'No saved progress'),
+    el('p', { text: 'Importing replaces each deck, session, and setting that the backup holds. It cannot be undone.' }),
+  );
+  $('import-dialog').showModal();
+}
+
+async function importFile(e) {
+  const file = e.target.files[0];
+  e.target.value = ''; // so choosing the same file again still counts as a change
+  if (!file) return;
+  if (file.size > MAX_BACKUP_CHARS * 4) {
+    backupStatus('That file is too large to be a progress backup.');
+    return;
+  }
+  try {
+    askImport(await file.text());
+  } catch {
+    backupStatus('That file could not be read. Try choosing it again.');
+  }
+}
+
+function confirmImport() {
+  if (imported) {
+    $('import-dialog').close();
+    return;
+  }
+  if (!applyBackup(browserStorage(), importing)) {
+    $('import-dialog').close();
+    backupStatus('This browser could not save the import (its storage is full or blocked). Your progress here is unchanged.');
+    return;
+  }
+  imported = true;
+  prefsReady = false; // the page still holds the old settings, so stop it saving them over the imported ones
+  $('import-title').textContent = 'Progress imported';
+  $('import-text').replaceChildren(el('p', { text: 'Continue to load it.' }));
+  $('import-cancel').hidden = true;
+  $('import-ok').textContent = 'Continue';
+}
+
+function setupBackup() {
+  $('export-progress').addEventListener('click', exportProgress);
+  $('copy-progress').addEventListener('click', copyProgress);
+  $('import-progress').addEventListener('click', () => $('import-file').click());
+  $('import-file').addEventListener('change', importFile);
+  $('import-pasted').addEventListener('click', () => askImport($('paste-progress').value));
+  $('import-cancel').addEventListener('click', () => $('import-dialog').close());
+  $('import-ok').addEventListener('click', confirmImport);
+  // However the dialog is closed (Continue or Escape), an import that went through needs a fresh start.
+  $('import-dialog').addEventListener('close', () => { if (imported) location.reload(); });
+}
+
 // ---------- Wiring ----------
 
 function wire() {
@@ -1311,6 +1405,7 @@ function wire() {
   restoreFeedback();
   setupVoice();
   setupCommute();
+  setupBackup();
   const warm = () => {
     if (!coldStart) return;
     coldStart = false;
