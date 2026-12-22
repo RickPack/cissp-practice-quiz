@@ -1,2 +1,3 @@
-# Extra pin for the optional answer-key audit (validate_bank.ipynb / audit.py).
+# Extra pins for the optional answer-key audit (validate_bank.ipynb / audit.py).
 anthropic==1.8.0
+google-genai==2.31.0

@@ -185,13 +185,13 @@ Each question has an `id` (for example `D3-0042`), `domain`, `domain_name`, `sub
 
 ### Independent answer-key audit (Colab)
 
-`validation/validate_bank.ipynb` runs the same validator in Google Colab and adds an optional audit: a Claude model answers each question **without** seeing the key, explanation, or rationales. Items where the model disagrees with the key, answers with low confidence, thinks another option is also defensible, or notes a flaw in the item are written to `validation/flags.csv` for human review.
+`validation/validate_bank.ipynb` runs the same validator in Google Colab and adds an optional audit: a Claude or Gemini model answers each question **without** seeing the key, explanation, rationales, or domain (the real exam never names the domain), with the four options in a shuffled order. Answers are mapped back to the bank's letters before comparing; the `shown_order` column records what the model saw (`CADB` means its A was the bank's C), and letters inside `model_rationale` and `item_issue` are the shown letters. Items where the model disagrees with the key, answers with low confidence, thinks another option is also defensible, or notes a flaw in the item are written for human review: Claude to `validation/flags.csv`, Gemini to `validation/flags-gemini.csv`, so neither run overwrites the other.
 
 1. Open the notebook in Colab: https://colab.research.google.com/github/RickPack/cissp-practice-quiz/blob/main/validation/validate_bank.ipynb
-2. Add your Anthropic API key in **Colab Secrets** (key icon) as `ANTHROPIC_API_KEY` and allow notebook access. Never paste the key into a cell or commit it.
-3. Set `MODEL` (default `claude-sonnet-5`), `TARGET` (`"all"` or one batch file), and `MODE` (`"batch"` is half price and asynchronous; `"sync"` is immediate and resumable). Try `LIMIT = 5` first.
-4. Run all cells, download `flags.csv`, and copy it into `validation/`.
-5. For each flagged row, correct or replace the question and record what you did in the `resolution` column. Re-run the validator and commit.
+2. Add your keys in **Colab Secrets** (key icon) as `ANTHROPIC_API_KEY` and/or `GEMINI_API_KEY`, and allow notebook access for each. Never paste a key into a cell or commit it.
+3. Set `PROVIDER` (`"gemini"` or `"anthropic"`), `MODEL` (`None` picks `gemini-4-neon` or `claude-sonnet-5`), `THINKING_LEVEL` (Gemini) or `EFFORT` (Claude), `TARGET` (`"all"` or one batch file), and `MODE` (`"batch"` is half price and asynchronous; `"sync"` is immediate and resumable). Try `LIMIT = 10` first: Gemini prints the projected cost of 1,000 questions at each pricing tier.
+4. Run all cells and download the flags file into `validation/`. With both files present, the comparison cell lists what to review: **review first** (an audit error, either model disagrees with the key, or both see another defensible option) and **review later** (only Gemini sees another defensible option or answers below the confidence threshold).
+5. For each flagged row, correct or replace the question and record what you did in the `resolution` column. A re-audit keeps a non-empty `resolution`. Re-run the validator and commit.
 
 **Latest audit results:**
 
@@ -214,7 +214,16 @@ The October CISSP run flagged 997 rows, 643 of them only because the model wrote
 
 It is a generated view: record resolutions in `flags.csv`, and regenerate it after a new audit with `python validation/sort_defensible.py` (pass `--flags validation/flags-python.csv --out validation/review-defensible-python.csv` for the Python track).
 
-The same audit runs locally with `ANTHROPIC_API_KEY` set in your environment: `python validation/audit.py --target data/batches/D4_3.json` (install `validation/requirements-audit.txt` first).
+The same audit runs locally (install `validation/requirements-audit.txt` first, and set the key in your environment):
+
+```bash
+python validation/audit.py --target data/batches/D4_3.json                         # Claude, needs ANTHROPIC_API_KEY
+python validation/audit.py --provider gemini --limit 10 --thinking-level high      # Gemini smoke test, needs GEMINI_API_KEY
+python validation/audit.py --provider gemini --mode batch                          # full bank, Batch API at half price
+python validation/audit.py --provider gemini --resume-batch batches/NAME           # collect a batch after a disconnect
+```
+
+Gemini options: `--thinking-level low|medium|high|xhigh` (default `high`), `--tier flex` for half-price one-at-a-time calls, `--show-unit` to tell the model the domain, `--no-shuffle` for the bank's own option order. No temperature, top-p, top-k, or output-token cap is sent. Every Gemini answer, rationale, and confidence is kept in a local cache, `validation/.audit_cache-gemini-<model>-<level>.json` (not committed); a sync rerun at the same level retries only the questions that failed.
 
 For the Python track, set `DATA_DIR = "data-python"` in the notebook (or pass `--data-dir data-python` to `audit.py`). The model then gets a Python reviewer's prompt and sees each question's code, still without the key or explanations, and flags go to `validation/flags-python.csv`.
 
