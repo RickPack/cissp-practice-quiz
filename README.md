@@ -55,6 +55,10 @@ Uses the browser's built-in speech synthesis. No network calls, keys, or depende
 
 Off by default, so the practice stays blind and results appear only in the report. Tick **Show feedback after each answer** and each answered question shows Correct or Not correct, the correct answer, the explanation, and why your choice was wrong. With auto-read or hands-free on, it is also read aloud: the verdict, "The correct answer is C.", then the explanation. Hands-free waits for it to finish before moving on; press Stop or Next to cut it short. Changing an answer is still allowed and updates the feedback; scoring uses your final answer. The choice is remembered across reloads and does not change scoring or the report.
 
+### Glossary
+
+Under each CISSP explanation, the abbreviations it uses are spelled out with a short meaning, for example "RPO: Recovery Point Objective. The most data, measured in time, that can be lost." It appears wherever an explanation does (feedback, the report's question review, and commute mode on screen) and never before a question is answered. The entries are in `lib/glossary.js`; a test fails if an explanation uses an abbreviation that is missing. MAC and SP mean different things in different domains, so their entries depend on the domain.
+
 ### Quick Sprint and daily streak
 
 - **Quick Sprint** is 10 questions with feedback on. The first answer to each question locks, so a miss always reaches the review deck. There are no lives or lockouts.
@@ -275,6 +279,7 @@ lib/rich-text.js                 **bold** and `code` runs for question text, wit
 lib/offline.js                   offline status and updates, page side (service worker injectable)
 lib/store.js                     list of saved keys, upgrades of older data, and progress export and import (no DOM)
 lib/streak.js                    daily streak (no DOM)
+lib/glossary.js                  abbreviations spelled out under explanations (no DOM)
 sw.js                            offline cache (service worker)
 manifest.json, icons/            name, icons, and colours for the installed app
 data/                            CISSP question bank (CC BY 4.0)

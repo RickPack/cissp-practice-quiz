@@ -74,3 +74,9 @@ Session 1 was merged and confirmed on a real iPhone: the installed app loads in 
 - **Also fixed:** unreadable "Stop listening" label, and voice status lines hidden under the phone's bottom bar.
 - **Cannot be avoided:** tapping an answer or Next while the mic is open still cuts the session, as does an 8-second skip in commute mode.
 - **Verified** against a simulated recogniser that goes deaf as the bug describes. **Not confirmed on a real iPhone.**
+
+# Follow-up: abbreviations with no definition
+
+- **Report:** the explanation for D1-0090 used "RPO" without spelling it out. An automated count found the same in about 386 of 1,000 CISSP questions.
+- **Fix:** one glossary, `lib/glossary.js`, shown under each explanation. Question text is unchanged, so the answer-key audit still applies.
+- **Guard:** a test checks every abbreviation in every CISSP explanation. The Python bank has no glossary, because the same letters mean other things there.
