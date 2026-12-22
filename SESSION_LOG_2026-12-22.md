@@ -80,3 +80,13 @@ Session 1 was merged and confirmed on a real iPhone: the installed app loads in 
 - **Report:** the explanation for D1-0090 used "RPO" without spelling it out. An automated count found the same in about 386 of 1,000 CISSP questions.
 - **Fix:** one glossary, `lib/glossary.js`, shown under each explanation. Question text is unchanged, so the answer-key audit still applies.
 - **Guard:** a test checks every abbreviation in every CISSP explanation. The Python bank has no glossary, because the same letters mean other things there.
+
+# Follow-up: hands-free still deaf after one answer, and a version number
+
+- **Report (iPhone, iOS 27.3.1):** "answer C" was heard as "respond", the app said "I didn't catch that", then heard nothing. Leaving the app, coming back, and pressing Talk did not help. It was not known which version was running.
+- **Gaps found in 0.10.0:** the app still cut a session if the browser took over 1.5 seconds to finish after final words, or 2.5 seconds after partial words. Talk and quiet restarts opened the mic with no speech before it, which the WebKit report also lists as deaf.
+- **Fix, iPhone and iPad only:** wait up to 10 seconds for the browser to finish, leave a bigger gap after speech, and say "Go ahead" before a session that has no speech before it. The "didn't catch that" line now suggests Alpha, Bravo, Charlie, or Delta.
+- **Version:** the footer shows the version and build, with a "Check for updates" button.
+- **Voice log:** an on-screen, memory-only record of what the mic did, so the next report shows the real sequence instead of a guess.
+- **Cannot be avoided:** leaving the app, or tapping while it listens, still cuts the session.
+- **Verified** against a simulated recogniser only. **Not confirmed on a real iPhone.**

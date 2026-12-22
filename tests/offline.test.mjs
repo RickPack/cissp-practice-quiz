@@ -31,6 +31,7 @@ function harness({ active = null, waiting = null, installing = null, fails = fal
     onUpdate: () => { log.updates += 1; },
     now: () => clock,
     timers: { setTimeout: (fn) => { timeout = fn; return 1; }, clearTimeout: () => { timeout = null; } },
+    reach: async () => { if (log.unreachable) throw new Error('offline'); },
     makeChannel: () => { const port1 = {}; return { port1, port2: { reply: (data) => port1.onmessage({ data }) } }; },
   });
   return { offline, reg, container, log, tick: (ms) => { clock += ms; }, expire: () => timeout?.() };
@@ -146,4 +147,20 @@ test('coming back to the app looks for updates at most once an hour, and survive
   h.tick(CHECK_EVERY_MS);
   h.reg.update = async () => { throw new TypeError('offline'); };
   await assert.doesNotReject(h.offline.check());
+});
+
+test('a check on request skips the hourly limit and says what it found', async () => {
+  const h = harness({ active: worker('activated') });
+  assert.equal(await h.offline.check({ force: true }), 'failed', 'not registered yet');
+  await h.offline.start('sw.js');
+  assert.equal(await h.offline.check(), 'skipped');
+  assert.equal(await h.offline.check({ force: true }), 'latest');
+  h.reg.waiting = worker('installed');
+  assert.equal(await h.offline.check({ force: true }), 'updating');
+  h.reg.waiting = null;
+  h.log.unreachable = true;
+  assert.equal(await h.offline.check({ force: true }), 'failed', 'never claims to be the latest when it could not ask');
+  h.log.unreachable = false;
+  h.reg.update = async () => { throw new Error('offline'); };
+  assert.equal(await h.offline.check({ force: true }), 'failed');
 });

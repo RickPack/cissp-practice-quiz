@@ -55,6 +55,10 @@ Uses the browser's built-in speech synthesis. No network calls, keys, or depende
 
 Off by default, so the practice stays blind and results appear only in the report. Tick **Show feedback after each answer** and each answered question shows Correct or Not correct, the correct answer, the explanation, and why your choice was wrong. With auto-read or hands-free on, it is also read aloud: the verdict, "The correct answer is C.", then the explanation. Hands-free waits for it to finish before moving on; press Stop or Next to cut it short. Changing an answer is still allowed and updates the feedback; scoring uses your final answer. The choice is remembered across reloads and does not change scoring or the report.
 
+### App version
+
+The footer of every screen shows the app version and build, for example "App version 0.11.0 · build 1a2b3c4". The build changes with every deployed change. **Check for updates** asks the server and says whether this is the latest version. The version is in `lib/version.js`; a test keeps it the same as `package.json`.
+
 ### Glossary
 
 Under each CISSP explanation, the abbreviations it uses are spelled out with a short meaning, for example "RPO: Recovery Point Objective. The most data, measured in time, that can be lost." It appears wherever an explanation does (feedback, the report's question review, and commute mode on screen) and never before a question is answered. The entries are in `lib/glossary.js`; a test fails if an explanation uses an abbreviation that is missing. MAC and SP mean different things in different domains, so their entries depend on the domain.
@@ -123,6 +127,8 @@ Optional and off by default. Uses the browser's built-in speech recognition (`Sp
 - **Typed or tapped answers keep hands-free going:** in hands-free mode, an answer entered by keyboard or tap is treated like a spoken one: the open mic closes and it moves to the next question, reads it, and listens.
 - **Hands-free moves on:** once an answer is saved, hands-free goes to the next question and reads it. On the last question it says so and waits for a command such as "submit".
 - **Not understood:** the app says "I didn't catch that" and listens again, up to 2 retries, then asks you to tap.
+- **On iPhone and iPad:** the app says "Go ahead" before listening if nothing else was just spoken, and waits up to 10 seconds for the browser to finish with your words. Both avoid cutting a session short, which can make the mic go deaf (see the table below).
+- **Voice log:** under the voice controls, shows what the mic did and when, with a copy button for reporting problems. It includes the words it heard. It is kept in memory only, never saved or sent.
 - **Commands:** `next`, `previous`, `repeat`, `flag`, `skip` (moves on, leaving the question as it is), `stop listening` (turns the mic and hands-free off), and `submit`. Submit goes through the same 20-answer gate and the same confirmation dialog as the Submit button; the dialog is always answered on screen.
 - **No feedback during the quiz (by default):** the voice flow never says or shows whether an answer is correct. Feedback appears only in the report, unless you turn on **Show feedback after each answer** (see below). Even then, the voice code is never given answer data: the app hands it a prepared line to play.
 - **The mic stops** immediately when you change question, submit, hide the tab, or leave the page.
@@ -280,6 +286,8 @@ lib/offline.js                   offline status and updates, page side (service 
 lib/store.js                     list of saved keys, upgrades of older data, and progress export and import (no DOM)
 lib/streak.js                    daily streak (no DOM)
 lib/glossary.js                  abbreviations spelled out under explanations (no DOM)
+lib/version.js                   app version shown in the footer
+lib/voice-log.js                 what the microphone did, for problem reports (no DOM)
 sw.js                            offline cache (service worker)
 manifest.json, icons/            name, icons, and colours for the installed app
 data/                            CISSP question bank (CC BY 4.0)

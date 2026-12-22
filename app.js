@@ -2,7 +2,9 @@ import * as core from './lib/core.js';
 import { renderBarChart } from './lib/charts.js';
 import { createSpeech, isSupported as speechSupported, RATE_MIN, RATE_MAX } from './lib/speech.js';
 import { questionChunks, codeQuestionChunks, explanationChunks, feedbackChunks, skippedChunks, lineChunks } from './lib/speech-text.js';
-import { createVoice, isSupported as voiceSupported, recognitionCtor } from './lib/voice.js';
+import { createVoice, isIOS, isSupported as voiceSupported, recognitionCtor } from './lib/voice.js';
+import { createVoiceLog } from './lib/voice-log.js';
+import { versionLine } from './lib/version.js';
 import { loadPrefs, savePrefs } from './lib/voice-prefs.js';
 import { resumeIndex } from './lib/resume.js';
 import {
@@ -860,10 +862,35 @@ function renderVoice(v) {
   if (prefsReady) persistPrefs();
 }
 
+// ---------- Voice log ----------
+
+const voiceLog = createVoiceLog({ onChange: renderVoiceLog });
+
+function voiceLogText() {
+  const device = isIOS() ? `iPhone or iPad, ${navigator.standalone ? 'Home Screen app' : 'browser'}` : 'not an iPhone or iPad';
+  return voiceLog.text(`${versionLine(offlineState.status?.version)} · ${device}`);
+}
+
+function renderVoiceLog() {
+  $('voice-log').textContent = voiceLogText();
+}
+
+async function copyVoiceLog() {
+  try {
+    await navigator.clipboard.writeText(voiceLogText());
+    $('voice-log-status').textContent = 'Copied.';
+  } catch {
+    getSelection().selectAllChildren($('voice-log'));
+    $('voice-log-status').textContent = 'This browser blocked copying. The log is selected: copy it from there.';
+  }
+}
+
 function setupVoice() {
   if (!voiceSupported()) return;
   voice = createVoice({
     speech,
+    ios: isIOS(),
+    onLog: voiceLog.add,
     onChange: (v) => { if (!commuteActive()) renderVoice(v); },
     actions: {
       readQuestion,
@@ -883,16 +910,19 @@ function setupVoice() {
   // The same controls (and the same privacy notice and Enable click) serve commute mode, so they act on whichever controller is on screen.
   $('voice-enable').addEventListener('click', () => { activeVoice().enable(); voiceToggled(); });
   $('voice-disable').addEventListener('click', () => { activeVoice().disable(); voiceToggled(); });
+  $('voice-log-copy').addEventListener('click', copyVoiceLog);
   $('voice-talk').addEventListener('click', () => activeVoice().pushToTalk());
   $('voice-handsfree').addEventListener('change', (e) => {
     if (!voice.setHandsFree(e.target.checked)) e.target.checked = false;
   });
   $('voice-confirm').addEventListener('change', (e) => activeVoice().setConfirm(e.target.checked));
   $('voice-barge').addEventListener('change', (e) => activeVoice().setBargeIn(e.target.checked));
+  renderVoiceLog();
   const stopMic = () => voice.interrupt();
   window.addEventListener('pagehide', stopMic);
   window.addEventListener('beforeunload', stopMic);
   document.addEventListener('visibilitychange', () => {
+    if (voice.enabled) voiceLog.add(document.hidden ? 'app left the screen' : 'app came back');
     if (document.hidden) stopMic();
     else if (!coldStart && !$('quiz').hidden && !$('confirm-dialog').open) voice.resume();
   });
@@ -1366,6 +1396,8 @@ function setupCommute() {
   voiceAnchor = $('voice-controls').nextElementSibling;
   commute = createCommute({
     speech,
+    ios: isIOS(),
+    onLog: voiceLog.add,
     Recognition: voiceSupported() ? recognitionCtor() : null,
     app: { question: commuteQuestion, result: commuteResult, show: renderCommuteQuestion, finish: finishCommute },
     onChange: renderCommuteState,
@@ -1414,9 +1446,25 @@ function renderOffline() {
     failed: 'The offline copy could not be saved. Reopen this page online to try again.',
     ready: offlineLine(status, track().dataDir),
   }[name] || '';
+  $('app-version').textContent = versionLine(status?.version);
+  renderVoiceLog();
+}
+
+async function checkForUpdate() {
+  const button = $('update-check');
+  button.disabled = true;
+  $('update-result').textContent = 'Checking\u2026';
+  const result = await offline.check({ force: true });
+  button.disabled = false;
+  $('update-result').textContent = {
+    latest: 'This is the latest version.',
+    updating: 'A newer version is available. Go to the start screen and tap the update message when it appears.',
+    failed: 'Could not check. Are you online?',
+  }[result];
 }
 
 function setupOffline() {
+  renderOffline();
   if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
   offline = createOffline({
     container: navigator.serviceWorker,
@@ -1429,6 +1477,8 @@ function setupOffline() {
   });
   $('update-banner').addEventListener('click', () => offline.apply());
   document.addEventListener('visibilitychange', () => { if (!document.hidden) offline.check(); });
+  $('update-check').addEventListener('click', checkForUpdate);
+  $('update-check').hidden = false;
   offline.start('sw.js');
 }
 
