@@ -208,13 +208,13 @@ def parse_message(message) -> dict:
 
 
 def audit_sync(client, questions: list[dict], model: str, effort: str, cache: Path | None = None, progress=print,
-               settings: dict | None = None, shuffle: bool = True, show_unit: bool = False) -> dict:
+               settings: dict | None = None, shuffle: bool = True, show_unit: bool = False, refresh: bool = False) -> dict:
     """One request per question. Results are cached so an interrupted run resumes."""
     import anthropic
 
     system = settings["system"] if settings else SYSTEM_PROMPT
     results = load_cache(cache)
-    todo = [q for q in questions if needs_audit(results, q["id"])]
+    todo = list(questions) if refresh else [q for q in questions if needs_audit(results, q["id"])]
     for i, q in enumerate(todo, 1):
         order, prompt = prompt_for(q, settings, shuffle, show_unit)
         try:
@@ -322,14 +322,14 @@ def parse_gemini(response) -> dict:
 
 def audit_gemini_sync(client, questions: list[dict], model: str, thinking_level: str = "high", tier: str = "standard",
                       cache: Path | None = None, progress=print, settings: dict | None = None,
-                      shuffle: bool = True, show_unit: bool = False) -> tuple[dict, Counter]:
+                      shuffle: bool = True, show_unit: bool = False, refresh: bool = False) -> tuple[dict, Counter]:
     """One request per question (standard or flex tier). Cached, so an interrupted run resumes."""
     import httpx
     from google.genai import errors
 
     config = gemini_config(settings["system"] if settings else SYSTEM_PROMPT, thinking_level, tier)
     results, usage = load_cache(cache), Counter()
-    todo = [q for q in questions if needs_audit(results, q["id"])]
+    todo = list(questions) if refresh else [q for q in questions if needs_audit(results, q["id"])]
     for i, q in enumerate(todo, 1):
         order, prompt = prompt_for(q, settings, shuffle, show_unit)
         try:
@@ -573,6 +573,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--show-unit", action="store_true", help="tell the model the domain (off: the real exam never does)")
     parser.add_argument("--threshold", type=int, default=DEFAULT_THRESHOLD)
     parser.add_argument("--limit", type=int, default=0, help="audit only the first N questions (smoke test)")
+    parser.add_argument("--ids", nargs="+", default=None,
+                        help="audit only these question IDs, asked fresh even if cached (re-audit after an edit)")
     parser.add_argument("--estimate-for", type=int, default=1000, help="question count for the projected cost")
     args = parser.parse_args(argv)
 
@@ -580,9 +582,16 @@ def main(argv: list[str] | None = None) -> int:
     shuffle = not args.no_shuffle
     settings = track_settings(ROOT, args.data_dir, args.provider)
     questions = load_questions(ROOT, args.target, args.data_dir)
+    if args.ids:
+        unknown = sorted(set(args.ids) - {q["id"] for q in questions})
+        if unknown:
+            print(f"Not in {args.target}: {unknown}", file=sys.stderr)
+            return 2
+        questions = [q for q in questions if q["id"] in set(args.ids)]
     if args.limit:
         questions = questions[: args.limit]
     opts = {"settings": settings, "shuffle": shuffle, "show_unit": args.show_unit}
+    refresh = bool(args.ids)
     usage = Counter()
 
     if args.provider == "anthropic":
@@ -596,7 +605,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.mode == "batch":
             results = audit_batch(client, questions, model, args.effort, **opts)
         else:
-            results = audit_sync(client, questions, model, args.effort, cache=settings["cache"], **opts)
+            results = audit_sync(client, questions, model, args.effort, cache=settings["cache"], refresh=refresh, **opts)
     else:
         from google import genai
 
@@ -618,7 +627,7 @@ def main(argv: list[str] | None = None) -> int:
             tier = "batch"
         else:
             results, usage = audit_gemini_sync(client, questions, model, args.thinking_level, args.tier,
-                                               cache=cache, **opts)
+                                               cache=cache, refresh=refresh, **opts)
             tier = args.tier
         if usage:
             print(f"Pricing used for this run: {tier}.")

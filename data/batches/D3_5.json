@@ -78,7 +78,7 @@
     "subtopic": "Virtualization, containers, and serverless",
     "difficulty": "easy",
     "type": "managerial_best_first_most",
-    "stem": "Critical patches are released for the hypervisor and for one application running in a guest VM. Which should generally be patched FIRST?",
+    "stem": "A host runs several production VMs. Critical patches of comparable severity and exploitability are released for its hypervisor and for one application in a guest VM. Which should generally be patched FIRST?",
     "options": {
       "A": "The guest application, since users interact with it directly",
       "B": "Both together during the next scheduled quarterly maintenance window",

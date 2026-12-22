@@ -462,7 +462,7 @@
     "subtopic": "Authorization models",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A user signs in from their usual city and, 20 minutes later, from another continent. Which response BEST reflects risk-based access control?",
+    "stem": "A user signs in from their usual city and, 20 minutes later, from another continent. The user sometimes connects through a commercial VPN, and no other indicators of compromise are present. Which response BEST reflects risk-based access control?",
     "options": {
       "A": "Allow both sessions, because the password entered was correct",
       "B": "Block the second session and lock the account",
@@ -473,7 +473,7 @@
     "explanation": "\"Impossible travel\" is a risk signal. An adaptive response demands stronger authentication and restricts sensitive actions until the user is verified, and it alerts the security team.",
     "distractor_rationales": {
       "A": "A correct password is exactly what an attacker with stolen credentials would have.",
-      "B": "Locking without verification can disrupt a legitimate user. Step-up checks resolve the doubt.",
+      "B": "With a plausible VPN explanation and no other indicators, locking the account disrupts a likely legitimate user. Step-up checks resolve the doubt.",
       "D": "An alert leaves a possibly hijacked session free to act."
     },
     "references_topic": "Risk-based authentication",

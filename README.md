@@ -198,11 +198,14 @@ Each question has an `id` (for example `D3-0042`), `domain`, `domain_name`, `sub
 | Bank | Run | Model agreed with the key | Rows in the flags file | Notes |
 |---|---|---|---|---|
 | CISSP (1,000) | December 2026, `claude-sonnet-5`, batch mode | 1,000 | 495 (`flags.csv`) | First run with the rationale asked before the answer. 222 rows say another option is also defensible; those are the ones worth a human review (31 of them with confidence below 85). The other 273 note only an item issue, mostly wording. The October run's one disagreement (D1-0010) is gone. |
+| CISSP (1,000) | December 2026, `gemini-4-neon` (high thinking), batch mode, blind and shuffled | 1,000 | 606 (`flags-gemini.csv`) | A second model family. 7 rows say another option is also defensible; 6 of them overlap with Claude's list (5 name the same alternative letter). All 606 note an item issue, mostly wording that gives the answer away. Cost $6.33. |
 | Python (60) | October 2026 | 60 | 38 (`flags-python.csv`) | Not yet re-run with the current `audit.py`. |
 
 The October CISSP run flagged 997 rows, 643 of them only because the model wrote "None significant" in the item-issue field; `audit.py` no longer counts that as an issue. The `resolution` column is still empty in both files.
 
-**Review order:** `validation/review-defensible.csv` lists the 222 "another option also defensible" rows from `flags.csv`, riskiest first: lowest model confidence, then the most alternatives defended, then ID, with a `rank` column in front. Start at rank 1; ranks 1–31 are the rows with confidence below 85.
+**Cross-model review:** `validation/review-cross-model.csv` (from `compare_flags`) lists the 7 questions both audits care about most. All 7 were reworded with their keys unchanged; a Gemini re-audit of just those 7 found no other defensible option, and the `resolution` column in both flags files says what changed. `python validation/review_sheet.py` turns such a list into `validation/review-sheet.html`: stem, options with the key and each model's alternative marked, the explanation, and both models' reasoning side by side. `validation/accuracy-backlog.md` lists 3 possible factual fixes from Gemini's comments, not yet made.
+
+**Review order (Claude only):** `validation/review-defensible.csv` lists the 222 "another option also defensible" rows from `flags.csv`, riskiest first: lowest model confidence, then the most alternatives defended, then ID, with a `rank` column in front. Start at rank 1; ranks 1–31 are the rows with confidence below 85.
 
 | Model confidence | Rows |
 |---|---|
@@ -221,6 +224,7 @@ python validation/audit.py --target data/batches/D4_3.json                      
 python validation/audit.py --provider gemini --limit 10 --thinking-level high      # Gemini smoke test, needs GEMINI_API_KEY
 python validation/audit.py --provider gemini --mode batch                          # full bank, Batch API at half price
 python validation/audit.py --provider gemini --resume-batch batches/NAME           # collect a batch after a disconnect
+python validation/audit.py --provider gemini --ids D2-0028 D7-0121                 # re-audit edited questions, asked fresh
 ```
 
 Gemini options: `--thinking-level low|medium|high|xhigh` (default `high`), `--tier flex` for half-price one-at-a-time calls, `--show-unit` to tell the model the domain, `--no-shuffle` for the bank's own option order. No temperature, top-p, top-k, or output-token cap is sent. Every Gemini answer, rationale, and confidence is kept in a local cache, `validation/.audit_cache-gemini-<model>-<level>.json` (not committed); a sync rerun at the same level retries only the questions that failed.

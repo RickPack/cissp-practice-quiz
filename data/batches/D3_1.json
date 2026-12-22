@@ -200,10 +200,10 @@
     "type": "managerial_best_first_most",
     "stem": "A water utility's programmable logic controllers (PLCs) control chemical dosing. The vendor has released a patch for a remotely exploitable vulnerability in them. What is the BEST course of action?",
     "options": {
-      "A": "Test the patch in a lab first, then deploy in a planned maintenance window",
+      "A": "Restrict remote access, test the patch in a lab, then deploy in a planned window",
       "B": "Apply the patch to every PLC immediately, since the vulnerability can be exploited remotely",
-      "C": "Block the vulnerable port at the plant firewall and defer patching",
-      "D": "Ask the vendor to patch the PLCs remotely tonight"
+      "C": "Block the vulnerable port at the firewall and defer patching indefinitely",
+      "D": "Ask the vendor to push the patch to all PLCs remotely tonight"
     },
     "answer": "A",
     "explanation": "In operational technology, safety and availability come first, and an untested patch can disrupt a physical process. Test the patch in a representative environment with vendor guidance, apply compensating controls such as segmentation and restricted remote access in the meantime, then deploy in a planned window with rollback ready.",

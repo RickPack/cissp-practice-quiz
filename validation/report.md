@@ -48,7 +48,7 @@ Allowed range 20%-30% per letter (checked).
 
 ## Length bias
 
-Correct answer is the longest option (ties count) in 256/1000 questions (26%); warning above 35%, and below 15% once the bank has 200 questions.
+Correct answer is the longest option (ties count) in 255/1000 questions (26%); warning above 35%, and below 15% once the bank has 200 questions.
 Correct answer is the shortest option in 223/1000 (22%).
 
 | Domain | Longest | Shortest |
@@ -59,7 +59,7 @@ Correct answer is the shortest option in 223/1000 (22%).
 | D4 | 41/130 (32%) | 28/130 (22%) |
 | D5 | 33/130 (25%) | 17/130 (13%) |
 | D6 | 32/120 (27%) | 35/120 (29%) |
-| D7 | 34/130 (26%) | 25/130 (19%) |
+| D7 | 33/130 (25%) | 25/130 (19%) |
 | D8 | 26/100 (26%) | 26/100 (26%) |
 
 ## Most similar stems
@@ -69,7 +69,7 @@ Pairs above 0.85 fail validation. Top pairs at or above 0.50:
 - D5-0011 / D5-0098: 0.83
 - D1-0042 / D1-0093: 0.77
 - D1-0010 / D1-0039: 0.70
-- D6-0006 / D6-0036: 0.68
+- D6-0006 / D6-0036: 0.69
 - D1-0056 / D2-0061: 0.68
 - D4-0005 / D4-0044: 0.67
 - D2-0036 / D2-0068: 0.65
