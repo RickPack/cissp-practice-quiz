@@ -200,6 +200,13 @@
             <label class="speech-auto"><input type="checkbox" id="voice-barge"> Let me say yes or no while it is still speaking (use headphones)</label>
             <button type="button" class="btn btn-quiet" id="voice-disable">Turn voice off</button>
           </div>
+          <details>
+            <summary>Voice log</summary>
+            <p class="hint">What the microphone did, for reporting a problem. It includes the words it heard. It stays on this page until you copy it, and is gone when the page reloads.</p>
+            <pre class="voice-log" id="voice-log" tabindex="0" aria-label="Voice log"></pre>
+            <button type="button" class="btn" id="voice-log-copy">Copy voice log</button>
+            <span class="hint" id="voice-log-status" role="status"></span>
+          </details>
         </div>
         <p class="sr-only" id="voice-live" role="status" aria-live="polite"></p>
       </div>
@@ -398,6 +405,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p id="bank-info">Bank loading…</p>
+      <p><span id="app-version"></span> <button type="button" class="btn btn-quiet" id="update-check" hidden>Check for updates</button> <span id="update-result" role="status"></span></p>
       <p>Unofficial practice tool. Not affiliated with or endorsed by ISC2. CISSP is a registered mark of ISC2.</p>
       <p><a href="https://github.com/RickPack/cissp-practice-quiz">Source code</a> (MIT) · Questions licensed CC BY 4.0</p>
     </div>

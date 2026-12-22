@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createVoice, isSupported, recognitionCtor, SETTLE_MS, LISTEN_TIMEOUT_MS, HINT_MS, INTERIM_MS, END_GRACE_MS, MAX_SILENT_RESTARTS } from '../lib/voice.js';
+import { createVoice, isIOS, IOS_FINISH_MS, IOS_SETTLE_MS, isSupported, recognitionCtor, SETTLE_MS, LISTEN_TIMEOUT_MS, HINT_MS, INTERIM_MS, END_GRACE_MS, MAX_SILENT_RESTARTS } from '../lib/voice.js';
 import { createSpeech } from '../lib/speech.js';
 import { MESSAGES } from '../lib/voice-flow.js';
 
@@ -951,4 +951,83 @@ test('the hint goes away once something is heard', () => {
   h.timers.run(HINT_MS);
   h.recs[0].onresult(makeResult([['bee', 0.9]], false));
   assert.equal(h.voice.view.message, '');
+});
+
+// ---------- iPhone and iPad ----------
+
+const onIPhone = () => {
+  const log = [];
+  const h = harness({ options: { ios: true, onLog: (t) => log.push(t) } });
+  h.settle = () => { h.finishSpeech(); h.timers.run(IOS_SETTLE_MS); };
+  h.log = log;
+  h.voice.enable();
+  h.voice.setConfirm(false);
+  return h;
+};
+
+test('iPhone and iPad are recognised, and a Mac is not', () => {
+  assert.equal(isIOS({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X)' }), true);
+  assert.equal(isIOS({ userAgent: 'Macintosh', platform: 'MacIntel', maxTouchPoints: 5 }), true);
+  assert.equal(isIOS({ userAgent: 'Macintosh', platform: 'MacIntel', maxTouchPoints: 0 }), false);
+  assert.equal(isIOS(undefined), false);
+});
+
+test('iPhone: a slow finish is waited for, with partial or final words, so the session is never cut', () => {
+  for (const isFinal of [false, true]) {
+    const h = onIPhone();
+    h.voice.setHandsFree(true);
+    h.settle();
+    h.recs[0].onstart();
+    h.recs[0].onresult(makeResult([['respond', 0.9]], isFinal));
+    h.timers.run(IOS_FINISH_MS - 1);
+    assert.equal(h.recs[0].stopped || h.recs[0].aborted, false);
+    h.recs[0].onend();
+    assert.equal(h.spokenTexts().at(-1), MESSAGES.noCatch);
+    h.settle();
+    assert.equal(h.recs.length, 2, 'listens again');
+    assert.ok(!h.log.some((l) => l.includes('cut')), h.log.join());
+  }
+});
+
+test('iPhone: if the end never comes, the words still count', () => {
+  const h = onIPhone();
+  h.voice.setHandsFree(true);
+  h.settle();
+  h.recs[0].onstart();
+  h.recs[0].onresult(makeResult([['charlie', 0.9]], true));
+  h.timers.run(IOS_FINISH_MS);
+  h.timers.run(END_GRACE_MS);
+  assert.deepEqual(h.calls.recorded, ['C']);
+});
+
+test('iPhone: something is always spoken just before the mic opens', () => {
+  const h = onIPhone();
+  h.voice.pushToTalk();
+  assert.equal(h.recs.length, 0);
+  assert.equal(h.spokenTexts().at(-1), MESSAGES.goAhead);
+  h.settle();
+  assert.equal(h.recs.length, 1);
+  h.recs[0].hear([['charlie', 0.9]]);
+  assert.deepEqual(h.calls.recorded, ['C']);
+
+  const quiet = onIPhone();
+  quiet.voice.setHandsFree(true);
+  quiet.settle();
+  quiet.recs[0].silence();
+  assert.equal(quiet.spokenTexts().at(-1), MESSAGES.goAhead);
+  quiet.settle();
+  assert.equal(quiet.recs.length, 2);
+  assert.deepEqual(quiet.startedWhileSpeaking, [false, false]);
+});
+
+test('the voice log tells a natural end from a cut one', () => {
+  const h = onIPhone();
+  h.voice.pushToTalk();
+  h.settle();
+  h.recs[0].hear([['charlie', 0.9]]);
+  assert.deepEqual(h.log, ['opening the mic', 'mic started', 'final: charlie', 'ended by itself']);
+  h.voice.pushToTalk();
+  h.settle();
+  h.voice.interrupt();
+  assert.equal(h.log.at(-1), 'app cut the session');
 });
