@@ -869,3 +869,21 @@ test('autoSkipMs: silence for the whole window runs the skip command', () => {
   assert.equal(h.calls.next, 1);
   assert.ok(!h.spokenTexts().includes(MESSAGES.noCatch));
 });
+
+test('losing the connection turns voice off for now but keeps the saved choice', () => {
+  const h = harness();
+  h.voice.enable();
+  h.voice.setHandsFree(true);
+  h.settle();
+  h.recs.at(-1).fail('network');
+  assert.equal(h.voice.enabled, false);
+  assert.deepEqual(h.voice.saved, { enabled: true, handsFree: true });
+  h.voice.disable(); // a choice made by hand always wins
+  assert.deepEqual(h.voice.saved, { enabled: false, handsFree: false });
+
+  const denied = harness();
+  denied.voice.enable();
+  denied.voice.pushToTalk();
+  denied.recs[0].fail('not-allowed', { started: false });
+  assert.deepEqual(denied.voice.saved, { enabled: false, handsFree: false });
+});

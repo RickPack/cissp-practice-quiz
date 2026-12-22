@@ -421,3 +421,23 @@ test('the commute controller takes no answer data and does not import scoring', 
   assert.ok(!/from ['"]\.\/core\.js['"]/.test(src));
   assert.ok(!/\.answer\b|explanation\b|rationale|isCorrect|localStorage|cissp-diagnostic:/i.test(src));
 });
+
+test('voice dropping out mid-question (offline) carries on without it instead of stalling', () => {
+  const h = harness();
+  h.commute.start(2);
+  h.finishSpeech();
+  h.timers.run(SETTLE_MS);
+  h.recs.at(-1).onerror?.({ error: 'network' });
+  h.recs.at(-1).onend?.();
+  assert.equal(h.commute.voice.enabled, false);
+  assert.equal(h.commute.phase, 'question');
+  h.timers.run(SETTLE_MS);
+  assert.ok(h.timers.has(ANSWER_WINDOW_MS), 'time to tap an answer');
+  h.timers.run(ANSWER_WINDOW_MS);
+  assert.deepEqual(h.log.answers, [[0, null]]);
+  h.finishSpeech();
+  h.timers.run(SETTLE_MS);
+  assert.equal(h.commute.index, 1);
+  h.commute.answer('A');
+  assert.deepEqual(h.log.answers.at(-1), [1, 'A']);
+});

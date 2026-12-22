@@ -703,8 +703,8 @@ const MIC_LABELS = { idle: 'Mic idle', listening: 'Listening', processing: 'Proc
 function persistPrefs() {
   const v = activeVoice();
   savePrefs({
-    voiceEnabled: v ? v.enabled : false,
-    handsFree: v && v !== voice ? loadPrefs().handsFree : v ? v.handsFree : false,
+    voiceEnabled: v ? v.saved.enabled : false,
+    handsFree: v && v !== voice ? loadPrefs().handsFree : v ? v.saved.handsFree : false,
     confirm: v ? v.confirmAnswers : true,
     bargeIn: v ? v.bargeIn : false,
     autoRead: autoReadOn,
