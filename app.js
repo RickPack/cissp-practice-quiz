@@ -7,14 +7,15 @@ import { loadPrefs, savePrefs } from './lib/voice-prefs.js';
 import { resumeIndex } from './lib/resume.js';
 import {
   localDate, loadDeck, saveDeck, clearDeck, dueIds, applySession, createReviewSession,
-  recordResult, tallyChange, emptySummary, commuteQueue,
+  recordResult, tallyChange, emptySummary, commuteQueue, weakestDomains, topUpIds, TOP_UP,
 } from './lib/review-deck.js';
 import { createCommute } from './lib/commute.js';
 import { createMediaKeys, isSupported as mediaKeysSupported } from './lib/media-keys.js';
-import { TRACKS, loadTrack, saveTrack, sanitizeTrack, trackKeys, unitLabel } from './lib/tracks.js';
+import { TRACKS, loadTrack, saveTrack, sanitizeTrack, trackKeys, sprintKey, unitLabel } from './lib/tracks.js';
 import { inlineRuns } from './lib/rich-text.js';
 import { createOffline, offlineLine } from './lib/offline.js';
-import { makeBackup, parseBackup, applyBackup, collect, describe, sendFile, MAX_BACKUP_CHARS } from './lib/store.js';
+import { makeBackup, parseBackup, applyBackup, collect, describe, sendFile, upgradeStore, MAX_BACKUP_CHARS } from './lib/store.js';
+import { loadStreak, saveStreak, recordDay, streakLine } from './lib/streak.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -23,10 +24,13 @@ const state = { track: 'cissp', bank: [], lookup: new Map(), taxonomy: null, ban
 const track = () => TRACKS[state.track];
 
 // Each track saves its session under its own key; the CISSP key is unchanged from earlier versions.
+// A Quick Sprint has a second slot, so it never overwrites an unfinished practice exam.
+const isSprint = (session) => session?.mode === 'sprint';
+const slotKey = (sprint) => (sprint ? sprintKey(state.track) : trackKeys(state.track).session);
 const storage = {
-  load() {
+  load({ sprint = false } = {}) {
     try {
-      const raw = localStorage.getItem(trackKeys(state.track).session);
+      const raw = localStorage.getItem(slotKey(sprint));
       return raw ? JSON.parse(raw) : null;
     } catch {
       return null;
@@ -34,14 +38,14 @@ const storage = {
   },
   save(session) {
     try {
-      localStorage.setItem(trackKeys(state.track).session, JSON.stringify(session));
+      localStorage.setItem(slotKey(isSprint(session)), JSON.stringify(session));
     } catch {
       // Storage unavailable (private mode, quota): the session continues in memory.
     }
   },
-  clear() {
+  clear({ sprint = false } = {}) {
     try {
-      localStorage.removeItem(trackKeys(state.track).session);
+      localStorage.removeItem(slotKey(sprint));
     } catch {
       // Nothing stored to clear.
     }
@@ -158,8 +162,8 @@ function restore(saved) {
 }
 
 // An unfinished session, positioned on the first open question at or after where it was left.
-function restoreOpen() {
-  const saved = restore(storage.load());
+function restoreOpen(slot) {
+  const saved = restore(storage.load(slot));
   if (!saved || saved.submittedAt) return null;
   saved.current = resumeIndex(saved);
   return saved;
@@ -246,6 +250,8 @@ function setupStart() {
     $('last-report-text').textContent = `Submitted ${new Date(saved.submittedAt).toLocaleString()}, ${core.answeredCount(saved)} of ${saved.items.length} answered.`;
   }
   renderDeckCard();
+  renderSprintCard();
+  renderStreak();
   renderOffline();
   show('start');
 }
@@ -279,15 +285,36 @@ function renderDeckCard() {
   $('deck-text').textContent =
     `${cards.length} question${cards.length === 1 ? '' : 's'} in your review deck.` +
     (!due && next ? ` The next one is due ${displayDate(next)}.` : '');
+  const short = due > 0 && due < TOP_UP;
+  $('topup-btn').hidden = !short;
+  $('topup-hint').hidden = !short;
+  if (short) {
+    const weak = planTopUp(deck).domains.map(unitShort).join(', ');
+    $('topup-hint').textContent = `Top up adds questions from your weakest ${track().unitName}s (${weak}) to make ${TOP_UP}. They do not change your due dates, and any you miss join the deck.`;
+  }
 }
 
-function startReview() {
+// The weakest domains come from the last submitted report, then from where the deck's cards are.
+function planTopUp(deck) {
+  const last = restore(storage.load());
+  const done = last && last.submittedAt ? last : null;
+  const domains = weakestDomains({
+    report: done && core.scoreSession(done, state.lookup, state.taxonomy),
+    deckDomains: Object.keys(deck).map((id) => state.lookup.get(id).domain),
+  });
+  return { domains, exclude: new Set([...Object.keys(deck), ...(done ? done.items.map((it) => it.id) : [])]) };
+}
+
+function startReview({ topUp = false } = {}) {
   const deck = currentDeck();
-  if (!dueIds(deck, today()).length) return;
+  const due = dueIds(deck, today()).length;
+  if (!due) return;
+  const extra = topUp ? topUpIds({ bank: state.bank, need: TOP_UP - due, rng: Math.random, ...planTopUp(deck) }) : [];
   state.session = createReviewSession(deck, today(), {
     cap: core.maxSessionLength(state.bank.length),
     seed: core.newSeedString(),
     bankVersion: state.bankVersion,
+    extra,
   });
   storage.save(state.session);
   showQuiz();
@@ -343,6 +370,57 @@ function startSession({ length, seed, mode = 'standard', focusDomains = [] }) {
   showQuiz();
 }
 
+// ---------- Quick Sprint ----------
+
+const SPRINT_LENGTH = 10;
+let sprintFeedback = true; // on for every sprint, and separate from the practice exam's saved choice
+
+// A sprint shows answers, so it leaves out the questions of an unfinished practice exam.
+function sprintPool() {
+  const open = new Set((restoreOpen()?.items || []).map((it) => it.id));
+  return state.bank.filter((q) => !open.has(q.id));
+}
+
+function renderSprintCard() {
+  const open = restoreOpen({ sprint: true });
+  const enough = sprintPool().length >= SPRINT_LENGTH;
+  $('sprint-resume').hidden = !open;
+  $('sprint-start').textContent = open ? 'Start a new one' : 'Start a sprint';
+  $('sprint-start').disabled = !enough;
+  $('sprint-text').hidden = !open && enough;
+  $('sprint-text').textContent = open
+    ? `Unfinished sprint: ${core.answeredCount(open)} of ${open.items.length} answered.`
+    : 'Your unfinished session uses nearly every question in this bank. Finish or discard it to start a sprint.';
+}
+
+function openSprint(session) {
+  state.session = session;
+  sprintFeedback = true;
+  storage.save(session);
+  showQuiz();
+}
+
+function startSprint() {
+  const pool = sprintPool();
+  if (pool.length < SPRINT_LENGTH) return;
+  openSprint(core.createSession(pool, state.taxonomy, { length: SPRINT_LENGTH, seed: core.newSeedString(), mode: 'sprint', bankVersion: state.bankVersion }));
+}
+
+// ---------- Streak ----------
+
+function renderStreak() {
+  const line = streakLine(loadStreak(browserStorage()), today());
+  $('streak').hidden = !line;
+  $('streak').textContent = line;
+}
+
+// Called for every answered question, in any mode.
+function markStudyDay() {
+  const before = loadStreak(browserStorage());
+  const after = recordDay(before, today());
+  if (after !== before) saveStreak(after, browserStorage());
+}
+
 // ---------- Quiz ----------
 
 function currentQuestion() {
@@ -352,6 +430,7 @@ function currentQuestion() {
 
 function showQuiz() {
   show('quiz');
+  renderFeedbackToggle();
   renderQuestion();
   autoRead();
 }
@@ -380,6 +459,7 @@ function renderQuestion({ focusOptions = false } = {}) {
       'aria-keyshortcuts': `${i + 1} ${o.letter}`,
     });
     input.checked = o.letter === chosen;
+    input.disabled = answerLocked();
     input.addEventListener('change', () => recordAnswer(o.letter));
     const text = el('span');
     richText(text, o.text);
@@ -391,7 +471,6 @@ function renderQuestion({ focusOptions = false } = {}) {
   $('flag-btn').textContent = flagged ? 'Flagged' : 'Flag for review';
   $('flag-badge').hidden = !flagged;
   $('prev-btn').disabled = s.current === 0;
-  $('next-btn').disabled = s.current === s.items.length - 1;
 
   renderNavigator();
   updateStatus();
@@ -427,12 +506,23 @@ function renderNavigator() {
 
 // Off by default. The voice controller never sees any of this: it only plays the speech recordAnswer returns.
 let feedbackOn = false;
+const feedbackShown = () => (isSprint(state.session) ? sprintFeedback : feedbackOn);
+
+// In a sprint the first answer counts. Otherwise tapping the right answer after seeing it would hide a miss from the review deck.
+const answerLocked = () => isSprint(state.session) && !!state.session.responses[currentQuestion().it.id];
+
+function renderFeedbackToggle() {
+  $('feedback-toggle').checked = feedbackShown();
+  $('feedback-hint').textContent = isSprint(state.session)
+    ? 'On for every sprint. Your practice exam setting is not changed.'
+    : 'Off by default. When off, results appear only in the report.';
+}
 
 function renderFeedback() {
   const box = $('feedback');
   const { it, q } = currentQuestion();
   const response = state.session.responses[it.id];
-  if (!feedbackOn || !response) {
+  if (!feedbackShown() || !response) {
     box.hidden = true;
     box.replaceChildren();
     return;
@@ -465,10 +555,13 @@ function renderFeedback() {
 
 function restoreFeedback() {
   feedbackOn = loadPrefs().feedback;
-  $('feedback-toggle').checked = feedbackOn;
   $('feedback-toggle').addEventListener('change', (e) => {
-    feedbackOn = e.target.checked;
-    persistPrefs();
+    if (isSprint(state.session)) {
+      sprintFeedback = e.target.checked;
+    } else {
+      feedbackOn = e.target.checked;
+      persistPrefs();
+    }
     if (!$('quiz').hidden) renderFeedback();
   });
 }
@@ -489,6 +582,10 @@ function updateStatus() {
   $('progress-fill').style.width = `${pctDone}%`;
 
   const ok = core.canSubmit(s);
+  const last = s.current === total - 1;
+  const finishHere = last && ok && isSprint(s); // saves scrolling to the submit button after the tenth question
+  $('next-btn').disabled = last && !finishHere;
+  $('next-btn').textContent = finishHere ? 'Finish' : 'Next \u2192';
   const threshold = core.submitThreshold(s);
   const btn = $('submit-btn');
   btn.setAttribute('aria-disabled', String(!ok));
@@ -511,14 +608,24 @@ function updateStatus() {
 function recordAnswer(displayLetter, { speak = true, byVoice = false } = {}) {
   const s = state.session;
   const { it, q } = currentQuestion();
+  if (answerLocked()) {
+    renderQuestion(); // a key press may have moved the selection
+    const text = 'Your first answer counts in a sprint.';
+    return { chunks: lineChunks(text), message: text };
+  }
   s.responses[it.id] = core.originalLetterFor(it.perm, displayLetter);
   storage.save(s);
+  markStudyDay();
   renderNavigator();
   updateStatus();
   renderFeedback();
+  if (isSprint(s)) {
+    for (const input of $('options').querySelectorAll('input')) input.disabled = true;
+    revealFeedback();
+  }
   // Hands-free carries on after a tapped or typed answer just as after a spoken one.
   const handsFreeHand = !byVoice && !!voice?.handsFree;
-  if (!feedbackOn) {
+  if (!feedbackShown()) {
     if (handsFreeHand) voice.answeredByHand(null);
     return null;
   }
@@ -527,6 +634,13 @@ function recordAnswer(displayLetter, { speak = true, byVoice = false } = {}) {
   if (speak && speech && (autoReadOn || voice?.handsFree) && !handsFreeHand) speech.play(fb.chunks);
   if (handsFreeHand) voice.answeredByHand(fb.chunks);
   return fb;
+}
+
+// On a phone the explanation can open below the screen. Bring it up, starting at the verdict if it is too tall to fit.
+function revealFeedback() {
+  const box = $('feedback');
+  if (box.hidden) return;
+  box.scrollIntoView({ block: box.offsetHeight < window.innerHeight * 0.7 ? 'nearest' : 'start' });
 }
 
 function selectByLetter(letter) {
@@ -581,7 +695,8 @@ function finish() {
   speech?.stop();
   const s = state.session;
   s.submittedAt = new Date().toISOString();
-  storage.save(s);
+  if (isSprint(s)) storage.clear({ sprint: true }); // the last-report card stays with the practice exam
+  else storage.save(s);
   showReport(s, { updateDeck: true });
 }
 
@@ -822,7 +937,8 @@ function renderReport() {
     `seed ${s.seed}`,
     s.submittedAt ? `submitted ${new Date(s.submittedAt).toLocaleString()}` : null,
     s.mode === 'focus' ? `focused on ${s.focusDomains.map(unitShort).join(', ')}` : null,
-    s.mode === 'review' ? 'review of due questions only' : null,
+    s.mode === 'review' ? (s.topUp ? `review of due questions, topped up with ${s.topUp}` : 'review of due questions only') : null,
+    isSprint(s) ? 'quick sprint' : null,
   ];
   $('report-meta').textContent = meta.filter(Boolean).join(' · ');
   renderDeckLine();
@@ -922,9 +1038,11 @@ function renderReport() {
   $('filter-difficulty').value = '';
   renderReview();
 
-  const weak = r.weakDomains;
+  const weak = isSprint(s) ? [] : r.weakDomains;
   $('retake-btn').setAttribute('aria-disabled', String(!weak.length));
-  $('retake-help').textContent = weak.length
+  $('retake-help').textContent = isSprint(s)
+    ? 'A focused retake needs a longer session than a sprint.'
+    : weak.length
     ? `The retake draws about 60% of its questions from ${weak.map(unitShort).join(', ')}.`
     : `No ${unit} is classified as a Weakness, so a focused retake is not available. Start a new session instead.`;
 }
@@ -1079,7 +1197,7 @@ function exportJSON() {
 
 function retakeFocused() {
   const weak = state.report.weakDomains;
-  if (!weak.length) return;
+  if (!weak.length || isSprint(state.session)) return;
   // A review session can be shorter than the minimum, so the retake never drops below it.
   startSession({ length: Math.max(core.MIN_SESSION, state.session.items.length), mode: 'focus', focusDomains: weak });
 }
@@ -1147,6 +1265,7 @@ function commuteResult(i, letter) {
   if (letter) outcome = core.originalLetterFor(run.perms[i], letter) === q.answer ? 'correct' : 'missed';
   run.tally[outcome] += 1;
   if (outcome !== 'skipped') {
+    markStudyDay();
     const deck = currentDeck();
     tallyChange(run.deckSummary, recordResult(deck, q.id, outcome, today()));
     saveDeck(deck, browserStorage(), deckKey());
@@ -1344,9 +1463,9 @@ function askImport(text) {
   const list = (lines, none) => el('ul', { class: 'plain-list' }, (lines.length ? lines : [none]).map((line) => el('li', { text: line })));
   $('import-text').replaceChildren(
     el('p', { text: `In the backup${exportedAt ? `, saved ${new Date(exportedAt).toLocaleString()}` : ''}:` }),
-    list(describe(data), 'Settings only'),
+    list(describe(data, today()), 'Settings only'),
     el('p', { text: 'On this device now:' }),
-    list(describe(collect(browserStorage())), 'No saved progress'),
+    list(describe(collect(browserStorage()), today()), 'No saved progress'),
     el('p', { text: 'Importing replaces each deck, session, and setting that the backup holds. It cannot be undone.' }),
   );
   $('import-dialog').showModal();
@@ -1433,7 +1552,19 @@ function wire() {
     const saved = restore(storage.load());
     if (saved) showReport(saved);
   });
-  $('review-btn').addEventListener('click', startReview);
+  $('review-btn').addEventListener('click', () => startReview());
+  $('topup-btn').addEventListener('click', () => startReview({ topUp: true }));
+  $('sprint-start').addEventListener('click', startSprint);
+  $('sprint-resume').addEventListener('click', () => {
+    const open = restoreOpen({ sprint: true });
+    if (open) openSprint(open);
+  });
+  // An installed app can stay open overnight, so refresh what depends on the date when it comes back.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || $('start').hidden) return;
+    renderDeckCard();
+    renderStreak();
+  });
   $('clear-deck-btn').addEventListener('click', confirmClearDeck);
   $('clear-deck-cancel').addEventListener('click', () => $('clear-deck-dialog').close());
   $('clear-deck-ok').addEventListener('click', () => {
@@ -1443,7 +1574,10 @@ function wire() {
   });
 
   $('prev-btn').addEventListener('click', () => goTo(state.session.current - 1));
-  $('next-btn').addEventListener('click', () => goTo(state.session.current + 1));
+  $('next-btn').addEventListener('click', () => {
+    if (state.session.current < state.session.items.length - 1) goTo(state.session.current + 1);
+    else trySubmit();
+  });
   $('flag-btn').addEventListener('click', toggleFlag);
   $('submit-btn').addEventListener('click', trySubmit);
   $('exit-btn').addEventListener('click', setupStart);
@@ -1459,6 +1593,7 @@ function wire() {
 }
 
 async function main() {
+  upgradeStore(browserStorage());
   wire();
   state.track = loadTrack();
   try {
@@ -1477,10 +1612,14 @@ async function main() {
     return;
   }
   applyTrackChrome();
+  // Pick up where the last visit stopped. With both a session and a sprint open, let the person choose.
   const saved = restoreOpen();
-  if (saved) {
+  const sprint = restoreOpen({ sprint: true });
+  if (saved && !sprint) {
     state.session = saved;
     showQuiz();
+  } else if (sprint && !saved) {
+    openSprint(sprint);
   } else {
     setupStart();
   }

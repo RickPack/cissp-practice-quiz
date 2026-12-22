@@ -32,6 +32,7 @@ const SHELL = [
   'lib/media-keys.js',
   'lib/offline.js',
   'lib/store.js',
+  'lib/streak.js',
   'silence.wav',
   'lib/tracks.js',
   'lib/rich-text.js',

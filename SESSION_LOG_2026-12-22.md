@@ -42,5 +42,26 @@
 4. Turn Airplane Mode off and open the app again. Progress is still there.
 5. If anything fails, note the step and the exact text on screen.
 
-## Next: Session 2
-Quick Sprint, streak (one answered question in any mode counts), review top-up, mobile polish, and startup migration for saved data. The fixed phone navigation bar needs `env(safe-area-inset-bottom)` and scroll clearance so it never covers option D or an explanation.
+# Session 2: sprint, streak, review top-up, and phone layout
+
+Session 1 was merged and confirmed on a real iPhone: the installed app loads in Airplane Mode with Wi-Fi off.
+
+## Decisions
+- **Sprint** has its own saved slot, locks the first answer, and leaves out the questions of an unfinished exam so it cannot reveal their answers. With an exam and a sprint both open, the app starts on the start screen and offers each.
+- **Streak:** one answered question in any mode counts, including commute. Skips do not.
+- **Top-up** appears when 1 to 9 cards are due. The extra questions are not deck cards, so the 1, 3, 7, 14 day schedule is untouched.
+- **Saved data:** existing keys are unchanged. New keys are two sprint slots and the streak. `upgradeStore` runs at startup and does nothing until a future version needs it.
+- **Phone bar:** Previous, Flag, and Next are fixed in one row under 480 px, above the home bar, with matching clearance at the end of the page. Commute mode and wider screens keep their layout.
+
+## Verification
+- JavaScript tests: 282 before, 302 after. One was renamed because the list of saved keys grew; the other 281 still pass unchanged.
+- Python tests: 37 before and after. Both banks: 0 hard failures.
+- Chrome at 390 px and 320 px, light and dark, with a simulated 34 px home bar: sprint, lock, top-up, streak, reopening, tap targets of 44 px on the start, quiz, and report screens, and no movement when answering an exam question. All Session 1 checks were run again.
+- **Not tested on a real iPhone.**
+
+## Check on iPhone
+1. Open the app online, wait for "Update available. Tap to refresh." and tap it. The review deck should be unchanged.
+2. Start a sprint and answer a question. The explanation should be readable above the bottom bar.
+3. Scroll to the end of a long question. Option D and the explanation should clear the bar.
+4. Finish the sprint, go back to the start screen, and check the streak line.
+5. Turn on Airplane Mode and start another sprint.

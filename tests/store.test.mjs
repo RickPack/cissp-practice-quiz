@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   KEYS, BACKUP_FORMAT, STORE_VERSION, MAX_BACKUP_CHARS,
-  collect, makeBackup, parseBackup, applyBackup, migrate, describe as summarise, sendFile,
+  collect, makeBackup, parseBackup, applyBackup, migrate, describe as summarise, sendFile, upgradeStore, VERSION_KEY,
 } from '../lib/store.js';
 import { createReviewSession, loadDeck } from '../lib/review-deck.js';
 import { createSession } from '../lib/core.js';
@@ -26,6 +26,7 @@ const session = () => {
   s.responses[s.items[0].id] = 'B';
   s.flagged[s.items[1].id] = true;
   s.current = 3;
+  s.startedAt = '2026-12-20T08:00:00.000Z';
   return s;
 };
 const filled = () => ({
@@ -37,10 +38,59 @@ const filled = () => ({
   'cissp-diagnostic:speech': JSON.stringify({ voiceURI: 'Sam', rate: 1.25, volume: 0.5 }),
   'cissp-diagnostic:track': 'python',
 });
+// Keys added since: the sprint slots and the streak.
+const sprint = () => ({ ...session(), mode: 'sprint', items: session().items.slice(0, 10) });
+const current = () => ({
+  ...filled(),
+  'cissp-diagnostic:sprint': JSON.stringify(sprint()),
+  'cissp-diagnostic:python:sprint': JSON.stringify(sprint()),
+  'cissp-diagnostic:streak': JSON.stringify({ last: '2026-12-22', count: 4, best: 9 }),
+});
 const wrap = (data, extra = {}) => JSON.stringify({ format: BACKUP_FORMAT, version: STORE_VERSION, data, ...extra });
 
-test('the saved keys are exactly the ones earlier versions used', () => {
-  assert.deepEqual(Object.keys(KEYS).sort(), Object.keys(filled()).sort());
+test('the saved keys are the ones earlier versions used, plus the sprint slots and the streak', () => {
+  assert.deepEqual(Object.keys(KEYS).sort(), Object.keys(current()).sort());
+});
+
+test('a backup made before sprints and streaks still imports, and leaves those alone', () => {
+  const to = memory(current());
+  const { data } = parseBackup(wrap(collect(memory(filled()))));
+  assert.equal(applyBackup(to, data), true);
+  assert.deepEqual(JSON.parse(to.data['cissp-diagnostic:streak']), { last: '2026-12-22', count: 4, best: 9 });
+  assert.ok('cissp-diagnostic:sprint' in to.data);
+});
+
+test('sprints and the streak survive a backup, and a session cannot land in the wrong slot', () => {
+  const to = memory();
+  applyBackup(to, parseBackup(makeBackup(memory(current()))).data);
+  assert.deepEqual(collect(to), collect(memory(current())));
+  const { data } = parseBackup(wrap({
+    'cissp-diagnostic:session': sprint(),
+    'cissp-diagnostic:sprint': session(),
+    'cissp-diagnostic:streak': { last: '2026-13-01', count: 3 },
+    'cissp-diagnostic:review': { 'D1-0001': card() },
+  }));
+  assert.deepEqual(Object.keys(data), ['cissp-diagnostic:review']);
+});
+
+test('startup upgrade: version 1 data is untouched today, and later versions migrate it once', () => {
+  const s = memory(filled());
+  assert.equal(upgradeStore(s), false);
+  assert.deepEqual(s.data, filled());
+
+  const steps = { 1: (d) => ({ ...d, 'cissp-diagnostic:review': { ...d['cissp-diagnostic:review'], 'D5-0005': card(1) } }) };
+  assert.equal(upgradeStore(s, { to: 2, steps }), true);
+  assert.equal(s.data[VERSION_KEY], '2');
+  assert.deepEqual(Object.keys(JSON.parse(s.data['cissp-diagnostic:review'])), ['D1-0001', 'D2-0002', 'D5-0005']);
+  assert.equal(JSON.parse(s.data['cissp-diagnostic:session']).items.length, 20);
+  assert.equal(upgradeStore(s, { to: 2, steps }), false);
+});
+
+test('an upgrade that cannot be saved leaves the old data and tries again next time', () => {
+  const s = memory(filled(), { failAfter: 0 });
+  assert.equal(upgradeStore(s, { to: 2, steps: {} }), false);
+  assert.deepEqual(s.data, filled());
+  assert.equal(upgradeStore(null, { to: 2 }), false);
 });
 
 test('export then import onto an empty device reproduces every key exactly', () => {
@@ -151,6 +201,11 @@ test('the summary says what a backup holds', () => {
     'Python: 1 review card, a finished report (1 of 20 answered)',
   ]);
   assert.deepEqual(summarise({}), []);
+  assert.deepEqual(summarise(collect(memory(current())), '2026-12-23'), [
+    'CISSP: 2 review cards, an unfinished session (1 of 20 answered), an unfinished sprint (1 of 10 answered)',
+    'Python: 1 review card, a finished report (1 of 20 answered), an unfinished sprint (1 of 10 answered)',
+    'Streak: 4 days',
+  ]);
 });
 
 test('export shares the file alone when the device can, and downloads it otherwise', async () => {
