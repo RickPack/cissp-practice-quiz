@@ -57,7 +57,7 @@ Off by default, so the practice stays blind and results appear only in the repor
 
 ### App version
 
-The footer of every screen shows the app version and build, for example "App version 0.11.0 · build 1a2b3c4". The build changes with every deployed change. **Check for updates** asks the server and says whether this is the latest version. The version is in `lib/version.js`; a test keeps it the same as `package.json`.
+The footer of every screen shows the app version and build, for example "App version 0.12.0 · build 1a2b3c4". The build changes with every deployed change. **Check for updates** asks the server and says whether this is the latest version. The version is in `lib/version.js`; a test keeps it the same as `package.json`.
 
 ### Glossary
 
@@ -92,7 +92,7 @@ Eyes-free study on questions you got wrong. Open it from the start screen with *
 - **Queue (up to 20 per run):** review cards due today first, then questions you missed in your last submitted report and the newest cards in your review deck, then random questions to fill the run.
 - **The loop:** it reads the question number, stem, and options, then listens once for A, B, C, or D. If nothing is heard for about 8 seconds, the question counts as skipped. Then it reads the verdict ("Correct." / "Not correct." / "Skipped."), "The correct answer is C.", and the explanation, and moves to the next question. The mic never listens while the question or the answer is being read.
 - **Voice commands:** `repeat`, `next` or `skip` (both reveal the answer and move on), and `stop` (ends the run). Quiz-only commands such as `flag` and `submit` are not used here. If it still has not understood after 2 retries, it skips rather than asking you to tap.
-- **Shared voice settings:** it uses the same privacy notice and **Enable voice answers** button as the quiz, and your **Read back and confirm my answer** and **Let me say yes or no while it is still speaking** choices. Commute mode always runs hands-free; it does not change the quiz's hands-free setting. The mic indicator and screen-reader live region are the same as in the quiz.
+- **Shared voice settings:** it uses the same privacy notice and **Enable voice answers** button as the quiz, and your **Read back and confirm my answer** choice. Commute mode always runs hands-free; it does not change the quiz's hands-free setting. The mic indicator and screen-reader live region are the same as in the quiz.
 - **Buttons:** A–D (tap an answer), Repeat, Skip / Next question, and Stop.
 - **Without voice recognition** (or with voice off) it still plays: question, a pause of about 8 seconds, then the answer, and on to the next. Tap an answer or press Skip to go faster.
 - **Review deck:** a correct answer moves a due card up a box; a miss sends a card back to box 1, or adds the question if it is not in the deck yet; a skip changes nothing. The run ends with a short summary of counts only (correct, missed, skipped, and deck changes).
@@ -122,13 +122,12 @@ Optional and off by default. Uses the browser's built-in speech recognition (`Sp
 - **Push-to-talk:** press the **Talk** button or `V`, then say a letter. Speech is not captured until you do.
 - **Hands-free** (toggle, needs read-aloud support): reads the question and options aloud, then listens once for an answer. The mic never opens while speech is playing or paused. It opens a quarter second after the last utterance ends.
 - **Confirmation:** a heard letter is read back ("You said B. Say yes to confirm, or say a different letter."). Say yes, confirm, or correct to save it; no or change to start over; a different letter to replace it; skip to move on. The heard text and parsed letter are also shown on screen. An answer is recorded only after confirmation, through the same code path as a tap.
-- **Answer while it speaks (optional, off by default):** tick **Let me say yes or no while it is still speaking** and the mic stays open during the confirmation prompt, so "yes" or "no" cuts it off and acts at once. This is the one exception to "the mic never listens while speech is playing". Use headphones: on speakers the mic can hear the prompt itself. To limit that, the prompt is shortened to "You said B. Yes or no?" and unclear sounds heard while it plays are ignored. The question itself is never read with the mic open.
 - **Skip the read-back (optional):** untick **Read back and confirm my answer** and a heard letter is saved at once, with nothing spoken. It is faster, but a mis-heard letter is saved too; check the on-screen "Heard" line and say another letter to replace it.
 - **Typed or tapped answers keep hands-free going:** in hands-free mode, an answer entered by keyboard or tap is treated like a spoken one: the open mic closes and it moves to the next question, reads it, and listens.
 - **Hands-free moves on:** once an answer is saved, hands-free goes to the next question and reads it. On the last question it says so and waits for a command such as "submit".
 - **Not understood:** the app says "I didn't catch that" and listens again, up to 2 retries, then asks you to tap.
 - **On iPhone and iPad:** the app says "Go ahead" before listening if nothing else was just spoken, and waits up to 10 seconds for the browser to finish with your words. Both avoid cutting a session short, which can make the mic go deaf (see the table below).
-- **Voice log:** under the voice controls, shows what the mic did and when, with a copy button for reporting problems. It includes the words it heard. It is kept in memory only, never saved or sent.
+- **Voice log:** under the voice controls, shows what the mic and read-aloud did, and when, with a copy button for reporting problems. It includes the words it heard. It is kept in memory only, never saved or sent.
 - **Commands:** `next`, `previous`, `repeat`, `flag`, `skip` (moves on, leaving the question as it is), `stop listening` (turns the mic and hands-free off), and `submit`. Submit goes through the same 20-answer gate and the same confirmation dialog as the Submit button; the dialog is always answered on screen.
 - **No feedback during the quiz (by default):** the voice flow never says or shows whether an answer is correct. Feedback appears only in the report, unless you turn on **Show feedback after each answer** (see below). Even then, the voice code is never given answer data: the app hands it a prepared line to play.
 - **The mic stops** immediately when you change question, submit, hide the tab, or leave the page.
@@ -142,7 +141,7 @@ Browser support (as of v0.3; engines change, so check your own browser):
 | Chrome / Edge (desktop and Android) | Yes | Speech goes to the vendor's cloud service. Sessions end on their own, so hands-free reopens the mic. |
 | Safari (macOS, iOS) | Partly | On iOS 27, a [WebKit bug](https://bugs.webkit.org/show_bug.cgi?id=321436) can leave the mic "listening" but hearing nothing after a session is cut short, for example by tapping an answer or Next while it listens. The app lets sessions end by themselves where it can, and says so when nothing is heard. Waiting a minute or two, or closing the app fully and opening it again, resets the mic. Starting the mic needs a tap or key press. If hands-free cannot restart it, the page asks you to press Talk. |
 | Firefox | No | No `SpeechRecognition`; the controls are hidden. Commute mode still plays without voice answers. |
-| iPhone Home Screen app | Works, with the bug above | Hands-free has been used on an iPhone. If it stops hearing you, tap your answers: reading aloud carries on. |
+| iPhone Home Screen app | Works, with the bug above | Hands-free has been used on an iPhone. Switching to another app can make iOS take the microphone back; voice stays on and the page says so. If it stops hearing you, tap your answers (reading aloud carries on), or close the app fully and open it again. |
 
 Other quirks handled: a listen timeout, the `no-speech` error (counts as a miss), permission denial, a missing microphone, and network errors (each turns voice off with a plain message).
 

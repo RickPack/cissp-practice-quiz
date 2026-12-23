@@ -621,81 +621,13 @@ test('an unexpected recognition error is shown, not swallowed', () => {
   assert.match(h.voice.view.message, /service-unavailable/);
 });
 
-// ---------- Barge-in on the confirmation prompt (opt-in) ----------
-
-test('barge-in is off by default: the mic stays closed while the confirmation prompt plays', () => {
+test('the mic stays closed while the confirmation prompt plays', () => {
   const h = harness();
   h.voice.enable();
   h.voice.pushToTalk();
   h.recs[0].hear([['bee', 0.9]]);
   assert.equal(h.recs.length, 1);
   assert.equal(h.spokenTexts().at(-1), MESSAGES.confirm('B'));
-});
-
-test('barge-in: saying yes during the prompt stops it, saves, and moves on', () => {
-  const h = harness();
-  h.voice.enable();
-  h.voice.setBargeIn(true);
-  h.voice.setHandsFree(true);
-  h.settle();
-  h.recs[0].hear([['bee', 0.9]]);
-  assert.equal(h.spokenTexts().at(-1), 'You said B. Yes or no?', 'short prompt, no confirm-word echo');
-  assert.equal(h.recs.length, 2, 'mic opened during the prompt');
-  assert.ok(h.synth.current, 'prompt is still being spoken');
-  assert.equal(h.startedWhileSpeaking.at(-1), true);
-  h.recs[1].hear([['yes', 0.9]]);
-  assert.deepEqual(h.calls.recorded, ['B']);
-  assert.equal(h.calls.next, 1, 'moved on without waiting for the prompt to end');
-  assert.equal(h.synth.current, null, 'prompt was cut off');
-});
-
-test('barge-in: saying no during the prompt stops it and asks again', () => {
-  const h = harness();
-  h.voice.enable();
-  h.voice.setBargeIn(true);
-  h.voice.pushToTalk();
-  h.recs[0].hear([['see', 0.9]]);
-  h.recs[1].hear([['no', 0.9]]);
-  assert.deepEqual(h.calls.recorded, []);
-  assert.equal(h.spokenTexts().at(-1), MESSAGES.which);
-});
-
-test('barge-in: noise that is not yes/no/letter while the prompt plays is ignored and listening continues', () => {
-  const h = harness();
-  h.voice.enable();
-  h.voice.setBargeIn(true);
-  h.voice.pushToTalk();
-  h.recs[0].hear([['bee', 0.9]]);
-  const spoken = h.spokenTexts().length;
-  h.recs[1].hear([['you said bee yes or no', 0.9]]); // the prompt heard through the speakers
-  assert.equal(h.spokenTexts().length, spoken, 'no "didn\'t catch that"');
-  assert.equal(h.recs.length, 3, 'keeps listening');
-  assert.deepEqual(h.calls.recorded, []);
-});
-
-test('barge-in never opens the mic while the question itself is read', () => {
-  const h = harness();
-  h.voice.enable();
-  h.voice.setBargeIn(true);
-  h.voice.setHandsFree(true);
-  assert.equal(h.recs.length, 0);
-  h.synth.finish();
-  assert.equal(h.recs.length, 0);
-  h.settle();
-  assert.equal(h.recs.length, 1);
-  assert.deepEqual(h.startedWhileSpeaking, [false]);
-});
-
-test('barge-in: interrupt closes the open session', () => {
-  const h = harness();
-  h.voice.enable();
-  h.voice.setBargeIn(true);
-  h.voice.pushToTalk();
-  h.recs[0].hear([['bee', 0.9]]);
-  h.voice.interrupt();
-  assert.equal(h.recs[1].aborted, true);
-  h.settle();
-  assert.equal(h.recs.length, 2);
 });
 
 // ---------- Speech supplied by the app after a saved answer (immediate feedback) ----------
@@ -1025,9 +957,89 @@ test('the voice log tells a natural end from a cut one', () => {
   h.voice.pushToTalk();
   h.settle();
   h.recs[0].hear([['charlie', 0.9]]);
-  assert.deepEqual(h.log, ['opening the mic', 'mic started', 'final: charlie', 'ended by itself']);
+  assert.deepEqual(h.log.slice(-4), ['opening the mic', 'mic started', 'final: charlie', 'ended by itself']);
   h.voice.pushToTalk();
   h.settle();
   h.voice.interrupt();
   assert.equal(h.log.at(-1), 'app cut the session');
+});
+
+test('iPhone: losing the mic to another app keeps voice on and says what happened', () => {
+  const h = onIPhone();
+  h.voice.setHandsFree(true);
+  h.settle();
+  const r = h.recs[0];
+  r.onstart();
+  r.onerror({ error: 'audio-capture' });
+  r.onerror({ error: 'aborted' }); // as in a real log: the second error must not hide the first
+  r.onend();
+  assert.equal(h.voice.enabled, true);
+  assert.equal(h.voice.handsFree, true);
+  assert.equal(h.voice.view.mic, 'idle');
+  assert.equal(h.voice.view.message, MESSAGES.micTaken);
+  h.settle();
+  assert.equal(h.recs.length, 1, 'no silent retry');
+  r.onerror({ error: 'audio-capture' });
+  assert.equal(h.log.at(-1), 'error after the session ended: audio-capture');
+});
+
+test('iPhone: words heard before the mic was lost still count', () => {
+  const h = onIPhone();
+  h.voice.setHandsFree(true);
+  h.settle();
+  h.recs[0].onstart();
+  h.recs[0].onresult(makeResult([['charlie', 0.9]], false));
+  h.recs[0].onerror({ error: 'audio-capture' });
+  h.recs[0].onend();
+  assert.deepEqual(h.calls.recorded, ['C']);
+});
+
+test('iPhone: a mic that was never available still turns voice off', () => {
+  const h = onIPhone();
+  h.voice.pushToTalk();
+  h.settle();
+  h.recs[0].fail('audio-capture', { started: false });
+  assert.equal(h.voice.enabled, false);
+  assert.equal(h.voice.view.message, MESSAGES.noMic);
+});
+
+test('iPhone: Talk pressed while the question is being read leaves a gap before speaking', () => {
+  const h = onIPhone();
+  h.voice.setHandsFree(true);
+  h.synth.finish(); // part way through the question
+  h.voice.pushToTalk();
+  assert.notEqual(h.spokenTexts().at(-1), MESSAGES.goAhead);
+  h.timers.run(IOS_SETTLE_MS);
+  assert.equal(h.spokenTexts().at(-1), MESSAGES.goAhead);
+  assert.equal(h.recs.length, 0);
+  h.settle();
+  assert.equal(h.recs.length, 1);
+  assert.deepEqual(h.startedWhileSpeaking, [false]);
+  assert.deepEqual(h.log.slice(0, 6), ['speaking', 'Talk pressed', 'speech ended', 'speaking', 'speech ended', 'opening the mic']);
+});
+
+test('iPhone: after 8 quiet seconds the hint admits it may not be hearing', () => {
+  const h = onIPhone();
+  h.voice.pushToTalk();
+  h.settle();
+  h.recs[0].onstart();
+  h.timers.run(HINT_MS);
+  assert.equal(h.voice.view.message, MESSAGES.maybeDeaf);
+  h.recs[0].onresult(makeResult([['charlie', 0.9]], false));
+  assert.equal(h.voice.view.message, '');
+});
+
+test('iPhone commute mode: losing the mic counts as silence, so the run carries on', () => {
+  let t = 0;
+  const h = harness({ options: { ios: true, autoSkipMs: 8000, now: () => t } });
+  h.voice.enable();
+  h.voice.setHandsFree(true);
+  h.finishSpeech();
+  h.timers.run(IOS_SETTLE_MS);
+  h.recs[0].onstart();
+  t = 7900;
+  h.recs[0].onerror({ error: 'audio-capture' });
+  h.recs[0].onend();
+  assert.equal(h.voice.enabled, true);
+  assert.equal(h.calls.next, 1, 'moved on');
 });

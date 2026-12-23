@@ -90,3 +90,12 @@ Session 1 was merged and confirmed on a real iPhone: the installed app loads in 
 - **Voice log:** an on-screen, memory-only record of what the mic did, so the next report shows the real sequence instead of a guess.
 - **Cannot be avoided:** leaving the app, or tapping while it listens, still cuts the session.
 - **Verified** against a simulated recogniser only. **Not confirmed on a real iPhone.**
+
+# Follow-up: interrupt option removed, and the first real iPhone voice log
+
+- **Removed** at the user's request: "Let me say yes or no while it is still speaking". Its label was confusing, and the WebKit report says iOS 27 hears nothing while the phone speaks. Five tests for it were removed with it. A saved setting for it is ignored.
+- **What the real log showed (0.11.0, iOS 27.3.1):** sessions that heard speech ended by themselves at once, so cutting them was not the cause that time. iOS reported `audio-capture` within two seconds of the person switching to another app. Sessions after that were unreliable.
+- **Fix, iPhone and iPad only:** `audio-capture` no longer turns voice off as "no microphone"; the page explains it instead. Pressing Talk during reading now leaves a gap before "Go ahead", because a line spoken in the same instant as a cancel can be dropped. After 8 seconds with no speech noticed, the hint says the mic may not be hearing.
+- **Voice log:** now includes read-aloud start and end, and Talk presses.
+- **Not solved:** no published way was found to stop iOS making the mic deaf, or to reset it from a web page. Closing the app fully is still the reliable reset.
+- **Not confirmed on a real iPhone.**
