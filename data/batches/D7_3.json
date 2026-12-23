@@ -318,15 +318,15 @@
     "subtopic": "SIEM, SOAR, and threat intelligence",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A new threat intelligence feed has flooded the SIEM with alerts, and most are false positives. Nobody checked the feed before it was connected. What should the SOC manager do FIRST?",
+    "stem": "A new threat intelligence feed has doubled the alerts in the SIEM, and most of the new ones are false positives. The SOC can keep up for now. Nobody checked the feed before it was connected. What should the SOC manager do FIRST?",
     "options": {
       "A": "Tune the SIEM rules to suppress indicators that misfire",
       "B": "Ask the provider to correct the feed under the contract",
       "C": "Require a match from a second source before an alert fires",
-      "D": "Compare the feed with the company's own systems and threats"
+      "D": "Assess how well the feed fits the company's environment"
     },
     "answer": "D",
-    "explanation": "Assess before acting. The manager does not yet know whether the feed is poor or just a bad match for the company, and the remedy depends on that. Tuning is likely later, but done now it may hide true alerts. A request to the provider needs evidence that this comparison supplies. Requiring a second source may become a good rule, but today it is a guess.",
+    "explanation": "Assess before acting. The manager does not yet know whether the feed is poor or just a bad match for the company, and the remedy depends on that. Tuning is likely later, but done now it may hide true alerts. A request to the provider needs evidence that an assessment supplies. Requiring a second source may become a good rule, but today it is a guess.",
     "distractor_rationales": {
       "A": "Right action, wrong sequence: tuning without an assessment may silence true alerts.",
       "B": "Right action, wrong sequence: the provider will need evidence that the feed is at fault.",
@@ -682,7 +682,7 @@
     "options": {
       "A": "Test the patch in a lab and deploy it at the next shift handover",
       "B": "Submit an emergency change and patch one workstation at a time",
-      "C": "Restrict access to them now and wait for the vendor to approve",
+      "C": "Restrict access to them now and patch once the vendor clears it",
       "D": "Ask the vendor for a date and leave the workstations as they are"
     },
     "answer": "C",

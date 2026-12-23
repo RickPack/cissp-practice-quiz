@@ -152,7 +152,7 @@
     "type": "managerial_best_first_most",
     "stem": "A scheduled job reads one database. Its service account has domain administrator rights and a six-year-old password, and the job has to keep running. What is the BEST remediation?",
     "options": {
-      "A": "Vault the password, rotate it daily, and alert on interactive use",
+      "A": "Vault and rotate the password, and alert on use outside the database",
       "B": "Replace it with a managed identity that holds the same rights",
       "C": "Cut it to read access on that database and rotate its password",
       "D": "Record a business owner for it and recertify it each quarter"

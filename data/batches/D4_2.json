@@ -179,7 +179,7 @@
       "A": "802.1X with certificates issued to the company's laptops",
       "B": "Weekly scans that report missing patches to laptop owners",
       "C": "A patch policy that sets update deadlines for laptop users",
-      "D": "Posture checks at connection, with a network for repairs"
+      "D": "Posture checks on laptops at connection, with a repair zone"
     },
     "answer": "D",
     "explanation": "The requirement has two parts: decide at connection time, and let the laptop repair itself. Network access control with posture checks does both by sending unhealthy devices to a repair network. Certificates prove that a laptop belongs to the company, not that it is patched. Weekly scans find problems after the laptop has connected. A policy sets deadlines but blocks nothing.",

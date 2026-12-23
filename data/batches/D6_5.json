@@ -462,12 +462,12 @@
     "subtopic": "Security process data and metrics",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "Leadership wants a goal for reducing clicks on phishing emails. The company has never run a simulation or kept data on clicks. What should happen FIRST?",
+    "stem": "Leadership wants a goal for making employees less likely to fall for phishing. The company has never measured this. What should happen FIRST?",
     "options": {
       "A": "Agree with leadership on the goal and the date to reach it",
       "B": "Train employees to recognize and report phishing emails",
       "C": "Decide who will own the program and review its progress",
-      "D": "Run a simulation and record how many employees click"
+      "D": "Send a test email and record how many employees click"
     },
     "answer": "D",
     "explanation": "Measuring comes before improving. Without a starting point, no goal can be judged realistic and no progress can be shown. Agreeing on a goal now would mean picking a number without evidence. Training is the likely remedy, but doing it first erases the chance to measure its effect. Naming an owner is sound governance, but it does not supply the missing number.",

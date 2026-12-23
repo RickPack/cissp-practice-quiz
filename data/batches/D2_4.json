@@ -464,7 +464,7 @@
     "type": "managerial_best_first_most",
     "stem": "Two merged companies label data differently: one uses four classification levels, the other three. Some levels share a name but not a meaning. What should the combined security team do FIRST?",
     "options": {
-      "A": "Adopt the stricter company's labels and retrain the other's staff",
+      "A": "Adopt the stricter company's levels and retrain the other's staff",
       "B": "Deploy a labeling tool that translates between the two schemes",
       "C": "Compare the levels by the harm that disclosure would cause",
       "D": "Have senior management approve a combined classification policy"

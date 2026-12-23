@@ -176,7 +176,7 @@
     "type": "managerial_best_first_most",
     "stem": "Analysts spend hours each day checking 300 phishing reports from employees. Most of the reports match a few known patterns. What is the BEST way to free the analysts' time?",
     "options": {
-      "A": "Let a playbook close the known patterns and pass on the rest",
+      "A": "Let a playbook close routine cases and pass on the rest",
       "B": "Rank the reports by risk and check the highest ones first",
       "C": "Give employees a guide for judging emails before reporting",
       "D": "Move the reports to a dedicated team with response targets"

@@ -198,9 +198,9 @@
     "subtopic": "ICS, IoT, and embedded systems",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A vendor releases a patch for a remotely exploitable flaw in the controllers that dose chemicals at a water plant. The plant runs around the clock and has a small test bench. What is the BEST course of action?",
+    "stem": "A vendor releases a patch for a remotely exploitable flaw in the controllers that dose chemicals at a water plant. The plant runs around the clock on active and standby controllers and has a small test bench. What is the BEST course of action?",
     "options": {
-      "A": "Close remote access now, and patch in an outage after bench tests",
+      "A": "Close remote access now, and patch in a planned outage after validation",
       "B": "Patch the standby controllers, switch over, and patch the others",
       "C": "Alert on remote connections, and patch at the yearly shutdown",
       "D": "Have the vendor patch remotely while plant operators stand by"

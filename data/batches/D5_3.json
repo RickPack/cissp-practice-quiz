@@ -777,7 +777,7 @@
     "stem": "Attackers who already control some users' email are taking over accounts. They answer the recovery questions with facts from social media. What is the BEST change to the recovery process?",
     "options": {
       "A": "Send a one-time recovery link to the user's email address",
-      "B": "Have the help desk call back and confirm account details",
+      "B": "Route requests to the help desk to confirm account details",
       "C": "Add a waiting period and alert the user before recovery",
       "D": "Require approval from a device the user enrolled earlier"
     },

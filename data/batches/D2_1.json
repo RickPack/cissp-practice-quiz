@@ -131,7 +131,7 @@
       "A": "Export the named employees' mailboxes for counsel to search",
       "B": "Ask counsel to define the date range and the people in scope",
       "C": "Update the retention policy to add an exception for litigation",
-      "D": "Pause the deletion job for mailboxes that may be relevant"
+      "D": "Stop the automated purge until counsel has set the scope"
     },
     "answer": "D",
     "explanation": "A legal hold overrides normal retention, and the job runs tonight, so preserving evidence comes before everything else. Pausing deletion stops the loss while the scope is still broad. Exporting mailboxes is collection, a later step that may miss people not yet named. Defining the scope helps counsel but does not stop tonight's run. A policy update is worthwhile but far too slow.",

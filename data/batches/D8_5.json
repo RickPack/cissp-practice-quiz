@@ -201,7 +201,7 @@
     "stem": "A prototype built in two weeks to show an idea is so popular that the business wants it live next month. Its builders skipped requirements and design reviews. What should the development manager do?",
     "options": {
       "A": "Commission a code review and penetration test and fix the findings",
-      "B": "Return it to the design stage and take it through the usual steps",
+      "B": "Return it to the planning stage and take it through the usual steps",
       "C": "Plan a phased release with monitoring and a way to roll it back",
       "D": "Assign an owner and add the product to the patch schedule"
     },
@@ -560,7 +560,7 @@
     "type": "managerial_best_first_most",
     "stem": "After an update, a vendor's product began sending customer names to the vendor, which the contract forbids. The transfers continue, on a connection the product does not need to work. The business relies on the product daily. What is the BEST response?",
     "options": {
-      "A": "Filter the outgoing data and raise the breach with the vendor",
+      "A": "Block the outbound data and raise the breach with the vendor",
       "B": "Assess the privacy impact and report it to the data owner",
       "C": "Suspend the product until the vendor removes the collection",
       "D": "Ask the vendor to explain the change and to supply a fix"

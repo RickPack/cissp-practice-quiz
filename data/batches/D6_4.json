@@ -270,17 +270,17 @@
     "subtopic": "Penetration testing",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A penetration test will include phishing emails and phone calls to employees. HR objects that staff may be punished for failing. No terms for the test have been written yet. What should the test manager do FIRST?",
+    "stem": "Senior management has agreed in principle to a penetration test that will include phishing emails and phone calls to employees. HR objects that staff may be punished for failing. No terms for the test have been written yet. What should the test manager do FIRST?",
     "options": {
       "A": "Have senior management sign off on the planned test",
       "B": "Settle how results will be used with HR and counsel",
-      "C": "Brief the managers so that they can support their staff",
+      "C": "Brief HR and the managers so that they can support staff",
       "D": "Limit the test to emails and leave out the phone calls"
     },
     "answer": "B",
-    "explanation": "Planning comes before approval, and a test of people involves HR and counsel. Settling how results are used answers HR's concern and gives management clear terms to approve. A signature now would authorize a test whose limits nobody has set. Briefing managers risks warning the staff. Dropping the calls narrows the test but leaves the question of punishment open.",
+    "explanation": "Planning comes before formal approval, and a test of people involves HR and counsel. Settling how results are used answers HR's concern and gives management clear terms to approve. A signature now would authorize a test whose limits nobody has set. Briefing managers risks warning the staff. Dropping the calls narrows the test but leaves the question of punishment open.",
     "distractor_rationales": {
-      "A": "Right action, wrong sequence: management should approve terms that have been worked out.",
+      "A": "Right action, wrong sequence: management has agreed in principle, and its formal sign-off should cover terms that have been worked out.",
       "C": "Undermines the test: word may reach staff, and the concern is still unanswered.",
       "D": "Point fix: staff could still be punished for clicking on an email."
     },
@@ -632,7 +632,7 @@
     "type": "managerial_best_first_most",
     "stem": "Leadership wants to know whether alerts work on production systems. Security proposes simulated attacks there, and operations fears an outage. What is the BEST way to proceed?",
     "options": {
-      "A": "Run benign versions in production at times operations accepts",
+      "A": "Run benign versions in production during windows agreed on in advance",
       "B": "Run the full set in a test environment that mirrors production",
       "C": "Review the detection rules against a list of known techniques",
       "D": "Hire an outside firm to run a red team exercise in production"

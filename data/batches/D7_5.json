@@ -438,7 +438,7 @@
     "subtopic": "Change management",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A review found that a network change had removed a firewall rule that protected a database. The change had followed the normal approval process. Which process change would BEST prevent a repeat?",
+    "stem": "An audit found that a network change had removed a firewall rule that protected a database. The change had followed the normal approval process. Which process change would BEST prevent a repeat?",
     "options": {
       "A": "Compare the firewall rules with a baseline after each change",
       "B": "Add a security reviewer to the approval of such changes",
@@ -706,7 +706,7 @@
     "options": {
       "A": "Seek emergency approval to deploy the patch",
       "B": "Assess the risk and brief the change board",
-      "C": "Patch one server and watch it for a few days",
+      "C": "Patch one server and watch it for two days",
       "D": "Block the attack pattern until the freeze ends"
     },
     "answer": "A",

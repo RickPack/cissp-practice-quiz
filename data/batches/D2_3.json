@@ -294,11 +294,11 @@
     "subtopic": "Data retention",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "The retention schedule requires marketing leads to be deleted after two years, and it allows documented exceptions. Marketing owns the leads. A sales director wants to keep them longer for a campaign. What should the security manager do?",
+    "stem": "The retention schedule requires marketing leads to be deleted after two years, and it allows documented exceptions. Marketing created the leads and is accountable for them. A sales director wants to keep them longer for a campaign. What should the security manager do?",
     "options": {
       "A": "Assess the privacy risk and document a one-year exception",
       "B": "Ask the director to record the reason and set an end date",
-      "C": "Pass the request to the owner of the data for a decision",
+      "C": "Refer the request to the data owner and record the decision",
       "D": "Remove the personal details and keep the leads as trends"
     },
     "answer": "C",

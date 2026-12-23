@@ -347,7 +347,7 @@
       "A": "Ship it with signed firmware and encrypted updates",
       "B": "Ship it with a hardening guide for the installer",
       "C": "Ship it with a complex admin password on each model",
-      "D": "Ship it with extra services off and no preset password"
+      "D": "Ship it with unused services off and forced password setup"
     },
     "answer": "D",
     "explanation": "The product should be safe if the customer changes nothing. Leaving extra services off, and making each customer set a password, does that. Signed firmware and encrypted updates protect integrity, which is a different goal from how the product is configured on arrival. A hardening guide depends on the customer following it. A password shared by a model, however complex, fails once it leaks.",

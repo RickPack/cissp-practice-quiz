@@ -582,7 +582,7 @@
     "subtopic": "Network segmentation",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "After ransomware spread across a flat network, leadership funds a segmentation project. Nobody has a current picture of how the systems depend on each other. What should happen FIRST?",
+    "stem": "Ransomware spread across a flat network and has since been contained. Leadership funds a segmentation project. Nobody has a current picture of how the systems depend on each other. What should happen FIRST?",
     "options": {
       "A": "Isolate the most critical systems from the rest of the network",
       "B": "Define the segments and a policy that denies traffic by default",

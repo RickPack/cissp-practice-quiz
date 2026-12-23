@@ -616,7 +616,7 @@
     "answer": "A",
     "explanation": "The manager has to reduce risk at a cost the business can bear. An isolated gateway protects the public servers now and limits the exception to two partners. A documented exception is good governance, but it leaves the public servers weak for six months. A file transfer service needs changes the partners cannot make. A firewall can watch old connections, but the weak protocol stays.",
     "distractor_rationales": {
-      "B": "Governance without risk reduction: the paperwork is right, but the public servers stay exposed.",
+      "B": "Governance without risk reduction: a dated exception is common practice, but it exposes the public servers for six months to serve two partners.",
       "C": "Not feasible: the partners cannot change how they send orders for six months.",
       "D": "Detective in place of preventive: the weak protocol is still open to anyone."
     },

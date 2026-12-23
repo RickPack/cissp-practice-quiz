@@ -225,7 +225,7 @@
     "stem": "The owner of a customer database is away for a month, and access requests are piling up. Each one needs a business judgment that the custodian is not allowed to make. Which measure would BEST have prevented the delay?",
     "options": {
       "A": "An emergency access procedure with a review after each use",
-      "B": "A deputy whom the owner has appointed in writing to decide",
+      "B": "A deputy named in writing to decide during an absence",
       "C": "A role-based model with access rules agreed on in advance",
       "D": "A path that sends requests to the CISO when they are late"
     },

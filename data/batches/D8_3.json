@@ -246,7 +246,7 @@
     "subtopic": "Software maturity models",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A SAMM assessment scores a company low in most practices. The budget covers a modest improvement program this year. What is the BEST use of this year's budget?",
+    "stem": "A SAMM assessment scores a company low in most practices. The budget allows modest progress this year. What is the BEST use of this year's budget?",
     "options": {
       "A": "Bring the lowest-scoring practices up to the company's average",
       "B": "Improve a few practices tied to its main risks and defer others",
@@ -546,7 +546,7 @@
     "distractor_rationales": {
       "A": "Not feasible: the vendor has refused, and the business needs the service.",
       "C": "Misplaced governance: risk acceptance comes after the risk has been assessed.",
-      "D": "Point fix: it protects one part and leaves the vendor's own security unexamined."
+      "D": "Point fix: holding the keys is a useful extra where the product allows it, but it leaves the vendor's own security unexamined."
     },
     "references_topic": "Assurance without testing rights",
     "version": "0.3"

@@ -659,7 +659,7 @@
       "A": "Move the email service to a separate network segment",
       "B": "Check the format of each message before processing it",
       "C": "Reissue the certificates that the services use for TLS",
-      "D": "Limit the message types that each service may publish"
+      "D": "Limit the message types that each service may send"
     },
     "answer": "D",
     "explanation": "This is a design decision about authorization. The email service was properly authenticated, but nothing limited what it could say. Tying each service to the message types it owns fixes the root cause. A separate segment still needs a path to the queue. The fake approvals were well formed, so a format check passes them. New certificates prove identity, which was never the gap.",

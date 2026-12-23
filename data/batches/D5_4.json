@@ -634,7 +634,7 @@
     "options": {
       "A": "Reset the users' passwords and end their active sign-in sessions",
       "B": "Require phishing-resistant MFA for the users who were affected",
-      "C": "Revoke the app's grants and limit what users can approve",
+      "C": "Revoke the app's grants and limit what users can authorize",
       "D": "Block the app's domain at the proxy and warn the other users"
     },
     "answer": "C",
@@ -705,7 +705,7 @@
     "stem": "An access review finds that a finance clerk can both create vendors and approve payments. The finance team has five people. What is the BEST action?",
     "options": {
       "A": "Have an auditor sample the clerk's payments each month",
-      "B": "Give one of the two rights to someone else on the team",
+      "B": "Give one of the rights to another person on the team",
       "C": "Suspend both rights until the clerk's manager responds",
       "D": "Record the conflict as a risk that the manager accepts"
     },

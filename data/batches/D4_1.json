@@ -224,7 +224,7 @@
     "type": "managerial_best_first_most",
     "stem": "A law firm holds confidential client meetings on a cloud video service. Twice, a stranger has joined by using a forwarded link. Which control would BEST prevent this?",
     "options": {
-      "A": "End-to-end encryption for meetings that include clients",
+      "A": "End-to-end encryption for the meetings that include a client",
       "B": "A new meeting link and passcode for each client session",
       "C": "A policy that forbids staff and clients to forward links",
       "D": "Sign-in for attendees and admission by the meeting host"

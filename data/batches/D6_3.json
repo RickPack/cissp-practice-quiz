@@ -680,7 +680,7 @@
     "type": "managerial_best_first_most",
     "stem": "A new static analysis tool reported 4,000 findings on its first run. Most are old or false, and developers now close its reports unread. What is the BEST way to make the tool useful again?",
     "options": {
-      "A": "Set the old findings aside and report new, reliable ones",
+      "A": "Baseline the backlog and show only new, reliable findings",
       "B": "Train the developers and name a champion in each team",
       "C": "Fix the critical findings first and defer the others",
       "D": "Replace it with a tool that has fewer false positives"

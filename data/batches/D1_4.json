@@ -497,7 +497,7 @@
     "explanation": "With no plan for extortion, the next step is to put the decision with those who hold the authority. Involving the police has legal and business consequences, so counsel and the executives decide. Reporting directly may prove right, but it is not the incident manager's call. Notices follow once counsel confirms who must be told. Replying to the attackers assumes a strategy nobody has chosen.",
     "distractor_rationales": {
       "A": "Wrong role: the step may be right, but the incident manager cannot decide it alone.",
-      "B": "Right action, wrong sequence: counsel first confirms who must be told, when, and how.",
+      "B": "Right action, wrong sequence: a legal deadline may already be running, but counsel first confirms who must be told, by when, and how.",
       "D": "Action before strategy: a reply opens negotiations before anyone has decided to negotiate."
     },
     "references_topic": "Involving law enforcement",
