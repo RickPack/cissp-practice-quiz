@@ -470,7 +470,7 @@
       "D": "About 2^16"
     },
     "answer": "A",
-    "explanation": "By the birthday paradox, a collision becomes likely after roughly the square root of the number of possible values: sqrt(2^64) = 2^32.",
+    "explanation": "By the birthday paradox, a collision becomes likely after roughly the square root of the number of possible values: sqrt(2^64) = 2^32. This is an estimate. The exact 50% point is about 1.2 times that number.",
     "distractor_rationales": {
       "B": "2^64 is the total number of possible hash values, far more than needed for a collision.",
       "C": "2^63 is roughly the average effort to find a match for one specific hash, not any collision.",
@@ -510,19 +510,19 @@
     "subtopic": "PKI and key management",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A company encrypts employee laptops with full-disk encryption. An employee leaves unexpectedly, and the laptop holds critical project files. Which practice would MOST reliably have preserved access to the data?",
+    "stem": "A company's laptops use full-disk encryption, and each employee chooses a passphrase. An employee left without warning, and nobody can unlock the laptop that holds a project's files. The company wants to be sure that this cannot happen with any laptop. Which practice would MOST reliably achieve that?",
     "options": {
-      "A": "Requiring managers to know each team member's password",
-      "B": "Backing up each laptop nightly to the employee's own cloud account",
-      "C": "Escrowing recovery keys centrally under dual control",
-      "D": "Using the same encryption password on every laptop"
+      "A": "Having staff keep the passphrase in a password manager app",
+      "B": "Having staff copy their project files to a server each week",
+      "C": "Storing recovery keys centrally, released by two people",
+      "D": "Collecting the passphrase during each exit interview"
     },
     "answer": "C",
-    "explanation": "Central recovery key escrow, protected by dual control or split knowledge, preserves business access to data without weakening the encryption.",
+    "explanation": "Key escrow keeps a recovery key that does not depend on the user. The company can unlock any laptop, and requiring two people to release a key limits misuse. A password manager is useful, but the entry still belongs to the person who left. Weekly copies help, but they rely on habit and can miss recent work. An exit interview does not happen when someone leaves without warning.",
     "distractor_rationales": {
-      "A": "Sharing passwords breaks accountability and violates policy, and managers leave too.",
-      "B": "Personal cloud accounts put company data outside company control and leave with the employee.",
-      "D": "A shared password defeats the point of encrypting each device."
+      "A": "Still personal: a password manager is good practice, but the entry leaves with the employee.",
+      "B": "Relies on habit: copies on a server are wise, but a missed week leaves the files locked away.",
+      "D": "Fails in this case: the employee left without warning, so there was no interview."
     },
     "references_topic": "Key escrow and recovery",
     "version": "0.2"

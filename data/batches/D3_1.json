@@ -174,19 +174,19 @@
     "subtopic": "PKI and key management",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "An e-commerce company learns that the private key for its public web server certificate was included in a code repository that was briefly public. There is no evidence yet of misuse. What should the security team do FIRST?",
+    "stem": "The private key for a company's public web server certificate sat in a code repository that was open to the internet for two hours. The repository is private again, and the key has been deleted from it. The available logs show no downloads. What should the security team do FIRST?",
     "options": {
-      "A": "Monitor web traffic for 30 days to confirm whether the key was misused",
-      "B": "Remove the key from the repository history and continue using the same certificate",
-      "C": "Notify all customers that their payment data may have been compromised",
-      "D": "Revoke the certificate and replace it with one using a newly generated key pair"
+      "A": "Search other logs for use of the key before changing it",
+      "B": "Renew the certificate early, and keep the same key pair",
+      "C": "Move the key into a hardware module, and keep using it",
+      "D": "Get a new key pair and certificate, and revoke the old"
     },
     "answer": "D",
-    "explanation": "Once a private key is exposed, treat it as compromised. Revoking the certificate (published through CRL and OCSP) and issuing a new certificate with a new key pair prevents attackers from impersonating the site. Cleaning the repository and investigating come next.",
+    "explanation": "A private key that has been public must be treated as compromised. Quiet logs do not prove that nobody copied it. A new key pair with a new certificate takes the exposed key out of use, and revoking the old certificate tells clients to stop trusting it. Renewing with the same key pair, or moving that key somewhere safer, leaves any stolen copy working. Investigation can continue after that.",
     "distractor_rationales": {
-      "A": "Waiting leaves a window for impersonation. Lack of evidence of misuse is not evidence that no misuse occurred.",
-      "B": "Purging the history does not undo the exposure. Copies of the key may already exist elsewhere.",
-      "C": "There is no evidence that payment data was compromised. Notification decisions follow the investigation and legal requirements."
+      "A": "Wrong order: the search is worth doing, but someone with a copy could impersonate the site in the meantime.",
+      "B": "Same weakness: the certificate would be new, but the exposed key would still be behind it.",
+      "C": "Too late for this key: hardware protects a key from now on, but it cannot recall a copy made earlier."
     },
     "references_topic": "Certificate revocation after key compromise",
     "version": "0.1"

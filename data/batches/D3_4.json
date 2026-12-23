@@ -33,9 +33,9 @@
     "stem": "Which model concept holds that a system starts in a secure state and that every transition must also leave it in a secure state?",
     "options": {
       "A": "State machine model",
-      "B": "Take-Grant model for transferring rights between subjects",
-      "C": "Brewer-Nash model for preventing conflicts of interest",
-      "D": "Lattice-based model that uses upper and lower bounds of access"
+      "B": "Take-Grant model",
+      "C": "Brewer-Nash model",
+      "D": "Lattice-based model"
     },
     "answer": "A",
     "explanation": "The state machine model defines security by the system's states: if it starts secure and every transition preserves security, it can never enter an insecure state.",
@@ -80,17 +80,17 @@
     "type": "knowledge",
     "stem": "Several regional hospitals share a cloud environment built for their common regulatory needs. Which deployment model is this?",
     "options": {
-      "A": "Public cloud open to any customer",
-      "B": "Private cloud for a single organization",
+      "A": "Public cloud",
+      "B": "Private cloud",
       "C": "Community cloud",
-      "D": "Hybrid cloud linking on-premises and public resources"
+      "D": "Hybrid cloud"
     },
     "answer": "C",
     "explanation": "A community cloud is shared by organizations with common concerns, such as regulatory requirements, and may be managed by them or a third party.",
     "distractor_rationales": {
       "A": "A public cloud is open to the general public.",
       "B": "A private cloud serves one organization.",
-      "D": "Hybrid cloud combines different models; it does not describe shared use by a community."
+      "D": "A hybrid cloud links two or more different models, such as private and public."
     },
     "references_topic": "Community cloud",
     "version": "0.4"
@@ -102,7 +102,7 @@
     "subtopic": "ICS, IoT, and embedded systems",
     "difficulty": "easy",
     "type": "application",
-    "stem": "A company installs 200 smart building sensors. Scans show they all accept the manufacturer's default administrator password over Telnet. What should be done FIRST?",
+    "stem": "A company installs 200 smart building sensors. Scans show that they all accept the manufacturer's default administrator password over Telnet. Both settings can be updated on each sensor from the management console. What should be done FIRST?",
     "options": {
       "A": "Scan the sensors weekly and alert on any open Telnet port",
       "B": "Block Telnet at the core firewall and leave the sensors as they are",
@@ -176,17 +176,17 @@
     "type": "knowledge",
     "stem": "In a PKI, which entity verifies the identity of certificate requesters before the certificate authority issues a certificate?",
     "options": {
-      "A": "Online Certificate Status Protocol responder",
-      "B": "Certificate revocation list distribution point",
+      "A": "Validation authority",
+      "B": "CRL distribution point",
       "C": "Registration authority",
-      "D": "Key escrow agent"
+      "D": "Key recovery agent"
     },
     "answer": "C",
     "explanation": "The registration authority checks the requester's identity and passes approved requests to the CA, which signs the certificate.",
     "distractor_rationales": {
-      "A": "An OCSP responder reports whether certificates are revoked.",
+      "A": "A validation authority, such as an OCSP responder, reports whether certificates are still valid.",
       "B": "A CRL distribution point publishes revoked certificates.",
-      "D": "A key escrow agent holds keys for recovery."
+      "D": "A key recovery agent restores lost or escrowed keys."
     },
     "references_topic": "Registration authority",
     "version": "0.4"
@@ -198,19 +198,19 @@
     "subtopic": "Site and facility design",
     "difficulty": "easy",
     "type": "managerial_best_first_most",
-    "stem": "Staff at a data center often let unknown people follow them through the entrance door. Which physical control BEST prevents this?",
+    "stem": "Staff at a data center often hold the entrance door for people they do not recognize. Extra training has not changed this, and it happens at all hours. Which physical control BEST prevents it?",
     "options": {
-      "A": "A sign reminding employees to challenge anyone they do not recognize",
-      "B": "A camera that records the entrance for review the next day",
-      "C": "A second badge reader placed further down the same hallway",
-      "D": "A mantrap or turnstile that admits one person per badge"
+      "A": "A guard who checks badges at the entrance during the day",
+      "B": "A camera with software that alerts on a second person",
+      "C": "A door reader that asks for both a badge and a fingerprint",
+      "D": "A vestibule (mantrap) that admits one person at a time"
     },
     "answer": "D",
-    "explanation": "A mantrap, or access control vestibule, has two interlocked doors and admits one authenticated person at a time, which physically prevents tailgating.",
+    "explanation": "An access control vestibule, also called a mantrap, has two interlocked doors. The second door opens only after the first has closed and one person has been verified, so nobody can follow a colleague through. It works day and night and does not depend on staff to challenge strangers. A stronger reader checks the person who uses it, but not the one who walks in behind.",
     "distractor_rationales": {
-      "A": "Signs depend on staff behavior that is already failing.",
-      "B": "Recording detects tailgating later but does not prevent it.",
-      "C": "Another reader can be tailgated just like the first."
+      "A": "Part of the time: a guard can stop people, but the problem also happens at night.",
+      "B": "Detects, does not prevent: the alert is useful, but the second person is already inside.",
+      "C": "Wrong gap: two factors verify the first person, but the door still opens wide enough for two."
     },
     "references_topic": "Mantraps",
     "version": "0.4"
@@ -246,19 +246,19 @@
     "subtopic": "Secure design principles",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "Two designs for a new authentication service meet the requirements. One uses a large custom protocol with many options; the other uses a small, well-understood standard. Which should the architect choose?",
+    "stem": "Two designs for a new authentication service meet the requirements and cost the same. One is a custom protocol with many options, written by respected experts. The other is a small public standard with few options. Which choice and reason BEST follow secure design principles?",
     "options": {
-      "A": "The custom protocol, since attackers will not understand how it works",
-      "B": "The simpler standard, since less complexity means fewer flaws and easier review",
-      "C": "The custom protocol, since more options give administrators more flexibility",
-      "D": "Both, running side by side, so users can choose whichever they prefer"
+      "A": "The custom design, because experts wrote it for this use",
+      "B": "The standard, because there is less in it to go wrong",
+      "C": "The custom design, because its options allow for growth",
+      "D": "The standard, because more vendors sell products for it"
     },
     "answer": "B",
-    "explanation": "Economy of mechanism favors simple designs: smaller, well-understood mechanisms have fewer places for flaws to hide and are easier to verify.",
+    "explanation": "Economy of mechanism favors small, simple designs. Less code and fewer options leave fewer places for flaws and mistakes, and a small design is easier to review. Experts can also make errors in a complex protocol, and each unused option is something to configure and attack. A wide choice of vendors is a commercial advantage, but it is not what makes the design secure.",
     "distractor_rationales": {
-      "A": "Relying on attackers not understanding the design is security through obscurity.",
-      "C": "More options increase complexity and the chance of misconfiguration.",
-      "D": "Running both doubles the attack surface."
+      "A": "Trusts the author: expert work is valuable, but a large custom design is still harder to check.",
+      "C": "Adds complexity: room to grow is attractive, but unused options are extra places for flaws.",
+      "D": "Right choice, wrong reason: a wide market is convenient, but it says little about security."
     },
     "references_topic": "Economy of mechanism",
     "version": "0.4"
@@ -321,16 +321,16 @@
     "stem": "Under Common Criteria, which vendor document states the security claims for one specific product that will be evaluated?",
     "options": {
       "A": "Security target",
-      "B": "Protection profile written for a whole category of products",
-      "C": "Evaluation assurance level assigned after testing is complete",
-      "D": "Authorization to operate issued by the customer's senior official"
+      "B": "Protection profile",
+      "C": "Assurance package",
+      "D": "Evaluation report"
     },
     "answer": "A",
     "explanation": "The security target describes the specific product (the target of evaluation) and its security functions and claims, often by conforming to a protection profile.",
     "distractor_rationales": {
       "B": "A protection profile defines requirements for a product category, not one product.",
-      "C": "An EAL is an assurance package claimed in the security target that sets how rigorous the evaluation is. It is not simply a label assigned afterward.",
-      "D": "An authorization to operate is a customer decision, not part of the evaluation."
+      "C": "An assurance package, such as an EAL, sets how rigorous the evaluation is. The security target names the one it uses.",
+      "D": "The evaluation report is written by the laboratory, not the vendor, and it gives the results."
     },
     "references_topic": "Common Criteria security target",
     "version": "0.4"
@@ -390,19 +390,19 @@
     "subtopic": "Cloud and distributed systems",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A law requires that certain citizen records stay within the country. The company is moving the records to a public cloud provider. What is the BEST approach?",
+    "stem": "A law says that citizen records, including backups, must stay in the country. A cloud provider has a region there, but by default it copies backups to a region abroad. What is the BEST approach?",
     "options": {
-      "A": "Rely on the provider's statement that data stays in-country",
-      "B": "Encrypt the records and then store them in whichever cloud region is the cheapest",
-      "C": "Store the records in-country but replicate backups abroad",
-      "D": "Use an in-country region and secure contract terms that keep the data there"
+      "A": "Use the in-country region, and encrypt the copies abroad",
+      "B": "Use the in-country region, and log access to the copies",
+      "C": "Use a cheaper region abroad, and hold the keys at home",
+      "D": "Use the in-country region, and rule out copies elsewhere"
     },
     "answer": "D",
-    "explanation": "Region selection keeps primary storage in the country, and contract terms cover backups, support access, and replication so the requirement is met end to end.",
+    "explanation": "The law is about where the records are, and it covers backups. The company has to choose the in-country region, turn off copying to other regions, and have the contract commit the provider to that. The contract should also cover support access from abroad. Encryption and local keys protect the content, and logs show who opened it, but the records would still sit outside the country.",
     "distractor_rationales": {
-      "A": "A statement without contract terms gives no enforceable commitment.",
-      "B": "Encryption does not change where the data resides.",
-      "C": "Backups abroad still move the records out of the country, breaking the law."
+      "A": "Wrong requirement: encryption protects the content, but the copies would still be abroad.",
+      "B": "Wrong requirement: logs show who opened the copies, but the copies would still be abroad.",
+      "C": "Wrong requirement: local keys add control, but the records themselves would leave the country."
     },
     "references_topic": "Data residency in cloud",
     "version": "0.4"
@@ -558,19 +558,19 @@
     "subtopic": "Site and facility design",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "In a multi-tenant office building, the company's wiring closets are unlocked and shared with building maintenance. What is the BEST improvement?",
+    "stem": "In a shared office building, a company's wiring closets are unlocked. Building maintenance staff need to enter them several times a month to reach electrical panels. What is the BEST improvement?",
     "options": {
-      "A": "Ask building maintenance staff to keep the closet doors closed",
-      "B": "Post a sign on each closet door saying authorized personnel only",
-      "C": "Lock the closets with logged access control and inspect them",
-      "D": "Install cameras that record everyone entering the closets"
+      "A": "Install cameras that record each person who goes in",
+      "B": "Disable the unused network ports inside the closets",
+      "C": "Fit badge locks that log entry, and inspect regularly",
+      "D": "Have maintenance staff sign a confidentiality agreement"
     },
     "answer": "C",
-    "explanation": "Wiring closets hold network equipment that attackers can tap or tamper with. Controlled, logged access and regular inspection protect them.",
+    "explanation": "Wiring closets hold equipment that someone could tap, unplug, or replace. Badge locks keep strangers out and still let approved maintenance staff in, and the log shows who entered and when. Regular inspection finds devices that should not be there. Cameras record an intruder without stopping one. Disabled ports and signed agreements help, but the closets would still be open to anyone.",
     "distractor_rationales": {
-      "A": "A request does not control who can open the closets.",
-      "B": "A sign does not stop anyone from walking in.",
-      "D": "Cameras record entry but do not prevent it, and the closets stay unlocked."
+      "A": "Detects, does not prevent: footage helps an investigation, but the doors stay open.",
+      "B": "One path closed: this is good practice, but someone inside can still tap or unplug live cables.",
+      "D": "Wrong people: an agreement binds maintenance staff, but it does not stop a stranger from walking in."
     },
     "references_topic": "Securing wiring closets",
     "version": "0.4"
@@ -752,15 +752,15 @@
     "type": "application",
     "stem": "An attacker briefly drops the supply voltage to a smart card at the exact moment it checks a PIN, causing the card to skip the check. What type of attack is this?",
     "options": {
-      "A": "Birthday attack against the card's hashing algorithm",
-      "B": "Chosen-plaintext attack against the card's encryption keys",
+      "A": "Timing analysis attack",
+      "B": "Chosen-plaintext attack",
       "C": "Fault injection attack",
-      "D": "Dictionary attack against the user's PIN"
+      "D": "PIN dictionary attack"
     },
     "answer": "C",
     "explanation": "Fault injection deliberately disturbs hardware, for example with voltage or clock glitches, so it makes errors such as skipping a security check. Tamper detection and redundant checks are countermeasures.",
     "distractor_rationales": {
-      "A": "Birthday attacks look for hash collisions.",
+      "A": "Timing analysis measures how long operations take. It does not disturb the card.",
       "B": "Chosen-plaintext attacks analyze encryptions of chosen inputs.",
       "D": "A dictionary attack guesses PINs rather than disturbing hardware."
     },

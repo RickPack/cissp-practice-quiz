@@ -334,3 +334,36 @@ All six pass. Key length rank 21% / 33% / 24% / 21%, close to the 35% limit. Ext
 - All 21 changed questions opened in the app at 390 px: questions, options, explanations, and reasons shown, no sideways scrolling, no page errors. Not tested on a real iPhone.
 - Gemini cost so far: $0.60 of $5.00.
 - Review file: `validation/full-pass/D2-before-after.md`.
+
+# Full pass: D3 (all of domain 3)
+
+- **Evaluated:** all 125 domain 3 questions the pilot did not touch. A strong Claude model and Gemini 3.8 Flash each answered every one with the question showing: 125 of 125 each, no ties. Then each question was read by hand. The sorted list is in `validation/full-pass/d3-evaluation.json`.
+- **Sorted under `scope_from_d1b`:** 103 LEAVE, 12 LIGHT FIX, 10 REWRITE, 0 ASK RICK.
+- **Rewritten:** D3-0008, D3-0032, D3-0064, D3-0074, D3-0076, D3-0082, D3-0089, D3-0102, D3-0116, D3-0128.
+- **Light fixes for something wrong, debatable, or unclear:** D3-0120 (below), D3-0030 (the square root is an estimate), D3-0053 (Secure Boot stops the changed bootloader from running, not from being changed), D3-0058 (a timestamp has to be renewed to last ten years), D3-0070 (says that the settings can be changed), D3-0105 (options that did not fit the question).
+- **Light fixes to option form only:** D3-0067, D3-0069, D3-0073, D3-0079, D3-0097, D3-0109.
+- **Accuracy backlog:** two items are closed. D3-0074 now says "vestibule (mantrap)". D3-0120's keyed option used to limit the wildcard and give sensitive services their own certificates, which leaves them open to impersonation while the wildcard key sits on weak hosts. It now retires the wildcard and gives each service its own certificate. Same letter, corrected advice. D5-0094 is still open and belongs to D5.
+- **Left alone:** D3-0057 says "perfect forward secrecy", an older name that is still in wide use.
+- No keyed letter changed. `bank_version` 1.4 to 1.5.
+
+## Blind tests (one round, no revision needed)
+| Test | Before | After | Target |
+|---|---|---|---|
+| Question showing, strong Claude model, 22 changed | all right | **22 of 22**, no ties, no issues | 90% |
+| Question showing, Gemini Flash, 22 changed | all right | **22 of 22**, no ties | 90% |
+| Options only, Haiku, 10 rewrites, 3 shuffles | not run | 10, 9, 10 of 10 | none |
+| Options only, Haiku, 20 control questions | not run | 17, 16, 18 of 20 | none |
+| Options only, Gemini Flash, 10 rewrites, 3 shuffles | 30 of 30 in all | 30 of 30 in all | none |
+| Options only, Gemini Flash, 20 control questions | 54 of 60 in all | 50 of 60 in all | none |
+
+- **The D3 rewrites are as easy to guess from the options as before.** Haiku picked 6, 4, 8 in D1b and 5, 8, 7 in D2, but 10, 9, 10 here. The wrong answers are now sensible choices, but in this technical domain the options still show which control fixes the cause. There is no target for this test, so nothing was revised for it.
+- One Haiku reply for shuffle 3 had 29 letters instead of 30. It was voided, and the shuffle was run again with a fresh reader. Both replies are in `d3-blind-r1.json`.
+
+## Gates on the 22
+All six pass. Key length rank 26% / 22% / 24% / 28%. Extreme words, key / wrong answers: 4.5% / 3.0%. Governance words: 0.0% / 0.0%. The first draft failed the length gate (the key was longest in 40%). It was fixed before any blind test.
+
+## Verification
+- JavaScript 312 pass, Python 43 pass, both unchanged. Validator: 0 failures, 0 warnings.
+- All 22 changed questions opened in the app at 390 px: questions, options, explanations, and reasons shown, no sideways scrolling, no page errors. Not tested on a real iPhone.
+- Gemini cost so far: $0.66 of $5.00.
+- Review file: `validation/full-pass/D3-before-after.md`.
