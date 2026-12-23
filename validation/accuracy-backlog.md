@@ -13,4 +13,4 @@ Before changing anything, check each item against a primary source (the ISC2 CBK
 
 ## Possible gap (check scope first)
 
-- [ ] **D5-0094** (Provisioning lifecycle, key A; shown as A=A, B=B, C=D, D=C). Gemini: the item does not say whether a returning user should get a new unique account rather than a reused one, which matters for auditability. Decide whether this is in scope for the question before editing.
+- [x] **D5-0094** (Provisioning lifecycle, key A; shown as A=A, B=B, C=D, D=C). Gemini: the item does not say whether a returning user should get a new unique account rather than a reused one, which matters for auditability. Decide whether this is in scope for the question before editing. **Fixed in the full pass, D5 (bank v1.7):** the question now says the company gives each person one user ID for life, so reusing the account is not the issue, and the explanation says why that is fine.

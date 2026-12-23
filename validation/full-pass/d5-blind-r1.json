@@ -1,0 +1,9 @@
+{"note": "options only is for information (scope_from_d1b); question showing must reach 90%",
+"haiku_options": {
+"d5-r1-1": "ABDCADACBCDBCDDBBCADBDBAAACAAD",
+"d5-r1-2": "CCDBBCDBDCDCDCCBABADCDADCADBCD",
+"d5-r1-3": "BBCBBADAABBBBCCCCDBCCDCBBDABAA"},
+"opus_showing": {"d5-r1-b": "BBDBACCCDDDBBCAD"},
+"opus_issues": {
+"11": "Least privilege is also violated by the excess data access, so the principle alone does not separate B from D; only the remedy does.",
+"13": "TACACS+ encrypts (strictly, obfuscates) only the packet body and leaves the header in clear, so 'entire payload' is accurate only if it means the body."}}

@@ -270,19 +270,19 @@
     "subtopic": "Identification and authentication",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "The company forces password changes every 60 days with complex composition rules, and users write their passwords on notes. What is the BEST policy change?",
+    "stem": "A company requires eight-character passwords with a mix of character types, changed every 60 days. Staff write them on notes or add a number to the old one. Passwords are the only sign-in factor. Which new requirement is BEST?",
     "options": {
-      "A": "Shorten the change interval to 30 days so that written passwords expire sooner",
-      "B": "Add more composition rules so that passwords become even harder to guess",
-      "C": "Allow users to reuse their previous passwords so they are easier to remember",
-      "D": "Favor longer passphrases, block breached passwords, and change only on compromise"
+      "A": "Eight characters with a mix of types, changed each year",
+      "B": "Fifteen characters with a mix of types, changed each quarter",
+      "C": "Eight characters, checked against breached passwords",
+      "D": "Fifteen characters, checked against breached passwords"
     },
     "answer": "D",
-    "explanation": "Current guidance favors length and screening against known-breached passwords over frequent forced changes, which lead to weak, predictable patterns and written notes.",
+    "explanation": "Current guidance favors length and a check against known breached passwords. A long phrase is easier to remember than a short mix of symbols, and it is harder to guess. Forced changes push people toward notes, so change a password when there is a sign of compromise. Eight characters can be enough alongside a second factor, but here the password stands alone.",
     "distractor_rationales": {
-      "A": "More frequent changes make the problem worse.",
-      "B": "More rules increase the burden and the note-writing.",
-      "C": "Reuse lets compromised passwords stay valid."
+      "A": "Fewer changes help, but short passwords with mixing rules still lead to patterns that are easy to guess.",
+      "B": "The length helps, but mixing rules and forced changes are what drive people to notes and small edits.",
+      "C": "The check helps, but eight characters is short when no second factor backs up the password."
     },
     "references_topic": "Modern password policy",
     "version": "0.4"
@@ -534,19 +534,19 @@
     "subtopic": "Just-in-time access",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A production outage occurs at 3 a.m., and the only person who can approve just-in-time elevation is unreachable. What should the access design include?",
+    "stem": "At 3 a.m., an on-call engineer needs elevated rights to fix an outage, but the approver for just-in-time access does not answer. The company wants fixes to start within minutes, even when nobody can be reached, and it wants to know about any misuse. What should the design add?",
     "options": {
-      "A": "Standing administrator rights for every on-call engineer to avoid this situation",
-      "B": "A second approver on call for every outage window",
-      "C": "A defined emergency path with alerts and mandatory after-the-fact review",
-      "D": "Let engineers self-approve with no alert or review"
+      "A": "A second approver, paged if the first does not answer",
+      "B": "Automatic approval for requests made outside office hours",
+      "C": "Emergency self-approval that alerts security and is reviewed",
+      "D": "A shared administrator password kept in a sealed envelope"
     },
     "answer": "C",
-    "explanation": "A pre-approved emergency path, which alerts security and is reviewed afterward, keeps operations running without falling back to standing privilege.",
+    "explanation": "An emergency path lets the engineer start at once, and the rights still expire. The alert and the review afterward make misuse visible, which keeps the path honest. A second approver is worth adding, but the design cannot depend on someone answering. Approving every request at night removes the check when it is needed most.",
     "distractor_rationales": {
-      "A": "Standing rights defeat the purpose of just-in-time access.",
-      "B": "A second approver helps, but people can still be unreachable. A defined, monitored emergency path covers that.",
-      "D": "Self-approval with no oversight removes the control entirely."
+      "A": "A backup approver is sensible, but that person can also miss a page.",
+      "B": "This is fast, but nobody looks at the requests, so an attacker can simply wait for the evening.",
+      "D": "A shared password does not show who used it, and it has to be changed after each use."
     },
     "references_topic": "Emergency path for JIT approvals",
     "version": "0.4"
@@ -582,7 +582,7 @@
     "subtopic": "Physical and logical access control",
     "difficulty": "hard",
     "type": "application",
-    "stem": "A user's account signs in to a workstation inside the headquarters building, but the badge system shows the user has not entered the building that day and HR records say they are on leave. What does this MOST likely indicate?",
+    "stem": "Someone signs in with a user's account at the keyboard of a workstation inside the headquarters building. The badge system shows that the user has not entered the building that day, and HR records say they are on leave. What does this MOST likely indicate?",
     "options": {
       "A": "Someone else is using the user's credentials",
       "B": "The badge reader clock is slightly wrong",
@@ -594,7 +594,7 @@
     "distractor_rationales": {
       "B": "A small clock error does not explain a full day with no entry.",
       "C": "Forgetting to badge is possible but unlikely for someone on leave.",
-      "D": "A scheduled task would not appear as an interactive workstation sign-in by the user, which is what the stem describes."
+      "D": "A scheduled task does not sign in at the keyboard."
     },
     "references_topic": "Correlating physical and logical access",
     "version": "0.4"
@@ -678,15 +678,15 @@
     "subtopic": "Provisioning lifecycle",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A former employee is rehired into a different department. The help desk reactivates their old account with all of its previous permissions. What should the process do instead?",
+    "stem": "A former employee is rehired into a different department. The company gives each person one user ID for life, so the help desk reactivates the old account, and all of its previous permissions come back with it. What should the process do about access?",
     "options": {
       "A": "Provision access based on the new role and remove the old entitlements",
       "B": "Keep the old permissions, since the employee already had them approved before",
       "C": "Restore the old access and review it at the next quarterly cycle",
-      "D": "Copy the access of a peer in the new department"
+      "D": "Copy the current access of a peer who works in the new department"
     },
     "answer": "A",
-    "explanation": "Previous approvals relate to a job the person no longer holds. Access should be provisioned for the new role, with old entitlements removed, to prevent privilege creep.",
+    "explanation": "Previous approvals relate to a job the person no longer holds. Access should be provisioned for the new role, with old entitlements removed, to prevent privilege creep. Reusing the account is fine here, because the ID has always belonged to the same person, so the audit trail stays clear.",
     "distractor_rationales": {
       "B": "Old approvals do not carry over to a new job.",
       "C": "Restoring first leaves old entitlements active for months.",
@@ -726,19 +726,19 @@
     "subtopic": "Authentication protocols",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A web server is configured for unconstrained Kerberos delegation. What is the MAIN risk, and what is the BEST fix?",
+    "stem": "A web server uses unconstrained Kerberos delegation to query one database as the signed-in user. An attacker who takes over the server could act as those users on other systems. The database must still see which user made each query. What is the BEST fix?",
     "options": {
-      "A": "Tickets expire too quickly; extend ticket lifetimes on the domain controllers",
-      "B": "The web server cannot authenticate users; enable NTLM as a fallback",
-      "C": "If compromised, it can impersonate users to any service; use constrained delegation",
-      "D": "Users see extra login prompts; disable Kerberos for the web server"
+      "A": "Block delegation of administrator accounts to the server",
+      "B": "Query the database with the server's own service account",
+      "C": "Allow the server to delegate to the database service alone",
+      "D": "Shorten the lifetime of the tickets that reach the server"
     },
     "answer": "C",
-    "explanation": "Unconstrained delegation stores users' ticket-granting tickets on the server, so an attacker who controls it can act as those users anywhere. Constrained or resource-based delegation limits it to specific services.",
+    "explanation": "With unconstrained delegation, the server holds the ticket-granting tickets of users who connect to it, and an attacker could use them to reach other services. Constrained delegation still passes the user's identity, but to the named service and nowhere else. Protecting administrator accounts is a good extra step. A service account would suit a database that does not need to know the user.",
     "distractor_rationales": {
-      "A": "Ticket lifetime is not the issue.",
-      "B": "NTLM is weaker and does not address delegation risk.",
-      "D": "Disabling Kerberos removes a stronger protocol."
+      "A": "This protects administrators and is worth doing, but the attacker could still act as any other user.",
+      "B": "This ends the delegation, but the database would see one account instead of each user.",
+      "D": "Shorter tickets give the attacker less time, but new ones arrive whenever users sign in."
     },
     "references_topic": "Kerberos delegation",
     "version": "0.4"

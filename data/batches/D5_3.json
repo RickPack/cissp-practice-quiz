@@ -78,19 +78,19 @@
     "subtopic": "Provisioning lifecycle",
     "difficulty": "easy",
     "type": "application",
-    "stem": "An employee is being terminated for cause this afternoon. When should the employee's access be revoked?",
+    "stem": "An employee who manages customer records will be dismissed for cause at a 3 p.m. meeting. The employee does not know this yet. When should their access be revoked?",
     "options": {
-      "A": "At the end of the employee's final pay period",
-      "B": "Right after the termination meeting has ended",
-      "C": "At or just before the moment the employee is notified",
-      "D": "After the employee returns their laptop, badge, and other company equipment"
+      "A": "That morning, so that it is finished well ahead",
+      "B": "After the meeting, once the laptop is returned",
+      "C": "As the meeting starts, coordinated with HR",
+      "D": "At the end of the day, when the shift is over"
     },
     "answer": "C",
-    "explanation": "Access should be removed at or just before notification so a departing employee cannot take revenge or copy data in the window after learning the news.",
+    "explanation": "Access should end as the employee learns the news. Any earlier, and the employee notices and has time to react. Any later, and an upset person has a chance to copy or delete records. HR and IT agree on the moment in advance, and they include badges, remote access, and sessions that are already open.",
     "distractor_rationales": {
-      "A": "Waiting until the pay period ends leaves an unhappy insider with access.",
-      "B": "Even the length of the meeting is a window in which a dismissed employee can do damage.",
-      "D": "Equipment return can be delayed, and access should not depend on it."
+      "A": "Losing access hours early warns the employee, who is still in the building and has time to react.",
+      "B": "Even a short delay lets an upset person copy or delete records. Returning a laptop does not close accounts.",
+      "D": "This leaves hours of access after the employee has learned the news."
     },
     "references_topic": "Timely deprovisioning of leavers",
     "version": "0.3"
@@ -126,19 +126,19 @@
     "subtopic": "Session management",
     "difficulty": "easy",
     "type": "managerial_best_first_most",
-    "stem": "Which session control is BEST for a high-risk administrative web console?",
+    "stem": "An administrative web console controls payments. The security team wants to close sessions that people walk away from, and to limit how long a stolen session stays useful even if an attacker keeps it active. Which settings fit BEST?",
     "options": {
-      "A": "A short idle timeout plus an absolute session limit that forces reauthentication",
-      "B": "A single sign-on session that stays valid for thirty days on trusted devices",
-      "C": "A remember-me cookie so administrators do not have to log in again each day",
-      "D": "An idle timeout of eight hours so long-running tasks are never interrupted"
+      "A": "A 10-minute idle timeout and an 8-hour session limit",
+      "B": "A 10-minute idle timeout and no session limit",
+      "C": "An 8-hour session limit and no idle timeout",
+      "D": "A 10-minute idle timeout and a 30-day session limit"
     },
     "answer": "A",
-    "explanation": "High-risk sessions need both an idle timeout, which closes abandoned sessions, and an absolute limit, which caps the life of any session so stolen tokens expire.",
+    "explanation": "The two limits do different jobs. The idle timeout closes a console that someone leaves open. The session limit ends every session after a set time, so a stolen one stops working even if an attacker keeps it busy. Either one alone leaves a gap, and a 30-day limit is far too long for a console that controls payments.",
     "distractor_rationales": {
-      "B": "A thirty-day session gives a stolen token a long useful life.",
-      "C": "Remember-me cookies extend sessions and are unsuitable for privileged consoles.",
-      "D": "Eight hours of idle time leaves unattended consoles open."
+      "B": "This closes abandoned sessions, but an attacker who keeps the session active is never timed out.",
+      "C": "The limit caps every session, but an abandoned console could stay open for hours.",
+      "D": "Thirty days gives an attacker who keeps the session active a very long time to use it."
     },
     "references_topic": "Idle and absolute session timeouts",
     "version": "0.3"
@@ -294,19 +294,19 @@
     "subtopic": "Session management",
     "difficulty": "medium",
     "type": "application",
-    "stem": "A web app stores its session token in browser localStorage. A penetration test showed that a cross-site scripting flaw let the tester read and steal the token. Besides fixing the XSS, what change BEST protects the token?",
+    "stem": "A web app keeps its session token in browser localStorage. A tester used a cross-site scripting (XSS) flaw to read the token and then used it on another computer. While the flaw is being fixed, which change BEST keeps scripts from reading the token?",
     "options": {
-      "A": "Store the token in a hidden form field on every page of the application",
-      "B": "Encode the token in Base64 before saving it in localStorage",
-      "C": "Include the token in the URL query string of each request instead",
-      "D": "Store the token in a cookie marked HttpOnly, Secure, and SameSite"
+      "A": "Move it to a cookie marked Secure and SameSite",
+      "B": "Move it to sessionStorage, which ends with the tab",
+      "C": "Keep it in localStorage, but expire it in five minutes",
+      "D": "Move it to a cookie marked Secure and HttpOnly"
     },
     "answer": "D",
-    "explanation": "An HttpOnly cookie cannot be read by page scripts, so XSS cannot steal it directly. Secure keeps it on HTTPS, and SameSite limits cross-site requests.",
+    "explanation": "HttpOnly tells the browser to hide the cookie from page scripts, so an XSS flaw cannot read the token. Secure keeps the cookie on HTTPS, and SameSite, which is also worth setting, limits cross-site requests. HttpOnly is not a full fix. A script can still send requests from the victim's browser, so the flaw itself must be fixed.",
     "distractor_rationales": {
-      "A": "Hidden form fields are readable by any script on the page.",
-      "B": "Base64 is an encoding, not protection, and scripts can still read it.",
-      "C": "Tokens in URLs leak through logs, history, and referrer headers."
+      "A": "These attributes limit when the cookie is sent. Page scripts can still read it.",
+      "B": "sessionStorage is cleared sooner, but scripts on the page can read it just like localStorage.",
+      "C": "A short life limits how long a stolen token works, but scripts can still read it."
     },
     "references_topic": "Secure session token storage",
     "version": "0.3"
@@ -630,19 +630,19 @@
     "subtopic": "Authorization models",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A company's role-based model has grown to more than 3,000 roles because each combination of department, region, and data sensitivity became its own role. What is the BEST way forward?",
+    "stem": "A company's role-based model has grown to more than 3,000 roles, because each mix of job, region, and data sensitivity became its own role. The company wants far fewer roles without widening anyone's access. What is the BEST approach?",
     "options": {
-      "A": "Collapse all roles into a single employee role and rely on audits",
-      "B": "Keep coarse job roles and add attribute-based policies for context conditions",
-      "C": "Let data owners grant access directly to users at their discretion",
-      "D": "Create more roles so each new combination is covered precisely"
+      "A": "Merge the roles that differ by region, and review them yearly",
+      "B": "Keep one role per job, and check the rest as attributes",
+      "C": "Keep the roles, and assign them automatically from HR data",
+      "D": "Group the roles in a hierarchy, with shared parent roles"
     },
     "answer": "B",
-    "explanation": "Role explosion happens when roles try to encode every condition. Keeping a manageable set of job roles and using attributes such as region and sensitivity in policy keeps access precise without thousands of roles.",
+    "explanation": "Roles suit things that stay stable, such as a job. Region and data sensitivity can be checked as attributes at the moment of access. That cuts the number of roles and keeps access as narrow as before. Automatic assignment and role hierarchies are both useful, but neither one removes the need for a role for each mix.",
     "distractor_rationales": {
-      "A": "A single role grants far more access than most users need.",
-      "C": "Discretionary grants are harder to govern and audit.",
-      "D": "More roles make the explosion worse."
+      "A": "Merging gives people access to regions they do not work in. A yearly review finds that late.",
+      "C": "This saves work in assigning roles, but there are still more than 3,000 of them.",
+      "D": "A hierarchy removes repeated permissions, but each mix still needs its own role."
     },
     "references_topic": "Combining RBAC with attributes",
     "version": "0.3"
@@ -726,19 +726,19 @@
     "subtopic": "Multi-factor and passwordless authentication",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A company is moving all staff to phishing-resistant passkeys. What is the BEST recovery method when a user loses their only device?",
+    "stem": "A company has moved all staff to phishing-resistant passkeys and removed passwords. A user loses their only device. Which recovery method BEST keeps the same level of protection?",
     "options": {
-      "A": "Fall back to a password and a one-time code sent by SMS",
-      "B": "Require a second registered authenticator or strong identity re-proofing",
-      "C": "Let the help desk reset the account after the user answers security questions",
-      "D": "Allow the user to log in with a password for 30 days while they wait for a device"
+      "A": "A link sent to personal email, then a new passkey",
+      "B": "An ID check in person or by video, then a new passkey",
+      "C": "A manager's approval by chat, then a new passkey",
+      "D": "A call to the phone number on file, then a new passkey"
     },
     "answer": "B",
-    "explanation": "Recovery is often the weakest point. A backup authenticator, or re-proofing at the same assurance level, keeps the phishing-resistant design from being bypassed through a weaker path.",
+    "explanation": "Recovery is often the weakest way into an account, so it should be as strong as the original enrollment. Checking an ID against the person does that. A link, a chat message, or a call proves control of a mailbox, an account, or a number, and attackers can take over each of them. Registering a second passkey in advance avoids most of these cases.",
     "distractor_rationales": {
-      "A": "SMS and passwords reintroduce the phishing and SIM swap risks that passkeys remove.",
-      "C": "Security questions are easy to research or guess.",
-      "D": "A month of password-only access creates a large, easy target."
+      "A": "Whoever controls the mailbox can open the link, and personal email is outside the company's control.",
+      "C": "An attacker who has taken over a chat account, or who imitates the user well, can get this approval.",
+      "D": "Attackers can move a phone number to their own SIM card, and the lost device may be that phone."
     },
     "references_topic": "Passkey account recovery",
     "version": "0.3"
