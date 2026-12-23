@@ -1,0 +1,852 @@
+{
+  "scope": "scope_from_d1b in progress.json",
+  "readers": {
+    "claude-opus (question showing)": {
+      "right": 115,
+      "of": 115,
+      "missed": [],
+      "ties": {},
+      "issues": {
+        "D6-0038": "Option B's added phrase 'restricted to customers under a nondisclosure agreement' rules itself out, which gives the answer away.",
+        "D6-0094": "Load testing in staging (D) can also exercise scripted user journeys before launch, so D is only weaker because it is not a monitoring approach.",
+        "D6-0005": "Two or three attempts per account from one IP could also be credential stuffing, though that is not offered as an option.",
+        "D6-0052": "Bridge letters usually cover about three months, so seven months is a long gap and the letter is only an unaudited vendor assertion.",
+        "D6-0099": "SSAE 18 is still the usual exam answer, but it has been amended by later standards such as SSAE 21, so the wording is slightly dated.",
+        "D6-0082": "A Type I report covers design and implementation at a point in time, and a Type II can cover as little as three to six months, so waiting until 'next year' is not strictly necessary.",
+        "D6-0063": "Planning, scoping and authorization come before reconnaissance in most methodologies, so A is right only because planning is not an option.",
+        "D6-0039": "Remediation owners and due dates are normally assigned by the client rather than written by the tester, so that part of C is debatable.",
+        "D6-0113": "Option A leaves out that an unqualified opinion is given in all material respects and can coexist with noted testing exceptions."
+      }
+    },
+    "gemini-3.8-flash (question showing)": {
+      "right": 115,
+      "of": 115,
+      "missed": [],
+      "ties": {},
+      "issues": {}
+    }
+  },
+  "triage": [
+    {
+      "id": "D6-0001",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0002",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D6-0003",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D6-0004",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0005",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "Two or three attempts per account from one IP could also be credential stuffing, though that is not offered as an option."
+    },
+    {
+      "id": "D6-0006",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D6-0007",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0008",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0009",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0010",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0011",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0012",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D6-0013",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0014",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D6-0015",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0016",
+      "sort": "LIGHT FIX",
+      "reason": "debatable: a SOC 3 report can also cover a year of operation, so the question has to ask for the tests and results",
+      "part": "D6",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0017",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0018",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0019",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0020",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0021",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0022",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0023",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D6-0024",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0025",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0026",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0027",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0028",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0029",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0030",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0031",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0032",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0033",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D6-0034",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D6-0035",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D6-0036",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D6-0037",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0038",
+      "sort": "REWRITE",
+      "reason": "one wrong answer rules itself out (\"restricted to customers under a nondisclosure agreement\"), and it repeats D6-0002",
+      "part": "D6",
+      "guessed_from_options": 2,
+      "reader_issue": "Option B's added phrase 'restricted to customers under a nondisclosure agreement' rules itself out, which gives the answer away."
+    },
+    {
+      "id": "D6-0039",
+      "sort": "LIGHT FIX",
+      "reason": "debatable: the client, not the tester, normally sets the owner and due date",
+      "part": "D6",
+      "guessed_from_options": 3,
+      "reader_issue": "Remediation owners and due dates are normally assigned by the client rather than written by the tester, so that part of C is debatable."
+    },
+    {
+      "id": "D6-0040",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0041",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0042",
+      "sort": "LIGHT FIX",
+      "reason": "incomplete: phone roaming can make one sign-in look far away, so the question has to rule out mobile networks",
+      "part": "D6",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0043",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0044",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0045",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0046",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0047",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0048",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D6-0049",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0050",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0051",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0052",
+      "sort": "LIGHT FIX",
+      "reason": "debatable: a bridge letter normally covers about three months, not seven",
+      "part": "D6",
+      "guessed_from_options": 3,
+      "reader_issue": "Bridge letters usually cover about three months, so seven months is a long gap and the letter is only an unaudited vendor assertion."
+    },
+    {
+      "id": "D6-0053",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0054",
+      "sort": "REWRITE",
+      "reason": "throwaways: page load time, adding ten items to a cart, or checking the catalog price",
+      "part": "D6",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0055",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0056",
+      "sort": "REWRITE",
+      "reason": "throwaways: keep the traffic low so that the provider does not notice, or a phone call on the morning of the test",
+      "part": "D6",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0057",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0058",
+      "sort": "REWRITE",
+      "reason": "throwaways: celebrate, stop measuring, or send every exception to the CEO",
+      "part": "D6",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0060",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0061",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0062",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0063",
+      "sort": "LIGHT FIX",
+      "reason": "unclear: planning and authorization come before reconnaissance, so the question has to say that they are done",
+      "part": "D6",
+      "guessed_from_options": 3,
+      "reader_issue": "Planning, scoping and authorization come before reconnaissance in most methodologies, so A is right only because planning is not an option."
+    },
+    {
+      "id": "D6-0064",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0065",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0066",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0067",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0068",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0069",
+      "sort": "REWRITE",
+      "reason": "throwaways: raw scanner output, exploit code, or a list of tools",
+      "part": "D6",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0070",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0071",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0073",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0074",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0075",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0076",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0077",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0078",
+      "sort": "REWRITE",
+      "reason": "throwaways: fix nothing, or call every detection a false positive",
+      "part": "D6",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0079",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0080",
+      "sort": "REWRITE",
+      "reason": "throwaways: record a pass, raise the RTO to match, or stop testing",
+      "part": "D6",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0081",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0082",
+      "sort": "LIGHT FIX",
+      "reason": "debatable: a Type II report can cover a few months, so the wait does not have to be until next year",
+      "part": "D6",
+      "guessed_from_options": 3,
+      "reader_issue": "A Type I report covers design and implementation at a point in time, and a Type II can cover as little as three to six months, so waiting until 'next year' is not strictly necessary."
+    },
+    {
+      "id": "D6-0083",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0084",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0085",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0086",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0088",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0089",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0090",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0091",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D6-0092",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0093",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0094",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "Load testing in staging (D) can also exercise scripted user journeys before launch, so D is only weaker because it is not a monitoring approach."
+    },
+    {
+      "id": "D6-0095",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D6-0096",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0097",
+      "sort": "REWRITE",
+      "reason": "throwaways: the license is valid, the job ran on time, or there is free space",
+      "part": "D6",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0098",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0099",
+      "sort": "LIGHT FIX",
+      "reason": "imprecise: later statements have updated SSAE 18, and ISAE 3402 is the counterpart of SOC 1 only",
+      "part": "D6",
+      "guessed_from_options": 0,
+      "reader_issue": "SSAE 18 is still the usual exam answer, but it has been amended by later standards such as SSAE 21, so the wording is slightly dated."
+    },
+    {
+      "id": "D6-0101",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0102",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0103",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0104",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0105",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0106",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D6-0107",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0108",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0109",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0111",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0112",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0113",
+      "sort": "LIGHT FIX",
+      "reason": "imprecise: an unqualified opinion is given in all material respects",
+      "part": "D6",
+      "guessed_from_options": 3,
+      "reader_issue": "Option A leaves out that an unqualified opinion is given in all material respects and can coexist with noted testing exceptions."
+    },
+    {
+      "id": "D6-0114",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0115",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0116",
+      "sort": "REWRITE",
+      "reason": "throwaways: email all ten million events, drop nearly every source, or read 100 at random",
+      "part": "D6",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0117",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0118",
+      "sort": "REWRITE",
+      "reason": "throwaways: promise 100% whatever the cost, or report whichever number looks better",
+      "part": "D6",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0119",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D6-0120",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0104",
+      "sort": "LIGHT FIX",
+      "reason": "debatable key, asked about in D5; Rick approved the suggested fix on 2026-12-23",
+      "part": "D6",
+      "guessed_from_options": 3
+    }
+  ]
+}

@@ -53,7 +53,7 @@ Uses the browser's built-in speech synthesis. No network calls, keys, or depende
 
 ### Immediate feedback
 
-On by default. For a blind practice exam, untick **Show feedback after each answer** and results appear only in the report. While it is on, each answered question shows Correct or Not correct, the correct answer, the explanation, and why your choice was wrong. With auto-read or hands-free on, it is also read aloud: the verdict, "The correct answer is C.", then the explanation. Hands-free waits for it to finish before moving on; press Stop or Next to cut it short. Changing an answer is still allowed and updates the feedback; scoring uses your final answer. The choice is remembered across reloads and does not change scoring or the report.
+On by default. For a blind practice exam, untick **Show feedback after each answer** and results appear only in the report. While it is on, each answered question shows Correct or Not correct, the correct answer, the explanation, and why your choice was wrong. With auto-read or hands-free on, it is also read aloud: the verdict, "The correct answer is C.", then the explanation. Hands-free waits for it to finish before moving on; press Stop or Next to cut it short. Your first answer counts: once a question's feedback has been shown, its answer locks, so a miss always reaches your score and review deck. Unticking the box or reloading does not unlock it. While feedback is off, you can change an answer until you submit. The choice is remembered across reloads.
 
 ### App version
 
@@ -75,7 +75,7 @@ Questions you miss come back on a schedule until you get them right.
 
 - **What goes in:** when you submit a session, every question you answered wrongly, and every flagged question you left unanswered, is added to the deck. A question already in the deck that you miss again goes back to box 1.
 - **The schedule** (Leitner boxes): a new card waits 1 day. Each correct answer on a due card moves it to the next box: 3 days, then 7, then 14. A correct answer in the last box graduates the card and removes it. A miss at any point sends it back to box 1 (1 day). Answering a card correctly before it is due changes nothing, so it cannot skip a step.
-- **Reviewing:** the start screen shows "N due today" and a **Review due questions** button. It starts a normal session built only from due questions (up to 100, most overdue first), with the usual one-question-at-a-time screen, no feedback until the end, and the usual report. Submitting it updates the deck.
+- **Reviewing:** the start screen shows "N due today" and a **Review due questions** button. It starts a normal session built only from due questions (up to 100, most overdue first), with the usual one-question-at-a-time screen, the same feedback setting as the practice exam, and the usual report. Submitting it updates the deck.
 - **Top up to 10:** when 1 to 9 questions are due, this adds questions from your weakest domains: those under 70% in your last report, then those with the most cards in the deck. Added questions do not change any due date, and any you miss join the deck.
 - **Report line:** right after you submit, the report says how many new cards were added, how many moved up, how many graduated, and how many went back to box 1. Reopening an old report does not update the deck again.
 - **Clear review deck** on the start screen removes every card after a confirmation.
@@ -88,7 +88,7 @@ Questions you miss come back on a schedule until you get them right.
 
 Eyes-free study on questions you got wrong. Open it from the start screen with **Open commute mode**. The button appears only when the browser can speak (speech synthesis); voice recognition is optional.
 
-- **A separate study mode, not a practice exam.** Here feedback is the point: after each question you hear whether you were right, the correct answer, and the explanation. It never runs inside a scored session. It does not read or change your practice session or report, and it leaves out the questions of an unfinished session so it cannot reveal their answers. The normal quiz still shows no feedback unless you opt in.
+- **A separate study mode, not a practice exam.** Here feedback is the point: after each question you hear whether you were right, the correct answer, and the explanation. It never runs inside a scored session. It does not read or change your practice session or report, and it leaves out the questions of an unfinished session so it cannot reveal their answers. The normal quiz has its own feedback setting.
 - **Queue (up to 20 per run):** review cards due today first, then questions you missed in your last submitted report and the newest cards in your review deck, then random questions to fill the run.
 - **The loop:** it reads the question number, stem, and options, then listens once for A, B, C, or D. If nothing is heard for about 8 seconds, the question counts as skipped. Then it reads the verdict ("Correct." / "Not correct." / "Skipped."), "The correct answer is C.", and the explanation, and moves to the next question. The mic never listens while the question or the answer is being read.
 - **Voice commands:** `repeat`, `next` or `skip` (both reveal the answer and move on), and `stop` (ends the run). Quiz-only commands such as `flag` and `submit` are not used here. If it still has not understood after 2 retries, it skips rather than asking you to tap.
@@ -121,7 +121,7 @@ Optional and off by default. Uses the browser's built-in speech recognition (`Sp
 
 - **Push-to-talk:** press the **Talk** button or `V`, then say a letter. Speech is not captured until you do.
 - **Hands-free** (toggle, needs read-aloud support): reads the question and options aloud, then listens once for an answer. The mic never opens while speech is playing or paused. It opens a quarter second after the last utterance ends.
-- **Saved at once:** a heard letter is saved straight away, through the same code path as a tap, with nothing read back. The heard text and the letter are shown on screen. If a letter was mis-heard, go back and say or tap another one. In a sprint the first answer counts, so a mis-heard letter there cannot be changed.
+- **Saved at once:** a heard letter is saved straight away, through the same code path as a tap, with nothing read back. The heard text and the letter are shown on screen. If a letter was mis-heard while feedback is off, go back and say or tap another one. With feedback on, and in every sprint, the first answer counts, so a mis-heard letter cannot be changed.
 - **Typed or tapped answers keep hands-free going:** in hands-free mode, an answer entered by keyboard or tap is treated like a spoken one: the open mic closes and it moves to the next question, reads it, and listens.
 - **Hands-free moves on:** once an answer is saved, hands-free goes to the next question and reads it. On the last question it says so and waits for a command such as "submit".
 - **Not understood:** the app says "I didn't catch that" and listens again, up to 2 retries, then asks you to tap.

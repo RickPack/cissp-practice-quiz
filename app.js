@@ -166,6 +166,7 @@ function restore(saved) {
     items,
     responses: keep(saved.responses),
     flagged: keep(saved.flagged),
+    ...(saved.revealed ? { revealed: keep(saved.revealed) } : {}),
     current: Math.min(Math.max(0, saved.current | 0), items.length - 1),
     dropped: saved.items.length - items.length,
   };
@@ -518,14 +519,28 @@ function renderNavigator() {
 let feedbackOn = true;
 const feedbackShown = () => (isSprint(state.session) ? sprintFeedback : feedbackOn);
 
-// In a sprint the first answer counts. Otherwise tapping the right answer after seeing it would hide a miss from the review deck.
-const answerLocked = () => isSprint(state.session) && !!state.session.responses[currentQuestion().it.id];
+// The first answer counts in a sprint, and anywhere else once its feedback has been shown.
+// Otherwise tapping the right answer after seeing it would hide a miss from the score and the review deck.
+const answerLocked = () => {
+  const { id } = currentQuestion().it;
+  return !!state.session.revealed?.[id] || (isSprint(state.session) && !!state.session.responses[id]);
+};
+
+// Saved with the session, so hiding the feedback or reloading does not open the answer again.
+function lockAnswer(id) {
+  const s = state.session;
+  if (!s.revealed?.[id]) {
+    s.revealed = { ...s.revealed, [id]: true };
+    storage.save(s);
+  }
+  for (const input of $('options').querySelectorAll('input')) input.disabled = true;
+}
 
 function renderFeedbackToggle() {
   $('feedback-toggle').checked = feedbackShown();
   $('feedback-hint').textContent = isSprint(state.session)
     ? 'On for every sprint. Your practice exam setting is not changed.'
-    : 'On by default. When off, results appear only in the report.';
+    : 'On by default. Your first answer counts once feedback is shown. When off, you can change answers, and results appear only in the report.';
 }
 
 function renderFeedback() {
@@ -537,6 +552,7 @@ function renderFeedback() {
     box.replaceChildren();
     return;
   }
+  lockAnswer(it.id);
   const view = core.viewQuestion(q, it.perm);
   const chosen = core.displayLetterFor(it.perm, response);
   const ok = response === q.answer;
@@ -621,7 +637,7 @@ function recordAnswer(displayLetter, { speak = true, byVoice = false } = {}) {
   const { it, q } = currentQuestion();
   if (answerLocked()) {
     renderQuestion(); // a key press may have moved the selection
-    const text = 'Your first answer counts in a sprint.';
+    const text = isSprint(s) ? 'Your first answer counts in a sprint.' : 'Your first answer counts once feedback is shown.';
     return { chunks: lineChunks(text), message: text };
   }
   s.responses[it.id] = core.originalLetterFor(it.perm, displayLetter);
@@ -728,6 +744,12 @@ function onKey(e) {
   } else if (key === 'ArrowRight') {
     e.preventDefault();
     goTo(state.session.current + 1, { focusOptions: inOptions });
+  } else if ((key === 'ArrowUp' || key === 'ArrowDown') && inOptions && (feedbackShown() || isSprint(state.session)) && !answerLocked()) {
+    // Radio buttons pick an option as the arrow keys pass over it, which would lock it. Move the focus only; Space picks.
+    e.preventDefault();
+    const inputs = [...$('options').querySelectorAll('input')];
+    const step = key === 'ArrowDown' ? 1 : inputs.length - 1;
+    inputs[(inputs.indexOf(document.activeElement) + step) % inputs.length].focus();
   } else if (key === 'f') {
     e.preventDefault();
     toggleFlag();

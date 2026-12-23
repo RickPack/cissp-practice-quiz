@@ -54,19 +54,19 @@
     "subtopic": "Penetration testing",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "Which phase of a penetration test usually comes first?",
+    "stem": "The scope of a penetration test is agreed, and the authorization is signed. Which phase usually comes next?",
     "options": {
-      "A": "Reconnaissance",
-      "B": "Exploitation of the vulnerabilities that the testers discovered",
-      "C": "Privilege escalation on systems that were already compromised",
-      "D": "Writing the final report and briefing the client's leadership team"
+      "A": "Reconnaissance of the target",
+      "B": "Exploitation of weak points",
+      "C": "Privilege escalation on hosts",
+      "D": "Reporting to the leadership"
     },
     "answer": "A",
-    "explanation": "After authorization and planning, testers start by gathering information about the target, which guides every later phase.",
+    "explanation": "After planning and authorization, testers gather information about the target, such as its addresses, services, and staff. What they learn guides the scanning, exploitation, and later phases.",
     "distractor_rationales": {
-      "B": "Exploitation depends on first finding targets and weaknesses.",
-      "C": "Escalation requires an initial foothold.",
-      "D": "Reporting comes at the end."
+      "B": "Testers first need to find the targets and their weaknesses.",
+      "C": "Escalation needs a foothold, which testers do not have yet.",
+      "D": "The final report comes at the end, although urgent findings are reported right away."
     },
     "references_topic": "Reconnaissance phase",
     "version": "0.4"
@@ -198,19 +198,19 @@
     "subtopic": "Reporting and remediation",
     "difficulty": "easy",
     "type": "managerial_best_first_most",
-    "stem": "What should the executive summary of a security assessment report focus on?",
+    "stem": "Executives will probably read only the first page of a security assessment report. What should that page focus on?",
     "options": {
-      "A": "Raw scanner output for every host that was tested",
-      "B": "The exact exploit code the testers used on each finding",
-      "C": "Overall risk, key findings, and business impact in plain language",
-      "D": "A list of every tool and version the testers ran"
+      "A": "How the testers gained access, step by step, for the main findings",
+      "B": "How the scope and the methods were chosen, and which tools were used",
+      "C": "How serious the overall risk is, and which decisions it calls for",
+      "D": "How many findings there are at each severity, compared with last year"
     },
     "answer": "C",
-    "explanation": "Executives need to understand the overall risk and what decisions or resources are required, without technical detail.",
+    "explanation": "Executives decide on priorities, money, and people. The summary should tell them in plain language how much risk the business faces, which findings drive it, and what they need to decide. The detail that supports it goes in the body and the appendices.",
     "distractor_rationales": {
-      "A": "Raw output belongs in appendices for technical staff.",
-      "B": "Exploit code is technical detail and sensitive.",
-      "D": "Tool lists are methodology detail, not executive content."
+      "A": "Technical staff need these steps to fix the flaws. Executives need to know what the flaws mean for the business.",
+      "B": "This shows that the work was sound, and it belongs in the body of the report. It does not say what was found.",
+      "D": "Counts are a useful detail, but they do not say what the findings mean for the business or what to do next."
     },
     "references_topic": "Executive summaries",
     "version": "0.4"
@@ -414,19 +414,19 @@
     "subtopic": "Breach and attack simulation",
     "difficulty": "medium",
     "type": "application",
-    "stem": "Breach and attack simulation shows that the endpoint agent detected every simulated technique, yet the SOC received no alerts. What should be fixed?",
+    "stem": "In a breach and attack simulation, the endpoint agent detected each simulated technique, and its own console lists the detections. The SIEM holds no events from the agent, and the SOC received no alerts. What should be fixed FIRST?",
     "options": {
-      "A": "Nothing, since the endpoint agent detected every technique successfully",
-      "B": "The endpoint agent, since its detections must have been false positives",
-      "C": "The simulation tool, since it should have raised alerts on its own console",
-      "D": "The path from agent to SIEM and SOC so detections become alerts"
+      "A": "The SIEM rules that turn the agent's events into alerts",
+      "B": "The SOC alert queue, so that analysts see new alerts sooner",
+      "C": "The agent's settings, so that it also blocks what it detects",
+      "D": "The forwarding of events from the agent to the SIEM"
     },
     "answer": "D",
-    "explanation": "A detection that never reaches analysts is not useful. The simulation exposed a broken integration or rule between the agent and the SOC, which must be repaired.",
+    "explanation": "Follow the chain from the start. The agent detected the techniques and its console recorded them, but the SIEM received nothing, so the break lies between those two. After the fix, run the simulation again. The rules and the alert queue come later in the chain, and this run did not test them.",
     "distractor_rationales": {
-      "A": "Detection without an alert leads to no response.",
-      "B": "The detections were real; the problem is downstream.",
-      "C": "The simulation's own console is not how the SOC works."
+      "A": "Rules cannot act on events that never arrive. They may need work once the events do.",
+      "B": "There were no alerts in the queue to see. The break comes earlier.",
+      "C": "Blocking is worth considering, but the SOC still would not know that an attack had happened."
     },
     "references_topic": "Validating the detection chain",
     "version": "0.4"
@@ -462,19 +462,19 @@
     "subtopic": "Backup and recovery verification",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A restore test of a critical system succeeded, but took three days against an RTO of eight hours. What should happen next?",
+    "stem": "A restore test of the order system recovered all of the data but took three days. The RTO is eight hours, and the business confirmed that figure last month. What should happen next?",
     "options": {
-      "A": "Record the test as a pass, since the data was fully restored",
-      "B": "Report the gap to the owner and change the recovery strategy to meet the RTO",
-      "C": "Raise the RTO to three days so that it matches the test result",
-      "D": "Stop testing this system, since the result will not change"
+      "A": "Record a partial pass, and time the restore again in next year's exercise",
+      "B": "Report the gap to the system owner, and plan a faster restore method",
+      "C": "Ask the business to approve a three-day RTO that matches the result",
+      "D": "Back up the system more often, and then run the restore test again"
     },
     "answer": "B",
-    "explanation": "A restore that misses the RTO is a failed test. The owner must know, and the recovery approach must change to meet the business requirement, or the business must formally accept a different target.",
+    "explanation": "The RTO is a business requirement, so missing it is a failed test even though the data came back. The owner carries the risk and needs to know. Replication or a standby system can shorten recovery, and another timed test shows whether it worked. If that costs too much, the business can choose to accept a longer RTO.",
     "distractor_rationales": {
-      "A": "Meeting the data requirement but missing the time requirement is still a failure.",
-      "C": "Changing the target only to match the test result, without a business decision and impact analysis, ignores the business need.",
-      "D": "Stopping tests hides the problem."
+      "A": "The data came back, but recovery took nine times longer than allowed. A year is a long time to leave that gap open.",
+      "C": "The business has just confirmed that it needs eight hours. The RTO follows that need, not the test result.",
+      "D": "More frequent backups reduce how much data is lost, which is the RPO. They do not make the restore faster."
     },
     "references_topic": "Reporting RTO gaps from restore tests",
     "version": "0.4"
@@ -510,19 +510,19 @@
     "subtopic": "Audits and SOC reports",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A new cloud vendor can provide only a SOC 2 Type I report because it has operated for less than a year. What is the BEST approach?",
+    "stem": "A new cloud vendor can provide only a SOC 2 Type I report, because its service launched three months ago. It would hold moderately sensitive data. What is the BEST approach?",
     "options": {
-      "A": "Treat the Type I report as proof that the controls operated effectively all year",
-      "B": "Reject the vendor outright, because only Type II reports are acceptable",
-      "C": "Ask the vendor for a SOC 1 Type II report instead",
-      "D": "Accept it as evidence of design only, and require a Type II report next year"
+      "A": "Accept it as evidence that the controls operate effectively",
+      "B": "Turn the vendor down until it can provide a Type II report",
+      "C": "Ask the vendor to provide a SOC 1 Type II report instead",
+      "D": "Accept it as evidence of design, and agree on a Type II date"
     },
     "answer": "D",
-    "explanation": "A Type I report covers control design at a point in time. It is useful for a new vendor, but operating effectiveness must be confirmed later with a Type II report and, meanwhile, other assurance.",
+    "explanation": "A Type I report says that controls were suitably designed on one date. That is useful for a new service, but it does not show that they work over time. Until a Type II report is ready, the customer can ask for other evidence, such as test summaries, and put the date in the contract.",
     "distractor_rationales": {
-      "A": "Type I does not test operation over time.",
-      "B": "Rejecting the vendor may be unnecessary if other assurance is obtained.",
-      "C": "SOC 1 addresses controls relevant to financial reporting, so it is the wrong report type for assessing a cloud vendor's security and availability."
+      "A": "Type I gives an opinion on design at one date. It does not test how the controls operate over time.",
+      "B": "This may suit highly sensitive data. Here, other evidence can cover the gap until the Type II report arrives.",
+      "C": "SOC 1 covers controls that matter to financial reporting, so it does not answer questions about security."
     },
     "references_topic": "Using a SOC 2 Type I report",
     "version": "0.4"

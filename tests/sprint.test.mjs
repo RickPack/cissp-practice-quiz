@@ -74,6 +74,14 @@ test('sprint wiring: no exam questions, first answer locks, and the saved feedba
   assert.match(between('function restoreFeedback', 'function submitTip'), /if \(isSprint\(state\.session\)\) \{\s*sprintFeedback = [^}]*\} else \{\s*feedbackOn = [^}]*persistPrefs\(\);/);
 });
 
+test('exam wiring: an answer locks once its feedback has been shown, and hiding the feedback does not unlock it', () => {
+  const lock = between('const answerLocked', 'function renderFeedbackToggle');
+  assert.match(lock, /revealed\?\.\[id\]/);
+  assert.doesNotMatch(lock, /feedbackShown|feedbackOn/, 'the lock depends on what was shown, not on the setting now');
+  const render = between('function renderFeedback()', 'function restoreFeedback');
+  assert.ok(render.indexOf('!feedbackShown()') < render.indexOf('lockAnswer(it.id)'), 'an answer without feedback stays open');
+});
+
 test('every answered question counts toward the streak, and skipped commute questions do not', () => {
   assert.equal(app.match(/markStudyDay\(\);/g).length, 2);
   assert.match(between('function recordAnswer', 'function revealFeedback'), /markStudyDay\(\)/);

@@ -153,15 +153,15 @@
     "stem": "What is \"birthright\" access in role-based identity management?",
     "options": {
       "A": "Access an employee keeps for life, even after transfers",
-      "B": "Access granted to everyone in the company regardless of role",
-      "C": "Baseline access every new employee in a role receives automatically",
+      "B": "Access copied from the person who held the job before",
+      "C": "Baseline access that new employees in a role receive automatically",
       "D": "Access approved individually by each new hire's manager"
     },
     "answer": "C",
-    "explanation": "Birthright access is the standard set of entitlements, such as email and intranet, that everyone in a given population receives automatically at hire.",
+    "explanation": "Birthright access is the standard set of entitlements that people receive automatically when they join, based on their role or group. Some companies also define a company-wide set, such as email and the intranet, that goes to all employees. Anything beyond the standard set has to be requested and approved.",
     "distractor_rationales": {
       "A": "Birthright access follows the role and changes when the role changes.",
-      "B": "Birthright access follows the role or population, so access granted regardless of role does not describe it.",
+      "B": "Copying also passes on any extra access the last person had collected. Birthright access comes from a defined standard set.",
       "D": "Birthright access is granted automatically by role, without individual approval."
     },
     "references_topic": "Birthright access",
