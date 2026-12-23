@@ -294,19 +294,19 @@
     "subtopic": "Data retention",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "The retention schedule says marketing lead data must be deleted after two years. A sales director asks to keep it indefinitely. What should the security manager do?",
+    "stem": "The retention schedule requires marketing leads to be deleted after two years, and it allows documented exceptions. Marketing owns the leads. A sales director wants to keep them longer for a campaign. What should the security manager do?",
     "options": {
-      "A": "Keep the data indefinitely, since the sales director has stated a business reason",
-      "B": "Extend retention to five years as a compromise",
-      "C": "Route it to the data owner and legal as an exception request",
-      "D": "Anonymize the leads and keep them indefinitely"
+      "A": "Assess the privacy risk and document a one-year exception",
+      "B": "Ask the director to record the reason and set an end date",
+      "C": "Pass the request to the owner of the data for a decision",
+      "D": "Remove the personal details and keep the leads as trends"
     },
     "answer": "C",
-    "explanation": "Retention exceptions are decided by the data owner with legal review, weighing the business case against privacy law and the approved schedule. The security manager should route the request, not decide it alone.",
+    "explanation": "The security manager runs the process but does not own the data. An exception needs the data owner's decision, with counsel checking privacy law. A risk assessment informs that decision but does not let the security manager make it. The director's reason and end date belong in the request, but the director cannot approve it. Removing details changes the data before anyone has decided.",
     "distractor_rationales": {
-      "A": "One person's business reason does not override an approved schedule or privacy law.",
-      "B": "Splitting the difference is still an unapproved change. Exceptions go to the data owner and legal.",
-      "D": "Anonymizing may be an option, but whether to keep the data is a decision for the owner and legal, not the security manager."
+      "A": "Wrong role: assessing risk is useful, but the security manager cannot grant the exception.",
+      "B": "Supports the request without deciding it: a recorded reason is not an approval.",
+      "D": "Technical fix ahead of authority: it alters the data before the owner has decided."
     },
     "references_topic": "Retention exceptions",
     "version": "0.3"

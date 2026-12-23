@@ -198,19 +198,19 @@
     "subtopic": "ICS, IoT, and embedded systems",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A water utility's programmable logic controllers (PLCs) control chemical dosing. The vendor has released a patch for a remotely exploitable vulnerability in them. What is the BEST course of action?",
+    "stem": "A vendor releases a patch for a remotely exploitable flaw in the controllers that dose chemicals at a water plant. The plant runs around the clock and has a small test bench. What is the BEST course of action?",
     "options": {
-      "A": "Restrict remote access, test the patch in a lab, then deploy in a planned window",
-      "B": "Apply the patch to every PLC immediately, since the vulnerability can be exploited remotely",
-      "C": "Block the vulnerable port at the firewall and defer patching indefinitely",
-      "D": "Ask the vendor to push the patch to all PLCs remotely tonight"
+      "A": "Close remote access now, and patch in an outage after bench tests",
+      "B": "Patch the standby controllers, switch over, and patch the others",
+      "C": "Alert on remote connections, and patch at the yearly shutdown",
+      "D": "Have the vendor patch remotely while plant operators stand by"
     },
     "answer": "A",
-    "explanation": "In operational technology, safety and availability come first, and an untested patch can disrupt a physical process. Test the patch in a representative environment with vendor guidance, apply compensating controls such as segmentation and restricted remote access in the meantime, then deploy in a planned window with rollback ready.",
+    "explanation": "Where equipment affects public safety, life safety leads. Closing remote access cuts the exposure now, and bench tests keep an unproven patch away from chemical dosing. Patching standby units and switching over avoids downtime, but it runs untested code on the live process. Alerts for a year only detect an attack that could already be harming people. A remote install uses the very path that is at risk.",
     "distractor_rationales": {
-      "B": "Patching safety-critical controllers without testing risks disrupting chemical dosing, which is a safety hazard.",
-      "C": "Blocking the port is a good interim step, but deferring the fix indefinitely leaves a known remote flaw in safety equipment.",
-      "D": "Untested remote patching of safety systems tonight risks disrupting chemical dosing."
+      "B": "Protects uptime ahead of safety: the patch reaches live dosing before it has been tested.",
+      "C": "Detective in place of preventive: the flaw stays reachable until the shutdown.",
+      "D": "Fast but unsafe: it skips testing and relies on the exposed remote path."
     },
     "references_topic": "Patching operational technology safely",
     "version": "0.1"

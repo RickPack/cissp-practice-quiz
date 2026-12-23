@@ -246,19 +246,19 @@
     "subtopic": "Software maturity models",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A SAMM assessment scores an organization low across nearly every practice. What is the BEST way to proceed?",
+    "stem": "A SAMM assessment scores a company low in most practices. The budget covers a modest improvement program this year. What is the BEST use of this year's budget?",
     "options": {
-      "A": "Aim for the highest maturity level in every practice within the next year",
-      "B": "Set targets for a few high-priority practices and improve step by step",
-      "C": "Discard the results, since low scores show that the model does not fit the company",
-      "D": "Wait until the budget allows the company to improve every practice at once"
+      "A": "Bring the lowest-scoring practices up to the company's average",
+      "B": "Improve a few practices tied to its main risks and defer others",
+      "C": "Set a target level for each practice and begin work on each",
+      "D": "Match the levels that similar companies have in each practice"
     },
     "answer": "B",
-    "explanation": "Maturity models are meant for incremental progress. Choosing a few high-impact practices and raising them step by step delivers results and builds momentum.",
+    "explanation": "A limited budget goes where it reduces the most risk, and the model is built for step-by-step progress. The lowest scores are not always the most important gaps. Targets for each practice make a good long-term plan, but starting on all of them spreads this year's money too thin. Similar companies may face different risks, so their levels are a reference, not a goal.",
     "distractor_rationales": {
-      "A": "Trying to max out every practice at once is unrealistic.",
-      "C": "Low scores are the reason to use the model, not to reject it.",
-      "D": "Waiting for a perfect budget delays all improvement."
+      "A": "Score-driven, not risk-driven: a low score may sit in a practice that matters little here.",
+      "C": "Wrong scope for the budget: work on each practice at once changes little.",
+      "D": "Borrowed priorities: other companies' levels reflect their risks, not this company's."
     },
     "references_topic": "Incremental maturity improvement",
     "version": "0.3"
@@ -534,19 +534,19 @@
     "subtopic": "Acquired software security",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A SaaS vendor will not allow customers to run penetration tests against its platform. The service will hold sensitive customer data. What is the BEST approach?",
+    "stem": "A SaaS vendor that would hold sensitive customer data does not let customers run penetration tests and will not change that term. The business has decided that it needs the service. What is the BEST approach?",
     "options": {
-      "A": "Test the platform anyway without informing the vendor, since the data involved is sensitive",
-      "B": "Rely on independent attestations and contract terms for security and breach notice",
-      "C": "Accept the service without any assurance, because SaaS providers handle security",
-      "D": "Reject all SaaS vendors that decline customer penetration tests, however critical"
+      "A": "Make the right to test a condition of signing the contract",
+      "B": "Rely on independent reports and duties set in the contract",
+      "C": "Have the data owner accept the risk and review it yearly",
+      "D": "Encrypt stored data with keys that the company controls"
     },
     "answer": "B",
-    "explanation": "When direct testing is not allowed, the customer can rely on independent reports such as SOC 2 Type II and recent third-party test summaries, and back them with contractual security requirements and notification deadlines.",
+    "explanation": "Due diligence has to work within the facts: the test is refused and the service is needed. Independent reports show how the vendor performs, and contract terms make its duties enforceable. Insisting on testing ends the deal. The data owner may accept what risk remains, but only after someone has examined it. Holding the keys protects stored data but says nothing about the rest of the vendor's security.",
     "distractor_rationales": {
-      "A": "Testing without permission may be illegal and breach the contract.",
-      "C": "Shared responsibility still requires the customer to seek assurance.",
-      "D": "A blanket rejection ignores other sound ways to get assurance."
+      "A": "Not feasible: the vendor has refused, and the business needs the service.",
+      "C": "Misplaced governance: risk acceptance comes after the risk has been assessed.",
+      "D": "Point fix: it protects one part and leaves the vendor's own security unexamined."
     },
     "references_topic": "Assurance without testing rights",
     "version": "0.3"

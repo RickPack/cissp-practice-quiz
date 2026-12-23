@@ -630,19 +630,19 @@
     "subtopic": "Federation and SSO",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "Several users clicked \"Accept\" on a consent screen granting a malicious third-party app full access to their mailboxes. No passwords were stolen. What is the BEST response and prevention?",
+    "stem": "Several users approved a consent screen that gave a malicious app access to their mailboxes through OAuth. The app is still reading their mail. What is the BEST response?",
     "options": {
-      "A": "Reset the users' passwords, since that revokes all application access automatically",
-      "B": "Enable MFA for the users, since the app should be blocked by MFA going forward",
-      "C": "Revoke the grants and require admin approval for high-risk app permissions",
-      "D": "Block the app's domain at the web proxy for all users"
+      "A": "Reset the users' passwords and end their active sign-in sessions",
+      "B": "Require phishing-resistant MFA for the users who were affected",
+      "C": "Revoke the app's grants and limit what users can approve",
+      "D": "Block the app's domain at the proxy and warn the other users"
     },
     "answer": "C",
-    "explanation": "Consent phishing abuses legitimate OAuth grants. A grant is not a password, so resetting passwords or adding MFA does not necessarily remove the app's access. Revoking the grants and restricting user consent to low-risk scopes stops the abuse.",
+    "explanation": "This is active containment, so stop the access first, then close the route it used. The app holds its own grant, so revoking that grant ends the access, and limiting user approvals prevents a repeat. New passwords and stronger MFA protect sign-in, but the app is not signing in as the user. The proxy sees office traffic, while the app talks to the mail service directly.",
     "distractor_rationales": {
-      "A": "A password reset does not remove the app's consent grant. The grant must be revoked explicitly.",
-      "B": "MFA does not stop a user from granting consent.",
-      "D": "Blocking the domain does not revoke tokens the app already holds, and it can call the mail API from anywhere."
+      "A": "Fixes the wrong credential: the app's grant does not depend on the password.",
+      "B": "Right control, wrong problem: MFA protects sign-in, and the app has already been approved.",
+      "D": "Wrong layer: the app reaches the mail service from the internet, not through the company's proxy."
     },
     "references_topic": "OAuth consent phishing",
     "version": "0.4"
@@ -702,19 +702,19 @@
     "subtopic": "Access reviews",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "An access review finds a finance user who can both create vendors and approve payments in the ERP system. What is the BEST action?",
+    "stem": "An access review finds that a finance clerk can both create vendors and approve payments. The finance team has five people. What is the BEST action?",
     "options": {
-      "A": "Approve it, since the user's manager has already signed off on it",
-      "B": "Remove one conflicting right, or add a compensating control if both are needed",
-      "C": "Remove all of the user's ERP access until the next scheduled review",
-      "D": "Require the user to complete fraud awareness training this month"
+      "A": "Have an auditor sample the clerk's payments each month",
+      "B": "Give one of the two rights to someone else on the team",
+      "C": "Suspend both rights until the clerk's manager responds",
+      "D": "Record the conflict as a risk that the manager accepts"
     },
     "answer": "B",
-    "explanation": "Holding both rights lets one person create a fake vendor and pay it. Removing one right restores separation of duties; if a small team makes that impossible, a compensating control such as independent review is needed.",
+    "explanation": "The review has found a separation of duties conflict. With five people on the team, one right can simply move to someone else, which removes the risk at little cost. Sampling by an auditor is the usual fallback for a team too small to split the work. Suspending both rights stops legitimate work. Accepting a risk makes sense only when fixing it costs more than it saves.",
     "distractor_rationales": {
-      "A": "Manager sign-off does not resolve a separation of duties conflict.",
-      "C": "Removing all access stops the user's legitimate work.",
-      "D": "Training does not remove the conflict."
+      "A": "Compensating control where the real fix is available: the team is large enough to split the duties.",
+      "C": "Out of proportion: removing one right is enough, and payments would stop.",
+      "D": "Misplaced governance: there is no reason to accept a risk that is cheap to remove."
     },
     "references_topic": "Separation of duties conflicts in reviews",
     "version": "0.4"

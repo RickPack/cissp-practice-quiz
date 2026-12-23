@@ -78,19 +78,19 @@
     "subtopic": "Data roles",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A hospital's analytics team wants to copy patient records into a new cloud data warehouse. The database administrator asks who should approve which fields may be copied and who may access them. Who should make this decision?",
+    "stem": "A hospital's analytics team wants to copy patient records into a cloud data warehouse. Patient services creates the records and is accountable for them. The database administrator asks who decides which fields may be copied and who may see them. Who should decide?",
     "options": {
-      "A": "The database administrator, as the data custodian with technical control",
-      "B": "The data owner, the business leader accountable for patient records",
-      "C": "The cloud provider, because it operates the storage infrastructure",
-      "D": "The CISO, because that role sets the security policy"
+      "A": "The database administrator",
+      "B": "The head of patient services",
+      "C": "The hospital privacy officer",
+      "D": "The chief security officer"
     },
     "answer": "B",
-    "explanation": "Data owners are the senior business representatives accountable for a data set. They decide its classification, permitted uses, and who may access it. Custodians such as database administrators implement those decisions.",
+    "explanation": "Deciding how data may be used belongs to the data owner: the business leader accountable for it, here the head of patient services. The administrator is the custodian and carries out the decision. The privacy officer advises on what the law allows. The security officer sets protection requirements. Each has a real part, but none is accountable for the records themselves.",
     "distractor_rationales": {
-      "A": "The custodian implements the owner's decisions. Technical control does not confer the authority to decide on use or access.",
-      "C": "Under shared responsibility, the provider runs the infrastructure but does not decide which customer data is copied or who may see it.",
-      "D": "The CISO sets policy and advises, but does not own the business data or make specific access decisions for it."
+      "A": "Wrong role: a custodian controls the system and carries out the owner's decision.",
+      "C": "Advisor, not owner: the privacy officer says what the law allows but does not own the records.",
+      "D": "Wrong scope: security decides how data is protected, not how the business may use it."
     },
     "references_topic": "Data owner accountability",
     "version": "0.1"
@@ -126,19 +126,19 @@
     "subtopic": "Data retention",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A legal team instructs IT to preserve all email relating to a pending lawsuit. The organization's retention policy automatically deletes email after 90 days. What should the security manager do FIRST?",
+    "stem": "Counsel tells IT that a lawsuit is pending and that related email must be preserved. A retention job deletes email older than 90 days, and it runs again tonight. What should the security manager do FIRST?",
     "options": {
-      "A": "Back up all email now and keep the deletion policy running",
-      "B": "Tell all employees not to delete any email about the case",
-      "C": "Ask the legal team to narrow the request before taking any other action",
-      "D": "Suspend automated deletion for the relevant data under a legal hold"
+      "A": "Export the named employees' mailboxes for counsel to search",
+      "B": "Ask counsel to define the date range and the people in scope",
+      "C": "Update the retention policy to add an exception for litigation",
+      "D": "Pause the deletion job for mailboxes that may be relevant"
     },
     "answer": "D",
-    "explanation": "A legal hold overrides normal retention. Relevant data must be preserved immediately to avoid spoliation, so automated deletion for the affected custodians and data must stop first. Scope can be refined with counsel afterward.",
+    "explanation": "A legal hold overrides normal retention, and the job runs tonight, so preserving evidence comes before everything else. Pausing deletion stops the loss while the scope is still broad. Exporting mailboxes is collection, a later step that may miss people not yet named. Defining the scope helps counsel but does not stop tonight's run. A policy update is worthwhile but far too slow.",
     "distractor_rationales": {
-      "A": "A one-time backup misses email created later and leaves deletion running against the hold.",
-      "B": "A notice to staff does not stop the automated deletion, which is what will destroy the evidence.",
-      "C": "Clarifying scope is reasonable, but preservation cannot wait. Data could be deleted while the request is being narrowed."
+      "A": "Right action, wrong sequence: collection follows preservation, and unnamed mailboxes would still be purged.",
+      "B": "Right action, wrong sequence: scope can be narrowed after the deletion has stopped.",
+      "C": "Misplaced governance: a policy change helps next time but does not protect tonight's evidence."
     },
     "references_topic": "Legal hold and spoliation",
     "version": "0.1"

@@ -462,19 +462,19 @@
     "subtopic": "Data classification",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "After a merger, one company uses four classification levels and the other uses three. What is the BEST way to combine them?",
+    "stem": "Two merged companies label data differently: one uses four classification levels, the other three. Some levels share a name but not a meaning. What should the combined security team do FIRST?",
     "options": {
-      "A": "Keep both schemes in use permanently so that neither company has to change its labels",
-      "B": "Relabel everything with the stricter company's names without comparing definitions",
-      "C": "Map levels by their impact definitions, agree on one scheme, and have owners approve",
-      "D": "Classify all data at the highest level until a new scheme can be designed in some years"
+      "A": "Adopt the stricter company's labels and retrain the other's staff",
+      "B": "Deploy a labeling tool that translates between the two schemes",
+      "C": "Compare the levels by the harm that disclosure would cause",
+      "D": "Have senior management approve a combined classification policy"
     },
     "answer": "C",
-    "explanation": "Levels with similar names may mean different things. Mapping by the harm each level represents, then having owners confirm, produces a single consistent scheme.",
+    "explanation": "Before anyone can merge the schemes, the team has to assess what each level means. Comparing by impact gives a common measure; owners and management can then approve one scheme. Adopting one company's labels assumes that equal names mean equal harm. A tool can translate only after the mapping exists. Approval comes after there is a scheme to approve.",
     "distractor_rationales": {
-      "A": "Two schemes cause confusion and inconsistent protection.",
-      "B": "Matching names without comparing definitions can misclassify data.",
-      "D": "Over-classifying everything for years is costly and hinders work."
+      "A": "Skips the assessment: matching names may hide different levels of harm.",
+      "B": "Technical fix too early: the tool needs the mapping that has not been worked out.",
+      "D": "Right action, wrong sequence: management approves the combined scheme after the levels are mapped."
     },
     "references_topic": "Merging classification schemes",
     "version": "0.4"

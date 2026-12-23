@@ -270,19 +270,19 @@
     "subtopic": "Application security testing",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A team is deciding which automated security findings should fail the build. What is the BEST policy?",
+    "stem": "A team wants automated security findings to fail the build. In a trial, half of the builds failed because of old or minor issues. Which rule would work BEST?",
     "options": {
-      "A": "Fail the build on every finding of any severity, including informational ones",
-      "B": "Never fail the build, and send all findings to a monthly report instead",
-      "C": "Fail the build only when the security team manually reviews it that week",
-      "D": "Fail on new high-severity findings with fixes available; ticket the rest"
+      "A": "Fail on high-severity findings, whether they are new or old",
+      "B": "Warn on findings this quarter, and fail on them from next quarter",
+      "C": "Fail on findings that the security team has confirmed by hand",
+      "D": "Fail on new high-severity findings, and track the others"
     },
     "answer": "D",
-    "explanation": "Breaking on new, serious, fixable issues stops the worst problems without overwhelming developers. Lower-severity items are tracked and scheduled.",
+    "explanation": "The rule has to stop serious risk at a cost the team will accept. Failing on new, serious findings keeps the problem from growing, and tracking keeps the backlog visible. Failing on old findings blocks work that did not cause them, as the trial showed. A delay moves the same failures to next quarter. Hand confirmation puts a person in the middle of an automated build.",
     "distractor_rationales": {
-      "A": "Failing on everything creates noise and encourages bypassing the checks.",
-      "B": "Never failing lets serious flaws ship.",
-      "C": "Manual review does not scale with frequent builds."
+      "A": "Partial fix: minor issues are filtered, but old ones would still stop builds.",
+      "B": "Postpones the problem: the same old and minor issues fail the builds later.",
+      "C": "Does not scale: builds would wait for a person to review each finding."
     },
     "references_topic": "Build-breaking thresholds",
     "version": "0.4"

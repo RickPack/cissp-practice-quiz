@@ -750,19 +750,19 @@
     "subtopic": "Privacy and transborder data flow",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A customer asks a company to delete all personal data about them. The company must keep some of that data to meet tax law. What should the company do?",
+    "stem": "A former customer asks a company to erase their personal data. The company has verified the request. Tax law requires it to keep the invoices for six more years. How should the privacy team respond?",
     "options": {
-      "A": "Delete every record immediately, including those needed for tax law",
-      "B": "Erase what law allows, restrict the rest, and explain why",
-      "C": "Refuse the entire request because some data must be kept",
-      "D": "Anonymize all of the data, including the tax records"
+      "A": "Confirm the person's identity and agree on the scope in writing",
+      "B": "Erase what tax law does not cover and restrict what remains",
+      "C": "Suspend use of the full record until the tax period has ended",
+      "D": "Explain that tax law prevents erasure for the next six years"
     },
     "answer": "B",
-    "explanation": "The right to erasure has exceptions for legal obligations. Delete what is not required, restrict the retained data to the legal purpose, and tell the requester what was kept and why.",
+    "explanation": "The request is already verified, so the team now meets each legal duty as far as the other allows: erase what no law requires, limit the invoices to tax use, and tell the person why. Confirming identity repeats a finished step. Suspending the full record keeps more than the law asks. Refusing outright treats a duty about invoices as if it covered everything.",
     "distractor_rationales": {
-      "A": "Deleting tax records would breach the legal retention obligation.",
-      "C": "A partial legal obligation does not justify refusing the whole request.",
-      "D": "Anonymizing the tax records would normally defeat the retention duty, which requires intact, identifiable records for the legal period."
+      "A": "Right action, wrong sequence: the request has already been verified.",
+      "C": "Wrong scope: the tax duty covers the invoices, not the full record.",
+      "D": "Overstates the exception: most of the data can still be erased now."
     },
     "references_topic": "Erasure requests and legal retention",
     "version": "0.3"

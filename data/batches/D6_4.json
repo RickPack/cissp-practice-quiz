@@ -270,19 +270,19 @@
     "subtopic": "Penetration testing",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A penetration test will include phishing and phone pretexting against employees. HR is worried. What is the BEST way to proceed?",
+    "stem": "A penetration test will include phishing emails and phone calls to employees. HR objects that staff may be punished for failing. No terms for the test have been written yet. What should the test manager do FIRST?",
     "options": {
-      "A": "Run the test first and brief HR on the results afterward",
-      "B": "Agree the scope in writing with HR and legal, including how employee data is handled",
-      "C": "Drop social engineering from the test entirely because it involves people rather than systems",
-      "D": "Limit the test to IT staff so that HR is not involved"
+      "A": "Have senior management sign off on the planned test",
+      "B": "Settle how results will be used with HR and counsel",
+      "C": "Brief the managers so that they can support their staff",
+      "D": "Limit the test to emails and leave out the phone calls"
     },
     "answer": "B",
-    "explanation": "Social engineering tests affect people. Written scope approved by HR and legal, and clear handling of results, protect employees and the organization while keeping the test meaningful.",
+    "explanation": "Planning comes before approval, and a test of people involves HR and counsel. Settling how results are used answers HR's concern and gives management clear terms to approve. A signature now would authorize a test whose limits nobody has set. Briefing managers risks warning the staff. Dropping the calls narrows the test but leaves the question of punishment open.",
     "distractor_rationales": {
-      "A": "Testing employees without HR and legal approval can breach policy and law.",
-      "C": "Social engineering is a real attack path worth testing.",
-      "D": "Excluding most employees defeats the purpose of testing social engineering resistance."
+      "A": "Right action, wrong sequence: management should approve terms that have been worked out.",
+      "C": "Undermines the test: word may reach staff, and the concern is still unanswered.",
+      "D": "Point fix: staff could still be punished for clicking on an email."
     },
     "references_topic": "Scoping social engineering tests",
     "version": "0.4"
@@ -630,19 +630,19 @@
     "subtopic": "Breach and attack simulation",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "The security team wants to run breach and attack simulation in production. Operations worries about outages. What is the BEST way to proceed?",
+    "stem": "Leadership wants to know whether alerts work on production systems. Security proposes simulated attacks there, and operations fears an outage. What is the BEST way to proceed?",
     "options": {
-      "A": "Use safe, non-destructive techniques with agreed scope, coordinated with the SOC",
-      "B": "Run all techniques at full strength during a quiet weekend",
-      "C": "Run it without telling the SOC so that detections are realistic",
-      "D": "Run it only in the test environment, since production is too risky"
+      "A": "Run benign versions in production at times operations accepts",
+      "B": "Run the full set in a test environment that mirrors production",
+      "C": "Review the detection rules against a list of known techniques",
+      "D": "Hire an outside firm to run a red team exercise in production"
     },
     "answer": "A",
-    "explanation": "Most simulation tools offer benign versions of attack techniques. Agreed scope, safe payloads, and coordination with operations and the SOC keep the test realistic without harming production.",
+    "explanation": "The test has to answer leadership's question without causing harm, and with agreement from the people who run production. Benign versions at agreed times do both. A test environment is safe, but its alerts are not the ones in question. Reviewing the rules shows what should happen, not what does. An outside team brings independence but does nothing about the outage that operations fears.",
     "distractor_rationales": {
-      "B": "Full-strength techniques can still cause outages, and nobody may be watching at the weekend.",
-      "C": "Uncoordinated tests can trigger costly incident responses.",
-      "D": "Test environments often differ from production controls."
+      "B": "Wrong scope: it is safe but does not show whether production alerts work.",
+      "C": "Paper check: a rule can look right and still fail to raise an alert.",
+      "D": "Ignores the constraint: outside testers can cause an outage too."
     },
     "references_topic": "Running simulations safely in production",
     "version": "0.4"

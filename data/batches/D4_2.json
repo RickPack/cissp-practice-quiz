@@ -174,19 +174,19 @@
     "subtopic": "Network devices and NAC",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A company wants to keep laptops that lack current patches or endpoint protection off the internal network, while still letting them get fixed. What should it implement?",
+    "stem": "Laptops with missing patches keep joining a company's internal network. The security manager wants them kept off until they are fixed, without a visit to the help desk. What should the company implement?",
     "options": {
-      "A": "A VPN client required for all on-site laptops",
-      "B": "802.1X authentication of users on all switch ports",
-      "C": "Monthly vulnerability scans of all laptops",
-      "D": "NAC with posture checks and a remediation VLAN"
+      "A": "802.1X with certificates issued to the company's laptops",
+      "B": "Weekly scans that report missing patches to laptop owners",
+      "C": "A patch policy that sets update deadlines for laptop users",
+      "D": "Posture checks at connection, with a network for repairs"
     },
     "answer": "D",
-    "explanation": "Network access control checks each device's posture at connection time, admits compliant devices, and places noncompliant ones on a remediation network where they can receive updates.",
+    "explanation": "The requirement has two parts: decide at connection time, and let the laptop repair itself. Network access control with posture checks does both by sending unhealthy devices to a repair network. Certificates prove that a laptop belongs to the company, not that it is patched. Weekly scans find problems after the laptop has connected. A policy sets deadlines but blocks nothing.",
     "distractor_rationales": {
-      "A": "A basic VPN client encrypts traffic but does not check patch or protection status unless posture checking is added.",
-      "B": "802.1X authenticates the user or device, but on its own it does not evaluate posture, so an unpatched laptop can still connect.",
-      "C": "Scans find problems after devices are already connected. They do not gate admission."
+      "A": "Solves identity, not health: a company laptop with missing patches still gets in.",
+      "B": "Detective in place of preventive: the laptop is already connected when the scan runs.",
+      "C": "Governance without enforcement: a deadline does not keep a laptop off the network."
     },
     "references_topic": "NAC posture assessment",
     "version": "0.2"

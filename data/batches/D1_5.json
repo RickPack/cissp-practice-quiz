@@ -750,19 +750,19 @@
     "subtopic": "Legal, regulatory, and contractual compliance",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A foreign authority requests customer data held in a country whose law forbids transferring it. What should the company do?",
+    "stem": "A regulator in one country asks a company for customer data stored in a second country, where a statute forbids the transfer. The request is genuine, and the records have been found. What should the security manager do NEXT?",
     "options": {
-      "A": "Transfer the data immediately, since the request came from a government",
-      "B": "Escalate to legal counsel to weigh both legal obligations",
-      "C": "Refuse, since local law always overrides foreign requests",
-      "D": "Transfer only data about the authority's own citizens"
+      "A": "Verify the scope of the request and send the records encrypted",
+      "B": "Ask counsel how to respond, given the duties under both laws",
+      "C": "Notify the affected customers and give them time to object",
+      "D": "Have the data owner approve a disclosure limited in scope"
     },
     "answer": "B",
-    "explanation": "When laws conflict, legal counsel must assess the obligations, possible exceptions, and formal channels before any response.",
+    "explanation": "The facts are gathered, so the next step belongs to whoever can resolve a conflict between two laws. That is counsel, before any action is taken. Checking scope and encrypting solve transport, not legality. Telling customers may follow, if it is allowed at all. A data owner can approve business use but cannot waive a statute.",
     "distractor_rationales": {
-      "A": "Complying blindly may break the other country's law.",
-      "C": "Neither law automatically wins. Counsel must weigh the conflict, which may involve treaties or court processes.",
-      "D": "Splitting by nationality does not solve the conflict. The local transfer ban may still apply."
+      "A": "Technical fix ahead of authority: a well-protected transfer may still be illegal.",
+      "C": "Wrong sequence: notice may follow, but only after counsel decides what can be disclosed.",
+      "D": "Wrong role: a data owner's approval cannot override a law that forbids the transfer."
     },
     "references_topic": "Conflicting legal obligations",
     "version": "1.0"

@@ -678,19 +678,19 @@
     "subtopic": "Code review and testing",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A new SAST tool produced 4,000 findings on its first run, and developers have started ignoring its results. What is the BEST way to restore its value?",
+    "stem": "A new static analysis tool reported 4,000 findings on its first run. Most are old or false, and developers now close its reports unread. What is the BEST way to make the tool useful again?",
     "options": {
-      "A": "Tune rules, baseline existing findings, and gate builds on new high-confidence issues",
-      "B": "Require developers to fix all 4,000 findings before any further release is allowed",
-      "C": "Turn off the SAST tool and depend on the annual penetration test instead",
-      "D": "Email the full list of findings to each developer every week until the count drops"
+      "A": "Set the old findings aside and report new, reliable ones",
+      "B": "Train the developers and name a champion in each team",
+      "C": "Fix the critical findings first and defer the others",
+      "D": "Replace it with a tool that has fewer false positives"
     },
     "answer": "A",
-    "explanation": "Tuning removes noise, a baseline separates legacy debt from new work, and gating only on new high-confidence issues keeps developers engaged while the backlog is worked down by risk.",
+    "explanation": "The cause is noise: developers cannot see what matters. Setting the backlog aside and reporting only new, reliable findings makes each report worth reading. Training and champions help when people lack skill, but here the reports are the problem. Working through critical findings leaves the next run as noisy as the last. A different tool would also need tuning before anyone trusted it.",
     "distractor_rationales": {
-      "B": "Blocking all releases on 4,000 findings is unrealistic and invites workarounds.",
-      "C": "Dropping SAST loses early detection.",
-      "D": "Repeated bulk emails increase alert fatigue."
+      "B": "Solves a skills gap: trained developers would still receive reports full of noise.",
+      "C": "Point fix: it reduces the backlog but does not change what the next report looks like.",
+      "D": "Technology ahead of process: a new tool that nobody tunes gives a similar first run."
     },
     "references_topic": "Managing SAST noise",
     "version": "0.3"

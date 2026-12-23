@@ -174,19 +174,19 @@
     "subtopic": "SIEM, SOAR, and threat intelligence",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A SOC receives 300 user-reported phishing emails every day, and analysts spend hours checking links and attachments by hand. What is the BEST improvement?",
+    "stem": "Analysts spend hours each day checking 300 phishing reports from employees. Most of the reports match a few known patterns. What is the BEST way to free the analysts' time?",
     "options": {
-      "A": "Automate triage with a SOAR playbook and escalate unclear cases",
-      "B": "Auto-delete every reported email without any analysis",
-      "C": "Hire enough analysts to review every report manually",
-      "D": "Quarantine all inbound email that contains attachments"
+      "A": "Let a playbook close the known patterns and pass on the rest",
+      "B": "Rank the reports by risk and check the highest ones first",
+      "C": "Give employees a guide for judging emails before reporting",
+      "D": "Move the reports to a dedicated team with response targets"
     },
     "answer": "A",
-    "explanation": "A SOAR playbook can automatically enrich, analyze, and quarantine reported messages and pass only uncertain cases to analysts, freeing their time for real investigation.",
+    "explanation": "Work that is repetitive and follows known patterns suits automation, and people keep the unclear cases. Ranking by risk puts the queue in a better order, but analysts still check each report by hand. A guide may cut harmless reports, but it also asks employees to rule out real attacks. A dedicated team moves the manual work without removing it.",
     "distractor_rationales": {
-      "B": "Deleting without analysis misses real threats that need response across the company.",
-      "C": "More staff doing repetitive work is expensive and does not scale.",
-      "D": "Blanket quarantine disrupts the business and does not speed up analysis of what users report."
+      "B": "Improves order, not effort: the same reports still need manual checks.",
+      "C": "Weakens detection: employees who misjudge an email will not report it.",
+      "D": "Moves the work: someone still checks the known patterns by hand."
     },
     "references_topic": "SOAR playbooks",
     "version": "0.2"
