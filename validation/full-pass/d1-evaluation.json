@@ -698,21 +698,36 @@
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0098",
       "sort": "REWRITE",
       "reason": "only the key is a real record",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0099",
       "sort": "REWRITE",
       "reason": "\"still needs protection\" is the cautious choice",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0100",
@@ -726,7 +741,12 @@
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0103",
@@ -755,7 +775,12 @@
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "REWRITE",
+        "reason": "throwaways: the manager accepts the risk alone, or approves now and reviews next year"
+      }
     },
     {
       "id": "D1-0108",
@@ -776,84 +801,144 @@
       "sort": "REWRITE",
       "reason": "only the key pairs training with a check",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0111",
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0112",
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0113",
       "sort": "REWRITE",
       "reason": "\"none\" and \"only the vendor\" are throwaways",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "REWRITE",
+        "reason": "throwaways: \"none\" and \"only the vendor\""
+      }
     },
     {
       "id": "D1-0114",
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "REWRITE",
+        "reason": "throwaways: send every table, or refuse because the data is spread out"
+      }
     },
     {
       "id": "D1-0115",
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0116",
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "REWRITE",
+        "reason": "throwaways: \"nothing\", or patch without telling anyone"
+      }
     },
     {
       "id": "D1-0117",
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0118",
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0119",
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0120",
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0121",
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "REWRITE",
+        "reason": "throwaway: share the reports because the old job has ended"
+      }
     },
     {
       "id": "D1-0122",
@@ -897,7 +982,12 @@
       "reason": "only the key names a violation and a remedy",
       "part": "D1b",
       "guessed_from_options": 3,
-      "reader_issue": "Assumes per-install or per-seat licensing; a concurrent-use license would make D plausible."
+      "reader_issue": "Assumes per-install or per-seat licensing; a concurrent-use license would make D plausible.",
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LIGHT FIX",
+        "reason": "unclear: the question does not say that the license counts installations"
+      }
     },
     {
       "id": "D1-0128",
@@ -918,7 +1008,12 @@
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0131",
@@ -940,7 +1035,12 @@
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "REWRITE",
+        "reason": "throwaways: claim the colleague's work, or credit them only if asked"
+      }
     },
     {
       "id": "D1-0134",
@@ -954,7 +1054,12 @@
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0136",
@@ -968,14 +1073,24 @@
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0138",
       "sort": "REWRITE",
       "reason": "three options start without consent",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "REWRITE",
+        "reason": "throwaways: two options start first and deal with the notice later or not at all"
+      }
     },
     {
       "id": "D1-0139",
@@ -990,21 +1105,36 @@
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0141",
       "sort": "REWRITE",
       "reason": "only the key has approval, a time limit, and controls",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0142",
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0143",
@@ -1040,21 +1170,36 @@
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0148",
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0149",
       "sort": "REWRITE",
       "reason": "punishment and friction are throwaways",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "REWRITE",
+        "reason": "throwaways: discipline staff, or demand a detailed report each time"
+      }
     },
     {
       "id": "D1-0150",
@@ -1068,63 +1213,108 @@
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "REWRITE",
+        "reason": "throwaways: stay silent, or ask a customer to report the flaw"
+      }
     },
     {
       "id": "D1-0153",
       "sort": "REWRITE",
       "reason": "only the key is automatic and complete",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0154",
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "REWRITE",
+        "reason": "throwaway: the subject leads the investigation of themselves"
+      }
     },
     {
       "id": "D1-0155",
       "sort": "REWRITE",
       "reason": "only the key respects both sides",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0156",
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0157",
       "sort": "REWRITE",
       "reason": "only the key is coordinated",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0158",
       "sort": "REWRITE",
       "reason": "only the key explains the combination",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0159",
       "sort": "REWRITE",
       "reason": "only the key asks for proof",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     },
     {
       "id": "D1-0160",
       "sort": "REWRITE",
       "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
       "part": "D1b",
-      "guessed_from_options": 3
+      "guessed_from_options": 3,
+      "resorted": {
+        "scope": "scope_from_d1b",
+        "sort": "LEAVE",
+        "reason": "both readers right, no tie, nothing wrong or unclear on a second read; not among the 10 worst for throwaway options"
+      }
     }
   ]
 }

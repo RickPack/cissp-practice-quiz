@@ -1,0 +1,231 @@
+{
+  "model": "gemini-3.8-flash",
+  "thinking_level": "medium",
+  "test": "b",
+  "replies": {
+    "d1b-r1-gb": {
+      "1": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "2": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "3": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "4": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "5": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "6": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "7": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "8": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "9": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "10": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "11": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "12": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "13": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "14": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "15": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "16": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "17": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "18": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "19": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "20": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "21": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "22": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "23": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      }
+    }
+  },
+  "questions": 23,
+  "scores": {
+    "all": {
+      "questions": 23,
+      "right_per_shuffle": [
+        23
+      ],
+      "share": 1.0,
+      "right_in_every_shuffle": 23
+    },
+    "by_domain": {
+      "D1": {
+        "questions": 23,
+        "right_per_shuffle": [
+          23
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 23
+      }
+    },
+    "by_type": {
+      "application": {
+        "questions": 6,
+        "right_per_shuffle": [
+          6
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 6
+      },
+      "knowledge": {
+        "questions": 8,
+        "right_per_shuffle": [
+          8
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 8
+      },
+      "managerial_best_first_most": {
+        "questions": 9,
+        "right_per_shuffle": [
+          9
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 9
+      }
+    },
+    "by_domain_and_type": {
+      "D1 application": {
+        "questions": 6,
+        "right_per_shuffle": [
+          6
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 6
+      },
+      "D1 knowledge": {
+        "questions": 8,
+        "right_per_shuffle": [
+          8
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 8
+      },
+      "D1 managerial_best_first_most": {
+        "questions": 9,
+        "right_per_shuffle": [
+          9
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 9
+      }
+    }
+  },
+  "times_right": {
+    "D1-0103": 1,
+    "D1-0107": 1,
+    "D1-0113": 1,
+    "D1-0114": 1,
+    "D1-0116": 1,
+    "D1-0121": 1,
+    "D1-0122": 1,
+    "D1-0123": 1,
+    "D1-0126": 1,
+    "D1-0127": 1,
+    "D1-0128": 1,
+    "D1-0129": 1,
+    "D1-0131": 1,
+    "D1-0133": 1,
+    "D1-0136": 1,
+    "D1-0138": 1,
+    "D1-0139": 1,
+    "D1-0145": 1,
+    "D1-0146": 1,
+    "D1-0149": 1,
+    "D1-0150": 1,
+    "D1-0151": 1,
+    "D1-0154": 1
+  },
+  "missed": {
+    "d1b-r1-gb": []
+  },
+  "ties": {
+    "d1b-r1-gb": {}
+  },
+  "issues": {
+    "d1b-r1-gb": {}
+  }
+}

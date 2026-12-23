@@ -1,0 +1,7 @@
+{"note": "options only is for information (scope_from_d1b); question showing must reach 90%",
+"haiku_options": {
+"d1b-r1-1": "ADBCABCDAAAABDBCBCCACCDAACCCAA",
+"d1b-r1-2": "DABDCDBCDBDCAAADDCDCABDCBDCDAB",
+"d1b-r1-3": "BDCCBABAABABACCABCBDAAACBCDBCA"},
+"opus_showing": {"d1b-r1-b": "ACCABBDDACDDDDDCDBADBBC"},
+"opus_issues": {"9": "Option D (joint work, both names on every slide) also gives the colleague credit, so A wins only because it states who did most of the work.", "15": "GDPR's term is \"unambiguous\", so \"clear\" is a loose paraphrase."}}

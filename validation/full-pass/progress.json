@@ -26,8 +26,15 @@
     },
     {
       "unit": "D1b",
-      "status": "not started",
-      "scope": "IDs after D1-0096. Reuse d1-evaluation.json and skip step 1, but sort its 38 REWRITE questions again under scope_from_d1b (at most about 10 stay REWRITE). 12 LIGHT FIX as listed."
+      "status": "done, waiting for merge",
+      "branch": "claude/full-pass-d1b",
+      "scope": "10 REWRITE and 13 LIGHT FIX, IDs after D1-0096, sorted again under scope_from_d1b",
+      "bank_version": "1.3",
+      "result": {
+        "question_showing": "23 of 23 on both readers, no ties",
+        "haiku_options_only": "6, 4, 8 of 10 (for information)",
+        "gemini_options_only": "27 of 30 over 3 shuffles; same questions before 30 of 30 (for information)"
+      }
     },
     {
       "unit": "D2",
@@ -66,7 +73,7 @@
       "question_showing": "medium"
     },
     "budget_usd": 5.0,
-    "total_usd": 0.525039,
+    "total_usd": 0.542677,
     "runs": {
       "cost-probe (not scored)": {
         "calls": 3,
@@ -123,6 +130,20 @@
         "output": 665,
         "thinking": 3451,
         "usd": 0.01805
+      },
+      "d1b-options-r1": {
+        "calls": 3,
+        "input": 6855,
+        "output": 1332,
+        "thinking": 0,
+        "usd": 0.010137
+      },
+      "d1b-showing-r1": {
+        "calls": 1,
+        "input": 2416,
+        "output": 546,
+        "thinking": 971,
+        "usd": 0.007501
       }
     }
   },

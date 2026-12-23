@@ -536,16 +536,16 @@
     "type": "knowledge",
     "stem": "Which type of document is high-level, technology-neutral, and approved by senior management?",
     "options": {
-      "A": "Policy",
-      "B": "Standard specifying approved encryption algorithms",
-      "C": "Procedure describing how to reset a user's password",
-      "D": "Guideline recommending good practices for home Wi-Fi"
+      "A": "Security policy",
+      "B": "Security standard",
+      "C": "Security procedure",
+      "D": "Security guideline"
     },
     "answer": "A",
     "explanation": "Policies state management's intent and direction at a high level. Standards, procedures, and guidelines add the specific detail beneath them.",
     "distractor_rationales": {
-      "B": "Standards are specific and often name technologies.",
-      "C": "Procedures are detailed step-by-step instructions.",
+      "B": "Standards are specific, and they often name technologies or settings.",
+      "C": "Procedures give detailed, step-by-step instructions for one task.",
       "D": "Guidelines are optional recommendations."
     },
     "references_topic": "Characteristics of policies",
@@ -630,19 +630,19 @@
     "subtopic": "Risk response and control selection",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "The board has set a low appetite for regulatory risk. A project team proposes accepting a high compliance risk to meet a launch date. What should the security manager do?",
+    "stem": "A project team wants to launch with a compliance gap that is rated high. Under the board's risk appetite, project sponsors may accept only low regulatory risks. The sponsor is ready to sign, and compensating controls would bring the gap down to medium. What should the security manager do?",
     "options": {
-      "A": "Escalate the decision, since it exceeds the board's stated appetite",
-      "B": "Accept the risk on the team's behalf so that the launch date can still be met",
-      "C": "Approve the launch and schedule a compliance review for next year",
-      "D": "Ask the team to add compensating controls and proceed"
+      "A": "Take the decision to an executive with the authority for it",
+      "B": "Have the sponsor sign a policy exception with a closing date",
+      "C": "Add the compensating controls, and then have the sponsor sign",
+      "D": "Hold the launch back until the team has closed the gap fully"
     },
     "answer": "A",
-    "explanation": "A risk above the organization's appetite cannot be accepted at project level. It must go to leadership with authority to accept it or require treatment.",
+    "explanation": "The sponsor can accept only low risks. This one is high today and would still be medium with the extra controls, so either way the decision belongs to someone more senior. Compensating controls and a dated exception are useful parts of the proposal, but they do not give the sponsor the authority. Holding the launch may turn out to be right, yet that choice is also for the executive.",
     "distractor_rationales": {
-      "B": "The security manager does not have authority to accept risk beyond appetite.",
-      "C": "Deferring review leaves a known high risk in place.",
-      "D": "Compensating controls may help, but the decision still exceeds the board's stated appetite, so it must be escalated."
+      "B": "Wrong authority: a dated exception is good practice, but the sponsor may accept only low risks.",
+      "C": "Not enough: the controls help, but a medium risk is still above what the sponsor may accept.",
+      "D": "Wrong authority: delay is a real choice, but weighing it against the risk is the executive's decision."
     },
     "references_topic": "Risk appetite limits",
     "version": "0.4"
@@ -774,19 +774,19 @@
     "subtopic": "Due care and due diligence",
     "difficulty": "hard",
     "type": "application",
-    "stem": "A vendor advisory warned of a critical flaw in a company's VPN appliance. The company logged the advisory but did not patch or mitigate for nine months, and attackers then used the flaw to steal customer data. What is the company's MAIN legal exposure?",
+    "stem": "A vendor advisory warned of a critical flaw in a company's VPN appliance and supplied a fix. The security team read the advisory, rated it critical, and logged it. Nine months later the fix had not been applied, and attackers used the flaw to steal customer data. What is the STRONGEST basis for a claim against the company?",
     "options": {
-      "A": "None, since the company performed due diligence by logging the advisory",
-      "B": "Only the vendor is liable, because the flaw was in the vendor's product",
-      "C": "Negligence, because it knew the risk and failed to exercise due care",
-      "D": "Strict liability for any data breach, regardless of care"
+      "A": "Poor due diligence, because it had not learned of the flaw",
+      "B": "Vicarious liability, because the vendor's product was at fault",
+      "C": "Negligence, because it knew of the flaw and did not act on it",
+      "D": "Strict liability, because the stolen data was about customers"
     },
     "answer": "C",
-    "explanation": "Knowing about a risk and failing to act reasonably on it is a failure of due care, which supports a negligence claim.",
+    "explanation": "Due diligence is finding out about a risk, and the team did that when it read and rated the advisory. Due care is acting reasonably on what is known. Leaving a critical flaw open for nine months with a fix in hand falls short of that, which supports a negligence claim. Such claims usually turn on whether reasonable care was taken, not on the loss alone.",
     "distractor_rationales": {
-      "A": "Logging the advisory is awareness; failing to act on it is the problem.",
-      "B": "The vendor's flaw does not excuse the company's failure to act on a known fix.",
-      "D": "Liability here turns on failing to act on a known risk. Data breach claims generally turn on whether reasonable care was taken."
+      "A": "Wrong failure: the team had read the advisory and rated it, so the company did know of the flaw.",
+      "B": "Wrong relationship: this usually makes an employer answer for its staff, not a customer for its vendor.",
+      "D": "Wrong standard: strict liability needs no fault, but data breach claims usually ask whether reasonable care was taken."
     },
     "references_topic": "Negligence from unaddressed known risk",
     "version": "0.4"
@@ -798,19 +798,19 @@
     "subtopic": "Privacy and transborder data flow",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A customer submits a request to see all personal data the company holds about them. The data is spread across twelve systems. What should the privacy team do FIRST?",
+    "stem": "A company receives an email asking for all the personal data it holds about one of its customers. The message came from an address that is not on file. The data sits in twelve systems, all listed in a current data inventory, and the legal deadline is 30 days away. What should the privacy team do FIRST?",
     "options": {
-      "A": "Export every table from all twelve systems and send them to the customer",
-      "B": "Reply that the data is too spread out to collect in a reasonable time",
-      "C": "Send only the data from the main customer database and close the request",
-      "D": "Verify the requester's identity, then use the data inventory to locate the data"
+      "A": "Ask for more time, because the data is in twelve systems",
+      "B": "Tell the sender what is held and when to expect the copy",
+      "C": "Collect the data and remove details about other people",
+      "D": "Check the sender's identity, and then locate the data"
     },
     "answer": "D",
-    "explanation": "Verifying identity prevents disclosing data to an impostor. A data inventory then shows where the person's data lives, so the response is complete and limited to that person.",
+    "explanation": "The address is not on file, so the sender could be an impostor. Checking identity comes before anything is collected or confirmed. The inventory then shows where to look, and 30 days leaves time to do it. Removing details about other people is a necessary step, but it comes later. Even a list of what is held would tell a stranger something about the customer.",
     "distractor_rationales": {
-      "A": "Exporting whole tables would disclose other people's data.",
-      "B": "Difficulty does not remove the obligation to respond.",
-      "C": "A partial response fails the request."
+      "A": "Not needed yet: extensions exist for complex requests, but the inventory shows where the data is and there is time.",
+      "B": "Wrong order: a prompt reply is good service, but this one confirms facts about the customer to an unverified sender.",
+      "C": "Wrong order: other people's details must come out before release, but first the team must know who is asking."
     },
     "references_topic": "Handling data subject access requests",
     "version": "0.4"
@@ -846,19 +846,19 @@
     "subtopic": "Risk response and control selection",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "Two years ago, leadership formally accepted the risk of an unpatched internal legacy server. The server has since been exposed to the internet for a new partner service. What should happen?",
+    "stem": "Two years ago, senior management accepted the risk of a legacy server that can no longer be patched. The server was reachable only from inside the company. The acceptance runs for three years. Last month the server was opened to the internet for a new partner. What should the risk manager do FIRST?",
     "options": {
-      "A": "Nothing, since the risk was formally accepted and signed off by leadership",
-      "B": "Reassess the risk, since the original acceptance no longer reflects the exposure",
-      "C": "Patch the server immediately without informing the partner or leadership",
-      "D": "Extend the acceptance, since the server's software has not changed"
+      "A": "Review the risk when the acceptance is due for renewal",
+      "B": "Reassess the risk, because the facts behind it changed",
+      "C": "Ask management to extend the acceptance to the partner",
+      "D": "Plan the replacement of the server with a supported one"
     },
     "answer": "B",
-    "explanation": "Risk acceptance is based on conditions at the time. When exposure changes significantly, the risk must be reassessed and a new decision made.",
+    "explanation": "Management accepted the risk of an internal server. Opening it to the internet makes an attack far more likely, so the old decision no longer covers the situation, even though its end date is a year away. A fresh assessment tells management what it is now being asked to accept. Extending the acceptance or replacing the server may follow, but both depend on that result.",
     "distractor_rationales": {
-      "A": "The acceptance assumed internal-only exposure, which is no longer true.",
-      "C": "Remediation may be right, but the decision needs reassessment and communication.",
-      "D": "The software is the same, but the exposure is not. Internet access changes the likelihood, so the risk must be reassessed."
+      "A": "Relies on the date: scheduled reviews are sound, but a major change calls for a review now.",
+      "C": "Wrong order: management may agree in the end, but it would be signing without a current picture of the risk.",
+      "D": "Wrong order: replacement may be the best treatment, but the size of the risk decides how soon and at what cost."
     },
     "references_topic": "Revisiting accepted risks",
     "version": "0.4"
