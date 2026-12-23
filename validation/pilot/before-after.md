@@ -553,14 +553,14 @@ Picked from the options alone in 2 of 3 fast-model runs.
 **After.** Several users approved a consent screen that gave a malicious app access to their mailboxes through OAuth. The app is still reading their mail. What is the BEST response?
 
 - A. Reset the users' passwords and end their active sign-in sessions  
-  _Fixes the wrong credential: the app's grant does not depend on the password._
+  _Unreliable containment: depending on the provider, a password reset may not remove the app's access._
 - B. Require phishing-resistant MFA for the users who were affected  
   _Right control, wrong problem: MFA protects sign-in, and the app has already been approved._
 - **C. Revoke the app's grants and limit what users can authorize**
 - D. Block the app's domain at the proxy and warn the other users  
   _Wrong layer: the app reaches the mail service from the internet, not through the company's proxy._
 
-Explanation: This is active containment, so stop the access first, then close the route it used. The app holds its own grant, so revoking that grant ends the access, and limiting user approvals prevents a repeat. New passwords and stronger MFA protect sign-in, but the app is not signing in as the user. The proxy sees office traffic, while the app talks to the mail service directly.
+Explanation: This is active containment, so stop the access first, then close the route it used. Revoking the app's grant ends its access directly, and limiting user approvals prevents a repeat. A password reset may not remove that access, because providers handle it differently. Stronger MFA protects sign-in, but the app has already been approved. The proxy sees office traffic, while the app talks to the mail service directly.
 
 <details><summary>Before</summary>
 

@@ -638,9 +638,9 @@
       "D": "Block the app's domain at the proxy and warn the other users"
     },
     "answer": "C",
-    "explanation": "This is active containment, so stop the access first, then close the route it used. The app holds its own grant, so revoking that grant ends the access, and limiting user approvals prevents a repeat. New passwords and stronger MFA protect sign-in, but the app is not signing in as the user. The proxy sees office traffic, while the app talks to the mail service directly.",
+    "explanation": "This is active containment, so stop the access first, then close the route it used. Revoking the app's grant ends its access directly, and limiting user approvals prevents a repeat. A password reset may not remove that access, because providers handle it differently. Stronger MFA protects sign-in, but the app has already been approved. The proxy sees office traffic, while the app talks to the mail service directly.",
     "distractor_rationales": {
-      "A": "Fixes the wrong credential: the app's grant does not depend on the password.",
+      "A": "Unreliable containment: depending on the provider, a password reset may not remove the app's access.",
       "B": "Right control, wrong problem: MFA protects sign-in, and the app has already been approved.",
       "D": "Wrong layer: the app reaches the mail service from the internet, not through the company's proxy."
     },

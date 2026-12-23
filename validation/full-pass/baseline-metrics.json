@@ -1,0 +1,1557 @@
+{
+  "word_lists_and_gates": "validation/pilot_metrics.py",
+  "all": {
+    "questions": 960,
+    "key_length_rank": [
+      237.75,
+      372.08,
+      149.08,
+      201.08
+    ],
+    "key_length_rank_share": [
+      0.2477,
+      0.3876,
+      0.1553,
+      0.2095
+    ],
+    "extreme_words": {
+      "key": 0.0823,
+      "distractors": 0.1802,
+      "gap": 0.0979
+    },
+    "governance_words": {
+      "key": 0.0448,
+      "distractors": 0.0295,
+      "gap": -0.0153
+    },
+    "self_defeating_words": {
+      "key": 0.0344,
+      "distractors": 0.0743,
+      "gap": 0.0399
+    },
+    "stem_overlap_ratio": {
+      "key": 0.1734,
+      "distractors": 0.1913
+    },
+    "questions_with_stem_words_only_in_key": 262,
+    "outside_length_band": 360,
+    "explanation_words_median": 23.0,
+    "scan": {
+      "echo_only_in_key": 240,
+      "pair_only_in_key": 181,
+      "pair_only_missing_from_key": 4,
+      "word_spread_over_20_percent": 415
+    }
+  },
+  "by_domain": {
+    "D1": {
+      "questions": 155,
+      "key_length_rank": [
+        31.0,
+        51.5,
+        35.5,
+        37.0
+      ],
+      "key_length_rank_share": [
+        0.2,
+        0.3323,
+        0.229,
+        0.2387
+      ],
+      "extreme_words": {
+        "key": 0.0452,
+        "distractors": 0.1398,
+        "gap": 0.0946
+      },
+      "governance_words": {
+        "key": 0.1097,
+        "distractors": 0.0688,
+        "gap": -0.0409
+      },
+      "self_defeating_words": {
+        "key": 0.0645,
+        "distractors": 0.1032,
+        "gap": 0.0387
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1668,
+        "distractors": 0.1836
+      },
+      "questions_with_stem_words_only_in_key": 41,
+      "outside_length_band": 65,
+      "explanation_words_median": 24,
+      "scan": {
+        "echo_only_in_key": 40,
+        "pair_only_in_key": 29,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 54
+      }
+    },
+    "D2": {
+      "questions": 95,
+      "key_length_rank": [
+        24.0,
+        35.5,
+        13.5,
+        22.0
+      ],
+      "key_length_rank_share": [
+        0.2526,
+        0.3737,
+        0.1421,
+        0.2316
+      ],
+      "extreme_words": {
+        "key": 0.0526,
+        "distractors": 0.2035,
+        "gap": 0.1509
+      },
+      "governance_words": {
+        "key": 0.0421,
+        "distractors": 0.0281,
+        "gap": -0.014
+      },
+      "self_defeating_words": {
+        "key": 0.0737,
+        "distractors": 0.1018,
+        "gap": 0.0281
+      },
+      "stem_overlap_ratio": {
+        "key": 0.2072,
+        "distractors": 0.2346
+      },
+      "questions_with_stem_words_only_in_key": 29,
+      "outside_length_band": 27,
+      "explanation_words_median": 23,
+      "scan": {
+        "echo_only_in_key": 27,
+        "pair_only_in_key": 21,
+        "pair_only_missing_from_key": 1,
+        "word_spread_over_20_percent": 25
+      }
+    },
+    "D3": {
+      "questions": 125,
+      "key_length_rank": [
+        28.5,
+        47.0,
+        25.5,
+        24.0
+      ],
+      "key_length_rank_share": [
+        0.228,
+        0.376,
+        0.204,
+        0.192
+      ],
+      "extreme_words": {
+        "key": 0.088,
+        "distractors": 0.184,
+        "gap": 0.096
+      },
+      "governance_words": {
+        "key": 0.008,
+        "distractors": 0.0187,
+        "gap": 0.0107
+      },
+      "self_defeating_words": {
+        "key": 0.032,
+        "distractors": 0.048,
+        "gap": 0.016
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1822,
+        "distractors": 0.189
+      },
+      "questions_with_stem_words_only_in_key": 28,
+      "outside_length_band": 48,
+      "explanation_words_median": 24,
+      "scan": {
+        "echo_only_in_key": 29,
+        "pair_only_in_key": 14,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 54
+      }
+    },
+    "D4": {
+      "questions": 125,
+      "key_length_rank": [
+        37.5,
+        50.83,
+        15.83,
+        20.83
+      ],
+      "key_length_rank_share": [
+        0.3,
+        0.4067,
+        0.1267,
+        0.1667
+      ],
+      "extreme_words": {
+        "key": 0.144,
+        "distractors": 0.192,
+        "gap": 0.048
+      },
+      "governance_words": {
+        "key": 0.04,
+        "distractors": 0.008,
+        "gap": -0.032
+      },
+      "self_defeating_words": {
+        "key": 0.0,
+        "distractors": 0.0213,
+        "gap": 0.0213
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1674,
+        "distractors": 0.175
+      },
+      "questions_with_stem_words_only_in_key": 36,
+      "outside_length_band": 43,
+      "explanation_words_median": 23,
+      "scan": {
+        "echo_only_in_key": 31,
+        "pair_only_in_key": 9,
+        "pair_only_missing_from_key": 1,
+        "word_spread_over_20_percent": 59
+      }
+    },
+    "D5": {
+      "questions": 125,
+      "key_length_rank": [
+        31.5,
+        62.5,
+        15.0,
+        16.0
+      ],
+      "key_length_rank_share": [
+        0.252,
+        0.5,
+        0.12,
+        0.128
+      ],
+      "extreme_words": {
+        "key": 0.072,
+        "distractors": 0.2053,
+        "gap": 0.1333
+      },
+      "governance_words": {
+        "key": 0.024,
+        "distractors": 0.016,
+        "gap": -0.008
+      },
+      "self_defeating_words": {
+        "key": 0.016,
+        "distractors": 0.056,
+        "gap": 0.04
+      },
+      "stem_overlap_ratio": {
+        "key": 0.187,
+        "distractors": 0.2086
+      },
+      "questions_with_stem_words_only_in_key": 33,
+      "outside_length_band": 48,
+      "explanation_words_median": 23,
+      "scan": {
+        "echo_only_in_key": 32,
+        "pair_only_in_key": 23,
+        "pair_only_missing_from_key": 1,
+        "word_spread_over_20_percent": 55
+      }
+    },
+    "D6": {
+      "questions": 115,
+      "key_length_rank": [
+        29.5,
+        39.0,
+        14.0,
+        32.5
+      ],
+      "key_length_rank_share": [
+        0.2565,
+        0.3391,
+        0.1217,
+        0.2826
+      ],
+      "extreme_words": {
+        "key": 0.0435,
+        "distractors": 0.1565,
+        "gap": 0.113
+      },
+      "governance_words": {
+        "key": 0.0609,
+        "distractors": 0.0435,
+        "gap": -0.0174
+      },
+      "self_defeating_words": {
+        "key": 0.0348,
+        "distractors": 0.0899,
+        "gap": 0.0551
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1605,
+        "distractors": 0.1856
+      },
+      "questions_with_stem_words_only_in_key": 29,
+      "outside_length_band": 46,
+      "explanation_words_median": 23,
+      "scan": {
+        "echo_only_in_key": 24,
+        "pair_only_in_key": 29,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 55
+      }
+    },
+    "D7": {
+      "questions": 125,
+      "key_length_rank": [
+        30.75,
+        48.75,
+        21.75,
+        23.75
+      ],
+      "key_length_rank_share": [
+        0.246,
+        0.39,
+        0.174,
+        0.19
+      ],
+      "extreme_words": {
+        "key": 0.096,
+        "distractors": 0.1867,
+        "gap": 0.0907
+      },
+      "governance_words": {
+        "key": 0.032,
+        "distractors": 0.0187,
+        "gap": -0.0133
+      },
+      "self_defeating_words": {
+        "key": 0.04,
+        "distractors": 0.1093,
+        "gap": 0.0693
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1712,
+        "distractors": 0.1837
+      },
+      "questions_with_stem_words_only_in_key": 39,
+      "outside_length_band": 44,
+      "explanation_words_median": 22,
+      "scan": {
+        "echo_only_in_key": 34,
+        "pair_only_in_key": 29,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 57
+      }
+    },
+    "D8": {
+      "questions": 95,
+      "key_length_rank": [
+        25.0,
+        37.0,
+        8.0,
+        25.0
+      ],
+      "key_length_rank_share": [
+        0.2632,
+        0.3895,
+        0.0842,
+        0.2632
+      ],
+      "extreme_words": {
+        "key": 0.1263,
+        "distractors": 0.1895,
+        "gap": 0.0632
+      },
+      "governance_words": {
+        "key": 0.0211,
+        "distractors": 0.0246,
+        "gap": 0.0035
+      },
+      "self_defeating_words": {
+        "key": 0.0105,
+        "distractors": 0.0632,
+        "gap": 0.0526
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1471,
+        "distractors": 0.1796
+      },
+      "questions_with_stem_words_only_in_key": 27,
+      "outside_length_band": 39,
+      "explanation_words_median": 23,
+      "scan": {
+        "echo_only_in_key": 23,
+        "pair_only_in_key": 27,
+        "pair_only_missing_from_key": 1,
+        "word_spread_over_20_percent": 56
+      }
+    }
+  },
+  "by_type": {
+    "application": {
+      "questions": 291,
+      "key_length_rank": [
+        77.25,
+        108.75,
+        46.75,
+        58.25
+      ],
+      "key_length_rank_share": [
+        0.2655,
+        0.3737,
+        0.1607,
+        0.2002
+      ],
+      "extreme_words": {
+        "key": 0.0722,
+        "distractors": 0.1901,
+        "gap": 0.118
+      },
+      "governance_words": {
+        "key": 0.0137,
+        "distractors": 0.0218,
+        "gap": 0.008
+      },
+      "self_defeating_words": {
+        "key": 0.055,
+        "distractors": 0.0916,
+        "gap": 0.0367
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1988,
+        "distractors": 0.2215
+      },
+      "questions_with_stem_words_only_in_key": 91,
+      "outside_length_band": 98,
+      "explanation_words_median": 23,
+      "scan": {
+        "echo_only_in_key": 72,
+        "pair_only_in_key": 51,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 114
+      }
+    },
+    "knowledge": {
+      "questions": 312,
+      "key_length_rank": [
+        51.5,
+        109.33,
+        51.33,
+        99.83
+      ],
+      "key_length_rank_share": [
+        0.1651,
+        0.3504,
+        0.1645,
+        0.32
+      ],
+      "extreme_words": {
+        "key": 0.0449,
+        "distractors": 0.0908,
+        "gap": 0.0459
+      },
+      "governance_words": {
+        "key": 0.0321,
+        "distractors": 0.0235,
+        "gap": -0.0085
+      },
+      "self_defeating_words": {
+        "key": 0.0128,
+        "distractors": 0.0224,
+        "gap": 0.0096
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1667,
+        "distractors": 0.1276
+      },
+      "questions_with_stem_words_only_in_key": 51,
+      "outside_length_band": 177,
+      "explanation_words_median": 22.0,
+      "scan": {
+        "echo_only_in_key": 55,
+        "pair_only_in_key": 29,
+        "pair_only_missing_from_key": 1,
+        "word_spread_over_20_percent": 169
+      }
+    },
+    "managerial_best_first_most": {
+      "questions": 357,
+      "key_length_rank": [
+        109.0,
+        154.0,
+        51.0,
+        43.0
+      ],
+      "key_length_rank_share": [
+        0.3053,
+        0.4314,
+        0.1429,
+        0.1204
+      ],
+      "extreme_words": {
+        "key": 0.1232,
+        "distractors": 0.2502,
+        "gap": 0.127
+      },
+      "governance_words": {
+        "key": 0.0812,
+        "distractors": 0.0411,
+        "gap": -0.0401
+      },
+      "self_defeating_words": {
+        "key": 0.0364,
+        "distractors": 0.1055,
+        "gap": 0.0691
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1584,
+        "distractors": 0.2225
+      },
+      "questions_with_stem_words_only_in_key": 120,
+      "outside_length_band": 85,
+      "explanation_words_median": 24,
+      "scan": {
+        "echo_only_in_key": 113,
+        "pair_only_in_key": 101,
+        "pair_only_missing_from_key": 3,
+        "word_spread_over_20_percent": 132
+      }
+    }
+  },
+  "by_domain_and_type": {
+    "D1 application": {
+      "questions": 46,
+      "key_length_rank": [
+        9.0,
+        13.5,
+        9.5,
+        14.0
+      ],
+      "key_length_rank_share": [
+        0.1957,
+        0.2935,
+        0.2065,
+        0.3043
+      ],
+      "extreme_words": {
+        "key": 0.087,
+        "distractors": 0.1232,
+        "gap": 0.0362
+      },
+      "governance_words": {
+        "key": 0.0,
+        "distractors": 0.0507,
+        "gap": 0.0507
+      },
+      "self_defeating_words": {
+        "key": 0.0652,
+        "distractors": 0.1594,
+        "gap": 0.0942
+      },
+      "stem_overlap_ratio": {
+        "key": 0.2367,
+        "distractors": 0.2204
+      },
+      "questions_with_stem_words_only_in_key": 11,
+      "outside_length_band": 20,
+      "explanation_words_median": 22.0,
+      "scan": {
+        "echo_only_in_key": 9,
+        "pair_only_in_key": 6,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 12
+      }
+    },
+    "D1 knowledge": {
+      "questions": 50,
+      "key_length_rank": [
+        6.0,
+        15.0,
+        12.0,
+        17.0
+      ],
+      "key_length_rank_share": [
+        0.12,
+        0.3,
+        0.24,
+        0.34
+      ],
+      "extreme_words": {
+        "key": 0.02,
+        "distractors": 0.0933,
+        "gap": 0.0733
+      },
+      "governance_words": {
+        "key": 0.06,
+        "distractors": 0.0533,
+        "gap": -0.0067
+      },
+      "self_defeating_words": {
+        "key": 0.04,
+        "distractors": 0.02,
+        "gap": -0.02
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1218,
+        "distractors": 0.0829
+      },
+      "questions_with_stem_words_only_in_key": 11,
+      "outside_length_band": 29,
+      "explanation_words_median": 23.0,
+      "scan": {
+        "echo_only_in_key": 11,
+        "pair_only_in_key": 6,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 22
+      }
+    },
+    "D1 managerial_best_first_most": {
+      "questions": 59,
+      "key_length_rank": [
+        16.0,
+        23.0,
+        14.0,
+        6.0
+      ],
+      "key_length_rank_share": [
+        0.2712,
+        0.3898,
+        0.2373,
+        0.1017
+      ],
+      "extreme_words": {
+        "key": 0.0339,
+        "distractors": 0.1921,
+        "gap": 0.1582
+      },
+      "governance_words": {
+        "key": 0.2373,
+        "distractors": 0.096,
+        "gap": -0.1412
+      },
+      "self_defeating_words": {
+        "key": 0.0847,
+        "distractors": 0.1299,
+        "gap": 0.0452
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1503,
+        "distractors": 0.2403
+      },
+      "questions_with_stem_words_only_in_key": 19,
+      "outside_length_band": 16,
+      "explanation_words_median": 27,
+      "scan": {
+        "echo_only_in_key": 20,
+        "pair_only_in_key": 17,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 20
+      }
+    },
+    "D2 application": {
+      "questions": 31,
+      "key_length_rank": [
+        11.0,
+        14.5,
+        2.5,
+        3.0
+      ],
+      "key_length_rank_share": [
+        0.3548,
+        0.4677,
+        0.0806,
+        0.0968
+      ],
+      "extreme_words": {
+        "key": 0.0645,
+        "distractors": 0.2151,
+        "gap": 0.1505
+      },
+      "governance_words": {
+        "key": 0.0,
+        "distractors": 0.0323,
+        "gap": 0.0323
+      },
+      "self_defeating_words": {
+        "key": 0.1935,
+        "distractors": 0.1613,
+        "gap": -0.0323
+      },
+      "stem_overlap_ratio": {
+        "key": 0.2163,
+        "distractors": 0.2516
+      },
+      "questions_with_stem_words_only_in_key": 12,
+      "outside_length_band": 4,
+      "explanation_words_median": 25,
+      "scan": {
+        "echo_only_in_key": 9,
+        "pair_only_in_key": 5,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 3
+      }
+    },
+    "D2 knowledge": {
+      "questions": 29,
+      "key_length_rank": [
+        6.0,
+        9.0,
+        4.0,
+        10.0
+      ],
+      "key_length_rank_share": [
+        0.2069,
+        0.3103,
+        0.1379,
+        0.3448
+      ],
+      "extreme_words": {
+        "key": 0.0345,
+        "distractors": 0.1149,
+        "gap": 0.0805
+      },
+      "governance_words": {
+        "key": 0.0345,
+        "distractors": 0.0115,
+        "gap": -0.023
+      },
+      "self_defeating_words": {
+        "key": 0.0,
+        "distractors": 0.046,
+        "gap": 0.046
+      },
+      "stem_overlap_ratio": {
+        "key": 0.2493,
+        "distractors": 0.2105
+      },
+      "questions_with_stem_words_only_in_key": 4,
+      "outside_length_band": 12,
+      "explanation_words_median": 21,
+      "scan": {
+        "echo_only_in_key": 5,
+        "pair_only_in_key": 3,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 11
+      }
+    },
+    "D2 managerial_best_first_most": {
+      "questions": 35,
+      "key_length_rank": [
+        7.0,
+        12.0,
+        7.0,
+        9.0
+      ],
+      "key_length_rank_share": [
+        0.2,
+        0.3429,
+        0.2,
+        0.2571
+      ],
+      "extreme_words": {
+        "key": 0.0571,
+        "distractors": 0.2667,
+        "gap": 0.2095
+      },
+      "governance_words": {
+        "key": 0.0857,
+        "distractors": 0.0381,
+        "gap": -0.0476
+      },
+      "self_defeating_words": {
+        "key": 0.0286,
+        "distractors": 0.0952,
+        "gap": 0.0667
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1641,
+        "distractors": 0.2396
+      },
+      "questions_with_stem_words_only_in_key": 13,
+      "outside_length_band": 11,
+      "explanation_words_median": 23,
+      "scan": {
+        "echo_only_in_key": 13,
+        "pair_only_in_key": 13,
+        "pair_only_missing_from_key": 1,
+        "word_spread_over_20_percent": 11
+      }
+    },
+    "D3 application": {
+      "questions": 38,
+      "key_length_rank": [
+        7.25,
+        9.75,
+        9.25,
+        11.75
+      ],
+      "key_length_rank_share": [
+        0.1908,
+        0.2566,
+        0.2434,
+        0.3092
+      ],
+      "extreme_words": {
+        "key": 0.0526,
+        "distractors": 0.2193,
+        "gap": 0.1667
+      },
+      "governance_words": {
+        "key": 0.0,
+        "distractors": 0.0175,
+        "gap": 0.0175
+      },
+      "self_defeating_words": {
+        "key": 0.0263,
+        "distractors": 0.0526,
+        "gap": 0.0263
+      },
+      "stem_overlap_ratio": {
+        "key": 0.2023,
+        "distractors": 0.2091
+      },
+      "questions_with_stem_words_only_in_key": 8,
+      "outside_length_band": 18,
+      "explanation_words_median": 23.0,
+      "scan": {
+        "echo_only_in_key": 5,
+        "pair_only_in_key": 4,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 18
+      }
+    },
+    "D3 knowledge": {
+      "questions": 41,
+      "key_length_rank": [
+        11.25,
+        13.75,
+        8.25,
+        7.75
+      ],
+      "key_length_rank_share": [
+        0.2744,
+        0.3354,
+        0.2012,
+        0.189
+      ],
+      "extreme_words": {
+        "key": 0.0244,
+        "distractors": 0.122,
+        "gap": 0.0976
+      },
+      "governance_words": {
+        "key": 0.0,
+        "distractors": 0.0325,
+        "gap": 0.0325
+      },
+      "self_defeating_words": {
+        "key": 0.0,
+        "distractors": 0.0081,
+        "gap": 0.0081
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1858,
+        "distractors": 0.1357
+      },
+      "questions_with_stem_words_only_in_key": 7,
+      "outside_length_band": 22,
+      "explanation_words_median": 24,
+      "scan": {
+        "echo_only_in_key": 8,
+        "pair_only_in_key": 1,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 20
+      }
+    },
+    "D3 managerial_best_first_most": {
+      "questions": 46,
+      "key_length_rank": [
+        10.0,
+        23.5,
+        8.0,
+        4.5
+      ],
+      "key_length_rank_share": [
+        0.2174,
+        0.5109,
+        0.1739,
+        0.0978
+      ],
+      "extreme_words": {
+        "key": 0.1739,
+        "distractors": 0.2101,
+        "gap": 0.0362
+      },
+      "governance_words": {
+        "key": 0.0217,
+        "distractors": 0.0072,
+        "gap": -0.0145
+      },
+      "self_defeating_words": {
+        "key": 0.0652,
+        "distractors": 0.0797,
+        "gap": 0.0145
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1623,
+        "distractors": 0.2199
+      },
+      "questions_with_stem_words_only_in_key": 13,
+      "outside_length_band": 8,
+      "explanation_words_median": 25.0,
+      "scan": {
+        "echo_only_in_key": 16,
+        "pair_only_in_key": 9,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 16
+      }
+    },
+    "D4 application": {
+      "questions": 39,
+      "key_length_rank": [
+        9.0,
+        18.0,
+        5.5,
+        6.5
+      ],
+      "key_length_rank_share": [
+        0.2308,
+        0.4615,
+        0.141,
+        0.1667
+      ],
+      "extreme_words": {
+        "key": 0.1026,
+        "distractors": 0.1795,
+        "gap": 0.0769
+      },
+      "governance_words": {
+        "key": 0.0,
+        "distractors": 0.0,
+        "gap": 0.0
+      },
+      "self_defeating_words": {
+        "key": 0.0,
+        "distractors": 0.0,
+        "gap": 0.0
+      },
+      "stem_overlap_ratio": {
+        "key": 0.2042,
+        "distractors": 0.1867
+      },
+      "questions_with_stem_words_only_in_key": 14,
+      "outside_length_band": 13,
+      "explanation_words_median": 24,
+      "scan": {
+        "echo_only_in_key": 11,
+        "pair_only_in_key": 3,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 19
+      }
+    },
+    "D4 knowledge": {
+      "questions": 42,
+      "key_length_rank": [
+        6.5,
+        17.33,
+        7.83,
+        10.33
+      ],
+      "key_length_rank_share": [
+        0.1548,
+        0.4127,
+        0.1865,
+        0.246
+      ],
+      "extreme_words": {
+        "key": 0.0238,
+        "distractors": 0.0794,
+        "gap": 0.0556
+      },
+      "governance_words": {
+        "key": 0.0476,
+        "distractors": 0.0,
+        "gap": -0.0476
+      },
+      "self_defeating_words": {
+        "key": 0.0,
+        "distractors": 0.0238,
+        "gap": 0.0238
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1431,
+        "distractors": 0.1247
+      },
+      "questions_with_stem_words_only_in_key": 6,
+      "outside_length_band": 22,
+      "explanation_words_median": 21.5,
+      "scan": {
+        "echo_only_in_key": 5,
+        "pair_only_in_key": 1,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 22
+      }
+    },
+    "D4 managerial_best_first_most": {
+      "questions": 44,
+      "key_length_rank": [
+        22.0,
+        15.5,
+        2.5,
+        4.0
+      ],
+      "key_length_rank_share": [
+        0.5,
+        0.3523,
+        0.0568,
+        0.0909
+      ],
+      "extreme_words": {
+        "key": 0.2955,
+        "distractors": 0.3106,
+        "gap": 0.0152
+      },
+      "governance_words": {
+        "key": 0.0682,
+        "distractors": 0.0227,
+        "gap": -0.0455
+      },
+      "self_defeating_words": {
+        "key": 0.0,
+        "distractors": 0.0379,
+        "gap": 0.0379
+      },
+      "stem_overlap_ratio": {
+        "key": 0.158,
+        "distractors": 0.2127
+      },
+      "questions_with_stem_words_only_in_key": 16,
+      "outside_length_band": 8,
+      "explanation_words_median": 24.0,
+      "scan": {
+        "echo_only_in_key": 15,
+        "pair_only_in_key": 5,
+        "pair_only_missing_from_key": 1,
+        "word_spread_over_20_percent": 18
+      }
+    },
+    "D5 application": {
+      "questions": 37,
+      "key_length_rank": [
+        12.5,
+        15.0,
+        6.5,
+        3.0
+      ],
+      "key_length_rank_share": [
+        0.3378,
+        0.4054,
+        0.1757,
+        0.0811
+      ],
+      "extreme_words": {
+        "key": 0.0,
+        "distractors": 0.2793,
+        "gap": 0.2793
+      },
+      "governance_words": {
+        "key": 0.0,
+        "distractors": 0.0,
+        "gap": 0.0
+      },
+      "self_defeating_words": {
+        "key": 0.027,
+        "distractors": 0.0631,
+        "gap": 0.036
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1678,
+        "distractors": 0.2514
+      },
+      "questions_with_stem_words_only_in_key": 12,
+      "outside_length_band": 11,
+      "explanation_words_median": 21,
+      "scan": {
+        "echo_only_in_key": 11,
+        "pair_only_in_key": 7,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 15
+      }
+    },
+    "D5 knowledge": {
+      "questions": 40,
+      "key_length_rank": [
+        3.0,
+        21.5,
+        4.5,
+        11.0
+      ],
+      "key_length_rank_share": [
+        0.075,
+        0.5375,
+        0.1125,
+        0.275
+      ],
+      "extreme_words": {
+        "key": 0.075,
+        "distractors": 0.075,
+        "gap": 0.0
+      },
+      "governance_words": {
+        "key": 0.025,
+        "distractors": 0.0333,
+        "gap": 0.0083
+      },
+      "self_defeating_words": {
+        "key": 0.025,
+        "distractors": 0.0333,
+        "gap": 0.0083
+      },
+      "stem_overlap_ratio": {
+        "key": 0.2118,
+        "distractors": 0.1577
+      },
+      "questions_with_stem_words_only_in_key": 6,
+      "outside_length_band": 23,
+      "explanation_words_median": 23.0,
+      "scan": {
+        "echo_only_in_key": 6,
+        "pair_only_in_key": 3,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 22
+      }
+    },
+    "D5 managerial_best_first_most": {
+      "questions": 48,
+      "key_length_rank": [
+        16.0,
+        26.0,
+        4.0,
+        2.0
+      ],
+      "key_length_rank_share": [
+        0.3333,
+        0.5417,
+        0.0833,
+        0.0417
+      ],
+      "extreme_words": {
+        "key": 0.125,
+        "distractors": 0.2569,
+        "gap": 0.1319
+      },
+      "governance_words": {
+        "key": 0.0417,
+        "distractors": 0.0139,
+        "gap": -0.0278
+      },
+      "self_defeating_words": {
+        "key": 0.0,
+        "distractors": 0.0694,
+        "gap": 0.0694
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1812,
+        "distractors": 0.2182
+      },
+      "questions_with_stem_words_only_in_key": 15,
+      "outside_length_band": 14,
+      "explanation_words_median": 24.0,
+      "scan": {
+        "echo_only_in_key": 15,
+        "pair_only_in_key": 13,
+        "pair_only_missing_from_key": 1,
+        "word_spread_over_20_percent": 18
+      }
+    },
+    "D6 application": {
+      "questions": 36,
+      "key_length_rank": [
+        11.5,
+        12.0,
+        4.5,
+        8.0
+      ],
+      "key_length_rank_share": [
+        0.3194,
+        0.3333,
+        0.125,
+        0.2222
+      ],
+      "extreme_words": {
+        "key": 0.0278,
+        "distractors": 0.1111,
+        "gap": 0.0833
+      },
+      "governance_words": {
+        "key": 0.0278,
+        "distractors": 0.0185,
+        "gap": -0.0093
+      },
+      "self_defeating_words": {
+        "key": 0.0833,
+        "distractors": 0.1111,
+        "gap": 0.0278
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1909,
+        "distractors": 0.2102
+      },
+      "questions_with_stem_words_only_in_key": 13,
+      "outside_length_band": 12,
+      "explanation_words_median": 25.0,
+      "scan": {
+        "echo_only_in_key": 11,
+        "pair_only_in_key": 10,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 17
+      }
+    },
+    "D6 knowledge": {
+      "questions": 38,
+      "key_length_rank": [
+        4.0,
+        13.0,
+        4.5,
+        16.5
+      ],
+      "key_length_rank_share": [
+        0.1053,
+        0.3421,
+        0.1184,
+        0.4342
+      ],
+      "extreme_words": {
+        "key": 0.0789,
+        "distractors": 0.0965,
+        "gap": 0.0175
+      },
+      "governance_words": {
+        "key": 0.0526,
+        "distractors": 0.0351,
+        "gap": -0.0175
+      },
+      "self_defeating_words": {
+        "key": 0.0,
+        "distractors": 0.0088,
+        "gap": 0.0088
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1546,
+        "distractors": 0.1451
+      },
+      "questions_with_stem_words_only_in_key": 4,
+      "outside_length_band": 24,
+      "explanation_words_median": 22.0,
+      "scan": {
+        "echo_only_in_key": 4,
+        "pair_only_in_key": 7,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 25
+      }
+    },
+    "D6 managerial_best_first_most": {
+      "questions": 41,
+      "key_length_rank": [
+        14.0,
+        14.0,
+        5.0,
+        8.0
+      ],
+      "key_length_rank_share": [
+        0.3415,
+        0.3415,
+        0.122,
+        0.1951
+      ],
+      "extreme_words": {
+        "key": 0.0244,
+        "distractors": 0.252,
+        "gap": 0.2276
+      },
+      "governance_words": {
+        "key": 0.0976,
+        "distractors": 0.0732,
+        "gap": -0.0244
+      },
+      "self_defeating_words": {
+        "key": 0.0244,
+        "distractors": 0.1463,
+        "gap": 0.122
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1394,
+        "distractors": 0.2015
+      },
+      "questions_with_stem_words_only_in_key": 12,
+      "outside_length_band": 10,
+      "explanation_words_median": 22,
+      "scan": {
+        "echo_only_in_key": 9,
+        "pair_only_in_key": 12,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 13
+      }
+    },
+    "D7 application": {
+      "questions": 35,
+      "key_length_rank": [
+        9.0,
+        13.0,
+        7.0,
+        6.0
+      ],
+      "key_length_rank_share": [
+        0.2571,
+        0.3714,
+        0.2,
+        0.1714
+      ],
+      "extreme_words": {
+        "key": 0.1429,
+        "distractors": 0.1619,
+        "gap": 0.019
+      },
+      "governance_words": {
+        "key": 0.0571,
+        "distractors": 0.0381,
+        "gap": -0.019
+      },
+      "self_defeating_words": {
+        "key": 0.0571,
+        "distractors": 0.1048,
+        "gap": 0.0476
+      },
+      "stem_overlap_ratio": {
+        "key": 0.201,
+        "distractors": 0.2141
+      },
+      "questions_with_stem_words_only_in_key": 13,
+      "outside_length_band": 11,
+      "explanation_words_median": 21,
+      "scan": {
+        "echo_only_in_key": 9,
+        "pair_only_in_key": 6,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 17
+      }
+    },
+    "D7 knowledge": {
+      "questions": 42,
+      "key_length_rank": [
+        10.75,
+        12.75,
+        7.25,
+        11.25
+      ],
+      "key_length_rank_share": [
+        0.256,
+        0.3036,
+        0.1726,
+        0.2679
+      ],
+      "extreme_words": {
+        "key": 0.0714,
+        "distractors": 0.1032,
+        "gap": 0.0317
+      },
+      "governance_words": {
+        "key": 0.0,
+        "distractors": 0.0,
+        "gap": 0.0
+      },
+      "self_defeating_words": {
+        "key": 0.0238,
+        "distractors": 0.0397,
+        "gap": 0.0159
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1663,
+        "distractors": 0.1005
+      },
+      "questions_with_stem_words_only_in_key": 7,
+      "outside_length_band": 22,
+      "explanation_words_median": 21.5,
+      "scan": {
+        "echo_only_in_key": 9,
+        "pair_only_in_key": 4,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 22
+      }
+    },
+    "D7 managerial_best_first_most": {
+      "questions": 48,
+      "key_length_rank": [
+        11.0,
+        23.0,
+        7.5,
+        6.5
+      ],
+      "key_length_rank_share": [
+        0.2292,
+        0.4792,
+        0.1562,
+        0.1354
+      ],
+      "extreme_words": {
+        "key": 0.0833,
+        "distractors": 0.2778,
+        "gap": 0.1944
+      },
+      "governance_words": {
+        "key": 0.0417,
+        "distractors": 0.0208,
+        "gap": -0.0208
+      },
+      "self_defeating_words": {
+        "key": 0.0417,
+        "distractors": 0.1736,
+        "gap": 0.1319
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1537,
+        "distractors": 0.2342
+      },
+      "questions_with_stem_words_only_in_key": 19,
+      "outside_length_band": 11,
+      "explanation_words_median": 23.0,
+      "scan": {
+        "echo_only_in_key": 16,
+        "pair_only_in_key": 19,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 18
+      }
+    },
+    "D8 application": {
+      "questions": 29,
+      "key_length_rank": [
+        8.0,
+        13.0,
+        2.0,
+        6.0
+      ],
+      "key_length_rank_share": [
+        0.2759,
+        0.4483,
+        0.069,
+        0.2069
+      ],
+      "extreme_words": {
+        "key": 0.1034,
+        "distractors": 0.2644,
+        "gap": 0.1609
+      },
+      "governance_words": {
+        "key": 0.0345,
+        "distractors": 0.0115,
+        "gap": -0.023
+      },
+      "self_defeating_words": {
+        "key": 0.0,
+        "distractors": 0.0805,
+        "gap": 0.0805
+      },
+      "stem_overlap_ratio": {
+        "key": 0.155,
+        "distractors": 0.2386
+      },
+      "questions_with_stem_words_only_in_key": 8,
+      "outside_length_band": 9,
+      "explanation_words_median": 23,
+      "scan": {
+        "echo_only_in_key": 7,
+        "pair_only_in_key": 10,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 13
+      }
+    },
+    "D8 knowledge": {
+      "questions": 30,
+      "key_length_rank": [
+        4.0,
+        7.0,
+        3.0,
+        16.0
+      ],
+      "key_length_rank_share": [
+        0.1333,
+        0.2333,
+        0.1,
+        0.5333
+      ],
+      "extreme_words": {
+        "key": 0.0333,
+        "distractors": 0.0333,
+        "gap": 0.0
+      },
+      "governance_words": {
+        "key": 0.0333,
+        "distractors": 0.0111,
+        "gap": -0.0222
+      },
+      "self_defeating_words": {
+        "key": 0.0,
+        "distractors": 0.0,
+        "gap": 0.0
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1248,
+        "distractors": 0.0903
+      },
+      "questions_with_stem_words_only_in_key": 6,
+      "outside_length_band": 23,
+      "explanation_words_median": 20.0,
+      "scan": {
+        "echo_only_in_key": 7,
+        "pair_only_in_key": 4,
+        "pair_only_missing_from_key": 1,
+        "word_spread_over_20_percent": 25
+      }
+    },
+    "D8 managerial_best_first_most": {
+      "questions": 36,
+      "key_length_rank": [
+        13.0,
+        17.0,
+        3.0,
+        3.0
+      ],
+      "key_length_rank_share": [
+        0.3611,
+        0.4722,
+        0.0833,
+        0.0833
+      ],
+      "extreme_words": {
+        "key": 0.2222,
+        "distractors": 0.2593,
+        "gap": 0.037
+      },
+      "governance_words": {
+        "key": 0.0,
+        "distractors": 0.0463,
+        "gap": 0.0463
+      },
+      "self_defeating_words": {
+        "key": 0.0278,
+        "distractors": 0.1019,
+        "gap": 0.0741
+      },
+      "stem_overlap_ratio": {
+        "key": 0.1592,
+        "distractors": 0.2065
+      },
+      "questions_with_stem_words_only_in_key": 13,
+      "outside_length_band": 7,
+      "explanation_words_median": 25.0,
+      "scan": {
+        "echo_only_in_key": 9,
+        "pair_only_in_key": 13,
+        "pair_only_missing_from_key": 0,
+        "word_spread_over_20_percent": 18
+      }
+    }
+  }
+}

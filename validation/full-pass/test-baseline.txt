@@ -1,0 +1,3 @@
+# Failing tests on the base commit (95390b1), before any full-pass edit. One test ID per line; none means every test passed.
+# JavaScript: pass 312 of 312. Python: 37 run, OK. Bank validator: 0 failures, 0 warnings on both banks.
+# Setup then added 6 Python tests (test_rewrite_metrics.py), so later sessions start from 43.

@@ -1,0 +1,81 @@
+{
+  "setup": {
+    "status": "done",
+    "branch": "claude/full-pass-setup",
+    "base_commit": "95390b1"
+  },
+  "human_blind": {
+    "seed": "human-1",
+    "items": 10,
+    "score": 5,
+    "choice": "go ahead: rewrite guessable questions as well as wrong, debatable, or badly worded ones",
+    "earlier_score_on_rewritten_questions": "2 of 10"
+  },
+  "units": [
+    {
+      "unit": "D1",
+      "status": "not started"
+    },
+    {
+      "unit": "D2",
+      "status": "not started"
+    },
+    {
+      "unit": "D3",
+      "status": "not started"
+    },
+    {
+      "unit": "D4",
+      "status": "not started"
+    },
+    {
+      "unit": "D5",
+      "status": "not started"
+    },
+    {
+      "unit": "D6",
+      "status": "not started"
+    },
+    {
+      "unit": "D7",
+      "status": "not started"
+    },
+    {
+      "unit": "D8",
+      "status": "not started"
+    }
+  ],
+  "flagged_for_rick": [],
+  "gemini": {
+    "model": "gemini-3.8-flash",
+    "thinking_level": {
+      "options_only": "low",
+      "question_showing": "medium"
+    },
+    "budget_usd": 5.0,
+    "total_usd": 0.417658,
+    "runs": {
+      "cost-probe (not scored)": {
+        "calls": 3,
+        "input": 8697,
+        "output": 1782,
+        "thinking": 19372,
+        "usd": 0.08585
+      },
+      "options-baseline": {
+        "calls": 72,
+        "input": 195347,
+        "output": 45891,
+        "thinking": 0,
+        "usd": 0.318602
+      },
+      "options-pilot-40": {
+        "calls": 3,
+        "input": 8697,
+        "output": 1782,
+        "thinking": 0,
+        "usd": 0.013206
+      }
+    }
+  }
+}

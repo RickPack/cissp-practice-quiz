@@ -144,29 +144,30 @@ def pilot() -> dict:
     return json.loads((PILOT / "items.json").read_text(encoding="utf-8"))
 
 
-def shuffled(seed: str, only: list[str] | None = None) -> list[tuple[str, str]]:
-    """(question ID, bank letters in the order shown), in the order shown. The same seed gives the same order."""
+def shuffled(seed: str, only: list[str] | None = None, pool: list[str] | None = None) -> list[tuple[str, str]]:
+    """(question ID, bank letters in the order shown), in the order shown. The same seed gives the same order.
+    pool: the question IDs to draw from; the 40 pilot questions when it is not given."""
     rng = random.Random(f"pilot-{seed}")
-    ids = [i["id"] for i in pilot()["items"] if not only or i["id"] in only]
+    ids = [i for i in (pool or [x["id"] for x in pilot()["items"]]) if not only or i in only]
     rng.shuffle(ids)
     return [(i, "".join(rng.sample(LETTERS, 4))) for i in ids]
 
 
-def payload(kind: str, seed: str, only=None) -> str:
+def payload(kind: str, seed: str, only=None, pool=None) -> str:
     bank = load()
     rows = []
-    for n, (qid, order) in enumerate(shuffled(seed, only), 1):
+    for n, (qid, order) in enumerate(shuffled(seed, only, pool), 1):
         q = bank[qid]
         row = {"n": n, "question": q["stem"]} if kind == "b" else {"n": n}
         rows.append({**row, **{shown: q["options"][b] for shown, b in zip(LETTERS, order)}})
     return "\n".join(json.dumps(r, ensure_ascii=False) for r in rows)
 
 
-def score(kind: str, seed: str, replies: dict, only=None) -> dict:
+def score(kind: str, seed: str, replies: dict, only=None, pool=None) -> dict:
     """replies: {"1": "B", ...} or {"1": {"answer": "B", "also": ["C"]}, ...}, in the letters shown."""
     bank = load()
     right, missed, also = [], [], {}
-    for n, (qid, order) in enumerate(shuffled(seed, only), 1):
+    for n, (qid, order) in enumerate(shuffled(seed, only, pool), 1):
         r = replies.get(str(n), {})
         r = {"answer": r} if isinstance(r, str) else r
         shown = r.get("answer")
