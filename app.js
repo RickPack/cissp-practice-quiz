@@ -5,7 +5,7 @@ import { questionChunks, codeQuestionChunks, explanationChunks, feedbackChunks, 
 import { createVoice, isIOS, isSupported as voiceSupported, recognitionCtor } from './lib/voice.js';
 import { createVoiceLog } from './lib/voice-log.js';
 import { versionLine } from './lib/version.js';
-import { loadPrefs, savePrefs } from './lib/voice-prefs.js';
+import { loadPrefs, readAndTapPrefs, savePrefs } from './lib/voice-prefs.js';
 import { resumeIndex } from './lib/resume.js';
 import {
   localDate, loadDeck, saveDeck, clearDeck, dueIds, applySession, createReviewSession,
@@ -882,6 +882,19 @@ async function copyVoiceLog() {
   }
 }
 
+// On iPhone and iPad the main way to study is "it reads, you tap". Voice is still there to turn on, labelled as unreliable.
+// Call before any code reads the saved choices.
+function setupReadAndTap() {
+  if (!isIOS()) return;
+  savePrefs(readAndTapPrefs(loadPrefs()));
+  $('speech-auto-label').textContent = 'It reads, you tap: read each question automatically';
+  $('voice-handsfree-label').textContent = 'Hands-free (unreliable on iOS)';
+  $('commute-card-hint').textContent = 'It reads, you tap. Questions are read aloud, you tap A, B, C, or D, and you hear straight away whether you were right, with the explanation. A separate study mode: it is never scored and never touches your practice exam.';
+  $('commute-how').textContent = 'Each question and its options are read aloud. Then tap A, B, C, or D.';
+  $('commute-silence').textContent = 'If you do not tap within about 8 seconds, the question is skipped and the answer is read.';
+  $('voice-ios-note').hidden = false;
+}
+
 function setupVoice() {
   if (!voiceSupported()) return;
   voice = createVoice({
@@ -1574,6 +1587,7 @@ function setupBackup() {
 // ---------- Wiring ----------
 
 function wire() {
+  setupReadAndTap();
   setupSpeech();
   restoreAutoRead();
   restoreFeedback();

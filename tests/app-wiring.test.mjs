@@ -83,3 +83,9 @@ test('after an import the page stops saving its old settings and reloads', () =>
   assert.match(block, /prefsReady = false/);
   assert.match(app, /'close', \(\) => \{ if \(imported\) location\.reload\(\); \}/);
 });
+
+test('read-and-tap is set up only on iPhone and iPad, before any saved choice is used', () => {
+  assert.match(app, /function setupReadAndTap\(\) \{\s*if \(!isIOS\(\)\) return;/);
+  assert.match(app, /setupReadAndTap\(\);\s*setupSpeech\(\);\s*restoreAutoRead\(\);/);
+  assert.match(read('index.html'), /id="voice-ios-note" hidden/);
+});

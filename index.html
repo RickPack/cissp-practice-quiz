@@ -93,7 +93,7 @@
 
       <div id="commute-card" class="card" hidden>
         <h2>Commute mode</h2>
-        <p class="hint">Eyes-free study. Questions are read aloud, you answer by voice, and you hear straight away whether you were right, with the explanation. A separate study mode: it is never scored and never touches your practice exam.</p>
+        <p class="hint" id="commute-card-hint">Eyes-free study. Questions are read aloud, you answer by voice, and you hear straight away whether you were right, with the explanation. A separate study mode: it is never scored and never touches your practice exam.</p>
         <div class="actions">
           <button type="button" class="btn" id="commute-open">Open commute mode</button>
         </div>
@@ -169,7 +169,7 @@
         <div class="speech-row">
           <button type="button" class="btn" id="speech-play" aria-keyshortcuts="R" aria-label="Read question aloud">Read aloud</button>
           <button type="button" class="btn" id="speech-stop" aria-label="Stop reading" disabled>Stop</button>
-          <label class="speech-auto"><input type="checkbox" id="speech-auto"> Read each question automatically</label>
+          <label class="speech-auto"><input type="checkbox" id="speech-auto"> <span id="speech-auto-label">Read each question automatically</span></label>
         </div>
         <details class="speech-settings">
           <summary>Voice settings</summary>
@@ -185,6 +185,7 @@
       </div>
 
       <div class="voice-controls" id="voice-controls" role="group" aria-label="Voice answers" hidden>
+        <p class="hint" id="voice-ios-note" hidden><strong>Voice answers and hands-free are unreliable on iOS.</strong> After one answer, the iPhone or iPad can stop hearing you for a while. Letting the app read to you and tapping your answers always works. Voice starts off each time you open the app.</p>
         <div id="voice-intro">
           <p class="hint"><strong>Voice answers (optional).</strong> Speak your answer instead of tapping it. In some browsers, such as Chrome, your speech is sent to the browser vendor's cloud service for transcription, and this site cannot control that. Nothing is sent to this site, and voice stays off unless you enable it.</p>
           <button type="button" class="btn" id="voice-enable">Enable voice answers</button>
@@ -195,7 +196,7 @@
           <div class="voice-row">
             <button type="button" class="btn btn-primary" id="voice-talk" aria-keyshortcuts="V" aria-pressed="false">Talk</button>
             <span class="voice-indicator" id="voice-indicator" data-state="idle"><span class="voice-dot" aria-hidden="true"></span><span id="voice-state-text">Mic idle</span></span>
-            <label class="speech-auto"><input type="checkbox" id="voice-handsfree"> Hands-free</label>
+            <label class="speech-auto"><input type="checkbox" id="voice-handsfree"> <span id="voice-handsfree-label">Hands-free</span></label>
             <label class="speech-auto"><input type="checkbox" id="voice-confirm" checked> Read back and confirm my answer</label>
             <button type="button" class="btn btn-quiet" id="voice-disable">Turn voice off</button>
           </div>
@@ -328,8 +329,8 @@
       <div id="commute-intro" class="card">
         <p id="commute-plan"></p>
         <ul class="plain-list hint">
-          <li>Each question and its options are read aloud. Then say A, B, C, or D. Say <strong>repeat</strong>, <strong>skip</strong> (or <strong>next</strong>), or <strong>stop</strong> at any time it is listening.</li>
-          <li>If you say nothing for about 8 seconds, the question is skipped and the answer is read.</li>
+          <li id="commute-how">Each question and its options are read aloud. Then say A, B, C, or D. Say <strong>repeat</strong>, <strong>skip</strong> (or <strong>next</strong>), or <strong>stop</strong> at any time it is listening.</li>
+          <li id="commute-silence">If you say nothing for about 8 seconds, the question is skipped and the answer is read.</li>
           <li>Keep the screen on and this tab in front: it pauses when the screen locks or you switch apps, and starts the question again when you come back.</li>
         </ul>
         <p class="hint" id="commute-no-voice" hidden>Voice answers are not available in this browser. Commute mode still reads each question, pauses about 8 seconds, then reads the answer. Tap an answer or press Skip to go faster.</p>
