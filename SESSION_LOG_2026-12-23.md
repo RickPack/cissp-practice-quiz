@@ -300,3 +300,37 @@ All six pass. Key length rank 22% / 25% / 30% / 23%. Extreme words, key / wrong 
 - All 23 changed questions opened in the app at 390 px: questions, options, explanations, and reasons shown, no sideways scrolling, no page errors. Not tested on a real iPhone.
 - Gemini cost so far: $0.54 of $5.00.
 - Review file: `validation/full-pass/D1b-before-after.md`.
+
+# Full pass: D2 (all of domain 2)
+
+- **Evaluated:** all 95 domain 2 questions the pilot did not touch. A strong Claude model and Gemini 3.8 Flash each answered every one with the question showing: 95 of 95 each, no ties. Then each question was read by hand. The sorted list is in `validation/full-pass/d2-evaluation.json`.
+- **Sorted under `scope_from_d1b`:** 74 LEAVE, 11 LIGHT FIX, 10 REWRITE, 0 ASK RICK.
+- **Rewritten:** D2-0015, D2-0020, D2-0034, D2-0048, D2-0058, D2-0061, D2-0068, D2-0075, D2-0094, D2-0099.
+- **Light fixes for something wrong, debatable, or unclear:** D2-0023 (purge before the array is returned), D2-0063 (the explanation said that most DVDs are read-only), D2-0081 (pulping is a recognized way to destroy paper), D2-0088 (says that the phones are encrypted), D2-0089 (some tokenization products need no vault), D2-0097 (says that the drive was not encrypted), D2-0098 (the terminal has no key to decrypt).
+- **Light fixes because the key was the only bare term:** D2-0055, D2-0056, D2-0065, D2-0087. D2-0056 now asks where disk encryption protects data.
+- **Near-duplicates found:** D2-0068 repeated D2-0036, and D2-0075 repeated D2-0025. Both also had throwaway options, so they were rewritten with new scenarios on the same topics.
+- **Reader notes left alone:** D2-0076 (Unclassified is not strictly a level), D2-0073 (the key names two solutions), D2-0018 (the key pairs two controls), D2-0002, D2-0005, D2-0007, D2-0013, D2-0031, D2-0039. None makes the key wrong or another option as good.
+- No keyed letter changed. Some keyed options are reworded on the same point. `bank_version` 1.3 to 1.4.
+
+## Blind tests (one round, no revision needed)
+| Test | Before | After | Target |
+|---|---|---|---|
+| Question showing, strong Claude model, 21 changed | all right | **21 of 21**, no ties | 90% |
+| Question showing, Gemini Flash, 21 changed | all right | **21 of 21**, no ties | 90% |
+| Options only, Haiku, 10 rewrites, 3 shuffles | not run | 5, 8, 7 of 10 | none |
+| Options only, Haiku, 20 control questions | not run | 12, 13, 14 of 20 | none |
+| Options only, Gemini Flash, 10 rewrites, 3 shuffles | 30 of 30 in all | 28 of 30 in all | none |
+| Options only, Gemini Flash, 20 control questions | 47 of 60 in all | 45 of 60 in all | none |
+
+- The controls are 20 of the 74 questions that were left alone, drawn at random. Many are knowledge questions, which are harder to guess, so they are not like for like with the rewrites.
+- **The Gemini tests were run twice.** The first run was on a text that then failed the length gate. One option in D2-0094 changed by one word, and both tests were run again on the final text. The first run's scores were not read, and its files were replaced. Its cost is included.
+- Reader notes, no ties: D2-0094 (the isolate-and-accept option includes a sound interim step), D2-0098 (allowlisting would also stop much of the malware), D2-0023 (a single overwrite is close to a valid clear for some media). Left as tested.
+
+## Gates on the 21
+All six pass. Key length rank 21% / 33% / 24% / 21%, close to the 35% limit. Extreme words, key / wrong answers: 4.8% / 6.3%. Governance words: 4.8% / 3.2%.
+
+## Verification
+- JavaScript 312 pass, Python 43 pass, both unchanged. Validator: 0 failures, 0 warnings.
+- All 21 changed questions opened in the app at 390 px: questions, options, explanations, and reasons shown, no sideways scrolling, no page errors. Not tested on a real iPhone.
+- Gemini cost so far: $0.60 of $5.00.
+- Review file: `validation/full-pass/D2-before-after.md`.

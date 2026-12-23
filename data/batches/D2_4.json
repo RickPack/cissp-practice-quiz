@@ -104,9 +104,9 @@
     "type": "knowledge",
     "stem": "On which type of media is degaussing ineffective as a sanitization method?",
     "options": {
-      "A": "Magnetic hard disk drives used in older servers",
-      "B": "Magnetic backup tapes stored in an off-site vault",
-      "C": "Floppy disks that were kept for legacy system recovery",
+      "A": "Spinning hard drives",
+      "B": "Backup tape cartridges",
+      "C": "Legacy floppy disks",
       "D": "Solid-state drives"
     },
     "answer": "D",
@@ -126,19 +126,19 @@
     "subtopic": "Data states and protection",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "Full-disk encryption on a laptop protects data in which state?",
+    "stem": "Where does full-disk encryption on a laptop protect data?",
     "options": {
-      "A": "At rest",
-      "B": "In transit across the corporate network",
-      "C": "In use while the user has the laptop unlocked",
-      "D": "In transit between the laptop and a cloud service"
+      "A": "At rest on the laptop's drive",
+      "B": "In transit over the network",
+      "C": "In use in the laptop's memory",
+      "D": "At rest in a cloud backup"
     },
     "answer": "A",
     "explanation": "Full-disk encryption protects stored data when the device is powered off or hibernated, such as when a laptop is lost. While the laptop is running and unlocked, the volume is accessible and protection comes from other controls.",
     "distractor_rationales": {
       "B": "Network encryption such as TLS or a VPN protects data in transit.",
       "C": "Once the user unlocks the laptop, data is decrypted for use.",
-      "D": "Traffic to cloud services needs transport encryption."
+      "D": "Files copied to a backup leave the encrypted drive, so the backup needs its own encryption."
     },
     "references_topic": "Full-disk encryption",
     "version": "0.4"
@@ -174,19 +174,19 @@
     "subtopic": "Data classification",
     "difficulty": "medium",
     "type": "application",
-    "stem": "Product specifications were classified as confidential before launch. The product has now been announced, and the specifications are published on the company's website. What should happen to the classification?",
+    "stem": "Product specifications were labeled Confidential before launch. The company has now announced the product and published the full specifications on its website. The internal files still carry the old label, and the yearly label review is eight months away. What should happen to the label?",
     "options": {
-      "A": "Keep them confidential permanently, since they were confidential when they were created",
-      "B": "Keep them confidential until the next annual review",
-      "C": "Have the owner downgrade them, since disclosure would no longer cause harm",
-      "D": "Mark them public without asking the data owner"
+      "A": "Keep it until the yearly review can confirm the change",
+      "B": "Have IT remove it, because the content is now public",
+      "C": "Have the data owner lower it to match the impact today",
+      "D": "Keep it on the internal files, and mark the web copy public"
     },
     "answer": "C",
-    "explanation": "Classification should reflect current sensitivity. Once information is public, the owner should declassify it so it is not over-protected at unnecessary cost.",
+    "explanation": "A label should reflect the harm that disclosure would cause now. The full specifications are already published, so that harm is gone, and strict handling only adds cost. The data owner makes the change, because classification is the owner's decision. The yearly review is there to catch labels that were missed. The same content should not carry two different labels.",
     "distractor_rationales": {
-      "A": "Over-classifying public information wastes resources and hinders use.",
-      "B": "The information is already public, so delaying only adds handling cost with no benefit.",
-      "D": "Downgrading is the owner's decision, even when the answer seems obvious."
+      "A": "Too slow: reviews are useful, but a known change does not have to wait eight months.",
+      "B": "Wrong authority: IT can apply the new label, but the data owner has to decide on it.",
+      "D": "Inconsistent: the internal files hold the same content, so the same label should apply to both."
     },
     "references_topic": "Reclassification over time",
     "version": "0.4"
@@ -246,19 +246,19 @@
     "subtopic": "Data lifecycle and collection",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "Marketing wants to use recordings of customer support calls to train a new AI model. The recordings were collected for quality assurance. What should happen FIRST?",
+    "stem": "Marketing wants to use recorded customer support calls to train an AI model. Each call opens with a notice that it is recorded for quality assurance. The AI vendor has passed a security review and signed a data processing agreement. What should happen FIRST?",
     "options": {
-      "A": "Start training right away, since the company already holds all of the recordings",
-      "B": "Review whether the new use is compatible with the original purpose and notices",
-      "C": "Anonymize the recordings first, then start training the model",
-      "D": "Ask the AI vendor to sign a data processing agreement before training"
+      "A": "Remove callers' names and numbers from the recordings",
+      "B": "Check whether this use fits with what callers were told",
+      "C": "Agree on when the vendor will delete the recordings",
+      "D": "Limit the training to recordings from the past year"
     },
     "answer": "B",
-    "explanation": "Using data for a new purpose requires checking it against the purpose it was collected for and what customers were told. A privacy review decides whether new notice or consent is needed.",
+    "explanation": "Personal data collected for one purpose cannot simply be used for another. Callers heard \"quality assurance,\" so a privacy review must decide whether training a model is compatible, or whether new notice or consent is needed. The other steps reduce exposure and may well be required later. They matter only if the new use is allowed at all. The vendor's agreement does not settle that question.",
     "distractor_rationales": {
-      "A": "Holding data does not permit any use of it.",
-      "C": "Voice is hard to anonymize, and the compatibility of the new purpose must be reviewed first.",
-      "D": "A processing agreement governs the vendor, but it does not settle whether the new purpose is allowed."
+      "A": "Wrong order: removing names lowers the risk, but voices can still identify people, and the use itself is not yet cleared.",
+      "C": "Wrong order: deletion terms are needed, but they come after deciding that the recordings may be used.",
+      "D": "Wrong question: using less data is good practice, but recent callers were told the same thing."
     },
     "references_topic": "Reusing data for new purposes",
     "version": "0.4"
@@ -298,15 +298,15 @@
     "options": {
       "A": "Degaussing each disc with a high-strength degausser",
       "B": "Overwriting the discs with random data using a disc burner",
-      "C": "Breaking each disc in half by hand",
+      "C": "Cutting each disc in half with heavy-duty office shears",
       "D": "Shredding the discs in a shredder rated for optical media"
     },
     "answer": "D",
-    "explanation": "Most DVDs are read-only, so they cannot be overwritten, and they are non-magnetic, so degaussing has no effect. Physical destruction with an optical-media shredder is the reliable method.",
+    "explanation": "Discs that are written once cannot be overwritten, and optical discs are not magnetic, so degaussing has no effect. Physical destruction with an optical-media shredder is the reliable method.",
     "distractor_rationales": {
       "A": "Optical discs are not magnetic, so degaussing has no effect.",
       "B": "Pressed or write-once discs cannot be overwritten, and overwriting hundreds of discs is impractical even where the media allows it.",
-      "C": "Pieces of a broken disc can still hold readable data. Optical media needs a rated shredder."
+      "C": "Large pieces can still hold readable data. Optical media needs a rated shredder that leaves small particles."
     },
     "references_topic": "Destroying optical media",
     "version": "0.4"
@@ -344,17 +344,17 @@
     "type": "knowledge",
     "stem": "An organization adopts a control baseline but raises the required password length from 12 to 16 characters to meet its own risk needs. What is this adjustment called?",
     "options": {
-      "A": "Scoping, because it removes a control that does not apply to the environment",
-      "B": "Tailoring",
-      "C": "Baselining, because it creates a brand-new baseline from scratch",
-      "D": "Compensating, because it replaces a control that cannot be implemented"
+      "A": "Control scoping",
+      "B": "Control tailoring",
+      "C": "Control baselining",
+      "D": "Control inheritance"
     },
     "answer": "B",
     "explanation": "Tailoring adjusts baseline controls, such as their parameters, to fit the organization's risk and environment.",
     "distractor_rationales": {
-      "A": "Scoping removes controls that do not apply; this adjusts one.",
-      "C": "The organization is adapting an existing baseline, not creating a new one.",
-      "D": "A compensating control replaces one that cannot be met."
+      "A": "Scoping removes controls that do not apply. This change keeps the control and adjusts its value.",
+      "C": "Baselining sets the starting set of controls. The organization is adapting a baseline that already exists.",
+      "D": "Inheritance means relying on a control that another party operates, such as a cloud provider."
     },
     "references_topic": "Tailoring control parameters",
     "version": "0.4"
@@ -414,19 +414,19 @@
     "subtopic": "Asset handling and labeling",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "Staff regularly email confidential documents to personal accounts so they can work from home. What is the BEST response?",
+    "stem": "Nurses take photos of patient charts with their personal phones because the clinic's approved chart app takes minutes to load at the bedside. Policy forbids the photos, and every nurse completed training on the rule last month. What is the BEST response?",
     "options": {
-      "A": "Provide approved secure remote access and block personal forwarding",
-      "B": "Block all personal email domains at the corporate mail gateway",
-      "C": "Require staff to delete the emails at home once they have finished",
-      "D": "Ask staff to password-protect the documents before emailing them home"
+      "A": "Have the app made faster, and then enforce the rule",
+      "B": "Repeat the training, and have nurses sign the policy",
+      "C": "Ban personal phones from the areas that hold patients",
+      "D": "Allow the photos on phones that the clinic has enrolled"
     },
     "answer": "A",
-    "explanation": "People use workarounds when they lack a safe way to work. Giving them an approved channel and controlling the unsafe one addresses both need and risk.",
+    "explanation": "The nurses know the rule. They break it because the approved way is too slow for bedside care. Fixing the app removes the reason for the workaround, and enforcement then has a fair basis. More training repeats what they already know. A phone ban leaves them with a slow app and no alternative. Enrolled phones would be safer, but patient data would still pile up in photos outside the chart.",
     "distractor_rationales": {
-      "B": "Blocking alone leaves staff with no approved way to work remotely, so they find another route.",
-      "C": "Deleting later does not undo the exposure while the documents sit in personal accounts.",
-      "D": "Document passwords are an unmanaged control that still place the data in uncontrolled personal accounts, where the company cannot manage keys or retention."
+      "B": "Wrong cause: training helps people who do not know the rule, but these nurses completed it last month.",
+      "C": "Half the problem: a ban may stop the photos, but the nurses would still lack a usable way to see charts.",
+      "D": "Safer but still wrong: enrollment protects the phone, but copies of charts would build up outside the record."
     },
     "references_topic": "Removing the need for unsafe workarounds",
     "version": "0.4"
@@ -582,19 +582,19 @@
     "subtopic": "DLP, DRM, and CASB",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A company shares design documents with external manufacturers and needs to revoke access or set expiry dates after the files have been sent. Which technology BEST meets this need?",
+    "stem": "A manufacturer emails price lists to 200 independent distributors, who save them on their own computers. The lists change every quarter, and distributors keep quoting from old copies. Which technology would BEST stop an old copy from being opened?",
     "options": {
-      "A": "Network DLP that blocks design files from leaving the corporate network",
-      "B": "A CASB that monitors which cloud applications employees are using",
-      "C": "Full-disk encryption on the laptops of the engineers who send the files",
-      "D": "Digital rights management applied to the documents"
+      "A": "DLP on the mail gateway that inspects each price list",
+      "B": "A CASB that controls who can download each price list",
+      "C": "A file-sharing link that expires at the quarter's end",
+      "D": "Digital rights management that sets a date on each file"
     },
     "answer": "D",
-    "explanation": "DRM keeps protection attached to the file wherever it goes, so access can be revoked or expire after delivery.",
+    "explanation": "The files sit on computers that the manufacturer does not control, so the protection has to travel with the file. Digital rights management does this: the file checks its usage rules when someone opens it, and it stops opening after the date set. DLP, a CASB, and an expiring link all act on the way to the distributor. None of them affects a copy that has already been saved.",
     "distractor_rationales": {
-      "A": "DLP controls data leaving, not what happens after it is sent.",
-      "B": "A CASB governs cloud service use, not files already held by partners.",
-      "C": "Disk encryption protects the sender's laptops, not the shared files."
+      "A": "Wrong moment: DLP can stop a file from leaving, but these files are meant to leave.",
+      "B": "Wrong moment: a CASB can control the download, but not the saved copy afterward.",
+      "C": "Close, but not enough: the link stops new downloads, but copies already saved still open."
     },
     "references_topic": "Choosing DRM for post-delivery control",
     "version": "0.4"

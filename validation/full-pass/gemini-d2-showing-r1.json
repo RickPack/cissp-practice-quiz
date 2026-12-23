@@ -1,0 +1,219 @@
+{
+  "model": "gemini-3.8-flash",
+  "thinking_level": "medium",
+  "test": "b",
+  "replies": {
+    "d2-r1-gb": {
+      "1": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "2": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "3": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "4": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "5": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "6": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "7": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "8": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "9": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "10": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "11": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "12": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "13": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "14": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "15": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "16": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "17": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "18": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "19": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "20": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "21": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      }
+    }
+  },
+  "questions": 21,
+  "scores": {
+    "all": {
+      "questions": 21,
+      "right_per_shuffle": [
+        21
+      ],
+      "share": 1.0,
+      "right_in_every_shuffle": 21
+    },
+    "by_domain": {
+      "D2": {
+        "questions": 21,
+        "right_per_shuffle": [
+          21
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 21
+      }
+    },
+    "by_type": {
+      "application": {
+        "questions": 5,
+        "right_per_shuffle": [
+          5
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 5
+      },
+      "knowledge": {
+        "questions": 5,
+        "right_per_shuffle": [
+          5
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 5
+      },
+      "managerial_best_first_most": {
+        "questions": 11,
+        "right_per_shuffle": [
+          11
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 11
+      }
+    },
+    "by_domain_and_type": {
+      "D2 application": {
+        "questions": 5,
+        "right_per_shuffle": [
+          5
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 5
+      },
+      "D2 knowledge": {
+        "questions": 5,
+        "right_per_shuffle": [
+          5
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 5
+      },
+      "D2 managerial_best_first_most": {
+        "questions": 11,
+        "right_per_shuffle": [
+          11
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 11
+      }
+    }
+  },
+  "times_right": {
+    "D2-0015": 1,
+    "D2-0020": 1,
+    "D2-0023": 1,
+    "D2-0034": 1,
+    "D2-0048": 1,
+    "D2-0055": 1,
+    "D2-0056": 1,
+    "D2-0058": 1,
+    "D2-0061": 1,
+    "D2-0063": 1,
+    "D2-0065": 1,
+    "D2-0068": 1,
+    "D2-0075": 1,
+    "D2-0081": 1,
+    "D2-0087": 1,
+    "D2-0088": 1,
+    "D2-0089": 1,
+    "D2-0094": 1,
+    "D2-0097": 1,
+    "D2-0098": 1,
+    "D2-0099": 1
+  },
+  "missed": {
+    "d2-r1-gb": []
+  },
+  "ties": {
+    "d2-r1-gb": {}
+  },
+  "issues": {
+    "d2-r1-gb": {}
+  }
+}

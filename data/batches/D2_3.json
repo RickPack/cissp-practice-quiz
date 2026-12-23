@@ -198,19 +198,19 @@
     "subtopic": "Data lifecycle and collection",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A mobile app team wants to collect users' precise location continuously \"for future features.\" What should the privacy lead advise?",
+    "stem": "A retailer's mobile app shows the nearest shop when a user asks for it. The app team now wants to record every user's precise location all day, with consent, because it may support new features later. What should the privacy lead advise?",
     "options": {
-      "A": "Collect it now, since storage is inexpensive and it may help later",
-      "B": "Collect it with consent and keep it for at most a year",
-      "C": "Collect only what current, stated purposes need",
-      "D": "Collect it now and decide how to anonymize it later"
+      "A": "Record it daily with consent, and delete it after a year",
+      "B": "Record it all day, but leave out names and phone numbers",
+      "C": "Record it while a user is searching, and at no other time",
+      "D": "Record it as asked, but encrypt it on the phone and server"
     },
     "answer": "C",
-    "explanation": "Collection limitation and data minimization mean collecting only what defined, current purposes require, with proper notice and consent where needed. \"Future features\" is not a defined purpose.",
+    "explanation": "Collect only what a defined, current purpose requires. Finding a shop needs one location at one moment. \"New features later\" is not a defined purpose, so consent to it means little. Deleting the data after a year, removing names, and encrypting it lower the risk, but the app would still gather far more than it needs. A record of daily movements can also identify a person without a name.",
     "distractor_rationales": {
-      "A": "Low storage cost does not justify collecting sensitive data without a purpose.",
-      "B": "Consent and a time limit help, but collecting data for undefined future purposes still breaks purpose limitation and minimization.",
-      "D": "Collecting first and anonymizing later still gathers unnecessary sensitive data."
+      "A": "Not enough: consent and deletion are good practice, but the data still has no defined purpose.",
+      "B": "Not enough: removing names helps, but a record of daily movements can still identify a person.",
+      "D": "Wrong control: encryption protects what is collected, but it does not reduce how much is collected."
     },
     "references_topic": "Collection limitation",
     "version": "0.3"
@@ -534,19 +534,19 @@
     "subtopic": "Asset inventory and ownership",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "Two business units both claim ownership of a shared customer database and disagree about who may access it. What should the security manager do?",
+    "stem": "Sales and finance both claim to own a shared customer database, and they disagree about who may use it. Company policy says that each data set has one owner, but it does not say how to settle a dispute. Talks between the two have failed. What should the security manager do?",
     "options": {
-      "A": "Escalate so senior management names one accountable owner",
-      "B": "Let each business unit grant access independently as it sees fit",
-      "C": "Have the security team decide access for both units",
-      "D": "Split the database into two separate copies"
+      "A": "Ask an executive above both departments to name the owner",
+      "B": "Name the department that uses the data most as the owner",
+      "C": "Propose a joint committee of both departments as the owner",
+      "D": "Have the database administrator approve requests meanwhile"
     },
     "answer": "A",
-    "explanation": "Every data set needs a single accountable owner. Resolving the dispute is a governance decision for senior management, and the other unit can be a consulted stakeholder.",
+    "explanation": "Each data set needs one accountable owner, and choosing between two departments is a business decision. It belongs with someone who has authority over both. The security manager can explain the risk and recommend an answer, but cannot impose one. A committee would blur accountability and break the one-owner rule. An administrator carries out access decisions and does not make them.",
     "distractor_rationales": {
-      "B": "Two owners granting access independently produces inconsistent access and no accountability.",
-      "C": "Security advises, but it should not own business data decisions.",
-      "D": "Duplicating data creates consistency and protection problems."
+      "B": "Wrong authority: usage is a sensible factor, but security advises on ownership and does not assign it.",
+      "C": "Breaks the policy: a committee can advise, but the policy calls for one accountable owner.",
+      "D": "Wrong role: an administrator keeps the data safe day to day, but does not decide who may use it."
     },
     "references_topic": "Resolving ownership disputes",
     "version": "0.3"

@@ -102,19 +102,19 @@
     "subtopic": "Asset inventory and ownership",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A company's cloud environment has hundreds of storage buckets, many with no identified owner and unknown contents. What should the security manager do FIRST?",
+    "stem": "A company's cloud account contains hundreds of storage buckets. Public access to them is already blocked. For half of the buckets, nobody knows who is responsible or what is inside. What should the security manager do FIRST?",
     "options": {
-      "A": "Delete every bucket that does not have an identified owner today",
-      "B": "Move all bucket data into one shared archive account",
-      "C": "Inventory the buckets and assign an owner to each",
-      "D": "Turn on access logging for every bucket to see usage"
+      "A": "Label each bucket with a classification for its contents",
+      "B": "Set an expiry rule that deletes buckets nobody has used",
+      "C": "List what each bucket holds and name an owner for it",
+      "D": "Limit access to the buckets to the security team for now"
     },
     "answer": "C",
-    "explanation": "Ownership establishes accountability. Discover what exists, identify its contents, and assign an accountable owner who can then decide classification, protection, and retention.",
+    "explanation": "Ownership establishes accountability. The company first has to know what exists, what it holds, and who answers for it. An owner can then decide classification, access, and retention. Labels chosen before that have nobody behind them. Expiry rules could delete records the business must keep, and cutting off access could stop applications that use the buckets.",
     "distractor_rationales": {
-      "A": "Deleting unowned buckets could destroy data the business depends on.",
-      "B": "Consolidating unknown data concentrates risk and breaks applications that use the buckets.",
-      "D": "Logging shows activity, but without an inventory and owners nobody can act on what it shows."
+      "A": "Wrong order: classification matters, but it is the owner's decision, and there is no owner yet.",
+      "B": "Wrong order: clean-up saves money and risk, but unused is not the same as unneeded, and no one has checked.",
+      "D": "Too blunt: public access is already blocked, and this could stop applications without settling who is accountable."
     },
     "references_topic": "Asset ownership in cloud environments",
     "version": "0.2"
@@ -222,19 +222,19 @@
     "subtopic": "DLP, DRM, and CASB",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A company deploys endpoint DLP and immediately blocks all transfers of files containing nine-digit numbers. Help desk tickets surge because legitimate work is blocked. What should the security team do FIRST?",
+    "stem": "DLP software on company laptops now blocks any file that contains a nine-digit number, to protect national ID numbers. In the first week, most of the blocked files held only part numbers, and work is delayed in every department. What should the security team do FIRST?",
     "options": {
-      "A": "Raise the match threshold so files need ten numbers to block",
-      "B": "Keep blocking and make every user request a separate exception",
-      "C": "Expand the rule to block additional number patterns",
-      "D": "Switch to monitor mode and tune the rules before blocking"
+      "A": "Keep blocking, and exempt the departments that complain",
+      "B": "Keep blocking, and train staff on what the rule covers",
+      "C": "Move the same blocking rule from laptops to the network",
+      "D": "Set the rule to alert only, and refine what it matches"
     },
     "answer": "D",
-    "explanation": "Effective DLP starts in monitor mode. The team tunes detections, for example with context and validation checks, to cut false positives, and only then enforces blocking.",
+    "explanation": "The rule is matching the wrong files, so the rule needs work. Running it in alert-only mode lets business continue while the team studies real matches and adds context, such as nearby keywords or number checks. Blocking can return once false alarms are rare. Exemptions would remove protection from most of the company, and training cannot make a part number look different to the software.",
     "distractor_rationales": {
-      "A": "Changing thresholds blind, without monitoring, guesses at the fix and still blocks legitimate work.",
-      "B": "Case-by-case exceptions overwhelm users and the help desk and encourage workarounds.",
-      "C": "Broader patterns would create even more false positives."
+      "A": "Too wide: exceptions suit a few special cases, but here every department is affected.",
+      "B": "Wrong problem: staff may understand the rule well, but it would still block their part numbers.",
+      "C": "Same flaw elsewhere: the network rule would match the same part numbers, and laptops would lose coverage."
     },
     "references_topic": "Tuning DLP policies",
     "version": "0.2"
@@ -296,9 +296,9 @@
     "type": "managerial_best_first_most",
     "stem": "A company is decommissioning a leased storage array that held regulated financial data, and the array will be returned to the leasing company. What is the BEST approach?",
     "options": {
-      "A": "Reformat all of the array's volumes before returning it",
+      "A": "Reformat the array's volumes before returning it",
       "B": "Return it as-is, since the lessor promises to wipe the drives",
-      "C": "Purge the drives and get a certificate of sanitization",
+      "C": "Purge the drives before returning it, and certify the result",
       "D": "Overwrite each volume once with the array's own format tool"
     },
     "answer": "C",

@@ -1,0 +1,727 @@
+{
+  "scope": "scope_from_d1b in progress.json",
+  "readers": {
+    "claude-opus (question showing)": {
+      "right": 95,
+      "of": 95,
+      "missed": [],
+      "ties": {},
+      "issues": {
+        "D2-0018": "The correct option bundles two controls (encryption and tracked custody) while each distractor offers one, which makes it easy to spot.",
+        "D2-0098": "Point-to-point encryption only defeats the memory scraper if decryption never happens on the terminal, which the item does not state.",
+        "D2-0088": "The correct option assumes the phone's storage was already encrypted, which the stem does not say.",
+        "D2-0097": "The item ignores whether the drive was encrypted, in which case destroying the key could allow a warranty return.",
+        "D2-0081": "Pulping is itself a recognized paper destruction method, so option B is wrong only because the recycler's custody and security are unstated.",
+        "D2-0005": "Enclaves protect data in use only if the card-processing code actually runs inside the enclave, which the item does not state.",
+        "D2-0076": "Unclassified is strictly the absence of a classification rather than a classification level, and the item does not name the scheme's country.",
+        "D2-0013": "Clear by overwriting suits magnetic drives, but the item does not say the hard drives are free of failed or remapped sectors.",
+        "D2-0073": "The correct option combines two different solutions, TLS inspection or endpoint DLP, so it does not test a single best choice.",
+        "D2-0075": "This item tests the same concept with nearly the same scenario as another item (DRM revocation).",
+        "D2-0025": "DRM revocation works only if the files were protected before sharing and the partner's client checks for a valid license, and the item nearly duplicates another (DRM revocation).",
+        "D2-0002": "The correct option omits that the shred particle size must be small enough to destroy individual flash chips.",
+        "D2-0065": "The specific activity is assigning a control parameter value, which is one part of tailoring, so the term is correct but broad.",
+        "D2-0056": "Full-disk encryption protects data at rest only when the laptop is powered off or locked before key release, which the item does not state.",
+        "D2-0039": "Cryptographic erase is effective only if encryption was always enabled, the implementation is trusted, and the erase is verified.",
+        "D2-0007": "Scoping is itself a part of tailoring, and the item should make clear that it wants the specific activity.",
+        "D2-0036": "This item is nearly a duplicate of another (emailing files to personal accounts).",
+        "D2-0023": "The correct option does not say who performs the purge, and it should happen before the array leaves the company's control.",
+        "D2-0031": "The answer assumes the drive is not encrypted and the space has not been overwritten, although the word 'usually' partly covers this.",
+        "D2-0068": "This item is nearly a duplicate of another (emailing files to personal accounts), and option A includes much of the blocking action offered in option B."
+      }
+    },
+    "gemini-3.8-flash (question showing)": {
+      "right": 95,
+      "of": 95,
+      "missed": [],
+      "ties": {},
+      "issues": {}
+    }
+  },
+  "triage": [
+    {
+      "id": "D2-0001",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0002",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "The correct option omits that the shred particle size must be small enough to destroy individual flash chips."
+    },
+    {
+      "id": "D2-0003",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D2-0005",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "Enclaves protect data in use only if the card-processing code actually runs inside the enclave, which the item does not state."
+    },
+    {
+      "id": "D2-0007",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "Scoping is itself a part of tailoring, and the item should make clear that it wants the specific activity."
+    },
+    {
+      "id": "D2-0008",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D2-0009",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0010",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0011",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0012",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0013",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2,
+      "reader_issue": "Clear by overwriting suits magnetic drives, but the item does not say the hard drives are free of failed or remapped sectors."
+    },
+    {
+      "id": "D2-0014",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D2-0015",
+      "sort": "REWRITE",
+      "reason": "throwaways: delete every unowned bucket today, or pool unknown data in one shared account",
+      "part": "D2",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0016",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0017",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0018",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "The correct option bundles two controls (encryption and tracked custody) while each distractor offers one, which makes it easy to spot."
+    },
+    {
+      "id": "D2-0019",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D2-0020",
+      "sort": "REWRITE",
+      "reason": "throwaways: block on ten digits instead of nine, or block more patterns while staff are already stuck",
+      "part": "D2",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0021",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0022",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0023",
+      "sort": "LIGHT FIX",
+      "reason": "unclear: the key does not say that the purge happens before the array is returned",
+      "part": "D2",
+      "guessed_from_options": 3,
+      "reader_issue": "The correct option does not say who performs the purge, and it should happen before the array leaves the company's control."
+    },
+    {
+      "id": "D2-0024",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0025",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "DRM revocation works only if the files were protected before sharing and the partner's client checks for a valid license, and the item nearly duplicates another (DRM revocation)."
+    },
+    {
+      "id": "D2-0026",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0027",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0028",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0029",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0030",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0031",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "The answer assumes the drive is not encrypted and the space has not been overwritten, although the word 'usually' partly covers this."
+    },
+    {
+      "id": "D2-0032",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0033",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D2-0034",
+      "sort": "REWRITE",
+      "reason": "throwaways: collect it because storage is cheap, or decide how to anonymize it later",
+      "part": "D2",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0035",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0036",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "This item is nearly a duplicate of another (emailing files to personal accounts)."
+    },
+    {
+      "id": "D2-0037",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0039",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "Cryptographic erase is effective only if encryption was always enabled, the implementation is trusted, and the erase is verified."
+    },
+    {
+      "id": "D2-0040",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0041",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D2-0042",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0043",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0044",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D2-0045",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0046",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0047",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0048",
+      "sort": "REWRITE",
+      "reason": "throwaways: let both units grant access as they like, or split the database in two",
+      "part": "D2",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0049",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0050",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0051",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0052",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0053",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D2-0054",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D2-0055",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D2",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0056",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D2",
+      "guessed_from_options": 3,
+      "reader_issue": "Full-disk encryption protects data at rest only when the laptop is powered off or locked before key release, which the item does not state."
+    },
+    {
+      "id": "D2-0057",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0058",
+      "sort": "REWRITE",
+      "reason": "throwaways: keep published specifications confidential for good, or go around the data owner",
+      "part": "D2",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0059",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0060",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D2-0061",
+      "sort": "REWRITE",
+      "reason": "throwaway: start training right away because the company holds the recordings",
+      "part": "D2",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0062",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0063",
+      "sort": "LIGHT FIX",
+      "reason": "the explanation says that most DVDs are read-only, which is wrong for discs a company burned itself",
+      "part": "D2",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0064",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0065",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D2",
+      "guessed_from_options": 2,
+      "reader_issue": "The specific activity is assigning a control parameter value, which is one part of tailoring, so the term is correct but broad."
+    },
+    {
+      "id": "D2-0066",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0067",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0068",
+      "sort": "REWRITE",
+      "reason": "throwaway: email the files home and delete them later; also nearly the same scenario as D2-0036",
+      "part": "D2",
+      "guessed_from_options": 3,
+      "reader_issue": "This item is nearly a duplicate of another (emailing files to personal accounts), and option A includes much of the blocking action offered in option B."
+    },
+    {
+      "id": "D2-0069",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0071",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0072",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0073",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "The correct option combines two different solutions, TLS inspection or endpoint DLP, so it does not test a single best choice."
+    },
+    {
+      "id": "D2-0074",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0075",
+      "sort": "REWRITE",
+      "reason": "throwaways: three tools that have no bearing on files already sent; also nearly the same scenario as D2-0025",
+      "part": "D2",
+      "guessed_from_options": 3,
+      "reader_issue": "This item tests the same concept with nearly the same scenario as another item (DRM revocation)."
+    },
+    {
+      "id": "D2-0076",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "Unclassified is strictly the absence of a classification rather than a classification level, and the item does not name the scheme's country."
+    },
+    {
+      "id": "D2-0077",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0078",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0079",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0080",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0081",
+      "sort": "LIGHT FIX",
+      "reason": "debatable: pulping is a recognized way to destroy paper; the fault is the lack of custody",
+      "part": "D2",
+      "guessed_from_options": 3,
+      "reader_issue": "Pulping is itself a recognized paper destruction method, so option B is wrong only because the recycler's custody and security are unstated."
+    },
+    {
+      "id": "D2-0082",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0083",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0084",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0086",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0087",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D2",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0088",
+      "sort": "LIGHT FIX",
+      "reason": "unclear: the question does not say that the phones are encrypted",
+      "part": "D2",
+      "guessed_from_options": 3,
+      "reader_issue": "The correct option assumes the phone's storage was already encrypted, which the stem does not say."
+    },
+    {
+      "id": "D2-0089",
+      "sort": "LIGHT FIX",
+      "reason": "the explanation says that tokens always need a vault; some products work without one",
+      "part": "D2",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0090",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0091",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0092",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0093",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0094",
+      "sort": "REWRITE",
+      "reason": "throwaways: keep it because it is internal, or accept the risk indefinitely",
+      "part": "D2",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0095",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0096",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0097",
+      "sort": "LIGHT FIX",
+      "reason": "unclear: the question does not say that the drive was not encrypted",
+      "part": "D2",
+      "guessed_from_options": 3,
+      "reader_issue": "The item ignores whether the drive was encrypted, in which case destroying the key could allow a warranty return."
+    },
+    {
+      "id": "D2-0098",
+      "sort": "LIGHT FIX",
+      "reason": "the explanation leaves out that the terminal must not be able to decrypt",
+      "part": "D2",
+      "guessed_from_options": 3,
+      "reader_issue": "Point-to-point encryption only defeats the memory scraper if decryption never happens on the terminal, which the item does not state."
+    },
+    {
+      "id": "D2-0099",
+      "sort": "REWRITE",
+      "reason": "throwaways: approve because tailoring is free, or approve half as a compromise",
+      "part": "D2",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D2-0100",
+      "sort": "LEAVE",
+      "reason": "both readers right, no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    }
+  ]
+}
