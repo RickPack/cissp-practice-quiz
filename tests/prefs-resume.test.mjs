@@ -8,7 +8,7 @@ const store = (init = {}) => {
   return { getItem: (k) => (k in data ? data[k] : null), setItem: (k, v) => { data[k] = v; }, data };
 };
 
-test('defaults: voice off, confirm on', () => {
+test('defaults: voice and feedback off', () => {
   assert.deepEqual(loadPrefs(store()), DEFAULT_PREFS);
   assert.equal(DEFAULT_PREFS.voiceEnabled, false);
   assert.equal(DEFAULT_PREFS.feedback, false);
@@ -16,14 +16,14 @@ test('defaults: voice off, confirm on', () => {
 
 test('prefs round-trip, including unticked boxes', () => {
   const s = store();
-  const prefs = { voiceEnabled: true, handsFree: true, confirm: false, autoRead: true, feedback: true };
+  const prefs = { voiceEnabled: true, handsFree: true, autoRead: true, feedback: true };
   savePrefs(prefs, s);
   assert.deepEqual(loadPrefs(s), prefs);
 });
 
 test('on iPhone, saved hands-free becomes automatic reading with voice off; other choices are kept', () => {
-  const saved = { voiceEnabled: true, handsFree: true, confirm: false, autoRead: false, feedback: true };
-  assert.deepEqual(readAndTapPrefs(saved), { voiceEnabled: false, handsFree: false, confirm: false, autoRead: true, feedback: true });
+  const saved = { voiceEnabled: true, handsFree: true, autoRead: false, feedback: true };
+  assert.deepEqual(readAndTapPrefs(saved), { voiceEnabled: false, handsFree: false, autoRead: true, feedback: true });
 });
 
 test('on iPhone, reading aloud is not turned on for someone who was not using hands-free', () => {
@@ -34,7 +34,7 @@ test('on iPhone, reading aloud is not turned on for someone who was not using ha
 
 test('corrupt or hostile stored prefs fall back to defaults', () => {
   assert.deepEqual(loadPrefs(store({ [PREFS_KEY]: '{bad' })), DEFAULT_PREFS);
-  assert.deepEqual(sanitizePrefs({ voiceEnabled: 'yes', confirm: 0, extra: 1 }), DEFAULT_PREFS);
+  assert.deepEqual(sanitizePrefs({ voiceEnabled: 'yes', confirm: true, extra: 1 }), DEFAULT_PREFS);
   assert.deepEqual(loadPrefs({ getItem() { throw new Error('blocked'); } }), DEFAULT_PREFS);
   assert.doesNotThrow(() => savePrefs(DEFAULT_PREFS, { setItem() { throw new Error('full'); } }));
 });

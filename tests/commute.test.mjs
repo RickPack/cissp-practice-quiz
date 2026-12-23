@@ -51,7 +51,7 @@ function makeResult(alts, isFinal) {
 const TODAY = '2026-10-10';
 const KEY = ['B', 'A', 'C', 'D', 'A']; // the app's answer key; the controller never sees it
 
-function harness({ recognition = true, enable = true, confirm = false, notify = true } = {}) {
+function harness({ recognition = true, enable = true, notify = true } = {}) {
   const synth = mockSynth();
   const timers = manualTimers();
   let clock = 0;
@@ -99,10 +99,7 @@ function harness({ recognition = true, enable = true, confirm = false, notify = 
     onChange: (s) => states.push(s),
     onVoiceChange: (v) => views.push(v),
   });
-  if (recognition && enable) {
-    commute.voice.enable();
-    commute.voice.setConfirm(confirm);
-  }
+  if (recognition && enable) commute.voice.enable();
   const finishSpeech = () => { while (synth.current) synth.finish(); };
   return {
     commute, speech, synth, timers, recs, log, deck, views, states, startedWhileSpeaking,
@@ -142,19 +139,6 @@ test('loop: reads the question, listens only after it ends, speaks the verdict w
   h.settle();
   assert.equal(h.recs.length, 2, 'the next question listens again');
   assert.ok(h.startedWhileSpeaking.every((x) => x === false), 'the mic never opened while speech played');
-});
-
-test('confirm preference on: the letter is read back and recorded after "yes"', () => {
-  const h = harness({ confirm: true });
-  h.commute.start(2);
-  h.settle();
-  h.recs[0].hear([['see', 0.9]]);
-  assert.equal(h.spoken().at(-1), MESSAGES.confirm('C'));
-  assert.deepEqual(h.log.answers, []);
-  h.settle();
-  h.recs[1].hear([['yes', 0.9]]);
-  assert.deepEqual(h.log.answers, [[0, 'C']]);
-  assert.equal(h.spoken().at(-1), 'Verdict 1: missed.');
 });
 
 test('timeout: no answer within 8 seconds is a skip, then the answer is read and the next question listens', () => {

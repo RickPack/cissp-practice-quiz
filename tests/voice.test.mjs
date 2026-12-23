@@ -142,40 +142,7 @@ test('voice is off until enabled: push-to-talk does nothing', () => {
   assert.equal(h.voice.handsFree, false);
 });
 
-// ---------- Answering and confirmation ----------
-
-test('a heard letter is read back and recorded only after "yes"', () => {
-  const h = harness();
-  h.voice.enable();
-  h.voice.pushToTalk();
-  h.recs[0].hear([['bee', 0.9]]);
-  assert.deepEqual(h.calls.recorded, [], 'not recorded before confirmation');
-  assert.equal(h.spokenTexts()[0], 'You said B. Say yes to confirm, or say a different letter.');
-  assert.equal(h.voice.view.heard, 'bee');
-  assert.equal(h.voice.view.parsed, 'Letter B');
-  h.settle();
-  assert.equal(h.recs.length, 2, 'listens again for the confirmation');
-  h.recs[1].hear([['yes', 0.9]]);
-  assert.deepEqual(h.calls.recorded, ['B']);
-  h.settle();
-  assert.equal(h.recs.length, 2, 'push-to-talk does not keep listening after saving');
-});
-
-test('"no" discards the pending letter and asks again', () => {
-  const h = harness();
-  h.voice.enable();
-  h.voice.pushToTalk();
-  h.recs[0].hear([['see', 0.9]]);
-  h.settle();
-  h.recs[1].hear([['no', 0.9]]);
-  assert.deepEqual(h.calls.recorded, []);
-  assert.equal(h.spokenTexts().at(-1), MESSAGES.which);
-  h.settle();
-  h.recs[2].hear([['dee', 0.9]]);
-  h.settle();
-  h.recs[3].hear([['confirm', 0.9]]);
-  assert.deepEqual(h.calls.recorded, ['D']);
-});
+// ---------- Answering ----------
 
 test('interim text rescues a garbled final transcript', () => {
   const h = harness();
@@ -436,7 +403,7 @@ test('a browser that wants a gesture after permission was granted asks for a tap
   h.voice.enable();
   h.voice.setHandsFree(true);
   h.settle();
-  h.recs[0].hear([['bee', 0.9]]); // permission worked in this session
+  h.recs[0].hear([['banana', 0.9]]); // permission worked in this session, and it listens again
   h.settle();
   h.recs[1].fail('not-allowed'); // the automatic restart is blocked
   assert.equal(h.voice.enabled, true);
@@ -453,7 +420,7 @@ test('no-correctness-leak: nothing spoken or shown mentions correctness across a
   h.voice.enable();
   h.voice.setHandsFree(true);
   h.settle();
-  const script = [['bee'], ['yes'], ['flag'], ['banana'], ['dee'], ['no'], ['alpha'], ['alpha'], ['previous'], ['submit']];
+  const script = [['bee'], ['flag'], ['banana'], ['dee'], ['yes'], ['no'], ['alpha'], ['alpha'], ['previous'], ['submit']];
   for (const [text] of script) {
     h.settle();
     const rec = h.recs.at(-1);
@@ -501,26 +468,26 @@ test('a duplicate end event from the browser does not process the result twice',
   rec.hear([['bee', 0.9]]);
   h.settle();
   rec.onend?.(); // stray second end event for the first session
-  assert.deepEqual(h.calls.recorded, []);
-  assert.equal(h.recs.length, 2);
+  assert.deepEqual(h.calls.recorded, ['B'], 'recorded exactly once');
+  assert.equal(h.recs.length, 1);
 });
 
-test('confirm off: the letter is recorded immediately and nothing is read back', () => {
+test('a heard letter is recorded immediately and nothing is read back', () => {
   const h = harness();
   h.voice.enable();
-  h.voice.setConfirm(false);
   h.voice.pushToTalk();
   h.recs[0].hear([['bee', 0.9]]);
   assert.deepEqual(h.calls.recorded, ['B']);
+  assert.equal(h.voice.view.heard, 'bee');
+  assert.equal(h.voice.view.parsed, 'Letter B');
   assert.equal(h.spokenTexts().length, 0);
   h.settle();
   assert.equal(h.recs.length, 1, 'push-to-talk stops after recording');
 });
 
-test('confirm off in hands-free: records and advances', () => {
+test('hands-free: a heard letter records and advances', () => {
   const h = harness();
   h.voice.enable();
-  h.voice.setConfirm(false);
   h.voice.setHandsFree(true);
   h.settle();
   h.recs[0].hear([['dee', 0.9]]);
@@ -531,33 +498,25 @@ test('confirm off in hands-free: records and advances', () => {
 });
 
 test('silence after a saved answer on the last question ends quietly, with no "didn\'t catch that"', () => {
-  for (const confirm of [false, true]) {
-    const h = harness();
-    h.setNext(false); // last question: nowhere to advance, so it listens for a command
-    h.voice.enable();
-    h.voice.setConfirm(confirm);
-    h.voice.setHandsFree(true);
-    h.settle();
-    h.recs[0].hear([['answer dee', 0.9]]);
-    if (confirm) {
-      h.settle();
-      h.recs.at(-1).hear([['yes', 0.9]]);
-    }
-    h.settle();
-    const follow = h.recs.at(-1);
-    const spoken = h.spokenTexts().length;
-    assert.deepEqual(h.calls.recorded, ['D']);
-    follow.fail('no-speech');
-    assert.equal(h.spokenTexts().length, spoken, `confirm=${confirm}: nothing spoken`);
-    h.settle();
-    assert.equal(h.recs.at(-1), follow, 'and no further listening');
-  }
+  const h = harness();
+  h.setNext(false); // last question: nowhere to advance, so it listens for a command
+  h.voice.enable();
+  h.voice.setHandsFree(true);
+  h.settle();
+  h.recs[0].hear([['answer dee', 0.9]]);
+  h.settle();
+  const follow = h.recs.at(-1);
+  const spoken = h.spokenTexts().length;
+  assert.deepEqual(h.calls.recorded, ['D']);
+  follow.fail('no-speech');
+  assert.equal(h.spokenTexts().length, spoken, 'nothing spoken');
+  h.settle();
+  assert.equal(h.recs.at(-1), follow, 'and no further listening');
 });
 
 test('a saved answer is shown on screen', () => {
   const h = harness();
   h.voice.enable();
-  h.voice.setConfirm(false);
   h.voice.pushToTalk();
   h.recs[0].hear([['answer', 0.9]], { interim: [['answer dee', 0.5]] });
   assert.deepEqual(h.calls.recorded, ['D']);
@@ -568,7 +527,6 @@ test('hands-free: tapping Next while the follow-up listen is open reads the next
   const h = harness();
   h.setNext(false); // last question, so a follow-up listen is open
   h.voice.enable();
-  h.voice.setConfirm(false);
   h.voice.setHandsFree(true);
   h.settle();
   h.recs[0].hear([['answer dee', 0.9]]);
@@ -586,28 +544,19 @@ test('hands-free: tapping Next while the follow-up listen is open reads the next
   assert.ok(h.startedWhileSpeaking.every((x) => x === false));
 });
 
-test('hands-free: a saved answer advances to the next question, with or without the read-back', () => {
-  for (const confirm of [false, true]) {
-    const h = harness();
-    h.voice.enable();
-    h.voice.setConfirm(confirm);
-    h.voice.setHandsFree(true);
-    h.settle();
-    h.recs[0].hear([['bee', 0.9]]);
-    if (confirm) {
-      assert.equal(h.calls.next, 0, 'not before confirming');
-      h.settle();
-      h.recs.at(-1).hear([['yes', 0.9]]);
-    }
-    assert.deepEqual(h.calls.recorded, ['B']);
-    assert.equal(h.calls.next, 1);
-  }
+test('hands-free: a saved answer advances to the next question', () => {
+  const h = harness();
+  h.voice.enable();
+  h.voice.setHandsFree(true);
+  h.settle();
+  h.recs[0].hear([['bee', 0.9]]);
+  assert.deepEqual(h.calls.recorded, ['B']);
+  assert.equal(h.calls.next, 1);
 });
 
 test('push-to-talk does not advance by itself', () => {
   const h = harness();
   h.voice.enable();
-  h.voice.setConfirm(false);
   h.voice.pushToTalk();
   h.recs[0].hear([['bee', 0.9]]);
   assert.equal(h.calls.next, 0);
@@ -621,22 +570,12 @@ test('an unexpected recognition error is shown, not swallowed', () => {
   assert.match(h.voice.view.message, /service-unavailable/);
 });
 
-test('the mic stays closed while the confirmation prompt plays', () => {
-  const h = harness();
-  h.voice.enable();
-  h.voice.pushToTalk();
-  h.recs[0].hear([['bee', 0.9]]);
-  assert.equal(h.recs.length, 1);
-  assert.equal(h.spokenTexts().at(-1), MESSAGES.confirm('B'));
-});
-
 // ---------- Speech supplied by the app after a saved answer (immediate feedback) ----------
 
 test('hands-free: speech supplied for a saved answer is played, with the mic closed, before moving on', () => {
   const h = harness();
   h.setRecordReturn({ chunks: [{ text: 'Supplied line.', pause: 0 }] });
   h.voice.enable();
-  h.voice.setConfirm(false);
   h.voice.setHandsFree(true);
   h.settle();
   h.recs[0].hear([['bee', 0.9]]);
@@ -651,22 +590,18 @@ test('hands-free: speech supplied for a saved answer is played, with the mic clo
   assert.equal(h.recs.length, 1, 'mic never opened while it spoke');
 });
 
-test('push-to-talk: supplied speech replaces the "saved" line and nothing else is spoken', () => {
+test('push-to-talk: supplied speech is played and nothing else is spoken', () => {
   const h = harness();
   h.setRecordReturn({ chunks: [{ text: 'Supplied line.', pause: 0 }] });
   h.voice.enable();
   h.voice.pushToTalk();
   h.recs[0].hear([['bee', 0.9]]);
-  h.settle();
-  h.recs[1].hear([['yes', 0.9]]);
-  assert.equal(h.spokenTexts().at(-1), 'Supplied line.');
-  assert.ok(!h.spokenTexts().some((t) => t.startsWith('Saved')));
+  assert.deepEqual(h.spokenTexts(), ['Supplied line.']);
 });
 
 test('without supplied speech nothing changes', () => {
   const h = harness();
   h.voice.enable();
-  h.voice.setConfirm(false);
   h.voice.setHandsFree(true);
   h.settle();
   h.recs[0].hear([['bee', 0.9]]);
@@ -825,7 +760,6 @@ test('losing the connection turns voice off for now but keeps the saved choice',
 const handsFree = () => {
   const h = harness();
   h.voice.enable();
-  h.voice.setConfirm(false);
   h.voice.setHandsFree(true);
   h.settle();
   h.recs[0].onstart();
@@ -893,7 +827,6 @@ const onIPhone = () => {
   h.settle = () => { h.finishSpeech(); h.timers.run(IOS_SETTLE_MS); };
   h.log = log;
   h.voice.enable();
-  h.voice.setConfirm(false);
   return h;
 };
 
