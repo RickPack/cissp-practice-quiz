@@ -183,7 +183,7 @@ def review() -> None:
     blind = json.loads((PILOT / "blind-after.json").read_text(encoding="utf-8"))
     notes = json.loads((PILOT / "review-notes.json").read_text(encoding="utf-8"))
     edited = blind.get("edited_after_tests", {})
-    missed = [set(blind["round 2"][k]["missed_ids"]) for k in ("fast run 1 (gate)", "fast run 2", "fast run 3")]
+    missed = [set(blind["round 3 (after polish)"][k]["missed_ids"]) for k in ("fast run 1 (gate)", "fast run 2", "fast run 3")]
     out = ["# Pilot rewrite: before and after", "",
            "The 40 questions, for review. **Bold** marks the keyed answer. Letters are the bank's own; the app shuffles them.", "",
            "For each one, ask: is the bold answer clearly best, and is each other option something a sensible person might choose?", ""]

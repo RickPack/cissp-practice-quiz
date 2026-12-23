@@ -33,7 +33,7 @@ A foreign authority requests customer data held in a country whose law forbids t
 
 ## D1-0072: Erasure requests and legal retention
 
-Picked from the options alone in 2 of 3 fast-model runs.
+Picked from the options alone in 1 of 3 fast-model runs.
 
 **After.** A former customer asks a company to erase their personal data. The company has verified the request. Tax law requires it to keep the invoices for six more years. How should the privacy team respond?
 
@@ -60,7 +60,7 @@ A customer asks a company to delete all personal data about them. The company mu
 
 ## D1-0081: Testing without owner authorization
 
-**Edited after the blind tests, not retested:** explanation and one reason; the question and options are unchanged
+Picked from the options alone in 0 of 3 fast-model runs.
 
 **After.** A salesperson at a small retailer asks a friend, who is a security professional, to check the retailer's website for weaknesses. What should the professional do FIRST?
 
@@ -87,7 +87,7 @@ A friend asks a security professional to "just take a quick look" for weaknesses
 
 ## D1-0104: Privileged users giving notice
 
-**Edited after the blind tests, not retested:** question, keyed option, explanation, and one reason
+Picked from the options alone in 3 of 3 fast-model runs.
 
 **After.** A senior network administrator gives two weeks' notice to join a competitor. Management requires the administrator to transition critical, undocumented production systems to colleagues before leaving. What is the BEST approach for the notice period?
 
@@ -114,14 +114,14 @@ A senior network administrator resigns with two weeks' notice to join a competit
 
 ## D1-0101: Involving law enforcement
 
-Picked from the options alone in 1 of 3 fast-model runs.
+Picked from the options alone in 0 of 3 fast-model runs.
 
 **After.** Attackers who copied a customer database demand payment and threaten to publish it in 72 hours. Containment is complete and evidence is preserved. The response plan does not cover extortion. What should the incident manager do NEXT?
 
 - A. Report the extortion to the police and share the evidence  
   _Wrong role: the step may be right, but the incident manager cannot decide it alone._
 - B. Notify the affected customers and the regulator of the theft  
-  _Right action, wrong sequence: counsel first confirms who must be told, when, and how._
+  _Right action, wrong sequence: a legal deadline may already be running, but counsel first confirms who must be told, by when, and how._
 - **C. Take the decision on police to counsel and the executives**
 - D. Have senior management approve a reply to buy more time  
   _Action before strategy: a reply opens negotiations before anyone has decided to negotiate._
@@ -141,11 +141,11 @@ After customer data is stolen, the company receives an extortion demand threaten
 
 ## D2-0070: Merging classification schemes
 
-Picked from the options alone in 3 of 3 fast-model runs.
+Picked from the options alone in 2 of 3 fast-model runs.
 
 **After.** Two merged companies label data differently: one uses four classification levels, the other three. Some levels share a name but not a meaning. What should the combined security team do FIRST?
 
-- A. Adopt the stricter company's labels and retrain the other's staff  
+- A. Adopt the stricter company's levels and retrain the other's staff  
   _Skips the assessment: matching names may hide different levels of harm._
 - B. Deploy a labeling tool that translates between the two schemes  
   _Technical fix too early: the tool needs the mapping that has not been worked out._
@@ -169,7 +169,6 @@ After a merger, one company uses four classification levels and the other uses t
 ## D2-0006: Legal hold and spoliation
 
 Picked from the options alone in 1 of 3 fast-model runs.
-**Reviewer note:** 'Mailboxes that may be relevant' presumes some idea of scope; pausing the whole job would be cleaner.
 
 **After.** Counsel tells IT that a lawsuit is pending and that related email must be preserved. A retention job deletes email older than 90 days, and it runs again tonight. What should the security manager do FIRST?
 
@@ -179,7 +178,7 @@ Picked from the options alone in 1 of 3 fast-model runs.
   _Right action, wrong sequence: scope can be narrowed after the deletion has stopped._
 - C. Update the retention policy to add an exception for litigation  
   _Misplaced governance: a policy change helps next time but does not protect tonight's evidence._
-- **D. Pause the deletion job for mailboxes that may be relevant**
+- **D. Stop the automated purge until counsel has set the scope**
 
 Explanation: A legal hold overrides normal retention, and the job runs tonight, so preserving evidence comes before everything else. Pausing deletion stops the loss while the scope is still broad. Exporting mailboxes is collection, a later step that may miss people not yet named. Defining the scope helps counsel but does not stop tonight's run. A policy update is worthwhile but far too slow.
 
@@ -196,15 +195,15 @@ A legal team instructs IT to preserve all email relating to a pending lawsuit. T
 
 ## D2-0038: Retention exceptions
 
-Picked from the options alone in 2 of 3 fast-model runs.
+Picked from the options alone in 3 of 3 fast-model runs.
 
-**After.** The retention schedule requires marketing leads to be deleted after two years, and it allows documented exceptions. Marketing owns the leads. A sales director wants to keep them longer for a campaign. What should the security manager do?
+**After.** The retention schedule requires marketing leads to be deleted after two years, and it allows documented exceptions. Marketing created the leads and is accountable for them. A sales director wants to keep them longer for a campaign. What should the security manager do?
 
 - A. Assess the privacy risk and document a one-year exception  
   _Wrong role: assessing risk is useful, but the security manager cannot grant the exception._
 - B. Ask the director to record the reason and set an end date  
   _Supports the request without deciding it: a recorded reason is not an approval._
-- **C. Pass the request to the owner of the data for a decision**
+- **C. Refer the request to the data owner and record the decision**
 - D. Remove the personal details and keep the leads as trends  
   _Technical fix ahead of authority: it alters the data before the owner has decided._
 
@@ -229,7 +228,7 @@ Picked from the options alone in 0 of 3 fast-model runs.
 
 - A. An emergency access procedure with a review after each use  
   _Wrong scope: emergency access skips the judgment that each request needs._
-- **B. A deputy whom the owner has appointed in writing to decide**
+- **B. A deputy named in writing to decide during an absence**
 - C. A role-based model with access rules agreed on in advance  
   _Fits routine access only: these requests cannot be settled by a preset rule._
 - D. A path that sends requests to the CISO when they are late  
@@ -277,7 +276,7 @@ A hospital's analytics team wants to copy patient records into a new cloud data 
 
 ## D3-0114: Cloud exit strategy
 
-Picked from the options alone in 1 of 3 fast-model runs.
+Picked from the options alone in 3 of 3 fast-model runs.
 
 **After.** A company runs its core operations on one SaaS product, and the vendor's finances are weakening. Leadership asks how the company would keep operating if the vendor closed. What is the BEST recommendation?
 
@@ -304,12 +303,12 @@ A company depends entirely on one SaaS provider for its core operations and has 
 
 ## D3-0009: Patching operational technology safely
 
-Picked from the options alone in 1 of 3 fast-model runs.
-**Reviewer note:** Assumes standby controllers that the question does not mention.
+Picked from the options alone in 3 of 3 fast-model runs.
+**Reviewer note:** Patching the standby controllers first is attractive, but it skips validation.
 
-**After.** A vendor releases a patch for a remotely exploitable flaw in the controllers that dose chemicals at a water plant. The plant runs around the clock and has a small test bench. What is the BEST course of action?
+**After.** A vendor releases a patch for a remotely exploitable flaw in the controllers that dose chemicals at a water plant. The plant runs around the clock on active and standby controllers and has a small test bench. What is the BEST course of action?
 
-- **A. Close remote access now, and patch in an outage after bench tests**
+- **A. Close remote access now, and patch in a planned outage after validation**
 - B. Patch the standby controllers, switch over, and patch the others  
   _Protects uptime ahead of safety: the patch reaches live dosing before it has been tested._
 - C. Alert on remote connections, and patch at the yearly shutdown  
@@ -332,7 +331,7 @@ A water utility's programmable logic controllers (PLCs) control chemical dosing.
 
 ## D3-0126: Securing message queues
 
-Picked from the options alone in 2 of 3 fast-model runs.
+Picked from the options alone in 0 of 3 fast-model runs.
 
 **After.** Microservices exchange messages through a shared queue over mutual TLS. An attacker who took over the email service published fake payment approvals, and they were processed. What is the BEST fix?
 
@@ -342,7 +341,7 @@ Picked from the options alone in 2 of 3 fast-model runs.
   _Point fix: a forged approval with the right format passes the check._
 - C. Reissue the certificates that the services use for TLS  
   _Solves authentication, not authorization: a compromised service would hold a new certificate too._
-- **D. Limit the message types that each service may publish**
+- **D. Limit the message types that each service may send**
 
 Explanation: This is a design decision about authorization. The email service was properly authenticated, but nothing limited what it could say. Tying each service to the message types it owns fixes the root cause. A separate segment still needs a path to the queue. The fake approvals were well formed, so a format check passes them. New certificates prove identity, which was never the gap.
 
@@ -386,8 +385,7 @@ An architect proposes a large illuminated sign with the company's name and "Data
 
 ## D3-0025: Secure defaults
 
-Picked from the options alone in 2 of 3 fast-model runs.
-**Reviewer note:** 'No preset password' could be misread as 'no password'. The option does not say that the installer must set one.
+Picked from the options alone in 0 of 3 fast-model runs.
 
 **After.** A vendor is about to ship a network appliance that customers will install themselves. Which choice BEST reflects the principle of secure defaults?
 
@@ -397,7 +395,7 @@ Picked from the options alone in 2 of 3 fast-model runs.
   _Shifts the work: the product is insecure until the customer acts on the guide._
 - C. Ship it with a complex admin password on each model  
   _Strong but shared: one leaked password opens each unit of that model._
-- **D. Ship it with extra services off and no preset password**
+- **D. Ship it with unused services off and forced password setup**
 
 Explanation: The product should be safe if the customer changes nothing. Leaving extra services off, and making each customer set a password, does that. Signed firmware and encrypted updates protect integrity, which is a different goal from how the product is configured on arrival. A hardening guide depends on the customer following it. A password shared by a model, however complex, fails once it leaks.
 
@@ -415,9 +413,8 @@ A vendor is preparing to ship a new network appliance. Which design choice BEST 
 ## D4-0058: Planning segmentation from traffic flows
 
 Picked from the options alone in 0 of 3 fast-model runs.
-**Reviewer note:** Isolating critical systems first is a reasonable interim step.
 
-**After.** After ransomware spread across a flat network, leadership funds a segmentation project. Nobody has a current picture of how the systems depend on each other. What should happen FIRST?
+**After.** Ransomware spread across a flat network and has since been contained. Leadership funds a segmentation project. Nobody has a current picture of how the systems depend on each other. What should happen FIRST?
 
 - A. Isolate the most critical systems from the rest of the network  
   _Right action, wrong sequence: isolation may cut links that the critical systems rely on._
@@ -442,7 +439,7 @@ After ransomware spread across a flat network, leadership approves a segmentatio
 
 ## D4-0078: NAT is not a firewall
 
-Picked from the options alone in 2 of 3 fast-model runs.
+Picked from the options alone in 0 of 3 fast-model runs.
 
 **After.** A branch office wants to remove its firewall because its internet router already performs NAT. What is the BEST response from the security manager?
 
@@ -476,7 +473,7 @@ Picked from the options alone in 1 of 3 fast-model runs.
 
 - **A. Turn it off, and serve the partners from an isolated gateway for now**
 - B. Leave it on under a documented exception that ends in six months  
-  _Governance without risk reduction: the paperwork is right, but the public servers stay exposed._
+  _Governance without risk reduction: a dated exception is common practice, but it exposes the public servers for six months to serve two partners._
 - C. Turn it off, and move the partners to a secure file transfer service  
   _Not feasible: the partners cannot change how they send orders for six months._
 - D. Leave it on behind a web application firewall that alerts on its use  
@@ -497,11 +494,11 @@ The company plans to disable TLS 1.0 and 1.1 on its web servers, but a few partn
 
 ## D4-0010: Conferencing access control
 
-Picked from the options alone in 3 of 3 fast-model runs.
+Picked from the options alone in 1 of 3 fast-model runs.
 
 **After.** A law firm holds confidential client meetings on a cloud video service. Twice, a stranger has joined by using a forwarded link. Which control would BEST prevent this?
 
-- A. End-to-end encryption for meetings that include clients  
+- A. End-to-end encryption for the meetings that include a client  
   _Wrong control: encryption does not keep out someone who has joined the meeting._
 - B. A new meeting link and passcode for each client session  
   _Point fix: a fresh link and passcode can be forwarded in the same message._
@@ -524,7 +521,7 @@ A law firm is adopting a cloud video conferencing service for confidential clien
 
 ## D4-0018: NAC posture assessment
 
-Picked from the options alone in 2 of 3 fast-model runs.
+Picked from the options alone in 3 of 3 fast-model runs.
 
 **After.** Laptops with missing patches keep joining a company's internal network. The security manager wants them kept off until they are fixed, without a visit to the help desk. What should the company implement?
 
@@ -534,7 +531,7 @@ Picked from the options alone in 2 of 3 fast-model runs.
   _Detective in place of preventive: the laptop is already connected when the scan runs._
 - C. A patch policy that sets update deadlines for laptop users  
   _Governance without enforcement: a deadline does not keep a laptop off the network._
-- **D. Posture checks at connection, with a network for repairs**
+- **D. Posture checks on laptops at connection, with a repair zone**
 
 Explanation: The requirement has two parts: decide at connection time, and let the laptop repair itself. Network access control with posture checks does both by sending unhealthy devices to a repair network. Certificates prove that a laptop belongs to the company, not that it is patched. Weekly scans find problems after the laptop has connected. A policy sets deadlines but blocks nothing.
 
@@ -551,7 +548,7 @@ A company wants to keep laptops that lack current patches or endpoint protection
 
 ## D5-0092: OAuth consent phishing
 
-Picked from the options alone in 3 of 3 fast-model runs.
+Picked from the options alone in 2 of 3 fast-model runs.
 
 **After.** Several users approved a consent screen that gave a malicious app access to their mailboxes through OAuth. The app is still reading their mail. What is the BEST response?
 
@@ -559,7 +556,7 @@ Picked from the options alone in 3 of 3 fast-model runs.
   _Fixes the wrong credential: the app's grant does not depend on the password._
 - B. Require phishing-resistant MFA for the users who were affected  
   _Right control, wrong problem: MFA protects sign-in, and the app has already been approved._
-- **C. Revoke the app's grants and limit what users can approve**
+- **C. Revoke the app's grants and limit what users can authorize**
 - D. Block the app's domain at the proxy and warn the other users  
   _Wrong layer: the app reaches the mail service from the internet, not through the company's proxy._
 
@@ -578,7 +575,7 @@ Several users clicked "Accept" on a consent screen granting a malicious third-pa
 
 ## D5-0058: Validating partner federation claims
 
-Picked from the options alone in 1 of 3 fast-model runs.
+Picked from the options alone in 0 of 3 fast-model runs.
 
 **After.** A company accepts sign-ins from a partner's identity provider. One partner user arrives with a validly signed assertion that carries the role "admin". How should the company's application treat that role?
 
@@ -611,7 +608,7 @@ Picked from the options alone in 1 of 3 fast-model runs.
 
 - A. Send a one-time recovery link to the user's email address  
   _Good control defeated by the facts: the attackers can open the link._
-- B. Have the help desk call back and confirm account details  
+- B. Route requests to the help desk to confirm account details  
   _Same weakness, new channel: account details are also facts that can be learned._
 - C. Add a waiting period and alert the user before recovery  
   _Detective step: the alert may land in the inbox that the attackers control._
@@ -632,11 +629,11 @@ Account takeovers are rising because attackers find answers to the security ques
 
 ## D5-0007: Least privilege for service accounts
 
-Picked from the options alone in 0 of 3 fast-model runs.
+Picked from the options alone in 1 of 3 fast-model runs.
 
 **After.** A scheduled job reads one database. Its service account has domain administrator rights and a six-year-old password, and the job has to keep running. What is the BEST remediation?
 
-- A. Vault the password, rotate it daily, and alert on interactive use  
+- A. Vault and rotate the password, and alert on use outside the database  
   _Point fix: the password is safer, but the account can still control the domain._
 - B. Replace it with a managed identity that holds the same rights  
   _Modernizes the credential and keeps the excess rights, which are the main risk._
@@ -659,13 +656,13 @@ A company discovers that a service account used by a scheduled integration job h
 
 ## D5-0095: Separation of duties conflicts in reviews
 
-Picked from the options alone in 3 of 3 fast-model runs.
+Picked from the options alone in 0 of 3 fast-model runs.
 
 **After.** An access review finds that a finance clerk can both create vendors and approve payments. The finance team has five people. What is the BEST action?
 
 - A. Have an auditor sample the clerk's payments each month  
   _Compensating control where the real fix is available: the team is large enough to split the duties._
-- **B. Give one of the two rights to someone else on the team**
+- **B. Give one of the rights to another person on the team**
 - C. Suspend both rights until the clerk's manager responds  
   _Out of proportion: removing one right is enough, and payments would stop._
 - D. Record the conflict as a risk that the manager accepts  
@@ -713,11 +710,11 @@ Stakeholders keep adding systems to a planned security assessment, and the team 
 
 ## D6-0059: Managing SAST noise
 
-Picked from the options alone in 0 of 3 fast-model runs.
+Picked from the options alone in 3 of 3 fast-model runs.
 
 **After.** A new static analysis tool reported 4,000 findings on its first run. Most are old or false, and developers now close its reports unread. What is the BEST way to make the tool useful again?
 
-- **A. Set the old findings aside and report new, reliable ones**
+- **A. Baseline the backlog and show only new, reliable findings**
 - B. Train the developers and name a champion in each team  
   _Solves a skills gap: trained developers would still receive reports full of noise._
 - C. Fix the critical findings first and defer the others  
@@ -740,11 +737,11 @@ A new SAST tool produced 4,000 findings on its first run, and developers have st
 
 ## D6-0087: Running simulations safely in production
 
-Picked from the options alone in 0 of 3 fast-model runs.
+Picked from the options alone in 1 of 3 fast-model runs.
 
 **After.** Leadership wants to know whether alerts work on production systems. Security proposes simulated attacks there, and operations fears an outage. What is the BEST way to proceed?
 
-- **A. Run benign versions in production at times operations accepts**
+- **A. Run benign versions in production during windows agreed on in advance**
 - B. Run the full set in a test environment that mirrors production  
   _Wrong scope: it is safe but does not show whether production alerts work._
 - C. Review the detection rules against a list of known techniques  
@@ -768,9 +765,9 @@ The security team wants to run breach and attack simulation in production. Opera
 ## D6-0110: Establishing metric baselines
 
 Picked from the options alone in 0 of 3 fast-model runs.
-**Reviewer note:** Naming an owner first is arguable.
+**Reviewer note:** Some experts would settle ownership or leadership agreement first.
 
-**After.** Leadership wants a goal for reducing clicks on phishing emails. The company has never run a simulation or kept data on clicks. What should happen FIRST?
+**After.** Leadership wants a goal for making employees less likely to fall for phishing. The company has never measured this. What should happen FIRST?
 
 - A. Agree with leadership on the goal and the date to reach it  
   _Right action, wrong sequence: a goal set without a starting point is a guess._
@@ -778,7 +775,7 @@ Picked from the options alone in 0 of 3 fast-model runs.
   _Right action, wrong sequence: training before measuring hides whether it worked._
 - C. Decide who will own the program and review its progress  
   _Misplaced governance: an owner is useful, but the goal still has nothing behind it._
-- **D. Run a simulation and record how many employees click**
+- **D. Send a test email and record how many employees click**
 
 Explanation: Measuring comes before improving. Without a starting point, no goal can be judged realistic and no progress can be shown. Agreeing on a goal now would mean picking a number without evidence. Training is the likely remedy, but doing it first erases the chance to measure its effect. Naming an owner is sound governance, but it does not supply the missing number.
 
@@ -795,20 +792,20 @@ Leadership wants to set a target for reducing phishing click rates but has no hi
 
 ## D6-0072: Scoping social engineering tests
 
-Picked from the options alone in 1 of 3 fast-model runs.
-**Reviewer note:** Management sign-off is a strong competitor.
+Picked from the options alone in 3 of 3 fast-model runs.
+**Reviewer note:** Sign-off is defensible in general, but no terms exist to sign yet.
 
-**After.** A penetration test will include phishing emails and phone calls to employees. HR objects that staff may be punished for failing. No terms for the test have been written yet. What should the test manager do FIRST?
+**After.** Senior management has agreed in principle to a penetration test that will include phishing emails and phone calls to employees. HR objects that staff may be punished for failing. No terms for the test have been written yet. What should the test manager do FIRST?
 
 - A. Have senior management sign off on the planned test  
-  _Right action, wrong sequence: management should approve terms that have been worked out._
+  _Right action, wrong sequence: management has agreed in principle, and its formal sign-off should cover terms that have been worked out._
 - **B. Settle how results will be used with HR and counsel**
-- C. Brief the managers so that they can support their staff  
+- C. Brief HR and the managers so that they can support staff  
   _Undermines the test: word may reach staff, and the concern is still unanswered._
 - D. Limit the test to emails and leave out the phone calls  
   _Point fix: staff could still be punished for clicking on an email._
 
-Explanation: Planning comes before approval, and a test of people involves HR and counsel. Settling how results are used answers HR's concern and gives management clear terms to approve. A signature now would authorize a test whose limits nobody has set. Briefing managers risks warning the staff. Dropping the calls narrows the test but leaves the question of punishment open.
+Explanation: Planning comes before formal approval, and a test of people involves HR and counsel. Settling how results are used answers HR's concern and gives management clear terms to approve. A signature now would authorize a test whose limits nobody has set. Briefing managers risks warning the staff. Dropping the calls narrows the test but leaves the question of punishment open.
 
 <details><summary>Before</summary>
 
@@ -823,7 +820,7 @@ A penetration test will include phishing and phone pretexting against employees.
 
 ## D7-0061: Patching operational technology
 
-Picked from the options alone in 0 of 3 fast-model runs.
+Picked from the options alone in 1 of 3 fast-model runs.
 
 **After.** A critical patch is out for the operator workstations in a plant that runs nonstop. The control system vendor has not yet approved the patch, and running unapproved software ends its support. What is the BEST approach?
 
@@ -831,7 +828,7 @@ Picked from the options alone in 0 of 3 fast-model runs.
   _Good step, not enough: the plant would run without vendor support after a local test._
 - B. Submit an emergency change and patch one workstation at a time  
   _Authorized but unsafe: the change process does not make the patch compatible or supported._
-- **C. Restrict access to them now and wait for the vendor to approve**
+- **C. Restrict access to them now and patch once the vendor clears it**
 - D. Ask the vendor for a date and leave the workstations as they are  
   _Leaves the exposure: the flaw stays reachable while the vendor works._
 
@@ -857,7 +854,7 @@ Picked from the options alone in 0 of 3 fast-model runs.
 - **A. Seek emergency approval to deploy the patch**
 - B. Assess the risk and brief the change board  
   _Right action, wrong sequence: the risk has already been rated critical._
-- C. Patch one server and watch it for a few days  
+- C. Patch one server and watch it for two days  
   _Right action without authorization: it breaks the freeze and leaves most servers exposed._
 - D. Block the attack pattern until the freeze ends  
   _Point fix: patterns can be bypassed, and a tested patch would sit unused._
@@ -881,7 +878,7 @@ Picked from the options alone in 0 of 3 fast-model runs.
 
 **After.** Analysts spend hours each day checking 300 phishing reports from employees. Most of the reports match a few known patterns. What is the BEST way to free the analysts' time?
 
-- **A. Let a playbook close the known patterns and pass on the rest**
+- **A. Let a playbook close routine cases and pass on the rest**
 - B. Rank the reports by risk and check the highest ones first  
   _Improves order, not effort: the same reports still need manual checks._
 - C. Give employees a guide for judging emails before reporting  
@@ -904,10 +901,9 @@ A SOC receives 300 user-reported phishing emails every day, and analysts spend h
 
 ## D7-0046: Evaluating threat intelligence feeds
 
-Picked from the options alone in 3 of 3 fast-model runs.
-**Reviewer note:** Tuning or a second source could be defended as immediate relief.
+Picked from the options alone in 1 of 3 fast-model runs.
 
-**After.** A new threat intelligence feed has flooded the SIEM with alerts, and most are false positives. Nobody checked the feed before it was connected. What should the SOC manager do FIRST?
+**After.** A new threat intelligence feed has doubled the alerts in the SIEM, and most of the new ones are false positives. The SOC can keep up for now. Nobody checked the feed before it was connected. What should the SOC manager do FIRST?
 
 - A. Tune the SIEM rules to suppress indicators that misfire  
   _Right action, wrong sequence: tuning without an assessment may silence true alerts._
@@ -915,9 +911,9 @@ Picked from the options alone in 3 of 3 fast-model runs.
   _Right action, wrong sequence: the provider will need evidence that the feed is at fault._
 - C. Require a match from a second source before an alert fires  
   _Remedy before assessment: it may discard the alerts that only this feed can provide._
-- **D. Compare the feed with the company's own systems and threats**
+- **D. Assess how well the feed fits the company's environment**
 
-Explanation: Assess before acting. The manager does not yet know whether the feed is poor or just a bad match for the company, and the remedy depends on that. Tuning is likely later, but done now it may hide true alerts. A request to the provider needs evidence that this comparison supplies. Requiring a second source may become a good rule, but today it is a guess.
+Explanation: Assess before acting. The manager does not yet know whether the feed is poor or just a bad match for the company, and the remedy depends on that. Tuning is likely later, but done now it may hide true alerts. A request to the provider needs evidence that an assessment supplies. Requiring a second source may become a good rule, but today it is a guess.
 
 <details><summary>Before</summary>
 
@@ -935,7 +931,7 @@ A new threat intelligence feed floods the SIEM with alerts, and most turn out to
 Picked from the options alone in 0 of 3 fast-model runs.
 **Reviewer note:** Comparing with a baseline could be argued for as a safety net.
 
-**After.** A review found that a network change had removed a firewall rule that protected a database. The change had followed the normal approval process. Which process change would BEST prevent a repeat?
+**After.** An audit found that a network change had removed a firewall rule that protected a database. The change had followed the normal approval process. Which process change would BEST prevent a repeat?
 
 - A. Compare the firewall rules with a baseline after each change  
   _Detective in place of preventive: the database is exposed until the comparison runs._
@@ -961,11 +957,10 @@ A post-implementation review found that a network change quietly removed a firew
 ## D8-0099: Reviewing vendor updates
 
 Picked from the options alone in 0 of 3 fast-model runs.
-**Reviewer note:** 'Filter the outgoing data' would be clearer as blocking the unneeded connection.
 
 **After.** After an update, a vendor's product began sending customer names to the vendor, which the contract forbids. The transfers continue, on a connection the product does not need to work. The business relies on the product daily. What is the BEST response?
 
-- **A. Filter the outgoing data and raise the breach with the vendor**
+- **A. Block the outbound data and raise the breach with the vendor**
 - B. Assess the privacy impact and report it to the data owner  
   _Right action, wrong sequence: containment comes before a longer assessment._
 - C. Suspend the product until the vendor removes the collection  
@@ -989,12 +984,13 @@ A vendor's software update added telemetry that sends customer names to the vend
 ## D8-0084: Prototypes promoted to production
 
 Picked from the options alone in 0 of 3 fast-model runs.
+**Reviewer note:** A phased release is reasonable, but does not address the skipped requirements and design work.
 
 **After.** A prototype built in two weeks to show an idea is so popular that the business wants it live next month. Its builders skipped requirements and design reviews. What should the development manager do?
 
 - A. Commission a code review and penetration test and fix the findings  
   _Point fix: testing at the end finds some flaws but does not repair a weak design._
-- **B. Return it to the design stage and take it through the usual steps**
+- **B. Return it to the planning stage and take it through the usual steps**
 - C. Plan a phased release with monitoring and a way to roll it back  
   _Right action, wrong sequence: release planning follows design and testing._
 - D. Assign an owner and add the product to the patch schedule  
@@ -1015,9 +1011,9 @@ A quick prototype built to demonstrate an idea was so popular that the business 
 
 ## D8-0036: Incremental maturity improvement
 
-Picked from the options alone in 1 of 3 fast-model runs.
+Picked from the options alone in 0 of 3 fast-model runs.
 
-**After.** A SAMM assessment scores a company low in most practices. The budget covers a modest improvement program this year. What is the BEST use of this year's budget?
+**After.** A SAMM assessment scores a company low in most practices. The budget allows modest progress this year. What is the BEST use of this year's budget?
 
 - A. Bring the lowest-scoring practices up to the company's average  
   _Score-driven, not risk-driven: a low score may sit in a practice that matters little here._
@@ -1053,7 +1049,7 @@ Picked from the options alone in 2 of 3 fast-model runs.
 - C. Have the data owner accept the risk and review it yearly  
   _Misplaced governance: risk acceptance comes after the risk has been assessed._
 - D. Encrypt stored data with keys that the company controls  
-  _Point fix: it protects one part and leaves the vendor's own security unexamined._
+  _Point fix: holding the keys is a useful extra where the product allows it, but it leaves the vendor's own security unexamined._
 
 Explanation: Due diligence has to work within the facts: the test is refused and the service is needed. Independent reports show how the vendor performs, and contract terms make its duties enforceable. Insisting on testing ends the deal. The data owner may accept what risk remains, but only after someone has examined it. Holding the keys protects stored data but says nothing about the rest of the vendor's security.
 
@@ -1070,7 +1066,7 @@ A SaaS vendor will not allow customers to run penetration tests against its plat
 
 ## D8-0062: Build-breaking thresholds
 
-Picked from the options alone in 3 of 3 fast-model runs.
+Picked from the options alone in 2 of 3 fast-model runs.
 
 **After.** A team wants automated security findings to fail the build. In a trial, half of the builds failed because of old or minor issues. Which rule would work BEST?
 

@@ -157,3 +157,26 @@ Test A shows only the options. Test B shows the question and options without the
 Tried together on a separate copy: all six gates pass, the validator reports 0 failures and 0 warnings, and the JavaScript and Python tests pass. Echo flags fall from 21 to 5, pair flags from 2 to 0, and word-count flags from 5 to 1. The key would be the shortest option 33% of the time, close to the 35% limit.
 
 **Not blind-tested.** Applying any question or option change means rerunning Test A on all 40 and Test B on the changed questions.
+
+# Pilot polish: all 29 edits applied and retested
+
+- The user approved all 29. They were applied with the usual build script. No keyed letter changed.
+- Test A was rerun on all 40. Test B was rerun on the 27 questions whose question or options changed since their last test, including D1-0104: 27 of 27, no ties. The other 13 keep their earlier passes.
+
+| Measure | Original | After rewrite | After polish (final) | Target |
+|---|---|---|---|---|
+| Test A, fast model (pass or fail) | 39 of 40 | 19 of 40 | **15 of 40** | 16 or fewer; ceiling 20 |
+| Test A, fast model, two more shuffles | not run | 17 and 14 | 13 and 15 | for information |
+| Test A, strong model | 40 of 40 | 35 of 40 | **36 of 40** | for information |
+| Test B, strong model | not run | 40 of 40, no ties | 40 of 40, no ties | 36 or more |
+| Extreme words, key / wrong answers | 2.5% / 66.7% | 0.0% / 0.0% | 2.5% / 0.0% | gap within 5 points |
+| Governance words, key / wrong answers | 10.0% / 5.0% | 0.0% / 6.7% | 0.0% / 6.7% | gap within 10 points |
+| Key length rank, longest to shortest | 30% / 55% / 8% / 8% | 23% / 26% / 24% / 27% | 28% / 19% / 20% / 33% | none above 35% |
+| Questions where a question word appears only in the key | 18 | 21 | 5 | for information |
+
+- **The target of 16 is now met on the fast model.** A few points between runs can be chance.
+- **The strong model did not improve: 36 of 40.** The options still carry the answer for a reader who knows the subject.
+- Picked from the options in all three fast runs: D1-0104, D2-0038, D3-0009, D3-0114, D4-0018, D6-0059, D6-0072, D6-0100.
+- The key is now the shortest option in 33% of questions, close to the 35% limit. Watch this in any larger rollout.
+- Reviewer notes, none a tie: D7-0116, D6-0072, D3-0009, D6-0110, D8-0084. See `validation/pilot/review-notes.json`.
+- JavaScript 312 pass, Python 37 pass, no new failures. All six gates pass. All 40 display in the app at 390 px. Not tested on a real iPhone.

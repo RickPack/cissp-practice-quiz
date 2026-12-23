@@ -1,6 +1,6 @@
 # Pilot polish: proposed edits
 
-**None of these is applied.** 29 of the 40 questions have a proposal: 22 high priority, 7 medium. No keyed letter changes.
+**All 29 were approved and applied on 2026-12-23.** "Current Text" is the wording before that. 29 of the 40 questions have a proposal: 22 high priority, 7 medium. No keyed letter changes.
 
 ### High: word echoes, defensible wrong answers, unclear key (22)
 
@@ -53,4 +53,4 @@
 
 Tried together on a separate copy: all six gates pass, the validator reports 0 failures and 0 warnings, and the JavaScript and Python tests pass. Echo flags fall from 21 to 5, pair flags from 2 to 0, and word-count flags from 5 to 1. The key would be the shortest option 33% of the time, close to the 35% limit.
 
-**Not blind-tested.** Applying any question or option change means rerunning Test A on all 40 and Test B on the changed questions.
+**Blind-tested after applying:** results are in `SESSION_LOG_2026-12-23.md`.

@@ -13,21 +13,21 @@
   "pilot_40": {
     "questions": 40,
     "key_length_rank": [
-      10.08,
-      9.58,
-      9.58,
-      10.75
+      11.33,
+      7.5,
+      8.0,
+      13.17
     ],
     "key_length_rank_share": [
-      0.2521,
-      0.2396,
-      0.2396,
-      0.2687
+      0.2833,
+      0.1875,
+      0.2,
+      0.3292
     ],
     "extreme_words": {
-      "key": 0.0,
+      "key": 0.025,
       "distractors": 0.0,
-      "gap": 0.0
+      "gap": -0.025
     },
     "governance_words": {
       "key": 0.0,
@@ -40,10 +40,10 @@
       "gap": -0.0083
     },
     "stem_overlap_ratio": {
-      "key": 0.2347,
-      "distractors": 0.2386
+      "key": 0.1783,
+      "distractors": 0.2445
     },
-    "questions_with_stem_words_only_in_key": 21,
+    "questions_with_stem_words_only_in_key": 5,
     "outside_length_band": [],
     "explanation_words_median": 64.0
   },
