@@ -220,3 +220,8 @@ Gemini 3.8 Flash saw only the options, in 3 shuffles. Clue counts are in `baseli
 
 ## Verification
 - JavaScript tests: 312 before and after. Python tests: 37 before, 43 after (6 new). Both banks: 0 hard failures, 0 warnings.
+
+## Human blind test and decision
+- **Score: 5 of 10** on 10 random application and BEST/FIRST/MOST questions from the 960, options only. Chance is 2 or 3. The same person scored 2 of 10 on rewritten questions.
+- Ten is a small sample: pure guessing scores 5 or more about 8% of the time.
+- **Decision (user):** go ahead. Rewrite questions that can be guessed from the options, as well as wrong, debatable, or badly worded ones. Next unit: D1.
