@@ -33,12 +33,12 @@
     "stem": "Applications query a directory server over LDAP on port 389, and bind passwords cross the network in cleartext. Which replacement BEST protects these credentials?",
     "options": {
       "A": "LDAP over TLS (LDAPS) on port 636",
-      "B": "LDAP on port 389 with SASL DIGEST-MD5 binds",
-      "C": "LDAP on port 389 with an IP allowlist on the server",
-      "D": "LDAP with passwords hashed by the client before binding"
+      "B": "LDAP with DIGEST-MD5 on port 389",
+      "C": "LDAP with IP allowlist on port 389",
+      "D": "LDAP with client-hashed passwords"
     },
     "answer": "A",
-    "explanation": "LDAPS wraps LDAP in TLS, so bind credentials and query results are encrypted and the server is authenticated by its certificate.",
+    "explanation": "LDAPS wraps LDAP in TLS, so bind credentials and query results are encrypted, and the server is authenticated by its certificate. StartTLS, which upgrades a connection on port 389 to TLS, is also a sound choice when the server requires it.",
     "distractor_rationales": {
       "B": "DIGEST-MD5 is deprecated and weak. TLS protects the whole session properly.",
       "C": "Allowlisting limits who can connect, but the passwords still cross the network in cleartext.",
@@ -54,7 +54,7 @@
     "subtopic": "Wireless networks",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "What does WPA3-Personal use in place of the WPA2 pre-shared key handshake to resist offline dictionary attacks?",
+    "stem": "What does WPA3-Personal use to stop an attacker from capturing a handshake and guessing the passphrase offline?",
     "options": {
       "A": "Temporal Key Integrity Protocol",
       "B": "Simultaneous Authentication of Equals",
@@ -62,7 +62,7 @@
       "D": "MAC address filtering on the access point"
     },
     "answer": "B",
-    "explanation": "WPA3-Personal uses Simultaneous Authentication of Equals (SAE), a password-authenticated key exchange that prevents an eavesdropper from capturing a handshake and guessing the passphrase offline.",
+    "explanation": "WPA3-Personal uses Simultaneous Authentication of Equals (SAE), a password-authenticated key exchange. The four-way handshake still follows, but it uses a strong key from SAE, so a captured handshake does not help an attacker guess the passphrase offline.",
     "distractor_rationales": {
       "A": "TKIP was an interim fix for WEP used by the original WPA and is now deprecated.",
       "C": "WEP is broken and far weaker than WPA2.",
@@ -222,19 +222,19 @@
     "subtopic": "CDN and edge networks",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "A website's CDN terminates TLS at its edge servers. Which statement is TRUE?",
+    "stem": "A website's CDN ends each visitor's TLS session at its edge servers, then opens a new TLS session to the origin server. Who can read the page content?",
     "options": {
-      "A": "The CDN sees decrypted traffic, so it must be trusted and bound by contract",
-      "B": "Traffic stays encrypted end to end, so the CDN never sees any content",
-      "C": "The CDN removes the need for TLS between itself and the origin",
-      "D": "Edge termination blocks all application-layer attacks"
+      "A": "The visitor, the CDN provider, and the site owner",
+      "B": "The visitor and the site owner, but not the CDN",
+      "C": "The visitor and the CDN, but not the site owner",
+      "D": "Anyone on the path between the CDN and the origin"
     },
     "answer": "A",
-    "explanation": "When the edge terminates TLS, it decrypts the traffic to cache and inspect it. The provider therefore has access to plaintext and belongs inside the trust boundary, with contractual and technical safeguards.",
+    "explanation": "Each TLS session protects its own leg. The edge decrypts the visitor's traffic so that it can cache and inspect it, then encrypts it again for the origin. The CDN provider therefore handles readable data and has to be a trusted party, backed by contract terms. Someone on the network between the two sees encrypted traffic.",
     "distractor_rationales": {
-      "B": "Termination means decryption at the edge, so the CDN does see content.",
-      "C": "The CDN-to-origin leg still needs TLS, or traffic crosses the internet in cleartext.",
-      "D": "Terminating TLS does not filter attacks by itself. That needs a WAF or similar controls."
+      "B": "This would be true if the CDN passed the encrypted traffic through without ending the session.",
+      "C": "The second TLS session ends at the origin server, which belongs to the site owner.",
+      "D": "This would be true if the CDN used plain HTTP to reach the origin. Here that leg uses TLS."
     },
     "references_topic": "TLS termination at the edge",
     "version": "0.3"
@@ -294,19 +294,19 @@
     "subtopic": "Converged and multilayer protocols",
     "difficulty": "medium",
     "type": "application",
-    "stem": "A storage team plans to move its SAN to Fibre Channel over Ethernet (FCoE). Which security consideration is MOST accurate?",
+    "stem": "A storage team moves its SAN to Fibre Channel over Ethernet (FCoE). The security team plans to filter the storage traffic with its existing firewalls, as it does for iSCSI. Why will this plan fail?",
     "options": {
-      "A": "FCoE encrypts all storage traffic by default, so no further controls are needed",
-      "B": "FCoE is routed over IP like iSCSI, so the standard internet-facing firewalls will inspect and filter it",
-      "C": "FCoE requires each server to use a separate physical fiber cable",
-      "D": "FCoE runs directly on Ethernet, so isolation depends on dedicated VLANs and zoning"
+      "A": "FCoE traffic is encrypted, so firewalls cannot read it",
+      "B": "FCoE uses changing TCP ports, so firewalls cannot match it",
+      "C": "FCoE needs low delay, so firewalls would slow it too much",
+      "D": "FCoE travels below the IP layer, so firewalls never see it"
     },
     "answer": "D",
-    "explanation": "FCoE encapsulates Fibre Channel frames directly in Ethernet frames, without IP. It is not routable, so its protection depends on keeping it on dedicated, lossless Ethernet segments or VLANs and applying Fibre Channel zoning.",
+    "explanation": "FCoE puts Fibre Channel frames straight into Ethernet frames. There is no IP packet to route or filter, so a firewall that works for iSCSI has nothing to inspect. FCoE is sensitive to delay, but that is not why the plan fails. Protect it with a dedicated VLAN, Fibre Channel zoning, and limits on which ports can join.",
     "distractor_rationales": {
       "A": "FCoE does not encrypt traffic by default.",
-      "B": "FCoE is not carried over IP, so IP firewalls do not see or filter it.",
-      "C": "Removing separate fiber by converging onto Ethernet is the point of FCoE."
+      "B": "FCoE does not use TCP at all. iSCSI does, which is why firewalls can filter it.",
+      "C": "FCoE is sensitive to delay, but its frames never reach these firewalls in the first place."
     },
     "references_topic": "Fibre Channel over Ethernet",
     "version": "0.3"
@@ -342,19 +342,19 @@
     "subtopic": "Wireless networks",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "An employee plugged a consumer wireless router into an office wall jack to get better coverage. Which combination BEST detects and prevents this in the future?",
+    "stem": "An employee plugged a consumer wireless router into an office wall jack to get better coverage. The company wants to refuse unknown devices at the jack, and to learn within minutes if a rogue access point goes on the air. Which pair of controls fits BEST?",
     "options": {
-      "A": "Hiding the corporate SSID and rotating its passphrase monthly",
-      "B": "Wireless intrusion detection plus 802.1X authentication on wired switch ports",
-      "C": "Monthly walk-throughs to look for unknown wireless devices",
-      "D": "Requiring employees to sign an acceptable use policy each year"
+      "A": "Port security on switch ports, with wireless intrusion detection",
+      "B": "802.1X on switch ports, with wireless intrusion detection",
+      "C": "802.1X on switch ports, with a wireless survey each month",
+      "D": "802.1X on company Wi-Fi, with wireless intrusion detection"
     },
     "answer": "B",
-    "explanation": "A wireless intrusion detection system finds unauthorized access points on the air. 802.1X on wired ports stops an unknown device from getting network access when it is plugged in.",
+    "explanation": "With 802.1X, a device must authenticate before the switch port gives it access, so an unknown router gets nothing. Wireless intrusion detection listens all the time and reports a new access point quickly. Port security relies on MAC addresses, which can be copied. A monthly survey is too slow, and 802.1X on Wi-Fi alone leaves the wall jacks open.",
     "distractor_rationales": {
-      "A": "A rogue router has its own SSID. Hiding or rotating the corporate one does not detect or block it.",
-      "C": "Walk-throughs find rogues weeks late. Continuous detection plus port authentication stops them.",
-      "D": "Policy is useful but neither detects nor blocks a rogue access point."
+      "A": "Port security checks MAC addresses, and many consumer routers can copy the address of an allowed computer.",
+      "C": "The jacks are covered, but a rogue access point could be on the air for weeks before the next survey.",
+      "D": "This checks who joins the company's Wi-Fi. The wall jacks still accept any device."
     },
     "references_topic": "Rogue access point detection",
     "version": "0.3"
@@ -654,19 +654,19 @@
     "subtopic": "Network attacks",
     "difficulty": "hard",
     "type": "application",
-    "stem": "An organization's public NTP server is seen sending large responses to a victim it never contacted, as part of a DDoS attack. What should the organization do?",
+    "stem": "An organization runs a public NTP server. Attackers spoof a victim's address and send the server tiny monlist queries, and the victim receives replies hundreds of times larger. The server must keep giving the time to the public. What is the BEST fix?",
     "options": {
-      "A": "Increase the NTP server's bandwidth and processing capacity so it is not overwhelmed",
-      "B": "Rate-limit NTP responses to any single address",
-      "C": "Disable the monlist feature and restrict who can query the server",
-      "D": "Move the public NTP service to a nonstandard port"
+      "A": "Limit how often one address can send monlist queries",
+      "B": "Answer time requests from the organization's own networks",
+      "C": "Turn off monlist queries and keep answering time requests",
+      "D": "Sign the server's time replies with NTP authentication"
     },
     "answer": "C",
-    "explanation": "Attackers spoof the victim's address and send small queries that trigger large responses, such as monlist. Disabling the feature and restricting queries stops the server from being used as an amplifier.",
+    "explanation": "Amplification needs a small query that triggers a large reply. The monlist query does this. Ordinary time requests do not, because the reply is about the same size as the request. Turning off monlist, or updating to a version without it, removes the amplifier and keeps the public service. A limit makes the attack smaller but leaves the amplifier in place.",
     "distractor_rationales": {
-      "A": "More bandwidth does not stop the abuse. It lets the server send more amplified attack traffic.",
-      "B": "Rate limiting helps, but monlist still lets small queries produce large responses.",
-      "D": "Moving to a nonstandard port is security through obscurity, and scanners can still find the service. The amplification feature must be disabled."
+      "A": "A limit slows the attack, but each query that gets through still produces a much larger reply.",
+      "B": "This would suit an internal time server. This one must keep serving the public.",
+      "D": "Signing lets a client confirm that a reply is genuine. It does not stop large replies to spoofed queries."
     },
     "references_topic": "NTP reflection and amplification",
     "version": "0.3"
@@ -750,7 +750,7 @@
     "subtopic": "Network devices and NAC",
     "difficulty": "hard",
     "type": "application",
-    "stem": "A network IDS sits outside the load balancer that terminates TLS for a web application. The IDS missed a SQL injection attack against the application. What is the BEST correction?",
+    "stem": "A network IDS sits outside the load balancer that terminates TLS 1.3 for a web application. The IDS missed a SQL injection attack against the application. What is the BEST correction?",
     "options": {
       "A": "Add more SQL injection signatures to the existing IDS",
       "B": "Add a second IDS sensor in the same place beside the first one",
@@ -762,7 +762,7 @@
     "distractor_rationales": {
       "A": "New signatures still cannot match encrypted payloads.",
       "B": "A second sensor in the same place sees the same encrypted traffic.",
-      "D": "Passive decryption with the server key fails with forward-secret key exchange, which modern TLS uses."
+      "D": "TLS 1.3 uses a new temporary key for each session (forward secrecy), so the server's private key cannot decrypt captured traffic."
     },
     "references_topic": "Inspection placement and TLS",
     "version": "0.3"

@@ -1,6 +1,6 @@
 # Question bank validation report
 
-Bank v1.5: 1000 questions in 40 batch files.
+Bank v1.6: 1000 questions in 40 batch files.
 
 ## Result: PASS
 
@@ -73,8 +73,8 @@ Pairs above 0.85 fail validation. Top pairs at or above 0.50:
 - D4-0005 / D4-0044: 0.67
 - D3-0045 / D3-0059: 0.62
 - D5-0041 / D4-0069: 0.59
-- D4-0093 / D5-0085: 0.57
 - D4-0052 / D1-0100: 0.57
+- D4-0093 / D5-0085: 0.57
 - D7-0049 / D7-0102: 0.54
 
 ## Subtopic coverage

@@ -1,0 +1,917 @@
+{
+  "scope": "scope_from_d1b in progress.json",
+  "readers": {
+    "claude-opus (question showing)": {
+      "right": 125,
+      "of": 125,
+      "missed": [],
+      "ties": {},
+      "issues": {
+        "D4-0035": "StartTLS on port 389 is the standards-track way to protect LDAP binds, so the item should not imply that port 636 is the only secure choice.",
+        "D4-0061": "The monlist feature was removed in ntpd 4.2.7, so upgrading the outdated NTP software is the more current fix and is not offered.",
+        "D4-0065": "The stem does not mention forward secrecy or TLS 1.3, which is the main reason giving the IDS the server's private key would fail.",
+        "D4-0097": "RPKI origin validation stops only wrong-origin announcements, not forged-path hijacks, and it depends on other networks enforcing it.",
+        "D4-0028": "The question asks for a FIRST step, but the best option describes a whole cleanup process and does not prioritize the urgent allow-any rule.",
+        "D4-0073": "The options begin with \"It\" and do not read as direct answers to a \"Why must\" question.",
+        "D4-0033": "Allowlisting shared CDN address ranges alone can be bypassed by an attacker using the same CDN, so origin authentication is also needed.",
+        "D4-0012": "The phrase \"allow only return traffic for established sessions\" is inaccurate because a stateful firewall also allows new connections that match its rules.",
+        "D4-0021": "Accepting \"only CDN traffic\" does not say how it is verified, and shared CDN IP ranges alone do not prove the traffic came through the company's own configuration.",
+        "D4-0036": "SAE replaces the direct use of the PSK as the master key, but WPA3 still performs the four-way handshake afterward, so \"in place of the handshake\" is imprecise."
+      }
+    },
+    "gemini-3.8-flash (question showing)": {
+      "right": 125,
+      "of": 125,
+      "missed": [],
+      "ties": {},
+      "issues": {}
+    }
+  },
+  "triage": [
+    {
+      "id": "D4-0001",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D4-0002",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0003",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0004",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0005",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0006",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D4-0007",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D4-0008",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0009",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0011",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0012",
+      "sort": "LIGHT FIX",
+      "reason": "unclear: a stateful firewall also allows new connections that match a rule, not only return traffic",
+      "part": "D4",
+      "guessed_from_options": 3,
+      "reader_issue": "The phrase \"allow only return traffic for established sessions\" is inaccurate because a stateful firewall also allows new connections that match its rules."
+    },
+    {
+      "id": "D4-0013",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D4-0014",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0015",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0016",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0017",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0019",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0020",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0021",
+      "sort": "LIGHT FIX",
+      "reason": "incomplete: other customers share the CDN's addresses, so the origin should also authenticate the CDN",
+      "part": "D4",
+      "guessed_from_options": 3,
+      "reader_issue": "Accepting \"only CDN traffic\" does not say how it is verified, and shared CDN IP ranges alone do not prove the traffic came through the company's own configuration."
+    },
+    {
+      "id": "D4-0022",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0023",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0024",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0025",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D4-0026",
+      "sort": "REWRITE",
+      "reason": "throwaways: a shared domain administrator account, or remote desktop open to the internet",
+      "part": "D4",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0027",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0028",
+      "sort": "LIGHT FIX",
+      "reason": "unclear: asks for the FIRST step, but the key describes the whole cleanup",
+      "part": "D4",
+      "guessed_from_options": 3,
+      "reader_issue": "The question asks for a FIRST step, but the best option describes a whole cleanup process and does not prioritize the urgent allow-any rule."
+    },
+    {
+      "id": "D4-0029",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0030",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0031",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0032",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0033",
+      "sort": "LIGHT FIX",
+      "reason": "incomplete: other customers share the CDN's addresses, so the origin should also authenticate the CDN",
+      "part": "D4",
+      "guessed_from_options": 3,
+      "reader_issue": "Allowlisting shared CDN address ranges alone can be bypassed by an attacker using the same CDN, so origin authentication is also needed."
+    },
+    {
+      "id": "D4-0034",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D4-0035",
+      "sort": "LIGHT FIX",
+      "reason": "incomplete: StartTLS on port 389 also protects the bind",
+      "part": "D4",
+      "guessed_from_options": 3,
+      "reader_issue": "StartTLS on port 389 is the standards-track way to protect LDAP binds, so the item should not imply that port 636 is the only secure choice."
+    },
+    {
+      "id": "D4-0036",
+      "sort": "LIGHT FIX",
+      "reason": "imprecise: WPA3 still runs the four-way handshake after SAE",
+      "part": "D4",
+      "guessed_from_options": 3,
+      "reader_issue": "SAE replaces the direct use of the PSK as the master key, but WPA3 still performs the four-way handshake afterward, so \"in place of the handshake\" is imprecise."
+    },
+    {
+      "id": "D4-0037",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D4-0038",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0039",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0040",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0041",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0042",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0043",
+      "sort": "REWRITE",
+      "reason": "throwaways: absolute claims, such as the CDN never sees any content, or edge termination blocks all attacks",
+      "part": "D4",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0044",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0045",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0046",
+      "sort": "REWRITE",
+      "reason": "throwaways: absolute claims, such as encryption by default, or a separate cable for each server",
+      "part": "D4",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0047",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0048",
+      "sort": "REWRITE",
+      "reason": "throwaways: hide the network name, or sign a policy each year",
+      "part": "D4",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0049",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0050",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0051",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0052",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0053",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0054",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0055",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0056",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D4-0057",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0059",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0060",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0061",
+      "sort": "REWRITE",
+      "reason": "throwaways: add bandwidth, or move the service to another port; the current fix (update the software) was not mentioned",
+      "part": "D4",
+      "guessed_from_options": 3,
+      "reader_issue": "The monlist feature was removed in ntpd 4.2.7, so upgrading the outdated NTP software is the more current fix and is not offered."
+    },
+    {
+      "id": "D4-0062",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0063",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0064",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0065",
+      "sort": "LIGHT FIX",
+      "reason": "unclear: the reason depends on forward secrecy, which the question never mentions",
+      "part": "D4",
+      "guessed_from_options": 3,
+      "reader_issue": "The stem does not mention forward secrecy or TLS 1.3, which is the main reason giving the IDS the server's private key would fail."
+    },
+    {
+      "id": "D4-0066",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0067",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0068",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D4-0069",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0070",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D4-0071",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0072",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0073",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "The options begin with \"It\" and do not read as direct answers to a \"Why must\" question."
+    },
+    {
+      "id": "D4-0074",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D4-0075",
+      "sort": "LIGHT FIX",
+      "reason": "the key stands out in form, and one wrong answer describes an odd attack",
+      "part": "D4",
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D4-0076",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D4-0077",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0079",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0080",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D4-0081",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0082",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0083",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0084",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0085",
+      "sort": "REWRITE",
+      "reason": "throwaways: approve it because the vendor is the expert, or refuse all access",
+      "part": "D4",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0086",
+      "sort": "LIGHT FIX",
+      "reason": "one reason is garbled",
+      "part": "D4",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0087",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D4-0088",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0089",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0090",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0092",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0093",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0094",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0095",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0096",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0097",
+      "sort": "LIGHT FIX",
+      "reason": "incomplete: RPKI stops false origins, not every kind of hijack",
+      "part": "D4",
+      "guessed_from_options": 3,
+      "reader_issue": "RPKI origin validation stops only wrong-origin announcements, not forged-path hijacks, and it depends on other networks enforcing it."
+    },
+    {
+      "id": "D4-0098",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0099",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D4-0100",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0101",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D4-0102",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0103",
+      "sort": "LIGHT FIX",
+      "reason": "debatable: a move to WPA3 can also end WPS, so that option was partly right",
+      "part": "D4",
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D4-0104",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D4-0105",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0106",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0107",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0108",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D4-0109",
+      "sort": "LIGHT FIX",
+      "reason": "the options print the host counts that the question asks the reader to work out",
+      "part": "D4",
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D4-0110",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D4-0111",
+      "sort": "LIGHT FIX",
+      "reason": "one reason refers to \"the stem\", which means nothing to a reader",
+      "part": "D4",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0112",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0113",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0114",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0115",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0116",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0117",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0118",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D4-0119",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0120",
+      "sort": "REWRITE",
+      "reason": "throwaways: move to another port, or raise the lockout threshold so that guessing is easier",
+      "part": "D4",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0121",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0122",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0123",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D4-0124",
+      "sort": "REWRITE",
+      "reason": "throwaways: agree that the internal network is trusted, or encrypt one department",
+      "part": "D4",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0125",
+      "sort": "REWRITE",
+      "reason": "throwaways: count the rules, or ask the administrators",
+      "part": "D4",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0126",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0127",
+      "sort": "REWRITE",
+      "reason": "throwaways: segment IDs that encrypt, or larger IDs that are harder to guess",
+      "part": "D4",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0128",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0129",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D4-0130",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    }
+  ]
+}
