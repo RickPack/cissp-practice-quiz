@@ -15,3 +15,15 @@
 - Python tests: 37 before and after. Both banks: 0 hard failures.
 - Chrome set up as an iPhone, at 390 px and 320 px: saved hands-free becomes automatic reading, a tap reads the feedback, Next reads the next question, commute mode works by tapping, and the mic never opens unless voice is turned on. Desktop keeps voice, hands-free, and its wording. The earlier browser checks were run again.
 - **Not tested on a real iPhone.**
+
+# Read-back removed
+
+- **Decision (user):** remove "Read back and confirm my answer" everywhere. A heard letter is now always saved at once, which is what unticking the box used to do. The yes/no step, its messages, and its word lists are gone.
+- **Effect:** a mis-heard letter is saved too. In an exam it can be changed. In a sprint the first answer counts, so it cannot.
+- **Saved data:** the old saved choice is ignored. No key changed.
+
+## Verification
+- JavaScript tests: 327 before, 312 after. 15 tests that covered only the read-back were removed. Tests that ran both with and without it now cover the one remaining behaviour.
+- Python tests: 37 before and after.
+- The browser checks were run again with an old saved "read back" choice in place.
+- **Not tested on a real iPhone.**

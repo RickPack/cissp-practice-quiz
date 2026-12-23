@@ -18,7 +18,7 @@ Results are for study planning only. They do not predict your result on the real
 - **Works offline**, and installs on a phone's Home Screen. The start screen says "Offline ready: 1,000 questions cached" once everything is saved. See below.
 - **Progress backup**: copy, export, and import your review decks, saved session, and settings. See below.
 - **Read aloud** (optional): Read aloud / Pause / Stop buttons, an auto-read toggle (off by default), and `R` to start or stop. See below.
-- **Voice answers** (optional, off by default, unreliable on iOS): speak A–D, confirm by voice, and use voice commands. See below.
+- **Voice answers** (optional, off by default, unreliable on iOS): speak A–D and use voice commands. See below.
 - **Spaced review deck**: questions you miss come back after 1, 3, 7, and 14 days until you get them right. See below.
 - **Quick Sprint**: 10 questions with the answer after each one. **Daily streak**: one answered question a day keeps it going. See below.
 - **Commute mode** (separate study mode): eyes-free questions read aloud, answered by voice, with the verdict and explanation read straight back. Never scored. See below.
@@ -45,7 +45,7 @@ Results are for study planning only. They do not predict your result on the real
 Uses the browser's built-in speech synthesis. No network calls, keys, or dependencies; if the browser has no speech support, the controls are hidden.
 
 - Speaks the question number, the stem, then "Option A", its text, "Option B", and so on, in the order shown on screen. It never speaks whether an answer is correct during the quiz.
-- Voice (English, local voices first), speed (0.75x to 1.75x), and volume are saved in your browser. Your on/off choices are remembered across reloads (auto-read, and for voice: enabled, hands-free, and read-back confirmation); only those booleans are stored, never audio or text. Browsers block speech and the microphone until you tap or press a key, so after a reload nothing is spoken or listened to until your first tap or key press, and the page says so.
+- Voice (English, local voices first), speed (0.75x to 1.75x), and volume are saved in your browser. Your on/off choices are remembered across reloads (auto-read, and for voice: enabled and hands-free); only those booleans are stored, never audio or text. Browsers block speech and the microphone until you tap or press a key, so after a reload nothing is spoken or listened to until your first tap or key press, and the page says so.
 - Speech stops when you change question, submit, leave the screen, or close the page.
 - In the report's question review, each question has a **Read explanation** button. Explanations are spoken only there, after submission.
 - Browser notes: voice lists load asynchronously, so the picker can fill in a moment after the page loads. Chrome cuts off long utterances, so text is spoken in sentence-sized chunks. Voices, and whether some are online-only, depend on the browser and operating system.
@@ -57,7 +57,7 @@ Off by default, so the practice stays blind and results appear only in the repor
 
 ### App version
 
-The footer of every screen shows the app version and build, for example "App version 0.13.0 · build 1a2b3c4". The build changes with every deployed change. **Check for updates** asks the server and says whether this is the latest version. The version is in `lib/version.js`; a test keeps it the same as `package.json`.
+The footer of every screen shows the app version and build, for example "App version 0.14.0 · build 1a2b3c4". The build changes with every deployed change. **Check for updates** asks the server and says whether this is the latest version. The version is in `lib/version.js`; a test keeps it the same as `package.json`.
 
 ### Glossary
 
@@ -92,7 +92,7 @@ Eyes-free study on questions you got wrong. Open it from the start screen with *
 - **Queue (up to 20 per run):** review cards due today first, then questions you missed in your last submitted report and the newest cards in your review deck, then random questions to fill the run.
 - **The loop:** it reads the question number, stem, and options, then listens once for A, B, C, or D. If nothing is heard for about 8 seconds, the question counts as skipped. Then it reads the verdict ("Correct." / "Not correct." / "Skipped."), "The correct answer is C.", and the explanation, and moves to the next question. The mic never listens while the question or the answer is being read.
 - **Voice commands:** `repeat`, `next` or `skip` (both reveal the answer and move on), and `stop` (ends the run). Quiz-only commands such as `flag` and `submit` are not used here. If it still has not understood after 2 retries, it skips rather than asking you to tap.
-- **Shared voice settings:** it uses the same privacy notice and **Enable voice answers** button as the quiz, and your **Read back and confirm my answer** choice. Commute mode always runs hands-free; it does not change the quiz's hands-free setting. The mic indicator and screen-reader live region are the same as in the quiz.
+- **Shared voice settings:** it uses the same privacy notice and **Enable voice answers** button as the quiz. Commute mode always runs hands-free; it does not change the quiz's hands-free setting. The mic indicator and screen-reader live region are the same as in the quiz.
 - **Buttons:** A–D (tap an answer), Repeat, Skip / Next question, and Stop.
 - **Without voice recognition** (or with voice off) it still plays: question, a pause of about 8 seconds, then the answer, and on to the next. Tap an answer or press Skip to go faster.
 - **Review deck:** a correct answer moves a due card up a box; a miss sends a card back to box 1, or adds the question if it is not in the deck yet; a skip changes nothing. The run ends with a short summary of counts only (correct, missed, skipped, and deck changes).
@@ -121,8 +121,7 @@ Optional and off by default. Uses the browser's built-in speech recognition (`Sp
 
 - **Push-to-talk:** press the **Talk** button or `V`, then say a letter. Speech is not captured until you do.
 - **Hands-free** (toggle, needs read-aloud support): reads the question and options aloud, then listens once for an answer. The mic never opens while speech is playing or paused. It opens a quarter second after the last utterance ends.
-- **Confirmation:** a heard letter is read back ("You said B. Say yes to confirm, or say a different letter."). Say yes, confirm, or correct to save it; no or change to start over; a different letter to replace it; skip to move on. The heard text and parsed letter are also shown on screen. An answer is recorded only after confirmation, through the same code path as a tap.
-- **Skip the read-back (optional):** untick **Read back and confirm my answer** and a heard letter is saved at once, with nothing spoken. It is faster, but a mis-heard letter is saved too; check the on-screen "Heard" line and say another letter to replace it.
+- **Saved at once:** a heard letter is saved straight away, through the same code path as a tap, with nothing read back. The heard text and the letter are shown on screen. If a letter was mis-heard, go back and say or tap another one. In a sprint the first answer counts, so a mis-heard letter there cannot be changed.
 - **Typed or tapped answers keep hands-free going:** in hands-free mode, an answer entered by keyboard or tap is treated like a spoken one: the open mic closes and it moves to the next question, reads it, and listens.
 - **Hands-free moves on:** once an answer is saved, hands-free goes to the next question and reads it. On the last question it says so and waits for a command such as "submit".
 - **Not understood:** the app says "I didn't catch that" and listens again, up to 2 retries, then asks you to tap.
@@ -153,7 +152,7 @@ Other quirks handled: a listen timeout, the `no-speech` error (counts as a miss)
 - A sound-alike that is too risky alone (such as "for"): `CONTEXT_ONLY_ALIASES`.
 - A lead-in like "as in" or "for" before a clarifying word: `SPELLING_LEAD_INS`.
 - Spoken padding to ignore: `FILLER_PHRASES` and `FILLER_WORDS`.
-- A command phrase: `COMMANDS`. Yes and no words: `CONFIRM_YES`, `CONFIRM_NO`.
+- A command phrase: `COMMANDS`.
 
 Each word may map to one letter only. Add a test case in `tests/voice-parse.test.mjs`; the alias-table test fails if a word is listed under two letters. Everything the app says in the voice flow is in `MESSAGES` in `lib/voice-flow.js`, and a test checks that none of it mentions correctness.
 

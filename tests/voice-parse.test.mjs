@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  LETTER_ALIASES, NUMBER_ALIASES, normalize, stripFiller, parseSingle, parseAnswer, matchCommand, matchConfirm, interpret,
+  LETTER_ALIASES, NUMBER_ALIASES, normalize, stripFiller, parseSingle, parseAnswer, matchCommand, interpret,
 } from '../lib/voice-parse.js';
 
 const letterOf = (text) => parseSingle(text).letter;
@@ -110,29 +110,12 @@ test('commands', () => {
   assert.equal(matchCommand('submit', ['skip', 'stop']), null);
 });
 
-test('confirmation words', () => {
-  for (const w of ['yes', 'Yeah', 'confirm', 'correct', 'yes please']) assert.equal(matchConfirm(w), 'yes', w);
-  for (const w of ['no', 'change', 'nope']) assert.equal(matchConfirm(w), 'no', w);
-  assert.equal(matchConfirm('maybe'), null);
-});
-
-test('interpret in the answering phase', () => {
+test('interpret: letters, commands, and anything else', () => {
   assert.deepEqual(interpret(['bee']), { type: 'letter', letter: 'B', heard: 'bee' });
   assert.equal(interpret(['next']).name, 'next');
   assert.equal(interpret(['b or c']).type, 'ambiguous');
   assert.equal(interpret(['banana']).type, 'none');
   assert.equal(interpret(['yes']).type, 'none');
-});
-
-test('interpret in the confirming phase', () => {
-  assert.equal(interpret(['yes'], 'confirming').type, 'yes');
-  assert.equal(interpret(['no'], 'confirming').type, 'no');
-  assert.equal(interpret(['dee'], 'confirming').letter, 'D');
-  assert.equal(interpret(['skip'], 'confirming').name, 'skip');
-  assert.equal(interpret(['stop listening'], 'confirming').name, 'stop');
-  // Navigation and submit are not honoured while a letter awaits confirmation.
-  assert.equal(interpret(['next'], 'confirming').type, 'none');
-  assert.equal(interpret(['submit'], 'confirming').type, 'none');
 });
 
 test('alias tables cover every letter and have no word in two places', () => {
