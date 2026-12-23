@@ -60,19 +60,19 @@ A customer asks a company to delete all personal data about them. The company mu
 
 ## D1-0081: Testing without owner authorization
 
-Picked from the options alone in 1 of 3 fast-model runs.
+**Edited after the blind tests, not retested:** explanation and one reason; the question and options are unchanged
 
 **After.** A salesperson at a small retailer asks a friend, who is a security professional, to check the retailer's website for weaknesses. What should the professional do FIRST?
 
 - A. Agree with the friend in writing on the scope and test dates  
   _Wrong role: the scope is in writing, but a salesperson cannot authorize the test._
 - B. Study the site through public sources and report what is seen  
-  _Technical care ahead of authorization: reconnaissance is part of a test nobody has approved._
+  _Technical care ahead of authorization: even passive reconnaissance and reporting weaknesses to an unauthorized employee start an unapproved engagement._
 - **C. Ask who at the retailer has the authority to approve a test**
 - D. Sign a nondisclosure agreement that covers the test results  
   _Right action, wrong sequence: confidentiality terms matter once the test is authorized._
 
-Explanation: This is the authorization stage, before any testing. Only someone with authority over the site can permit a test, and a salesperson does not have it. A written scope is good practice, but this one would be agreed with the wrong person. Studying public sources is still reconnaissance on a company that has not consented. A nondisclosure agreement protects findings but grants no permission.
+Explanation: This is the authorization stage, before any testing. Only someone with authority over the site can permit a test, and a salesperson does not have it. A written scope is good practice, but this one would be agreed with the wrong person. Public sources are open to anyone, but reporting weaknesses to an unauthorized employee starts work nobody approved. A nondisclosure agreement protects findings but grants no permission.
 
 <details><summary>Before</summary>
 
@@ -87,19 +87,19 @@ A friend asks a security professional to "just take a quick look" for weaknesses
 
 ## D1-0104: Privileged users giving notice
 
-Picked from the options alone in 3 of 3 fast-model runs.
+**Edited after the blind tests, not retested:** question, keyed option, explanation, and one reason
 
-**After.** A senior network administrator gives two weeks' notice to join a competitor. To hand over the work, the administrator must show colleagues how the production systems run. What is the BEST approach for the notice period?
+**After.** A senior network administrator gives two weeks' notice to join a competitor. Management requires the administrator to transition critical, undocumented production systems to colleagues before leaving. What is the BEST approach for the notice period?
 
 - A. Disable the accounts today and pay out the notice period  
-  _Out of proportion: it removes the risk but also the handover that production needs._
-- **B. Narrow the accounts to handover tasks and log their use**
+  _Violates a management directive: cutting access today is a common choice for someone joining a competitor, but these systems are undocumented and management requires their transition first._
+- **B. Restrict the accounts to least-privilege access and log their use**
 - C. Keep the accounts as they are and record the sessions  
   _Detective in place of preventive: full privileges remain for two weeks._
 - D. Hold the exit interview now and restate the NDA terms  
   _Governance step that leaves the exposure: a reminder does not limit what the accounts can do._
 
-Explanation: During a notice period the manager balances insider risk against continuity, and this handover needs some access. Narrowing the rights and logging their use lowers the risk while the work goes on. Disabling the accounts suits a hostile exit but would stop the handover. Recording sessions shows misuse after it happens. Restating the terms is worthwhile but leaves full privileges in place.
+Explanation: During a notice period the manager balances insider risk against continuity, and management has ruled that the transition must happen. Restricting the accounts to what that work needs, and logging their use, lowers the risk while it goes on. Disabling the accounts suits a hostile exit but would break management's requirement. Recording sessions shows misuse after it happens. Restating the terms is worthwhile but leaves full privileges in place.
 
 <details><summary>Before</summary>
 

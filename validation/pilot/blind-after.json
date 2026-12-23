@@ -478,5 +478,9 @@
     "test_a_strong": 35,
     "test_b": 40,
     "of": 40
+  },
+  "edited_after_tests": {
+    "D1-0104": "question, keyed option, explanation, and one reason",
+    "D1-0081": "explanation and one reason; the question and options are unchanged"
   }
 }
