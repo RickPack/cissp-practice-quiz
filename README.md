@@ -239,6 +239,8 @@ The October CISSP run flagged 997 rows, 643 of them only because the model wrote
 
 **Cross-model review:** `validation/review-cross-model.csv` (from `compare_flags`) lists the 7 questions both audits care about most. All 7 were reworded with their keys unchanged; a Gemini re-audit of just those 7 found no other defensible option, and the `resolution` column in both flags files says what changed. `python validation/review_sheet.py` turns such a list into `validation/review-sheet.html`: stem, options with the key and each model's alternative marked, the explanation, and both models' reasoning side by side. `validation/accuracy-backlog.md` lists 3 possible factual fixes from Gemini's comments, not yet made.
 
+**December 2026 pilot:** 40 BEST / FIRST / MOST questions were rewritten so that the right answer is harder to spot from the options alone (bank v1.1). `validation/pilot_metrics.py` holds the measurements and gates, and `validation/pilot/before-after.md` shows each question before and after. The audits above ran before this, so their rows for these 40 describe the old wording.
+
 **Review order (Claude only):** `validation/review-defensible.csv` lists the 222 "another option also defensible" rows from `flags.csv`, riskiest first: lowest model confidence, then the most alternatives defended, then ID, with a `rank` column in front. Start at rank 1; ranks 1–31 are the rows with confidence below 85.
 
 | Model confidence | Rows |

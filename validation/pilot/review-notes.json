@@ -1,0 +1,13 @@
+{
+  "D4-0058": "Isolating critical systems first is a reasonable interim step.",
+  "D4-0091": "A documented exception is common in practice, but leaves the public servers exposed.",
+  "D6-0110": "Naming an owner first is arguable.",
+  "D3-0025": "'No preset password' could be misread as 'no password'. The option does not say that the installer must set one.",
+  "D3-0009": "Assumes standby controllers that the question does not mention.",
+  "D8-0099": "'Filter the outgoing data' would be clearer as blocking the unneeded connection.",
+  "D7-0046": "Tuning or a second source could be defended as immediate relief.",
+  "D6-0072": "Management sign-off is a strong competitor.",
+  "D8-0048": "Holding the encryption keys is a useful extra, and may not be possible in a SaaS product.",
+  "D2-0006": "'Mailboxes that may be relevant' presumes some idea of scope; pausing the whole job would be cleaner.",
+  "D7-0116": "Comparing with a baseline could be argued for as a safety net."
+}
