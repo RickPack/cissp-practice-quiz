@@ -1,0 +1,715 @@
+{
+  "scope": "scope_from_d1b in progress.json",
+  "readers": {
+    "claude-opus (question showing)": {
+      "right": 95,
+      "of": 95,
+      "missed": [],
+      "ties": {},
+      "issues": {
+        "D8-0095": "The keyed option never says whether to launch or delay, and option A's 'without telling the owner' makes it an obvious throwaway.",
+        "D8-0028": "The answer is a bare acronym while every distractor carries a description, so format gives it away.",
+        "D8-0009": "Option C's 'global secret salt' is really a pepper; a salt is unique per password and not secret.",
+        "D8-0097": "Signed-image admission control blocks deployment but not the direct push itself; removing developers' push rights is an equally important control that is not offered.",
+        "D8-0085": "The five functions listed are SAMM version 2; version 1 used four, so the version should be stated, and question 81 gives this answer away.",
+        "D8-0027": "The answer is one bare word while every distractor carries a description, so format gives it away.",
+        "D8-0094": "Restricting introspection does not address resource exhaustion; depth and cost limits do all the work in the keyed option.",
+        "D8-0077": "The answer is a bare term while every distractor carries a description, so format gives it away.",
+        "D8-0043": "The stem does not say the user is logged in, so missing authentication is not fully ruled out; 'ordinary authenticated user' would fix it.",
+        "D8-0008": "Reproducible builds detect tampering through independent comparison before release, so prevention depends on that verification actually gating the release.",
+        "D8-0006": "The stem lists the same five functions as the answer to question 24, so the two items cue each other.",
+        "D8-0032": "Per-account and per-client limits are weak against distributed guessing or password spraying, and MFA is a notable omission from the options.",
+        "D8-0078": "A signature proves which key signed the commit, not who authored the code; 'who signed' would be more accurate than 'who authored'.",
+        "D8-0059": "The original CMM has been retired in favor of CMMI, where level 2 is called Managed, so the wording is dated though still testable; the bare answer also stands out by format."
+      }
+    },
+    "gemini-3.8-flash (question showing)": {
+      "right": 95,
+      "of": 95,
+      "missed": [],
+      "ties": {},
+      "issues": {}
+    }
+  },
+  "triage": [
+    {
+      "id": "D8-0001",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0002",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D8-0003",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0004",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0005",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0006",
+      "sort": "LIGHT FIX",
+      "reason": "the question lists the same five functions that are the answer to D8-0085, so it gives that one away",
+      "part": "D8",
+      "guessed_from_options": 1,
+      "reader_issue": "The stem lists the same five functions as the answer to question 24, so the two items cue each other."
+    },
+    {
+      "id": "D8-0007",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0008",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "Reproducible builds detect tampering through independent comparison before release, so prevention depends on that verification actually gating the release."
+    },
+    {
+      "id": "D8-0009",
+      "sort": "LIGHT FIX",
+      "reason": "imprecise: a shared secret value is a pepper, not a salt",
+      "part": "D8",
+      "guessed_from_options": 3,
+      "reader_issue": "Option C's 'global secret salt' is really a pepper; a salt is unique per password and not secret."
+    },
+    {
+      "id": "D8-0010",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0011",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0012",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0013",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0014",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D8-0015",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0016",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0017",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0018",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0019",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0020",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0021",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0022",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0023",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0024",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0025",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0026",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0027",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1,
+      "reader_issue": "The answer is one bare word while every distractor carries a description, so format gives it away."
+    },
+    {
+      "id": "D8-0028",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "The answer is a bare acronym while every distractor carries a description, so format gives it away."
+    },
+    {
+      "id": "D8-0029",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0030",
+      "sort": "REWRITE",
+      "reason": "throwaways: show the stack trace, the failed query, or file paths",
+      "part": "D8",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0031",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0032",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "Per-account and per-client limits are weak against distributed guessing or password spraying, and MFA is a notable omission from the options."
+    },
+    {
+      "id": "D8-0033",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0034",
+      "sort": "REWRITE",
+      "reason": "throwaways: a larger late review, or no security review at all",
+      "part": "D8",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0035",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0037",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0038",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0039",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0040",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0041",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0042",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0043",
+      "sort": "LIGHT FIX",
+      "reason": "unclear: does not say that the user is signed in, so missing authentication is not ruled out",
+      "part": "D8",
+      "guessed_from_options": 1,
+      "reader_issue": "The stem does not say the user is logged in, so missing authentication is not fully ruled out; 'ordinary authenticated user' would fix it."
+    },
+    {
+      "id": "D8-0044",
+      "sort": "REWRITE",
+      "reason": "throwaways: release to everyone late on a Friday, or let each developer deploy at will",
+      "part": "D8",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0045",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0046",
+      "sort": "REWRITE",
+      "reason": "throwaways: scan the internet for reports, or wait for each vendor",
+      "part": "D8",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0047",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0049",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0050",
+      "sort": "REWRITE",
+      "reason": "throwaways: keep the custom algorithm secret, or encrypt twice with homemade code",
+      "part": "D8",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0051",
+      "sort": "REWRITE",
+      "reason": "throwaways: \"very secure against all kinds of attacks\" and \"the latest technology\"",
+      "part": "D8",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0052",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D8-0053",
+      "sort": "LIGHT FIX",
+      "reason": "imprecise: phishing-resistant MFA does not stop the theft of session tokens",
+      "part": "D8",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0054",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D8-0055",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D8-0056",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0057",
+      "sort": "LIGHT FIX",
+      "reason": "inconsistent: the key mentions browser history, but this is a server-to-server connection",
+      "part": "D8",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0058",
+      "sort": "REWRITE",
+      "reason": "throwaways: stop scanning, or let each developer decide",
+      "part": "D8",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0059",
+      "sort": "LIGHT FIX",
+      "reason": "dated: the model has been replaced by CMMI, where level 2 has another name",
+      "part": "D8",
+      "guessed_from_options": 0,
+      "reader_issue": "The original CMM has been retired in favor of CMMI, where level 2 is called Managed, so the wording is dated though still testable; the bare answer also stands out by format."
+    },
+    {
+      "id": "D8-0060",
+      "sort": "REWRITE",
+      "reason": "throwaways: count tools bought, or assume progress because there was no breach",
+      "part": "D8",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0061",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0063",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0064",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0065",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0066",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0067",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0068",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0069",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0070",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0071",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0072",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0073",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0074",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0075",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0076",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0077",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0,
+      "reader_issue": "The answer is a bare term while every distractor carries a description, so format gives it away."
+    },
+    {
+      "id": "D8-0078",
+      "sort": "LIGHT FIX",
+      "reason": "imprecise: a signature shows who signed a commit, not who wrote it",
+      "part": "D8",
+      "guessed_from_options": 3,
+      "reader_issue": "A signature proves which key signed the commit, not who authored the code; 'who signed' would be more accurate than 'who authored'."
+    },
+    {
+      "id": "D8-0079",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0080",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0081",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0082",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0083",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0085",
+      "sort": "LIGHT FIX",
+      "reason": "imprecise: these are the functions of SAMM version 2; version 1 had four",
+      "part": "D8",
+      "guessed_from_options": 0,
+      "reader_issue": "The five functions listed are SAMM version 2; version 1 used four, so the version should be stated, and question 81 gives this answer away."
+    },
+    {
+      "id": "D8-0086",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0087",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0088",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D8-0089",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0090",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0091",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0092",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0093",
+      "sort": "LIGHT FIX",
+      "reason": "one reason uses a real website name as the example of an attacker",
+      "part": "D8",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0094",
+      "sort": "LIGHT FIX",
+      "reason": "imprecise: restricting introspection does not limit the cost of a query",
+      "part": "D8",
+      "guessed_from_options": 3,
+      "reader_issue": "Restricting introspection does not address resource exhaustion; depth and cost limits do all the work in the keyed option."
+    },
+    {
+      "id": "D8-0095",
+      "sort": "REWRITE",
+      "reason": "throwaway: launch without telling the owner; the key also did not say what to do now",
+      "part": "D8",
+      "guessed_from_options": 3,
+      "reader_issue": "The keyed option never says whether to launch or delay, and option A's 'without telling the owner' makes it an obvious throwaway."
+    },
+    {
+      "id": "D8-0096",
+      "sort": "REWRITE",
+      "reason": "throwaways: apply more pressure, keep the scores secret, or stop measuring",
+      "part": "D8",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0097",
+      "sort": "LIGHT FIX",
+      "reason": "unclear: signed images stop untested code from running, not the direct push, so the question has to ask about running",
+      "part": "D8",
+      "guessed_from_options": 3,
+      "reader_issue": "Signed-image admission control blocks deployment but not the direct push itself; removing developers' push rights is an equally important control that is not offered."
+    },
+    {
+      "id": "D8-0098",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D8-0100",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    }
+  ]
+}

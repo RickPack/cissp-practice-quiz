@@ -1,0 +1,22 @@
+{
+ "note": "options only is for information (scope_from_d1b); question showing must reach 90%",
+ "haiku_options": {
+  "d8-r1-1": "BCACBACDBBBBDABCBADDBDCBDABBDB",
+  "d8-r1-2": "AAADBBBDDBDDAADCCACBBCCCBCBDAA",
+  "d8-r1-3": "ADCDCDBDBBDACCCBBDBBCCBABACDDB"
+ },
+ "opus_showing": {
+  "d8-r1-b": "BCDDABBCDBDCDDACDBBCC"
+ },
+ "opus_issues": {
+  "7": "C is a partly defensible distractor because a per-sprint review before merge also shortens feedback, but it remains a late gate rather than built-in security.",
+  "9": "D assumes the company already generates and stores a complete SBOM, including transitive dependencies, for every build; the stem does not say so.",
+  "11": "C (tested rollback) is a strong complementary control, but it exposes all customers first, so D is still better at limiting harm.",
+  "13": "A signature proves control of a signing key, not the person's identity, so 'show who signed' holds only if keys are reliably bound to people.",
+  "15": "C is somewhat defensible because independent assessment fixes the self-reporting bias, but tying pay to the score still invites gaming.",
+  "16": "The original CMM is a legacy model superseded by CMMI, though the question says 'original' and the answer is correct.",
+  "19": "A is tempting because the flaw is serious, but the stem does not say whether contracts or regulations require tenant key separation, which would affect the recommendation.",
+  "20": "The correct option omits the OWASP name, and BSIMM is a similar measuring model, though it is not among the options.",
+  "21": "C is the only testable option, but it does not say whether failures are counted per account or per source, and lockout can enable denial of service."
+ }
+}

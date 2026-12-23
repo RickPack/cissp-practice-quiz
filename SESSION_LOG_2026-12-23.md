@@ -507,3 +507,37 @@ All six pass. Key length rank 28% / 33% / 22% / 17%. Extreme words, key / wrong 
 - All 18 changed questions, plus 2 untouched ones to reach the 20-question minimum, opened in the app at 390 px: no sideways scrolling, no page errors. Not tested on a real iPhone.
 - Gemini cost so far: $0.90 of $5.00.
 - Review file: `validation/full-pass/D7-before-after.md`.
+
+# Full pass: D8 (all of domain 8)
+
+- **Evaluated:** all 95 domain 8 questions the pilot did not touch. A strong Claude model and Gemini 3.8 Flash each matched all 95 keys with the question showing, with no ties. Then each question was read by hand. The sorted list is in `validation/full-pass/d8-evaluation.json`.
+- **Sorted under `scope_from_d1b`:** 74 LEAVE, 11 LIGHT FIX, 10 REWRITE, 0 ASK RICK.
+- **Rewritten:** D8-0030, D8-0034, D8-0044, D8-0046, D8-0050, D8-0051, D8-0058, D8-0060, D8-0095, D8-0096.
+- **Light fixes:** D8-0006 and D8-0085 (one gave the answer to the other; the second now says SAMM version 2), D8-0009 (a shared secret value is a pepper, not a salt), D8-0043 (the user is signed in), D8-0053 (phishing-resistant MFA does not stop the theft of session tokens), D8-0057 (no browser is involved), D8-0059 (CMMI has replaced the original model), D8-0078 (a signature shows who signed, not who wrote the code), D8-0093 (a reason named a real website as the attacker), D8-0094 (restricting introspection does not limit query cost), D8-0097 (signed images stop untested code from running, not the push itself).
+- **Left alone:** in D8-0027, D8-0028, and D8-0077 the key is shorter and plainer than the wrong answers, which can give it away. Nothing in them is wrong, unclear, or debatable, so they are outside the narrower scope.
+- No keyed letter changed. `bank_version` 1.9 to 2.0.
+
+## Blind tests (one round, no revision needed)
+| Test | Before | After | Target |
+|---|---|---|---|
+| Question showing, strong Claude model, 21 changed | all right | **21 of 21**, no ties | 90% |
+| Question showing, Gemini Flash, 21 changed | all right | **21 of 21**, no ties | 90% |
+| Options only, Haiku, 10 rewrites, 3 shuffles | not run | 7, 8, 9 of 10 | none |
+| Options only, Haiku, 20 control questions | not run | 18, 19, 17 of 20 | none |
+| Options only, Gemini Flash, 10 rewrites, 3 shuffles | 30 of 30 in all | 30 of 30 in all | none |
+| Options only, Gemini Flash, 20 control questions | 59 of 60 in all | 59 of 60 in all | none |
+
+## Gates on the 21
+All six pass. Key length rank 31% / 29% / 19% / 21%. Extreme words, key / wrong answers: 9.5% / 6.3%. The first draft failed two gates (key longest in 36%, and uneven option lengths in D8-0085). Both were fixed before any blind test.
+
+## Verification
+- JavaScript 315 pass, Python 43 pass. Validator: 0 failures, 0 warnings.
+- All 21 changed questions opened in the app at 390 px: no sideways scrolling, no page errors. Not tested on a real iPhone.
+- Gemini cost for the whole pass: $0.95 of $5.00.
+- Review file: `validation/full-pass/D8-before-after.md`.
+
+# Full pass complete
+
+- **All 9 units are done.** All 960 questions the pilot did not touch were evaluated.
+- **Changed since the pass began:** 215 of the 1,000 questions, 214 of them among the 960. No keyed letter changed. Counted by comparing the bank with commit 95390b1.
+- **What the pass did not fix:** most questions can still be guessed from the options alone by a language model, both the rewritten ones and the untouched ones. The scope was narrowed after D1a, so this was measured but had no target.

@@ -1,0 +1,663 @@
+{
+  "model": "gemini-3.8-flash",
+  "thinking_level": "medium",
+  "test": "b",
+  "replies": {
+    "d8-eval-gemini": {
+      "81": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "82": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "83": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "84": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "85": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "86": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "87": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "88": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "89": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "90": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "91": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "92": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "93": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "94": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "95": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "41": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "42": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "43": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "44": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "45": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "46": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "47": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "48": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "49": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "50": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "51": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "52": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "53": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "54": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "55": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "56": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "57": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "58": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "59": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "60": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "61": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "62": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "63": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "64": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "65": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "66": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "67": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "68": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "69": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "70": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "71": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "72": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "73": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "74": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "75": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "76": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "77": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "78": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "79": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "80": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "1": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "2": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "3": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "4": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "5": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "6": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "7": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "8": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "9": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "10": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "11": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "12": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "13": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "14": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "15": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "16": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "17": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "18": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "19": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "20": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "21": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "22": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "23": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "24": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "25": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "26": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "27": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "28": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "29": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "30": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "31": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "32": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "33": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "34": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "35": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "36": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "37": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "38": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "39": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "40": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      }
+    }
+  },
+  "questions": 95,
+  "scores": {
+    "all": {
+      "questions": 95,
+      "right_per_shuffle": [
+        95
+      ],
+      "share": 1.0,
+      "right_in_every_shuffle": 95
+    },
+    "by_domain": {
+      "D8": {
+        "questions": 95,
+        "right_per_shuffle": [
+          95
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 95
+      }
+    },
+    "by_type": {
+      "application": {
+        "questions": 29,
+        "right_per_shuffle": [
+          29
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 29
+      },
+      "knowledge": {
+        "questions": 30,
+        "right_per_shuffle": [
+          30
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 30
+      },
+      "managerial_best_first_most": {
+        "questions": 36,
+        "right_per_shuffle": [
+          36
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 36
+      }
+    },
+    "by_domain_and_type": {
+      "D8 application": {
+        "questions": 29,
+        "right_per_shuffle": [
+          29
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 29
+      },
+      "D8 knowledge": {
+        "questions": 30,
+        "right_per_shuffle": [
+          30
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 30
+      },
+      "D8 managerial_best_first_most": {
+        "questions": 36,
+        "right_per_shuffle": [
+          36
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 36
+      }
+    }
+  },
+  "times_right": {
+    "D8-0001": 1,
+    "D8-0002": 1,
+    "D8-0003": 1,
+    "D8-0004": 1,
+    "D8-0005": 1,
+    "D8-0006": 1,
+    "D8-0007": 1,
+    "D8-0008": 1,
+    "D8-0009": 1,
+    "D8-0010": 1,
+    "D8-0011": 1,
+    "D8-0012": 1,
+    "D8-0013": 1,
+    "D8-0014": 1,
+    "D8-0015": 1,
+    "D8-0016": 1,
+    "D8-0017": 1,
+    "D8-0018": 1,
+    "D8-0019": 1,
+    "D8-0020": 1,
+    "D8-0021": 1,
+    "D8-0022": 1,
+    "D8-0023": 1,
+    "D8-0024": 1,
+    "D8-0025": 1,
+    "D8-0026": 1,
+    "D8-0027": 1,
+    "D8-0028": 1,
+    "D8-0029": 1,
+    "D8-0030": 1,
+    "D8-0031": 1,
+    "D8-0032": 1,
+    "D8-0033": 1,
+    "D8-0034": 1,
+    "D8-0035": 1,
+    "D8-0037": 1,
+    "D8-0038": 1,
+    "D8-0039": 1,
+    "D8-0040": 1,
+    "D8-0041": 1,
+    "D8-0042": 1,
+    "D8-0043": 1,
+    "D8-0044": 1,
+    "D8-0045": 1,
+    "D8-0046": 1,
+    "D8-0047": 1,
+    "D8-0049": 1,
+    "D8-0050": 1,
+    "D8-0051": 1,
+    "D8-0052": 1,
+    "D8-0053": 1,
+    "D8-0054": 1,
+    "D8-0055": 1,
+    "D8-0056": 1,
+    "D8-0057": 1,
+    "D8-0058": 1,
+    "D8-0059": 1,
+    "D8-0060": 1,
+    "D8-0061": 1,
+    "D8-0063": 1,
+    "D8-0064": 1,
+    "D8-0065": 1,
+    "D8-0066": 1,
+    "D8-0067": 1,
+    "D8-0068": 1,
+    "D8-0069": 1,
+    "D8-0070": 1,
+    "D8-0071": 1,
+    "D8-0072": 1,
+    "D8-0073": 1,
+    "D8-0074": 1,
+    "D8-0075": 1,
+    "D8-0076": 1,
+    "D8-0077": 1,
+    "D8-0078": 1,
+    "D8-0079": 1,
+    "D8-0080": 1,
+    "D8-0081": 1,
+    "D8-0082": 1,
+    "D8-0083": 1,
+    "D8-0085": 1,
+    "D8-0086": 1,
+    "D8-0087": 1,
+    "D8-0088": 1,
+    "D8-0089": 1,
+    "D8-0090": 1,
+    "D8-0091": 1,
+    "D8-0092": 1,
+    "D8-0093": 1,
+    "D8-0094": 1,
+    "D8-0095": 1,
+    "D8-0096": 1,
+    "D8-0097": 1,
+    "D8-0098": 1,
+    "D8-0100": 1
+  },
+  "missed": {
+    "d8-eval-gemini": []
+  },
+  "ties": {
+    "d8-eval-gemini": {}
+  },
+  "issues": {
+    "d8-eval-gemini": {}
+  }
+}

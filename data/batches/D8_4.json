@@ -6,19 +6,19 @@
     "subtopic": "SDLC integration",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "Which is the BEST-written security requirement?",
+    "stem": "Which of these security requirements is written BEST, so that a tester can verify it?",
     "options": {
-      "A": "Accounts lock for 15 minutes after five failed logins within 10 minutes",
-      "B": "The application should be very secure against all kinds of attacks at all times",
-      "C": "Passwords must be strong enough to keep attackers out of accounts",
-      "D": "The system should use the latest security technology available"
+      "A": "Accounts lock for 15 minutes after five failed logins in 10 minutes",
+      "B": "Accounts lock for a reasonable time after repeated failed logins",
+      "C": "Accounts lock as described in the current industry standards",
+      "D": "Accounts lock soon enough to stop most password guessing"
     },
     "answer": "A",
-    "explanation": "Good requirements are specific and testable, so developers know what to build and testers can verify it.",
+    "explanation": "A good requirement is specific and testable. This one gives the number of failures, the period, and the length of the lock, so a developer knows what to build and a tester can prove that it works. Whether these are the right values is a separate question for the risk owner.",
     "distractor_rationales": {
-      "B": "\"Very secure\" cannot be designed or tested.",
-      "C": "\"Strong enough\" is vague and unmeasurable.",
-      "D": "\"Latest technology\" is not a verifiable requirement."
+      "B": "\"Reasonable\" and \"repeated\" mean different things to different people.",
+      "C": "Nobody can test this until someone says which standard and which values apply.",
+      "D": "This states the goal, which is useful, but it gives a tester no number to check."
     },
     "references_topic": "Testable security requirements",
     "version": "0.4"
@@ -62,7 +62,7 @@
       "D": "Review the platform's user accounts once every quarter"
     },
     "answer": "C",
-    "explanation": "Source code platforms hold valuable intellectual property and can inject code into builds. SSO with MFA ties access to managed identities and blocks most password-based attacks, and phishing-resistant MFA is needed against session-theft attacks.",
+    "explanation": "Source code platforms hold valuable code and feed the builds. SSO ties access to managed accounts, so it ends when a person leaves. MFA blocks most attacks that rely on a stolen password, and passkeys or security keys also resist fake login pages. Stolen session tokens need other controls, such as short sessions.",
     "distractor_rationales": {
       "A": "Strong passwords and SSH keys help, but there is no central identity lifecycle control or MFA enforcement for web and token access.",
       "B": "Network restriction helps, but phished credentials still work once used from a compromised endpoint or VPN, and it adds no second factor.",
@@ -154,15 +154,15 @@
     "options": {
       "A": "The key is sent unencrypted even when TLS is used",
       "B": "The key cannot be rotated without changing the API",
-      "C": "The key can leak through logs, browser history, and proxies",
+      "C": "The key can end up in server logs and monitoring tools",
       "D": "The key is exposed to cross-site scripting in the page"
     },
     "answer": "C",
-    "explanation": "URLs are recorded in many places, such as server logs, proxies, and analytics. Sending credentials in headers, or using token-based authentication, keeps them out of those records.",
+    "explanation": "Many systems record full URLs, such as web servers, proxies that inspect traffic, and analytics tools. Anyone who can read those records can copy the key. Sending it in a header keeps it out of most of them, and short-lived tokens limit the harm if one leaks.",
     "distractor_rationales": {
       "A": "TLS encrypts the query string in transit. The risk is where URLs get stored afterward.",
       "B": "Rotation is possible either way. The risk is leakage through logs and history.",
-      "D": "This is server-to-server integration. The risk is URLs being recorded."
+      "D": "This is a connection between servers, with no web page involved. The risk is that URLs are recorded."
     },
     "references_topic": "API keys in URLs",
     "version": "0.4"
@@ -174,19 +174,19 @@
     "subtopic": "SDLC integration",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "Releases often ship with known high-severity security findings because no one decides whether they block the release. What is the BEST fix?",
+    "stem": "Releases often ship with known high-severity security findings, because nobody is sure whether a finding should block a release. Each case turns into a debate on the last day. What is the BEST fix?",
     "options": {
-      "A": "Let each developer decide individually whether their own findings are serious",
-      "B": "Stop running security scans before release so that the findings do not delay it",
-      "C": "Delay every release until all findings of any severity have been fixed",
-      "D": "Define release criteria, such as no open high findings without an approved exception"
+      "A": "Have the security team decide for each release which findings block it",
+      "B": "Block a release until the high and medium findings have been fixed",
+      "C": "Fix the high findings in the first sprint after each release",
+      "D": "Agree in advance what blocks a release and who grants exceptions"
     },
     "answer": "D",
-    "explanation": "Clear, agreed release criteria make the decision consistent. High findings must be fixed or formally accepted by the right risk owner before release.",
+    "explanation": "Release criteria that are settled in advance end the debate. Teams know early which findings they must fix. When there is a good reason to ship anyway, a named risk owner accepts the risk in writing, for a limited time. The pipeline can then check the criteria automatically.",
     "distractor_rationales": {
-      "A": "Individual judgment leads to inconsistent and self-interested decisions.",
-      "B": "Removing scans hides the risk.",
-      "C": "Blocking on every low finding is impractical."
+      "A": "This gives the decision an owner, but the debate returns with each release, and the teams cannot plan for it.",
+      "B": "With no way to grant an exception, an urgent release can be held up by a finding that carries little real risk.",
+      "C": "The releases would still ship with known high findings, and the work after a release often slips."
     },
     "references_topic": "Security release criteria",
     "version": "0.4"
@@ -198,19 +198,19 @@
     "subtopic": "Software maturity models",
     "difficulty": "medium",
     "type": "knowledge",
-    "stem": "In the Capability Maturity Model, at which level are processes documented, standardized, and followed across the whole organization?",
+    "stem": "In the original Capability Maturity Model, at which level are processes documented, standardized, and followed across the whole organization?",
     "options": {
-      "A": "Defined (level 3)",
-      "B": "Initial (level 1), where processes are ad hoc and depend on individuals",
-      "C": "Repeatable (level 2), where basic project management is in place",
-      "D": "Optimizing (level 5), where continuous process improvement is the focus"
+      "A": "Level 3, Defined",
+      "B": "Level 1, Initial",
+      "C": "Level 2, Repeatable",
+      "D": "Level 5, Optimizing"
     },
     "answer": "A",
-    "explanation": "At the Defined level, processes are standardized and documented organization-wide, rather than project by project.",
+    "explanation": "At the Defined level, the organization has its own standard processes, and projects adapt them instead of inventing their own. CMMI has since replaced the original model. It keeps the name Defined for level 3 but calls level 2 Managed.",
     "distractor_rationales": {
-      "B": "Initial is ad hoc and chaotic.",
-      "C": "Repeatable has basic project-level processes, not organization-wide standards.",
-      "D": "Optimizing focuses on continuous improvement beyond standardization."
+      "B": "At this level, processes are ad hoc, and success depends on individuals.",
+      "C": "At this level, projects follow basic management practices, but each project may do so in its own way.",
+      "D": "At this level, the organization already has standard processes and works on improving them continuously."
     },
     "references_topic": "Capability maturity levels",
     "version": "0.4"
@@ -222,19 +222,19 @@
     "subtopic": "Software maturity models",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "After a software security maturity assessment, leadership sets improvement targets. What is the BEST way to track progress?",
+    "stem": "After a software security maturity assessment, leadership sets targets for the next year. What is the BEST way to track progress?",
     "options": {
-      "A": "Ask each team to report its own maturity level whenever it feels ready",
-      "B": "Reassess periodically against the targets, using evidence of each practice",
-      "C": "Count the number of new security tools purchased since the first assessment took place",
-      "D": "Assume maturity has improved if no breaches have occurred in the meantime"
+      "A": "Have the teams repeat the assessment themselves each quarter",
+      "B": "Repeat the assessment with the same method, and check evidence",
+      "C": "Track the number of vulnerabilities found in each release",
+      "D": "Track the share of staff who completed secure coding courses"
     },
     "answer": "B",
-    "explanation": "Periodic, evidence-based reassessment shows whether practices actually improved, instead of relying on self-reports or unrelated indicators.",
+    "explanation": "Using the same method makes the two results comparable. Checking evidence, such as threat models, scan results, and review records, shows whether a practice is really followed. Measures such as training and vulnerability counts can support the picture, but they do not replace the assessment.",
     "distractor_rationales": {
-      "A": "Unverified self-reporting is unreliable.",
-      "C": "Tool purchases do not show that practices matured.",
-      "D": "Absence of breaches is not evidence of maturity."
+      "A": "Self-scoring is quick, but without evidence the scores tend to rise faster than the practices improve.",
+      "C": "A higher number can mean better testing, and a lower one can mean less testing. Neither shows how mature the practices are.",
+      "D": "Training is one practice. Course completion does not show whether people apply what they learned."
     },
     "references_topic": "Measuring maturity progress",
     "version": "0.4"
