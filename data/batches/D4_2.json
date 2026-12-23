@@ -33,12 +33,12 @@
     "stem": "What does a stateful firewall do that a simple packet filter does not?",
     "options": {
       "A": "Inspect the full application payload of every packet for malware",
-      "B": "Track connections and allow only return traffic for established sessions",
+      "B": "Track connections and match return traffic to a known session",
       "C": "Block traffic based on source and destination port numbers",
       "D": "Translate private internal addresses to a single public address"
     },
     "answer": "B",
-    "explanation": "A stateful firewall keeps a state table of connections, so it can allow return traffic only when it belongs to a session that was legitimately established.",
+    "explanation": "A stateful firewall keeps a table of current connections. A new connection must match a rule, and return traffic is allowed when it belongs to a connection in the table.",
     "distractor_rationales": {
       "A": "Full payload inspection is a feature of next-generation or application-layer firewalls, not the defining feature of stateful inspection.",
       "C": "Port-based filtering is what a simple packet filter already does.",
@@ -249,16 +249,16 @@
     "stem": "A company puts its web application behind a CDN that terminates TLS at the edge. Traffic from the CDN to the origin server currently travels over plain HTTP across the internet. What is the BEST improvement?",
     "options": {
       "A": "Use TLS to the origin but accept traffic from anywhere",
-      "B": "Encrypt only the login pages on the link between the CDN and origin",
+      "B": "Encrypt only the login pages between the CDN and origin",
       "C": "Use TLS to the origin and accept only CDN traffic there",
-      "D": "Add stricter WAF rules at the CDN edge"
+      "D": "Add stricter web application firewall rules at the CDN edge"
     },
     "answer": "C",
-    "explanation": "Encrypting the CDN-to-origin leg protects data across the internet, and restricting the origin to CDN traffic (by allow-listing or authenticated requests) prevents attackers from bypassing the edge.",
+    "explanation": "Encrypting the CDN-to-origin leg protects data across the internet. Accepting only CDN traffic at the origin stops attackers from bypassing the edge. Other customers share the CDN's addresses, so an address list works best with a check that the request is yours, such as a client certificate or a secret header.",
     "distractor_rationales": {
       "A": "Encryption fixes the plaintext leg, but attackers can still reach the origin directly, bypassing the CDN.",
       "B": "Every page can carry sensitive data. The whole CDN-to-origin path must be encrypted.",
-      "D": "WAF rules at the edge do nothing for plaintext traffic behind it."
+      "D": "Firewall rules at the edge do nothing for plaintext traffic behind it."
     },
     "references_topic": "Securing CDN-to-origin connections",
     "version": "0.2"
@@ -366,19 +366,19 @@
     "subtopic": "Remote access and VPN",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A vendor needs occasional remote access to maintain a single industrial control server. What is the BEST approach?",
+    "stem": "A vendor patches one industrial control server about twice a year. The plant wants the vendor to reach that server alone, during approved work, and it wants to review afterward everything that was done. Which remote access method fits BEST?",
     "options": {
-      "A": "Give the vendor a permanent site-to-site VPN into the plant network",
-      "B": "Share a domain administrator account with the vendor",
-      "C": "Expose RDP on the server to the internet with a strong password",
-      "D": "Grant time-limited access via a monitored jump host"
+      "A": "A site-to-site VPN with firewall rules for that server",
+      "B": "A vendor VPN account that requires MFA at each sign-in",
+      "C": "A remote support agent left running on that server",
+      "D": "A jump host session, enabled per visit and recorded"
     },
     "answer": "D",
-    "explanation": "A jump host with MFA, least-privilege reach to the one server, session recording, and access enabled only when needed gives the vendor what they need while limiting exposure.",
+    "explanation": "A jump host gives the vendor one controlled path to one server. Staff enable it for each visit and can replay the session later. A filtered site-to-site tunnel limits reach, but it is always on. MFA confirms the person and nothing more. A support agent waits on the server between visits, which is an avoidable risk on a control system.",
     "distractor_rationales": {
-      "A": "A permanent tunnel gives the vendor standing access to the whole plant network.",
-      "B": "Shared administrator credentials destroy accountability and grant far more than needed.",
-      "C": "Internet-exposed RDP is a frequent target for attackers."
+      "A": "The rules limit where the vendor can go, but the tunnel stays up all year and does not record the work.",
+      "B": "MFA confirms who is connecting. It does not limit the vendor to one server or record the session.",
+      "C": "The agent reaches one server, but it stays open between visits, when nobody should be connecting."
     },
     "references_topic": "Third-party remote access",
     "version": "0.2"
@@ -414,7 +414,7 @@
     "subtopic": "Network devices and NAC",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "During a firewall review, auditors find 400 rules, many undocumented, and an \"allow any to any\" rule near the bottom. What should the network security manager do FIRST?",
+    "stem": "During a firewall review, auditors find 400 rules, many undocumented, and an \"allow any to any\" rule near the bottom. What is the BEST way for the network security manager to fix the rule base?",
     "options": {
       "A": "Delete every undocumented rule immediately to reduce the attack surface",
       "B": "Use hit counts and owners to clean up rules under change control",
@@ -537,12 +537,12 @@
     "stem": "A company's website sits behind a CDN with a web application firewall, but attackers are sending exploits directly to the origin server's public IP address, bypassing the WAF. What should the security team do FIRST?",
     "options": {
       "A": "Add more signatures to the CDN's WAF rules",
-      "B": "Move the origin server to a new public IP and keep it secret",
+      "B": "Move the origin to a new public IP and keep it secret",
       "C": "Allow origin traffic only from the CDN's address ranges",
       "D": "Add host firewall rules that block known attacker IPs"
     },
     "answer": "C",
-    "explanation": "Locking the origin down so it accepts traffic only from the CDN (and ideally rotating the exposed IP) forces every request through the WAF.",
+    "explanation": "Accepting traffic only from the CDN forces requests through the WAF, and it can be done quickly. Next, change the exposed address and have the origin check a client certificate or a secret header, because other customers of the same CDN share its address ranges.",
     "distractor_rationales": {
       "A": "More WAF rules do not help when attackers bypass the WAF entirely.",
       "B": "A new IP is found again quickly. Origin access must be restricted to the CDN.",

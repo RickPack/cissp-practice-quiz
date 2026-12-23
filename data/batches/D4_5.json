@@ -106,14 +106,14 @@
     "options": {
       "A": "Disable Wi-Fi Protected Setup (WPS) on the access point",
       "B": "Change the Wi-Fi passphrase to a much longer one",
-      "C": "Upgrade the access point's encryption to WPA3",
+      "C": "Switch the access point's encryption from TKIP to AES",
       "D": "Enable MAC address filtering on the access point"
     },
     "answer": "A",
     "explanation": "The WPS PIN design lets attackers guess it in two halves, which makes brute force quick and reveals the passphrase. Turning WPS off removes that path.",
     "distractor_rationales": {
       "B": "WPS gives up the passphrase whatever its length, so a longer one does not help.",
-      "C": "WPA3-Personal does not use WPS PIN registration, but moving to WPA3 does not help if the device still offers WPS, which reveals the credentials.",
+      "C": "AES is the better cipher, but the setup PIN still hands over the passphrase.",
       "D": "MAC filtering is easily bypassed and does not close the WPS weakness."
     },
     "references_topic": "Disabling Wi-Fi Protected Setup",
@@ -248,10 +248,10 @@
     "type": "application",
     "stem": "A network segment must support 500 hosts. What is the smallest subnet that fits?",
     "options": {
-      "A": "/24 (254 usable hosts)",
-      "B": "/22 (1,022 usable hosts)",
-      "C": "/23 (510 usable hosts)",
-      "D": "/25 (126 usable hosts)"
+      "A": "/24",
+      "B": "/22",
+      "C": "/23",
+      "D": "/25"
     },
     "answer": "C",
     "explanation": "A /23 leaves 9 host bits, giving 512 addresses and 510 usable hosts, which fits 500. A /24 provides only 254.",
@@ -306,7 +306,7 @@
     "distractor_rationales": {
       "B": "New passwords help, but the controllers stay reachable from every laptop on the flat network.",
       "C": "Monitoring detects attacks but does not reduce the controllers' exposure.",
-      "D": "An SSID only names a wireless network. It segments nothing unless it is mapped to a separate VLAN with access controls, and the stem never says the controllers are wireless."
+      "D": "An SSID is only the name of a wireless network. It separates nothing unless it maps to its own VLAN with access rules."
     },
     "references_topic": "Building automation on the corporate network",
     "version": "1.0"
@@ -510,19 +510,19 @@
     "subtopic": "Remote access and VPN",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A scan shows that several servers expose Remote Desktop Protocol directly to the internet. What is the BEST action?",
+    "stem": "A scan shows that several servers expose Remote Desktop Protocol (RDP) directly to the internet. Administrators connect from home and while traveling, so their addresses change often. What is the BEST fix?",
     "options": {
-      "A": "Change RDP to a nonstandard port and leave it exposed",
-      "B": "Remove direct exposure and require access through a gateway with MFA",
-      "C": "Restrict RDP to a list of known source IP addresses",
-      "D": "Increase the account lockout threshold on each server"
+      "A": "Allow RDP from a list of the administrators' addresses",
+      "B": "Close RDP to the internet, and use a gateway with MFA",
+      "C": "Leave RDP on the internet, with MFA and account lockout",
+      "D": "Allow RDP from the countries where administrators work"
     },
     "answer": "B",
-    "explanation": "Internet-exposed RDP is a leading ransomware entry point. Access should go through a VPN or remote desktop gateway that enforces MFA and logging.",
+    "explanation": "A remote desktop gateway or VPN gives administrators one hardened entry point that checks MFA before anything reaches the servers. It works from any address, which a fixed list does not. MFA on each server is worth having, but the service would still face the internet, where a flaw in it can be attacked before sign-in.",
     "distractor_rationales": {
-      "A": "A different port is quickly found by scanners.",
-      "C": "An allowlist reduces exposure, but RDP is still on the internet, and source addresses change or can be abused.",
-      "D": "A higher lockout threshold makes guessing easier."
+      "A": "A list would suit fixed addresses. These change often, so the list would block administrators or grow too wide.",
+      "C": "MFA helps against stolen passwords, but a flaw in the exposed service can be attacked before anyone signs in.",
+      "D": "Attackers can easily use addresses in an allowed country."
     },
     "references_topic": "Exposed remote desktop",
     "version": "1.0"
@@ -606,19 +606,19 @@
     "subtopic": "Secure protocols",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "Internal web applications use plain HTTP because \"the internal network is trusted.\" What is the BEST response?",
+    "stem": "Staff in one office use the company's web applications over plain HTTP. A tester on the office network captured passwords and customer data from the traffic. What is the BEST fix?",
     "options": {
-      "A": "Agree, since firewalls keep attackers off the internal network",
-      "B": "Use TLS for internal traffic too, with certificates from an internal CA",
-      "C": "Encrypt only the traffic of the finance department's applications",
-      "D": "Put the internal applications behind the VPN as well"
+      "A": "Require a VPN to reach the applications from outside",
+      "B": "Use TLS on the applications, with internal CA certificates",
+      "C": "Require MFA when staff sign in to the applications",
+      "D": "Put the applications on a separate, firewalled segment"
     },
     "answer": "B",
-    "explanation": "Attackers who get inside can sniff cleartext credentials and data. Encrypting internal traffic removes that opportunity and fits a zero trust approach.",
+    "explanation": "The tester could read the traffic because it was not encrypted. TLS fixes that inside the office, and certificates from an internal CA let browsers confirm each server. MFA protects the accounts but not the data on the wire. A separate segment is good design, but staff traffic must still cross the office network to get there.",
     "distractor_rationales": {
-      "A": "Perimeter defenses do fail, and insiders exist.",
-      "C": "Other departments' credentials and data are also valuable.",
-      "D": "A VPN protects remote access, but traffic on the internal network itself stays in plain text."
+      "A": "A VPN protects remote access. This traffic was captured inside the office.",
+      "C": "MFA makes a stolen password less useful, but the customer data would still cross the network in cleartext.",
+      "D": "This limits who can reach the servers, but staff traffic still crosses the office network in cleartext."
     },
     "references_topic": "Encrypting internal traffic",
     "version": "1.0"
@@ -630,19 +630,19 @@
     "subtopic": "Network segmentation",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A company segmented its network two years ago. Since then, hundreds of firewall rule changes have been made. How can it confirm the segmentation still works?",
+    "stem": "A company segmented its network two years ago and has made hundreds of firewall rule changes since. The security team needs to show that forbidden traffic between segments is still blocked in practice. Which evidence is STRONGEST?",
     "options": {
-      "A": "Review the original segmentation design document from two years ago",
-      "B": "Ask the firewall administrators whether any risky rules were added",
-      "C": "Test the boundaries regularly, for example by attempting prohibited connections",
-      "D": "Count the number of firewall rules and compare it with the original count"
+      "A": "A line-by-line review of the rules between the segments",
+      "B": "Change tickets that show who approved each new rule",
+      "C": "Results of test connections tried between the segments",
+      "D": "Firewall logs of denied traffic from the past two years"
     },
     "answer": "C",
-    "explanation": "Segmentation must be verified by testing. Regular attempts to cross boundaries, such as during penetration tests, show whether unintended paths have appeared.",
+    "explanation": "Trying the connections shows what the network really does. A rule review is worth doing, but it can miss a route around the firewall or a rule that behaves differently than it reads. Approved tickets show that changes were authorized, not that they were right. Logs of denied traffic cannot show traffic that took another path. Repeat the tests after major changes.",
     "distractor_rationales": {
-      "A": "The original design does not reflect current rules.",
-      "B": "Self-reporting is unreliable.",
-      "D": "Rule count says nothing about what traffic is allowed."
+      "A": "A review shows what the rules say. It can miss a second route or a forgotten device.",
+      "B": "Tickets show that changes were approved, not that they left the boundaries intact.",
+      "D": "Logs show what the firewall stopped, not what got through or went around it."
     },
     "references_topic": "Validating segmentation",
     "version": "1.0"
@@ -678,19 +678,19 @@
     "subtopic": "SDN, SD-WAN, and virtual networks",
     "difficulty": "hard",
     "type": "application",
-    "stem": "A company stretches VXLAN overlays between two data centers over a leased WAN link from a third-party carrier. What is the BEST protection for this traffic?",
+    "stem": "A company stretches VXLAN overlays between two data centers over a leased Ethernet link. Several applications on the overlays cannot use TLS. Which measure BEST keeps the carrier from reading the traffic?",
     "options": {
-      "A": "Encrypt it between sites, for example with IPsec or MACsec",
-      "B": "Rely on VXLAN's segment IDs, which already encrypt tenant traffic",
-      "C": "Use larger VXLAN segment IDs so that attackers cannot guess them",
-      "D": "Move the VXLAN endpoints behind the internet-facing firewall"
+      "A": "Encrypting from site to site with IPsec or MACsec",
+      "B": "Requiring TLS in the applications that support it",
+      "C": "Leasing a private MPLS circuit from the same carrier",
+      "D": "Giving each tenant its own VXLAN network identifier"
     },
     "answer": "A",
-    "explanation": "VXLAN separates traffic logically but does not encrypt it. Encrypting links that cross third-party infrastructure protects confidentiality and integrity.",
+    "explanation": "VXLAN separates tenants but does not encrypt. IPsec or MACsec between the sites protects everything that crosses the carrier's network, whatever each application supports. TLS is still worth using where it works, but here it leaves gaps. MPLS circuits and VXLAN identifiers both separate traffic, and separation does not stop the carrier from reading it.",
     "distractor_rationales": {
-      "B": "Segment IDs provide separation, not encryption.",
-      "C": "Larger IDs do not add encryption.",
-      "D": "Firewall placement does not encrypt traffic on the carrier's network."
+      "B": "TLS protects the applications that can use it. Traffic from the others would stay readable.",
+      "C": "A private circuit keeps customers apart, but the carrier can still read what crosses it.",
+      "D": "Identifiers keep tenants apart. They are labels, and they do not encrypt anything."
     },
     "references_topic": "Encrypting overlay traffic",
     "version": "1.0"

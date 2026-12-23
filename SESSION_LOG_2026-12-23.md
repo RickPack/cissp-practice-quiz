@@ -367,3 +367,35 @@ All six pass. Key length rank 26% / 22% / 24% / 28%. Extreme words, key / wrong 
 - All 22 changed questions opened in the app at 390 px: questions, options, explanations, and reasons shown, no sideways scrolling, no page errors. Not tested on a real iPhone.
 - Gemini cost so far: $0.66 of $5.00.
 - Review file: `validation/full-pass/D3-before-after.md`.
+
+# Full pass: D4 (all of domain 4)
+
+- **Evaluated:** all 125 domain 4 questions the pilot did not touch. A strong Claude model and Gemini 3.8 Flash each answered every one with the question showing: 125 of 125 each, no ties. Then each question was read by hand. The sorted list is in `validation/full-pass/d4-evaluation.json`.
+- **Sorted under `scope_from_d1b`:** 102 LEAVE, 13 LIGHT FIX, 10 REWRITE, 0 ASK RICK.
+- **Rewritten:** D4-0026, D4-0043, D4-0046, D4-0048, D4-0061, D4-0085, D4-0120, D4-0124, D4-0125, D4-0127.
+- **Light fixes for something debatable, unclear, or incomplete:** D4-0012 (a stateful firewall also allows new connections that match a rule), D4-0021 and D4-0033 (other customers share the CDN's addresses), D4-0028 (asked for a first step, but the key is the whole cleanup), D4-0035 (StartTLS is also sound), D4-0036 (WPA3 still runs the four-way handshake), D4-0065 (now says TLS 1.3, which the reason depends on), D4-0097 (RPKI does not stop every hijack), D4-0103 (moving to WPA3 can also end WPS, so that option was partly right).
+- **Light fixes to form:** D4-0075 (the key stood out), D4-0086 (garbled reason), D4-0109 (the options printed the host counts the question asks for), D4-0111 (a reason mentioned "the stem").
+- **Glossary:** StartTLS added.
+- **Left alone:** D4-0073. A reader noted that its options start with "It" after a "Why must" question. They still read clearly.
+- No keyed letter changed. `bank_version` 1.5 to 1.6.
+
+## Blind tests (one round, no revision needed)
+| Test | Before | After | Target |
+|---|---|---|---|
+| Question showing, strong Claude model, 23 changed | all right | **23 of 23**, no ties | 90% |
+| Question showing, Gemini Flash, 23 changed | all right | **23 of 23**, no ties | 90% |
+| Options only, Haiku, 10 rewrites, 3 shuffles | not run | 8, 6, 10 of 10 | none |
+| Options only, Haiku, 20 control questions | not run | 17, 18, 18 of 20 | none |
+| Options only, Gemini Flash, 10 rewrites, 3 shuffles | 30 of 30 in all | 30 of 30 in all | none |
+| Options only, Gemini Flash, 20 control questions | 52 of 60 in all | 54 of 60 in all | none |
+
+- The strong Claude model left three notes. D4-0033 (shared CDN addresses) and D4-0097 (RPKI is a partial control) are points the new explanations already make. D4-0028's keyed option does not name the allow-any rule, but its explanation does.
+
+## Gates on the 23
+All six pass. Key length rank 25% / 34% / 32% / 10%. Extreme words, key / wrong answers: 17.4% / 14.5%. Governance words: 4.3% / 0.0%. The first draft failed two gates (key second longest in 38%, and uneven option lengths in D4-0021 and D4-0035). Both were fixed before any blind test.
+
+## Verification
+- JavaScript 312 pass, Python 43 pass, both unchanged. One JavaScript test failed at first because StartTLS was not in the glossary. Validator: 0 failures, 0 warnings.
+- All 23 changed questions opened in the app at 390 px: questions, options, explanations, and reasons shown, no sideways scrolling, no page errors. Not tested on a real iPhone.
+- Gemini cost so far: $0.71 of $5.00.
+- Review file: `validation/full-pass/D4-before-after.md`.

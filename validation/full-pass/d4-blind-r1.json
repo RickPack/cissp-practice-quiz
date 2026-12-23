@@ -1,0 +1,10 @@
+{"note": "options only is for information (scope_from_d1b); question showing must reach 90%",
+"haiku_options": {
+"d4-r1-1": "BDDADCBDDDABDADBDBBACBBBAABCAD",
+"d4-r1-2": "ABADACDAABCACCAACCCAADCBDDCBAC",
+"d4-r1-3": "DCCADADBCADCACDDBDDADBCCDCBABB"},
+"opus_showing": {"d4-r1-b": "CCDBDADCDBCACBBCCBDDCAD"},
+"opus_issues": {
+"9": "Allowing only the CDN's address ranges can still be bypassed by an attacker using the same CDN, so origin authentication would also be needed.",
+"15": "The correct option does not say explicitly how the any-to-any rule is handled, although it is the most serious finding in the stem.",
+"18": "RPKI origin validation stops wrong-origin announcements but not forged-origin or path-manipulation hijacks, so it is only a partial control."}}

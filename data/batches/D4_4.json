@@ -224,17 +224,17 @@
     "type": "knowledge",
     "stem": "What is the term for an attack in which the attacker secretly intercepts and possibly alters traffic between two parties who believe they are talking directly?",
     "options": {
-      "A": "On-path (man-in-the-middle) attack",
-      "B": "Denial-of-service attack",
-      "C": "Brute-force attack",
-      "D": "Replay attack against a stored password file"
+      "A": "On-path attack",
+      "B": "Flooding attack",
+      "C": "Phishing attack",
+      "D": "Replay attack"
     },
     "answer": "A",
-    "explanation": "In an on-path attack, the attacker sits between the two parties, relaying and possibly changing messages without their knowledge.",
+    "explanation": "In an on-path attack, also called a man-in-the-middle attack, the attacker sits between the two parties, relaying and possibly changing messages without their knowledge.",
     "distractor_rationales": {
-      "B": "Denial of service disrupts availability.",
-      "C": "Brute force guesses passwords or keys.",
-      "D": "Replay resends captured messages; it does not describe sitting between two parties."
+      "B": "A flooding attack overwhelms a service so that others cannot use it.",
+      "C": "Phishing uses deceptive messages to trick people into acting.",
+      "D": "A replay attack sends captured messages again later. It does not relay a live conversation."
     },
     "references_topic": "On-path attacks",
     "version": "0.4"
@@ -462,19 +462,19 @@
     "subtopic": "Network devices and NAC",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A vendor troubleshooting an application asks for an \"any-to-any\" firewall rule so they can work without interruption. What is the BEST response?",
+    "stem": "A vendor troubleshooting an application asks for an any-to-any firewall rule. The work will take two weeks, and the vendor needs to reach two servers on known ports. What is the BEST response?",
     "options": {
-      "A": "Add the rule, since the vendor is the expert on the application",
-      "B": "Refuse all vendor access until the application is working again",
-      "C": "Allow only the specific sources, destinations, and ports needed, with an expiry date",
-      "D": "Add the rule as requested and plan to remove it at the next annual firewall rule review"
+      "A": "Approve it for two weeks, and log all of the vendor's traffic",
+      "B": "Approve any port to the two servers for two weeks",
+      "C": "Approve the known ports to the two servers for two weeks",
+      "D": "Approve the known ports to the two servers, with no end date"
     },
     "answer": "C",
-    "explanation": "Least privilege applies to firewall rules. A narrow rule with an expiry supports the vendor's work without opening the network.",
+    "explanation": "A firewall rule should allow what the work needs and nothing more. The vendor loses nothing here, because the rule covers everything they need to reach. Logging an any-to-any rule shows damage after it happens. Opening any port exposes services that the vendor will not use. A rule with no end date is easily forgotten and can stay for years.",
     "distractor_rationales": {
-      "A": "An any-to-any rule removes all protection.",
-      "B": "Blocking access prevents a legitimate fix.",
-      "D": "A year-long temporary rule is effectively permanent."
+      "A": "The end date and the logs help, but the rule opens every system for two weeks.",
+      "B": "This limits the servers but exposes services on them that the vendor does not need.",
+      "D": "The rule is narrow enough, but it would stay open after the work is finished."
     },
     "references_topic": "Narrow, time-limited firewall rules",
     "version": "0.4"
@@ -496,7 +496,7 @@
     "answer": "D",
     "explanation": "Unused jacks should be disconnected or disabled at the switch, and any jack that must stay active in a public area should require port authentication.",
     "distractor_rationales": {
-      "A": "An attacker can unplug a device and copy its MAC address. Disabling unused ports and 802.1X authenticate what connects.",
+      "A": "An attacker can unplug a device and copy its MAC address. A MAC address is not proof of identity.",
       "B": "A camera records a connection but does not prevent it.",
       "C": "The jack itself is in the lobby. Locking the closet does not stop someone plugging in."
     },
@@ -758,7 +758,7 @@
       "D": "Monitor BGP announcements and alert on any hijack of the prefixes"
     },
     "answer": "C",
-    "explanation": "RPKI lets the organization cryptographically state which networks may originate its prefixes. Providers that validate routes can reject hijacked announcements.",
+    "explanation": "RPKI lets the organization cryptographically state which networks may originate its prefixes. Providers that validate routes can reject announcements from any other network. It does not stop every hijack, such as a forged path that ends at the right network, so monitoring is still useful.",
     "distractor_rationales": {
       "A": "More-specific announcements can win traffic back during an incident, but they react after the fact.",
       "B": "DNSSEC protects DNS answers, not routing announcements.",
