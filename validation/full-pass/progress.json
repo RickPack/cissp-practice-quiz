@@ -27,7 +27,7 @@
     {
       "unit": "D1b",
       "status": "not started",
-      "scope": "38 REWRITE and 12 LIGHT FIX, IDs after D1-0096; reuse d1-evaluation.json and skip step 1"
+      "scope": "IDs after D1-0096. Reuse d1-evaluation.json and skip step 1, but sort its 38 REWRITE questions again under scope_from_d1b (at most about 10 stay REWRITE). 12 LIGHT FIX as listed."
     },
     {
       "unit": "D2",
@@ -125,5 +125,14 @@
         "usd": 0.01805
       }
     }
+  },
+  "scope_from_d1b": {
+    "decided": "2026-12-23, by the user, after D1a",
+    "overrides": "human_blind.choice, and the blind-test targets in the session prompt",
+    "evaluate": "every remaining question, as before: two readers with the question showing, then a read by hand",
+    "fix": "anything wrong, debatable, or unclear",
+    "rewrite": "only questions with throwaway wrong answers; at most about 10 per domain, worst first",
+    "not_a_reason_to_rewrite": "a model can guess the answer from the options",
+    "tests": "question showing: still 90% on both readers for every changed question. Options only: for information, no target or ceiling. Gates unchanged."
   }
 }
