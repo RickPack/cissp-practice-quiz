@@ -98,7 +98,7 @@
     },
     {
       "unit": "D7",
-      "status": "done, waiting for merge",
+      "status": "done",
       "branch": "claude/full-pass-d7",
       "scope": "125 evaluated: 10 REWRITE, 8 LIGHT FIX, 107 LEAVE",
       "bank_version": "1.9",
@@ -110,7 +110,15 @@
     },
     {
       "unit": "D8",
-      "status": "not started"
+      "status": "done, waiting for merge",
+      "branch": "claude/full-pass-d8",
+      "scope": "95 evaluated: 10 REWRITE, 11 LIGHT FIX, 74 LEAVE",
+      "bank_version": "2.0",
+      "result": {
+        "question_showing": "strong Claude model 21 of 21, Gemini Flash 21 of 21, no ties",
+        "haiku_options_only": "7, 8, 9 of 10 (for information)",
+        "gemini_options_only": "30 of 30 over 3 shuffles; same questions before 30 of 30 (for information)"
+      }
     }
   ],
   "flagged_for_rick": [],
@@ -121,7 +129,7 @@
       "question_showing": "medium"
     },
     "budget_usd": 5.0,
-    "total_usd": 0.901724,
+    "total_usd": 0.948676,
     "runs": {
       "cost-probe (not scored)": {
         "calls": 3,
@@ -325,6 +333,27 @@
         "output": 425,
         "thinking": 1067,
         "usd": 0.007107
+      },
+      "d8-evaluation": {
+        "calls": 3,
+        "input": 9687,
+        "output": 2279,
+        "thinking": 3302,
+        "usd": 0.028194
+      },
+      "d8-options-r1": {
+        "calls": 3,
+        "input": 6408,
+        "output": 1332,
+        "thinking": 0,
+        "usd": 0.009801
+      },
+      "d8-showing-r1": {
+        "calls": 1,
+        "input": 2213,
+        "output": 498,
+        "thinking": 1448,
+        "usd": 0.008957
       }
     }
   },

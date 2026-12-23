@@ -126,19 +126,19 @@
     "subtopic": "Software maturity models",
     "difficulty": "medium",
     "type": "knowledge",
-    "stem": "Which of the following is an open framework that helps organizations assess and improve their software security practices across business functions such as governance, design, implementation, verification, and operations?",
+    "stem": "Which open framework helps an organization measure how well it builds security into the way it develops applications, and then plan the next improvements?",
     "options": {
-      "A": "Common Vulnerability Scoring System (CVSS)",
-      "B": "STRIDE threat classification",
-      "C": "Information Technology Infrastructure Library (ITIL)",
-      "D": "Software Assurance Maturity Model (SAMM)"
+      "A": "Common Vulnerability Scoring System",
+      "B": "STRIDE Threat Classification Model",
+      "C": "IT Infrastructure Library (ITIL)",
+      "D": "Software Assurance Maturity Model"
     },
     "answer": "D",
-    "explanation": "SAMM is an open maturity model that organizes software security practices into business functions (governance, design, implementation, verification, and operations) and helps organizations measure and plan improvements.",
+    "explanation": "The Software Assurance Maturity Model (SAMM), from OWASP, groups security practices and describes levels of maturity for each one. An organization scores where it is today, chooses a target, and plans the steps between the two.",
     "distractor_rationales": {
       "A": "CVSS scores the severity of individual vulnerabilities. It does not assess program maturity.",
       "B": "STRIDE categorizes threats during threat modeling.",
-      "C": "ITIL is an IT service management framework, not a software security maturity model."
+      "C": "ITIL is a framework for running IT services. It does not measure how applications are developed."
     },
     "references_topic": "Software assurance maturity models",
     "version": "0.1"
@@ -200,17 +200,17 @@
     "type": "application",
     "stem": "A web application stores user passwords as unsalted SHA-256 hashes. After a database breach, attackers crack most of the passwords within hours. Which change would BEST protect passwords in the future?",
     "options": {
-      "A": "Switch to unsalted SHA-512 hashes",
-      "B": "Encrypt the passwords with AES using a key stored in the application configuration",
-      "C": "Use a slow, salted password hash such as Argon2id or bcrypt",
-      "D": "Add one global secret salt to every SHA-256 password hash"
+      "A": "Switch to SHA-512, which produces a longer hash",
+      "B": "Encrypt the passwords with AES and a key in the app",
+      "C": "Use a slow, salted hash such as Argon2id or bcrypt",
+      "D": "Add one shared salt to each SHA-256 password hash"
     },
     "answer": "C",
     "explanation": "Adaptive, salted password hashing functions such as Argon2id, bcrypt, scrypt, or PBKDF2 make each guess expensive, and unique salts defeat precomputed tables.",
     "distractor_rationales": {
-      "A": "SHA-512 is still a fast general-purpose hash, and without salt it remains vulnerable to precomputed tables.",
-      "B": "Encryption is reversible, and a key stored in the application configuration is likely to be stolen along with the database.",
-      "D": "One global salt is the same for every user, so identical passwords still produce identical hashes and attackers can crack all hashes in parallel once it leaks. SHA-256 is also too fast for passwords."
+      "A": "SHA-512 is still a fast, general-purpose hash, so guessing stays cheap. Without a salt, precomputed tables also work.",
+      "B": "Encryption is reversible. An attacker who takes the key from the app along with the database gets the passwords.",
+      "D": "With one shared salt, identical passwords still give identical hashes, and one guess can be checked against the whole table. SHA-256 is also too fast."
     },
     "references_topic": "Password storage with adaptive hashing",
     "version": "0.1"

@@ -56,17 +56,17 @@
     "type": "knowledge",
     "stem": "What is the main purpose of cryptographically signing commits in a source code repository?",
     "options": {
-      "A": "To link each commit to the specific change ticket that approved it",
+      "A": "To link a commit to the ticket that approved it",
       "B": "To make the commit history impossible to rewrite",
       "C": "To prove the code was reviewed before merging",
-      "D": "To verify who authored each commit and that it is unaltered"
+      "D": "To show who signed a commit and that it is unaltered"
     },
     "answer": "D",
-    "explanation": "Commit signatures let reviewers and tools confirm that a change came from a trusted developer key, which helps detect impersonated or tampered commits.",
+    "explanation": "A signature shows which key signed the commit and that the content has not changed since. When each key is tied to a known developer, this helps detect commits made in someone else's name. It does not prove who wrote the code or whether it is safe.",
     "distractor_rationales": {
       "A": "Ticket links are commit message conventions, not cryptographic proof.",
       "B": "History can still be rewritten. Signatures let others detect unsigned or altered commits.",
-      "C": "A signature proves authorship, not that anyone reviewed the code."
+      "C": "A signature shows who signed the commit. It does not show whether anyone reviewed the code."
     },
     "references_topic": "Signed commits",
     "version": "1.0"
@@ -222,10 +222,10 @@
     "subtopic": "Software maturity models",
     "difficulty": "medium",
     "type": "knowledge",
-    "stem": "Which set of business functions does OWASP SAMM use to organize software assurance practices?",
+    "stem": "Which set of business functions does version 2 of OWASP SAMM use to organize software assurance practices?",
     "options": {
       "A": "Identify, protect, detect, respond, and recover",
-      "B": "Plan, do, check, and act",
+      "B": "Prepare, detect, contain, eradicate, recover, and review",
       "C": "Governance, design, implementation, verification, and operations",
       "D": "Initial, repeatable, defined, managed, and optimizing"
     },
@@ -233,7 +233,7 @@
     "explanation": "SAMM groups its security practices under five business functions that follow the software lifecycle and its governance.",
     "distractor_rationales": {
       "A": "These are the original five NIST Cybersecurity Framework functions (CSF 2.0 adds Govern), not SAMM's business functions.",
-      "B": "This is the Deming improvement cycle.",
+      "B": "These describe the phases of incident response.",
       "D": "These are Capability Maturity Model levels."
     },
     "references_topic": "SAMM business functions",
@@ -426,7 +426,7 @@
     "distractor_rationales": {
       "A": "A warning still forwards users to the attacker's site, and many click through.",
       "B": "Encryption does not validate the destination.",
-      "D": "Attackers can use //evil.com or other forms. Only allow-listed internal paths are safe."
+      "D": "Attackers can write the address in other forms, such as one that starts with two slashes. Listing the allowed paths is safer."
     },
     "references_topic": "Open redirects",
     "version": "1.0"
@@ -441,16 +441,16 @@
     "stem": "A public GraphQL API allows deeply nested queries, and a single crafted query recently exhausted server resources. What is the BEST control?",
     "options": {
       "A": "Rate-limit each client to 100 requests per minute",
-      "B": "Cache the results of any repeated GraphQL queries at the server",
-      "C": "Require authentication for all API clients",
-      "D": "Enforce query depth and cost limits; restrict introspection"
+      "B": "Cache the results of repeated queries at the server",
+      "C": "Require clients to authenticate before they query",
+      "D": "Enforce limits on the depth and cost of a query"
     },
     "answer": "D",
-    "explanation": "Limiting depth and cost stops resource-exhaustion queries, and restricting introspection reduces what attackers can learn about the schema.",
+    "explanation": "The server can work out how deep and how expensive a query is before it runs, and refuse one that goes over the limit. Timeouts and request limits add protection. Turning off introspection hides the schema from outsiders, but it does not limit what a query costs.",
     "distractor_rationales": {
-      "A": "Rate limiting still limits how many expensive queries arrive, but one crafted query can exhaust resources, so request counts alone are insufficient.",
+      "A": "A request limit counts each query as equal. Here a single query was enough to use up the server.",
       "B": "Attackers send new queries that are not cached.",
-      "C": "Authentication helps attribution, but any authenticated client can still send the crafted query."
+      "C": "Authentication shows who sent the query, but a signed-in client can still send one that is too expensive."
     },
     "references_topic": "Limiting GraphQL query complexity",
     "version": "1.0"
@@ -462,19 +462,19 @@
     "subtopic": "SDLC integration",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A penetration test two weeks before launch finds an architectural flaw that requires redesign. What is the BEST response now and for future projects?",
+    "stem": "A penetration test two weeks before launch finds a design flaw: the application encrypts the data of different customers with one shared key. A redesign would take two months. What should the security manager do?",
     "options": {
-      "A": "Have the owner make a documented risk decision; review designs earlier",
-      "B": "Launch on schedule and plan the redesign for a later release",
-      "C": "Delay launch until the redesign is done, whatever the cost",
-      "D": "Add compensating controls and launch without telling the owner"
+      "A": "Give the business owner the options, the risk, and a recommendation",
+      "B": "Delay the launch until the redesign has been finished and retested",
+      "C": "Approve the launch with extra monitoring, and plan the redesign",
+      "D": "Order a second penetration test to confirm the flaw before acting"
     },
     "answer": "A",
-    "explanation": "The risk owner must decide whether to delay, mitigate, or accept with full information. Earlier threat modeling and design review keep such flaws from surfacing so late.",
+    "explanation": "The person who owns the business result also owns the risk. The security manager explains what could happen, what each option costs, and which one is best, and the decision is recorded. For later projects, threat modeling and design reviews can find a flaw like this before the code is written.",
     "distractor_rationales": {
-      "B": "Launching without a documented risk decision leaves no one accountable for the flaw.",
-      "C": "Delay may be right, but that is the business owner's decision once the risk is weighed.",
-      "D": "Hiding the risk from the owner removes their decision."
+      "B": "This may be the outcome, but weighing the delay against the risk is the business owner's decision.",
+      "C": "This may also be the outcome, but it accepts a risk on behalf of the person who owns it.",
+      "D": "The team can confirm a design flaw from its own documents. Another test uses up time that is needed for the decision."
     },
     "references_topic": "Late discovery of design flaws",
     "version": "1.0"
@@ -486,19 +486,19 @@
     "subtopic": "Software maturity models",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "Leadership plans to use software security maturity scores to rank teams and cut bonuses for the lowest scorers. What is the BEST advice?",
+    "stem": "Leadership plans to link bonuses to each team's software security maturity score, which the teams report themselves. What is the BEST advice?",
     "options": {
-      "A": "Proceed, since pressure is the fastest way to raise scores",
-      "B": "Use scores to guide improvement and investment, not to punish teams",
-      "C": "Keep the scores secret from teams so they cannot game them",
-      "D": "Stop measuring maturity altogether, since teams dislike being assessed"
+      "A": "Keep the link, but have an independent assessor set the scores",
+      "B": "Use the scores to guide investment, and leave pay out of it",
+      "C": "Keep the link, but reward improvement instead of the score itself",
+      "D": "Drop the team scores, and report one score for the whole company"
     },
     "answer": "B",
-    "explanation": "Punitive use encourages inflated self-assessments and hides problems. Maturity scores are most useful for finding gaps and directing support.",
+    "explanation": "A maturity score is useful when teams are honest about their gaps. If pay depends on the score, people protect the score. Used to decide where to put training, tools, and staff, the same score gives teams a reason to point out what is missing.",
     "distractor_rationales": {
-      "A": "Pressure tends to produce gaming, not real improvement.",
-      "C": "Secret scores cannot guide team improvement.",
-      "D": "Dropping measurement loses visibility."
+      "A": "This stops inflated self-scoring, but teams would still have a reason to hide weaknesses from the assessor.",
+      "C": "This is fairer to teams that start low, but it still pays people to show a better number.",
+      "D": "One score hides which teams need help, and that is the most useful thing the assessment shows."
     },
     "references_topic": "Using maturity assessments constructively",
     "version": "1.0"
@@ -510,19 +510,19 @@
     "subtopic": "CI/CD and pipeline security",
     "difficulty": "hard",
     "type": "application",
-    "stem": "Developers can push container images directly to the production registry, bypassing the pipeline's tests and scans. What is the BEST control?",
+    "stem": "Developers can push container images directly to the production registry, so some images run without the pipeline's tests and scans. Which control BEST keeps untested images from running?",
     "options": {
-      "A": "Ask developers to run the tests locally before pushing images",
-      "B": "Scan the production registry once a month for any vulnerable images",
-      "C": "Deploy only pipeline-signed images, enforced by admission control",
+      "A": "Ask developers to run the pipeline tests locally before pushing",
+      "B": "Scan the production registry each week for vulnerable images",
+      "C": "Have the cluster refuse images that the pipeline did not sign",
       "D": "Require two developers to approve each direct push"
     },
     "answer": "C",
-    "explanation": "Signing images in the pipeline and verifying signatures at deployment means only artifacts that passed the pipeline can run in production.",
+    "explanation": "The pipeline signs an image after its tests and scans pass. An admission control in the cluster checks the signature and refuses an image without one, so a direct push does no good. Removing the developers' right to push to the production registry is worth doing as well.",
     "distractor_rationales": {
-      "A": "Local testing is unenforced.",
-      "B": "Monthly scans detect problems long after deployment.",
-      "D": "Two approvers still bypass the pipeline's tests and scans."
+      "A": "This depends on each developer remembering, and nothing stops an image that skipped the tests.",
+      "B": "A weekly scan finds problems after the images have been running for days.",
+      "D": "Two people can approve a push, but the image has still not been through the tests and scans."
     },
     "references_topic": "Admission control for signed images",
     "version": "1.0"

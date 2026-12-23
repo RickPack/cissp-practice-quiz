@@ -102,19 +102,19 @@
     "subtopic": "Secure coding practices",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "What should a web application show users when an unexpected error occurs?",
+    "stem": "What should a web application show a user when an unexpected error occurs?",
     "options": {
-      "A": "The full stack trace so that users can include it in their support tickets",
-      "B": "The database query that failed, so users can see exactly what went wrong",
-      "C": "The server's file path and software versions to help with troubleshooting",
-      "D": "A generic message, with details logged on the server"
+      "A": "An error page with the name of the failed component",
+      "B": "A short message with the type of database error",
+      "C": "A detailed message, but after the user signs in",
+      "D": "A general message and a reference number"
     },
     "answer": "D",
-    "explanation": "Detailed errors reveal internals that help attackers. A generic message keeps users informed, while server-side logs keep the detail for developers.",
+    "explanation": "Error details help attackers learn how an application is built. The user gets a general message and a reference number. The details go to a log on the server under the same number, so support staff and developers can find out what happened.",
     "distractor_rationales": {
-      "A": "Stack traces expose code structure and libraries.",
-      "B": "Showing queries can reveal schema and aid injection.",
-      "C": "Paths and versions help attackers target known flaws."
+      "A": "The name of a component tells an attacker which known flaws to look for.",
+      "B": "The type of database error can guide an attacker who is testing for injection, one request at a time.",
+      "C": "Attackers can have accounts too, and signed-in users do not need to see how the application works inside."
     },
     "references_topic": "Secure error messages",
     "version": "0.3"
@@ -198,19 +198,19 @@
     "subtopic": "Development methodologies",
     "difficulty": "medium",
     "type": "application",
-    "stem": "A team has moved from six-month projects to two-week sprints, but the security team still does one review at the end of each release. What change BEST fits security into the new process?",
+    "stem": "A team has moved from six-month projects to two-week sprints. The security team still does one review before each quarterly release, and it keeps finding flaws in code that is weeks old. What change BEST fits security into the new process?",
     "options": {
-      "A": "Keep the single end-of-release review and simply make the review team larger",
-      "B": "Stop security reviews entirely, since agile teams deliver too quickly for them",
-      "C": "Hold a two-day security review at the end of every sprint that blocks all merges",
-      "D": "Add security stories to the backlog and security criteria to the definition of done"
+      "A": "Do the same full review at the end of each sprint, before the code is merged",
+      "B": "Hold a separate security sprint before each release to fix the findings",
+      "C": "Give the developers a secure coding course, and keep the release review",
+      "D": "Add security tasks to the backlog and checks to the definition of done"
     },
     "answer": "D",
-    "explanation": "Making security part of the backlog and the definition of done builds it into every sprint, rather than treating it as a late gate.",
+    "explanation": "With security tasks in the backlog, the work is planned and sized like any other. With checks in the definition of done, a story is not finished until its security tests pass. Flaws then come up while the code is fresh. The security team can still review high-risk changes in depth.",
     "distractor_rationales": {
-      "A": "A larger team still reviews too late.",
-      "B": "Dropping reviews leaves security unaddressed.",
-      "C": "Long blocking reviews each sprint slow delivery and encourage workarounds."
+      "A": "A full review takes days that a two-week sprint does not have, and it still comes after the code is written.",
+      "B": "This makes time for fixes, but the flaws are still found weeks after the code was written.",
+      "C": "Training helps, but the remaining flaws would still come to light at the release review."
     },
     "references_topic": "Security in agile sprints",
     "version": "0.3"
@@ -414,18 +414,18 @@
     "subtopic": "API security",
     "difficulty": "medium",
     "type": "knowledge",
-    "stem": "An ordinary user discovers that calling the API endpoint /admin/deleteUser directly succeeds, even though the admin menu is hidden in the app. What weakness is this?",
+    "stem": "An ordinary user who is signed in discovers that calling the API endpoint /admin/deleteUser directly succeeds, even though the admin menu is hidden in the app. What weakness is this?",
     "options": {
       "A": "Broken function-level authorization",
-      "B": "Broken object-level authorization on user records",
-      "C": "Missing authentication on the admin endpoint",
-      "D": "Security misconfiguration of the API gateway"
+      "B": "Broken object-level authorization",
+      "C": "Missing authentication on the endpoint",
+      "D": "Misconfiguration of the API gateway"
     },
     "answer": "A",
     "explanation": "The server does not check whether the caller's role permits the administrative function. Hiding the menu in the client is not access control.",
     "distractor_rationales": {
       "B": "Object-level flaws expose other users' records. Here an ordinary user can call an admin function.",
-      "C": "The user is authenticated. The missing check is whether their role may use the function.",
+      "C": "The user is signed in, so authentication works. The missing check is whether their role may use the function.",
       "D": "The gap is in the application's authorization, not gateway configuration."
     },
     "references_topic": "Broken function-level authorization",
@@ -438,19 +438,19 @@
     "subtopic": "Change and release management",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "What is the BEST way to reduce the risk of a major release to a large customer-facing application?",
+    "stem": "A major release changes the checkout of a large online store. It has passed the full regression suite. What is the BEST way to limit the harm if a defect shows up only with real customers?",
     "options": {
-      "A": "Release to every user at once, late on a Friday, so that traffic is low over the weekend",
-      "B": "A staged rollout to a small share of users, with monitoring and a tested rollback",
-      "C": "Run the full regression suite twice, then release to everyone at once",
-      "D": "Let each developer deploy their own changes whenever they finish them"
+      "A": "Release to everyone in the quietest hours, with the team on call",
+      "B": "Release to a small share of customers, and widen it if metrics hold",
+      "C": "Release to employees for a week, and then to customers at once",
+      "D": "Release to everyone with a tested plan to go back to the old version"
     },
     "answer": "B",
-    "explanation": "A staged (canary) rollout exposes a small group first, so problems are caught early and rolled back before they reach everyone.",
+    "explanation": "A staged, or canary, release exposes a small group first. If errors rise or completed orders fall, the team stops and rolls back before most customers see the defect. It works together with a tested rollback plan and with monitoring that compares the new version with the old one.",
     "distractor_rationales": {
-      "A": "A full Friday release maximizes impact and reduces staff to respond.",
-      "C": "More testing helps, but a release to all users at once still exposes everyone if something slips through.",
-      "D": "Uncoordinated deployments bypass release control."
+      "A": "Fewer customers are shopping at first, but a defect found later still reaches the whole customer base.",
+      "C": "Employees find some defects, but they are not a good sample of real customers, and the whole customer base still gets the release at once.",
+      "D": "A way back is needed, but everyone has the defect until the team notices it and switches back."
     },
     "references_topic": "Canary releases",
     "version": "0.3"
@@ -486,19 +486,19 @@
     "subtopic": "Software composition and supply chain",
     "difficulty": "hard",
     "type": "application",
-    "stem": "A critical flaw is announced in a widely used logging library. Leadership asks which of the company's 300 applications are affected. What makes this question fastest to answer?",
+    "stem": "A critical flaw is announced in a widely used logging library. A company builds 300 applications, and many of them include the library indirectly, through other components. What would let the company find the affected ones fastest?",
     "options": {
-      "A": "Emailing every development team and waiting for them to reply with their answers",
-      "B": "Scanning the internet for public reports that mention the company's products",
-      "C": "Waiting for each vendor to publish its own advisory before starting any analysis",
-      "D": "Querying current SBOMs for the affected component and version"
+      "A": "Searching the source repositories for imports of the library",
+      "B": "Running a network vulnerability scan of the application servers",
+      "C": "Asking each application team to check its own build files",
+      "D": "Querying the SBOM of each build for the library and version"
     },
     "answer": "D",
-    "explanation": "SBOMs list every component and version in each application, so a query identifies exposure in minutes rather than days.",
+    "explanation": "A software bill of materials lists the components in a build, including the indirect ones, with their versions. If each build produces one and they are stored in one place, a single query finds the affected applications in minutes. The list is only as good as the tool that made it, so critical systems deserve a second check.",
     "distractor_rationales": {
-      "A": "Manual surveys are slow and incomplete.",
-      "B": "Public reports will not list internal applications.",
-      "C": "Waiting for vendors delays response for in-house software."
+      "A": "A search finds direct use. It misses the library when another component brings it in.",
+      "B": "A network scan tests what it can reach from outside, and it often misses a library nested inside an application.",
+      "C": "This takes days, and the teams may not know what their components include."
     },
     "references_topic": "Using SBOMs during a disclosure",
     "version": "0.3"
@@ -582,19 +582,19 @@
     "subtopic": "Secure coding practices",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A developer wrote a custom encryption algorithm for customer data because standard libraries \"seemed too complex.\" What should the security team require?",
+    "stem": "A developer encrypts customer data with AES, but wrote custom code for the mode, the nonces, and the integrity check. The application's tests pass. What should the security team require?",
     "options": {
-      "A": "Keep the custom algorithm but keep its design secret so attackers cannot study it",
-      "B": "Have the same developer write a second algorithm to encrypt the output again",
-      "C": "Keep the custom algorithm, but increase its key size to 512 bits for extra strength",
-      "D": "Replace it with a vetted library using a standard algorithm such as AES-GCM"
+      "A": "A review of the custom code by a second developer",
+      "B": "A penetration test of the application before release",
+      "C": "A longer AES key and a new nonce for each message",
+      "D": "A vetted library that handles those details itself"
     },
     "answer": "D",
-    "explanation": "Custom cryptography almost always has flaws that experts would find. Well-reviewed libraries implementing standard algorithms are far safer.",
+    "explanation": "AES is sound, but most failures come from how it is used, such as a repeated nonce or a missing integrity check. Tests pass anyway, because the data still encrypts and decrypts. A vetted library offers authenticated encryption, such as AES-GCM, through a simple interface that leaves fewer chances for mistakes.",
     "distractor_rationales": {
-      "A": "Secrecy of design is not security; strong algorithms are public.",
-      "B": "Stacking two homemade algorithms does not make either one sound.",
-      "C": "Key size cannot fix a flawed algorithm."
+      "A": "A second reader helps with ordinary bugs. Flaws in cryptography are subtle, and most developers are not trained to see them.",
+      "B": "A penetration test has limited time and rarely examines cryptographic code closely. A clean result would not show that it is sound.",
+      "C": "A new nonce for each message is right, but the mode and the integrity check would still be homemade."
     },
     "references_topic": "Using vetted cryptographic libraries",
     "version": "0.3"
