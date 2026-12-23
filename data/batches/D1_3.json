@@ -6,19 +6,19 @@
     "subtopic": "Professional ethics",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "A friend asks a security professional to test the friend's employer's public website for vulnerabilities, without the employer's knowledge. What should the professional do?",
+    "stem": "A tester has written permission from a client to test its web shop. During the work, the tester sees that the shop sends orders to a server that belongs to a partner company. What should the tester do about that server?",
     "options": {
-      "A": "Test only the public pages that any visitor can already see",
-      "B": "Run passive automated scans only, since they are less intrusive",
-      "C": "Decline, since testing without the owner's permission is unethical",
-      "D": "Test it after hours so that no customers are disrupted"
+      "A": "Test it lightly, and share the results with both companies",
+      "B": "Test it under the client's permission, and note the link",
+      "C": "Leave it alone until its owner has also given permission",
+      "D": "Study it by passive scans, and report what they reveal"
     },
     "answer": "C",
-    "explanation": "Testing a system without its owner's authorization is unethical and, in most places, a crime. Good intentions or a friend's request do not provide authorization.",
+    "explanation": "Permission covers what the person giving it owns. The client can authorize tests of its own shop, but not of a partner's server. Testing without the owner's consent is unethical and may be a crime, however careful it is. Light tests and scans are still tests, and sharing the results does not make up for missing consent. The tester should tell the client and wait.",
     "distractor_rationales": {
-      "A": "Public pages still belong to the employer. Testing them without the owner's permission is unauthorized.",
-      "B": "Passive or automated, the scan is still unauthorized testing of someone else's system.",
-      "D": "Timing does not supply permission. Only the system owner can authorize a test."
+      "A": "Openness is not permission: sharing the results is courteous, but the test itself was never approved.",
+      "B": "Wrong authority: the client cannot approve a test of a server that belongs to someone else.",
+      "D": "Still a test: scanning another company's server needs its consent, even when the method is gentle."
     },
     "references_topic": "Authorization and professional ethics",
     "version": "0.3"
@@ -78,7 +78,7 @@
     "subtopic": "Legal, regulatory, and contractual compliance",
     "difficulty": "easy",
     "type": "application",
-    "stem": "A company fails to meet a clause in a customer contract that requires an annual penetration test. What type of obligation has it breached?",
+    "stem": "An agreement with a customer calls for a penetration test every year, and a company misses this year's test. No law or regulator requires the test. What type of obligation has it breached?",
     "options": {
       "A": "Statutory",
       "B": "Contractual",
@@ -90,7 +90,7 @@
     "distractor_rationales": {
       "A": "A statutory obligation comes from legislation.",
       "C": "A missed test clause is not a crime.",
-      "D": "A regulatory obligation comes from rules issued by a government agency."
+      "D": "A regulatory obligation comes from rules issued by a government agency, and none applies here."
     },
     "references_topic": "Contractual obligations",
     "version": "0.3"
@@ -198,19 +198,19 @@
     "subtopic": "Business continuity and BIA",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "Which activity identifies an organization's critical business functions and the impact of their disruption over time?",
+    "stem": "Which activity identifies the functions that a company can least afford to lose, and how the harm grows as an outage goes on?",
     "options": {
-      "A": "Tabletop exercise with department heads",
-      "B": "Risk acceptance",
+      "A": "Continuity plan exercise",
+      "B": "Qualitative risk analysis",
       "C": "Business impact analysis",
-      "D": "Vendor audit"
+      "D": "Vendor risk assessment"
     },
     "answer": "C",
     "explanation": "A business impact analysis identifies critical functions, their dependencies, and how impact grows over time during a disruption. Its results set recovery priorities and objectives.",
     "distractor_rationales": {
-      "A": "A tabletop exercise tests a plan that already exists.",
-      "B": "Risk acceptance is a decision about a specific risk.",
-      "D": "A vendor audit evaluates a supplier's controls."
+      "A": "An exercise tests a plan that already exists.",
+      "B": "Qualitative risk analysis rates how likely and how severe each risk is. It does not measure how harm grows over the length of an outage.",
+      "D": "A vendor risk assessment looks at a supplier's controls."
     },
     "references_topic": "Business impact analysis purpose",
     "version": "0.3"
@@ -272,15 +272,15 @@
     "type": "application",
     "stem": "Employees who handle payments receive detailed instruction on spotting invoice fraud and verifying changes to payee bank details. What is this?",
     "options": {
-      "A": "General security awareness for everyone",
+      "A": "Security awareness",
       "B": "Role-based training",
       "C": "Formal education",
-      "D": "Certification"
+      "D": "Skills certification"
     },
     "answer": "B",
     "explanation": "Role-based training teaches the specific skills a job needs. Here, payment staff learn how to recognize and verify fraudulent payment changes.",
     "distractor_rationales": {
-      "A": "General awareness is broad and aimed at all staff, not detailed job procedures.",
+      "A": "Awareness is broad and aimed at all staff. It does not teach the detailed steps of one job.",
       "C": "Formal education builds deep, theory-based understanding, usually over a long period.",
       "D": "Certification validates an individual's knowledge. It is not a training activity."
     },
@@ -294,19 +294,19 @@
     "subtopic": "Security governance and roles",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A company's security team reports to the head of IT operations, who routinely deprioritizes security findings about IT systems. What is the BEST structural change?",
+    "stem": "A security team reports to the head of IT operations. The team's findings are accurate, and IT staff agree with them, but the head of IT often postpones fixes to protect project dates. Which change would BEST address the cause?",
     "options": {
-      "A": "Hire additional security analysts to raise more findings",
-      "B": "Have security present its findings at the IT operations staff meeting",
-      "C": "Have security report independently of IT operations",
-      "D": "Outsource the security team to a managed provider"
+      "A": "Set deadlines for the fixes, based on how severe each one is",
+      "B": "Present the findings every month at the IT operations meeting",
+      "C": "Move the team into the office of the chief risk officer",
+      "D": "Have an outside firm confirm the most serious findings"
     },
     "answer": "C",
-    "explanation": "When security reports to the function it oversees, there is a conflict of interest. Reporting to an executive independent of IT operations, such as the CEO or a chief risk officer, lets findings reach decision-makers without filtering.",
+    "explanation": "The person who decides on the findings also loses time when they are fixed. That is a conflict of interest, and moving the team to a separate line of reporting removes it. Deadlines are good practice, but the same person could still extend them. More presentations reach people who already agree. An outside opinion adds weight to findings that nobody disputes.",
     "distractor_rationales": {
-      "A": "More findings will still be deprioritized by the same manager.",
-      "B": "Presenting to the same chain of command does not remove the conflict.",
-      "D": "Outsourcing does not change who decides on the findings."
+      "A": "Leaves the conflict: the head of IT would still decide whether a deadline can slip.",
+      "B": "Wrong audience: IT staff already agree, and the decision still rests with the same person.",
+      "D": "Solves a different problem: nobody doubts that the findings are accurate."
     },
     "references_topic": "Independence of the security function",
     "version": "0.3"
@@ -342,19 +342,19 @@
     "subtopic": "Legal, regulatory, and contractual compliance",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A company plans to sell security software that includes strong encryption to customers in many countries. What should the security and legal teams verify FIRST?",
+    "stem": "A company is about to sell a security product with strong encryption in twelve more countries. The product stores no customer data, and its cryptographic module has already been validated. What should the company check FIRST?",
     "options": {
-      "A": "Export control rules that apply to the encryption",
-      "B": "Data residency laws in each customer's country",
-      "C": "Whether the encryption algorithms are FIPS validated",
-      "D": "Whether customers will need key escrow for lawful access"
+      "A": "Trade rules on sending this kind of product abroad",
+      "B": "Privacy laws on data that the product might collect",
+      "C": "Laws on police access to messages in each country",
+      "D": "Security certificates that public buyers will demand"
     },
     "answer": "A",
-    "explanation": "Many countries regulate the export and import of cryptography. Selling without checking these controls can bring penalties or blocked shipments.",
+    "explanation": "Many countries control trade in strong encryption, so export and import rules decide whether the product can be shipped at all. Breaking them can bring penalties and stopped shipments. Privacy laws matter for services that hold customer data, and this product stores none. Laws on police access and demands for certificates may affect sales or design, and they are worth checking once the export is known to be legal.",
     "distractor_rationales": {
-      "B": "Residency rules matter for storing customer data, but shipping encryption products abroad is first governed by export controls.",
-      "C": "FIPS 140 validation is a procurement requirement for cryptographic modules. It does not decide whether a product may legally be sold abroad.",
-      "D": "Key escrow is a policy question in some countries, but export controls decide first whether the product can be shipped at all."
+      "B": "Does not fit the product: these laws govern customer data, and this product stores none.",
+      "C": "Right action, wrong sequence: such laws may affect the design, but only if the product may be shipped there.",
+      "D": "Commercial question: certificates may help sales, but they do not make the export legal."
     },
     "references_topic": "Export controls on encryption",
     "version": "0.3"
@@ -366,19 +366,19 @@
     "subtopic": "Privacy and transborder data flow",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A marketing team wants to reuse customer support call recordings to train a sales AI model. Customers were told the recordings were for quality assurance. What should the privacy officer advise FIRST?",
+    "stem": "A support center records its calls and tells customers that this is for quality checks. The marketing team wants to use the recordings to train a sales AI model. What should the privacy officer advise FIRST?",
     "options": {
-      "A": "Proceed, since the company already holds the recordings lawfully",
-      "B": "Assess purpose compatibility and lawful basis before reuse",
-      "C": "Anonymize the recordings and then allow the reuse",
-      "D": "Encrypt the recordings before the model is trained"
+      "A": "Remove names and voices from the calls, and test the result",
+      "B": "Compare the new purpose with what the callers were told",
+      "C": "Update the notice, and give the callers a way to opt out",
+      "D": "Run a security review of the AI model and of its vendor"
     },
     "answer": "B",
-    "explanation": "Reusing personal data for a new purpose requires checking whether that purpose is compatible with the original one and whether there is a lawful basis, such as consent. Notice may also need updating.",
+    "explanation": "Callers were told about one purpose, and this is another. The first step is to judge whether the two are compatible or whether the new one needs its own lawful basis, such as consent. Removing names and voices may later reduce the risk. A new notice does not by itself make reuse of old recordings lawful. A security review protects the data without justifying its use.",
     "distractor_rationales": {
-      "A": "Lawfully holding data for one purpose does not authorize every other use.",
-      "C": "Voice recordings are hard to anonymize, and the new purpose still needs a compatibility and lawful-basis assessment first.",
-      "D": "Encryption protects the data but does not make the new use lawful."
+      "A": "Useful safeguard, too early: it may not be needed, or may not be enough, until the purpose has been assessed.",
+      "C": "Partial: a notice and an opt-out may be required, but they may not be enough for recordings already made.",
+      "D": "Protects the data, not the purpose: a secure model can still be an unlawful use."
     },
     "references_topic": "Compatible purpose and lawful basis",
     "version": "0.3"
@@ -390,18 +390,18 @@
     "subtopic": "Intellectual property and licensing",
     "difficulty": "medium",
     "type": "application",
-    "stem": "An employee leaves for a competitor and takes a spreadsheet of the former employer's pricing formulas. The company had marked the file confidential and restricted access to it. Which legal protection MOST likely applies?",
+    "stem": "An employee joins a competitor and takes a file of the former employer's pricing formulas. The company had marked the file confidential and limited access to it. Which form of legal protection MOST likely applies?",
     "options": {
-      "A": "Patent",
-      "B": "Copyright on the numbers",
-      "C": "Trade secret",
-      "D": "Trademark"
+      "A": "Patent protection",
+      "B": "Copyright protection",
+      "C": "Trade secret protection",
+      "D": "Trademark protection"
     },
     "answer": "C",
     "explanation": "Confidential business information with economic value, protected by reasonable secrecy measures, is a trade secret. Taking it to a competitor may be misappropriation.",
     "distractor_rationales": {
       "A": "Pricing formulas like these are generally not patented, and no patent is mentioned.",
-      "B": "Copyright protects expression, not the underlying numbers or formulas.",
+      "B": "Copyright protects the way something is expressed, not the underlying numbers or formulas.",
       "D": "Trademarks protect brand identifiers."
     },
     "references_topic": "Trade secret misappropriation",
@@ -414,19 +414,19 @@
     "subtopic": "Investigation types",
     "difficulty": "medium",
     "type": "knowledge",
-    "stem": "In a civil lawsuit, a company must identify, preserve, collect, and produce relevant electronic records for the other party. What is this process called?",
+    "stem": "In a civil lawsuit, a company must find, preserve, collect, and hand over relevant emails and files to the other party. What is this process called?",
     "options": {
       "A": "Forensic imaging",
       "B": "Chain of custody",
-      "C": "Hearsay review",
-      "D": "E-discovery"
+      "C": "Evidence examination",
+      "D": "Electronic discovery"
     },
     "answer": "D",
     "explanation": "Electronic discovery is the legal process of identifying, preserving, collecting, reviewing, and producing electronically stored information in litigation.",
     "distractor_rationales": {
       "A": "Forensic imaging is a technique for copying media. It can be part of e-discovery but is not the process itself.",
       "B": "Chain of custody documents evidence handling.",
-      "C": "Hearsay is a rule of evidence, not a production process."
+      "C": "Examination studies items that have already been collected. It does not cover handing them over to the other party."
     },
     "references_topic": "Electronic discovery",
     "version": "0.3"
@@ -438,19 +438,19 @@
     "subtopic": "Policies, standards, procedures, and guidelines",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "Employees routinely ignore a 40-page security policy that mixes principles with technical settings. What is the BEST way to improve compliance?",
+    "stem": "A 40-page security policy mixes broad principles with settings for particular systems. The settings change often, every change waits for approval by the board, and staff have stopped reading the document. What would BEST fix this?",
     "options": {
-      "A": "Keep the policy concise and move detail into standards",
-      "B": "Expand the policy so every scenario is covered in detail",
-      "C": "Require an annual signed acknowledgment of the full policy",
-      "D": "Add quizzes about the policy to the onboarding course"
+      "A": "Move the details out and keep them in separate standards",
+      "B": "Give each department a summary that links to the full text",
+      "C": "Let a committee approve the document in place of the board",
+      "D": "Set a yearly review, with training for staff on the changes"
     },
     "answer": "A",
-    "explanation": "A short, clear policy states management intent. Supporting standards, procedures, and guidelines carry the detail for the roles that need it, which makes each document usable and easier to maintain.",
+    "explanation": "A policy should state intent, which changes slowly and needs senior approval. Settings belong in standards, which change often and can be approved at a lower level. Splitting the two makes both easier to use. A summary helps readers, but the wait for the board remains. A committee is faster, but the policy loses senior backing. A yearly review leaves settings out of date for months.",
     "distractor_rationales": {
-      "B": "A longer policy will be read even less.",
-      "C": "A signature does not make a 40-page document usable. The structure is the problem.",
-      "D": "Quizzes test recall of a document people find unusable. Restructuring it fixes the cause."
+      "B": "Helps readers only: the settings would still wait for the board, and the summaries would soon be out of date.",
+      "C": "Speeds up approval at a cost: the settings can be delegated, but policy itself needs senior management's backing.",
+      "D": "Does not fit the pace: the settings change often, so a yearly review would leave them out of date."
     },
     "references_topic": "Policy structure and usability",
     "version": "0.3"
@@ -462,19 +462,19 @@
     "subtopic": "Business continuity and BIA",
     "difficulty": "medium",
     "type": "application",
-    "stem": "A BIA shows the claims processing function loses $50,000 per hour when it is down. A hot site costs far more than a warm site. How should the recovery strategy be chosen?",
+    "stem": "An insurer loses $50,000 for each hour that its claims system is down. The maximum tolerable downtime is 24 hours, and one outage is expected every two years. A hot site restores service in 1 hour, a warm site in 9 hours, and a cold site in 5 days. The hot site's yearly price is $900,000 above the warm site's. Which site should the insurer choose?",
     "options": {
-      "A": "Choose the hot site, since the hourly loss is so high for this function",
-      "B": "Weigh each option's cost against the losses it avoids",
-      "C": "Choose the warm site, since its cost is far lower",
-      "D": "Choose whichever option the insurer will reimburse"
+      "A": "The hot site, since it prevents the most hourly losses",
+      "B": "The warm site, since the hot site costs more than it saves",
+      "C": "The hot site, since the warm site is too slow for the limit",
+      "D": "The cold site, since an outage is expected so seldom"
     },
     "answer": "B",
-    "explanation": "Recovery strategies are selected by comparing each option's cost with the downtime losses it prevents, while meeting the RTO and staying within the MTD.",
+    "explanation": "Compare the extra cost with the extra loss avoided. The hot site is 8 hours faster, which saves 8 x $50,000 = $400,000 per outage, or $200,000 a year at one outage every two years. That is far less than the extra $900,000. The warm site's 9 hours fit within the 24-hour limit. The cold site's 5 days do not, however rare the outage.",
     "distractor_rationales": {
-      "A": "A high hourly loss favors faster recovery, but the choice still depends on comparing each option's cost with the losses it avoids.",
-      "C": "Lower cost alone ignores the downtime losses the cheaper option allows.",
-      "D": "Insurance terms are one input. The strategy should follow the cost-benefit of the recovery options."
+      "A": "Looks at losses without cost: the hot site saves about $200,000 a year and costs $900,000 more.",
+      "C": "Wrong comparison: 9 hours is well within the 24-hour maximum tolerable downtime.",
+      "D": "Fails the requirement: 5 days is longer than the 24-hour limit, even if outages are rare."
     },
     "references_topic": "Cost-justified recovery strategies",
     "version": "0.3"
@@ -486,19 +486,19 @@
     "subtopic": "Personnel security",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A company is hiring for a role with access to cash vaults and customer financial data. What is the BEST approach to candidate screening?",
+    "stem": "A company in several countries does an identity check on every new hire. It is now hiring managers who will control cash vaults and see customers' financial data. What should security propose for this role?",
     "options": {
-      "A": "Run the same full background check on every candidate",
-      "B": "Match screening depth to the role's risk, within the law",
-      "C": "Rely on references from the candidate's last two employers",
-      "D": "Require a credit check for every role in the company"
+      "A": "Financial and criminal checks for each new hire, with consent",
+      "B": "Financial and criminal checks where the local law permits them",
+      "C": "Two references and a trial period with a limit on access",
+      "D": "A signed code of conduct and a yearly statement of interests"
     },
     "answer": "B",
-    "explanation": "Screening should be proportional to the role's access and risk, for example employment, identity, and relevant financial or criminal checks, and it must comply with applicable laws and obtain consent.",
+    "explanation": "Screening should match the risk of the role and stay within local law. Vaults and financial data justify deeper checks for these managers. Extending the same checks to each new hire is excessive for low-risk jobs, and consent does not make them lawful everywhere. References and a trial period help, but they may miss a record of fraud. A code of conduct sets expectations without checking anyone.",
     "distractor_rationales": {
-      "A": "A uniform full check is excessive for low-risk roles and may be unlawful in some places. Screening should match the role.",
-      "C": "References are one input, but they are too weak alone for a role with vault access.",
-      "D": "Blanket credit checks are often restricted by law and are not justified for low-risk roles."
+      "A": "Too broad: low-risk jobs do not justify these checks, and consent may not make them lawful.",
+      "C": "Too light for the role: references are chosen by the candidate and may leave out past fraud.",
+      "D": "Sets expectations, not screening: it relies on the person's own word."
     },
     "references_topic": "Risk-based background screening",
     "version": "0.3"
@@ -558,19 +558,19 @@
     "subtopic": "Threat modeling",
     "difficulty": "medium",
     "type": "application",
-    "stem": "A team is building a mobile banking app. When is threat modeling MOST valuable?",
+    "stem": "A bank has agreed on what its new mobile app will do. The team is now deciding how the app will sign users in and exchange data with the bank's servers. When should the team build its threat model?",
     "options": {
-      "A": "After release, once real attack data from production is available",
-      "B": "During design, then again when the design changes",
-      "C": "Before the penetration test, to scope what the testers attack",
-      "D": "During code review, as each feature is implemented"
+      "A": "After the first build, when the real interfaces can be tested",
+      "B": "At this stage, although no code has been written so far",
+      "C": "Before the penetration test, so that testers know the risks",
+      "D": "Before the release, and again after each major change"
     },
     "answer": "B",
-    "explanation": "Threat modeling during design finds architectural flaws while they are cheap to fix. Revisiting it whenever the design changes keeps it current.",
+    "explanation": "The team is making design decisions, and that is when a threat model has the most effect: a weak sign-in flow can be changed on paper. After the first build, the same change means rework. The model does help penetration testers, but it should exist long before they start. Updating it after major changes is right, but a first version just before release comes too late to shape the design.",
     "distractor_rationales": {
-      "A": "After release, design flaws are expensive to fix and users are already exposed.",
-      "C": "By then the design is built. Threat modeling is cheapest and most useful while design decisions can still change.",
-      "D": "Code review catches implementation flaws. Design-level threats should be found before code is written."
+      "A": "More detail, less effect: real interfaces are easier to study, but changing them means rework.",
+      "C": "Good use, late start: the model helps testers, but it should already exist by then.",
+      "D": "Half right: updates after changes are good practice, but the first version would come too late."
     },
     "references_topic": "When to threat model",
     "version": "0.3"
@@ -582,19 +582,19 @@
     "subtopic": "Supply chain risk management",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A company is selecting a managed service provider that will have administrative access to its network. All shortlisted providers hold ISO 27001 and screen their administrators. Which contract provision is MOST important from a security perspective?",
+    "stem": "A managed service provider will have administrative access to a company's network. Each finalist is certified to ISO 27001, screens its staff, and accepts penalties for downtime. Which contract term matters MOST for security?",
     "options": {
-      "A": "A service level for uptime with financial penalties",
-      "B": "A requirement that the provider hold ISO 27001",
-      "C": "Security duties, breach notice deadlines, and audit rights",
-      "D": "Background checks for the provider's administrators"
+      "A": "A right to end the contract at once after a serious breach",
+      "B": "A named team, with new members approved in advance",
+      "C": "Breach notice within a day, and inspections on request",
+      "D": "A duty to follow the company's policy and train staff yearly"
     },
     "answer": "C",
-    "explanation": "A provider with administrative access is a major risk. The contract should define its security obligations, require prompt breach notification, and give the company the right to audit or to receive independent assurance.",
+    "explanation": "The finalists already offer certification, screening, and uptime penalties. What the company still lacks is a way to learn quickly about a breach and to check how its access is protected. A right to end the contract helps only if the company hears about the breach. A named team limits who has access, which is useful but narrower. A duty to follow policy means little if nobody can check it.",
     "distractor_rationales": {
-      "A": "Uptime terms protect availability, but not how a provider with admin access must protect the network.",
-      "B": "All shortlisted providers hold the certificate, and it sets no specific duties, notice deadlines, or audit rights.",
-      "D": "All shortlisted providers already screen staff, and screening does not define security duties, breach notice, or the right to verify."
+      "A": "Depends on knowing: the company must first learn of the breach, and this term does not require notice.",
+      "B": "Useful, but narrower: it controls who gets access and says nothing about breaches or other controls.",
+      "D": "A promise without proof: the duty is sensible, but this term gives no way to verify it."
     },
     "references_topic": "Security terms in outsourcing contracts",
     "version": "0.3"
@@ -630,19 +630,19 @@
     "subtopic": "Professional ethics",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "While evaluating a vendor's bid, a security manager is offered expensive sports tickets by the vendor. What should the manager do?",
+    "stem": "A company lets staff accept gifts worth less than $50, except from bidders during a tender, and asks them to report such offers. A bidder offers a $40 lunch voucher to the manager who is scoring the bids. What should the manager do?",
     "options": {
-      "A": "Decline or disclose them as the gift policy requires",
-      "B": "Accept, since tickets will not affect a professional's judgment",
-      "C": "Pass the tickets to a team member who is not on the panel",
-      "D": "Accept the tickets but then award the contract to another vendor"
+      "A": "Turn it down, and tell the procurement team about it",
+      "B": "Turn it down, and step back from scoring the bids",
+      "C": "Keep it, and declare it in the company's gift register",
+      "D": "Keep it, and have a colleague score that bid instead"
     },
     "answer": "A",
-    "explanation": "Accepting valuable gifts during a procurement creates at least the appearance of a conflict of interest. The manager should follow the gift policy, which typically means declining or disclosing the offer.",
+    "explanation": "The $50 limit does not apply, because the offer comes from a bidder during a tender. The rule has two parts: refuse the gift and report the offer. Stepping back seems careful, but it is not needed after a refusal, and it leaves the offer unreported. A register entry suits permitted gifts, and this one is not. Passing the scoring to someone else still leaves a gift from a bidder.",
     "distractor_rationales": {
-      "B": "Even if judgment is unaffected, the appearance of a conflict damages trust.",
-      "C": "The gift still comes from a bidder to the company during the evaluation. The policy, not a workaround, decides.",
-      "D": "Awarding the contract elsewhere after accepting the gift still leaves a conflict of interest, or the appearance of one."
+      "B": "Half the rule: refusing is right, but stepping back does not replace a report of the offer.",
+      "C": "Right habit, wrong case: the register suits permitted gifts, and gifts from bidders are not permitted.",
+      "D": "Still a breach: changing the scorer lowers the conflict, but the gift remains against the rule."
     },
     "references_topic": "Conflicts of interest and gifts",
     "version": "0.3"
@@ -678,19 +678,19 @@
     "subtopic": "Business continuity and BIA",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "Which factor is MOST important to the success of a business continuity program?",
+    "stem": "A company's continuity plans are complete and were tested last year. Since then, departments have stopped sending people to exercises, and updates have waited months for money. What does the program need MOST?",
     "options": {
-      "A": "A detailed recovery plan for every IT system",
-      "B": "Buying business interruption insurance",
-      "C": "Senior management sponsorship and approval",
-      "D": "Annual testing by an external auditor"
+      "A": "A new impact analysis that shows departments the stakes",
+      "B": "A schedule of exercises and updates that auditors approve",
+      "C": "A senior executive who pays for it and insists on it",
+      "D": "A continuity goal in each department's yearly targets"
     },
     "answer": "C",
-    "explanation": "Continuity planning needs funding, cross-department participation, and authority. Senior management sponsorship provides all three and makes the plan an organizational commitment.",
+    "explanation": "The plans are sound, but the program has no money and no authority over departments. Only a sponsor in senior management can supply both. A new analysis may persuade some departments, but the plans are already complete. A schedule sets dates that departments can go on missing. Yearly goals would improve attendance, but the updates would still wait for money, and someone senior would have to set the goals.",
     "distractor_rationales": {
-      "A": "Detailed plans matter, but without senior management sponsorship they are not funded, maintained, or followed.",
-      "B": "Insurance offsets losses but does not keep the business running.",
-      "D": "Testing is important, but it depends on a program that leadership supports and funds."
+      "A": "Persuades without power: the plans are already complete, and the analysis brings no money.",
+      "B": "Sets dates, not duties: departments that skip exercises now could skip these as well.",
+      "D": "Half the problem: goals may bring people to exercises, but the updates still have no money."
     },
     "references_topic": "Senior management support for continuity",
     "version": "0.3"
@@ -702,19 +702,19 @@
     "subtopic": "Supply chain risk management",
     "difficulty": "medium",
     "type": "application",
-    "stem": "A vendor offers network switches at half the market price through an unauthorized reseller. What is the PRIMARY supply chain risk?",
+    "stem": "A reseller that the manufacturer has not approved offers new network switches at half the usual price. It promises next-day delivery and a full refund within 30 days. What is the PRIMARY supply chain risk?",
     "options": {
-      "A": "The warranty may be shorter than usual",
-      "B": "Delivery may take longer than expected",
-      "C": "The switches may not match the company's standard models",
-      "D": "The devices may be counterfeit or tampered with"
+      "A": "The switches may get no repairs or help from the maker",
+      "B": "The reseller may close before a refund can be claimed",
+      "C": "The switches may arrive with old firmware and open ports",
+      "D": "The switches may not be what their labels say they are"
     },
     "answer": "D",
-    "explanation": "Unauthorized channels are a common source of counterfeit or tampered hardware, which may contain malicious modifications or fail unexpectedly. Buying through authorized channels and verifying provenance reduces this risk.",
+    "explanation": "Hardware from an unapproved source may be counterfeit or may have been changed on the way, and a switch sees much of a company's traffic. That risk is hard to detect and could affect the whole network. Loss of support, a failed refund, and old firmware are all possible, but they cost money or time and can be noticed and fixed. Buying from approved sources avoids the problem.",
     "distractor_rationales": {
-      "A": "Warranty terms matter less than the integrity of network infrastructure.",
-      "B": "Delivery time is a logistics concern.",
-      "C": "Model mismatch is an inconvenience, not the main security risk."
+      "A": "Real, but secondary: losing support costs money, while a tampered switch can expose the network.",
+      "B": "Financial risk: the loss is limited to the price of the switches.",
+      "C": "Easy to fix: old firmware and open ports are common in new equipment and are dealt with during setup."
     },
     "references_topic": "Counterfeit hardware risk",
     "version": "0.3"
@@ -726,19 +726,19 @@
     "subtopic": "Security governance and roles",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "The board asks the CISO how much the company should spend on security next year. What is the BEST basis for the recommendation?",
+    "stem": "A company has just moved into health care. The board asks the CISO how much to spend on security next year. What is the BEST basis for the recommendation?",
     "options": {
-      "A": "The risk assessment weighed against the risk appetite",
-      "B": "The average percentage that peer companies spend",
-      "C": "Last year's budget adjusted upward for inflation",
-      "D": "The cost of the controls named in current audit findings"
+      "A": "The risks that its leaders are not prepared to live with",
+      "B": "The spending of its peers, adjusted for the company's size",
+      "C": "The cost of meeting a well-known health care framework",
+      "D": "The losses of past years, with a margin for new threats"
     },
     "answer": "A",
-    "explanation": "Spending should follow risk: which risks exceed the appetite, which controls reduce them most per dollar, and what residual risk remains. That ties the budget to business outcomes the board can judge.",
+    "explanation": "Security spending should follow risk. Comparing current risks with the leaders' appetite shows where money is needed and what remains afterward. The other figures are weaker guides. Peers may face different risks or spend badly, even at the same size. A framework lists good controls without saying which matter most here. Past losses describe the company before it entered health care.",
     "distractor_rationales": {
-      "B": "Peer averages ignore this company's specific risks.",
-      "C": "An inflation adjustment ignores changes in risk.",
-      "D": "Audit findings are one input, but they cover only what was examined. The budget should follow the full risk picture against appetite."
+      "B": "Useful check, weak basis: peers of the same size may differ in systems and in willingness to take risk.",
+      "C": "Helpful, but generic: a framework does not show which risks matter most to this company.",
+      "D": "Looks backward: a margin is a guess about risks that the company has only just taken on."
     },
     "references_topic": "Risk-based security budgeting",
     "version": "0.3"
@@ -774,19 +774,19 @@
     "subtopic": "Legal, regulatory, and contractual compliance",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A breach affects customers in several jurisdictions whose notification deadlines differ. Which approach is BEST?",
+    "stem": "A breach affects customers in four countries. The deadlines for telling regulators run from 72 hours to 60 days, and counsel has listed what each country requires. The investigation will take three weeks. Which approach is BEST?",
     "options": {
-      "A": "Wait until the investigation is fully complete, then notify everyone",
-      "B": "Notify each jurisdiction by the latest deadline among them",
-      "C": "Map each rule and plan to meet the earliest deadline",
-      "D": "Notify regulators first, then customers once it is fixed"
+      "A": "Send a complete and checked report as each deadline comes",
+      "B": "Have counsel agree on one shared date with the regulators",
+      "C": "Send an incomplete report in time for the first deadline",
+      "D": "Tell customers at once, and regulators when facts are firm"
     },
     "answer": "C",
-    "explanation": "Working with counsel, identify every applicable requirement and plan so that the earliest deadline is met. Notifications can be updated as the investigation continues.",
+    "explanation": "The shortest deadline falls long before the investigation ends, so the first report has to rest on the facts known by then. Many rules allow details to follow. A complete report would be better, but it cannot be ready in 72 hours. Regulators apply their own laws and are unlikely to agree on a shared date. Telling customers early may be right, but regulators cannot wait three weeks.",
     "distractor_rationales": {
-      "A": "Waiting for a complete investigation may miss short statutory deadlines.",
-      "B": "The latest deadline would cause violations everywhere with shorter deadlines.",
-      "D": "Customer notice cannot wait for the fix if a jurisdiction's deadline arrives first. Each deadline must be mapped and met."
+      "A": "Not possible in time: the first deadline comes about three weeks before the full facts.",
+      "B": "Relies on goodwill: each regulator is bound by its own law, and the 72 hours keep running.",
+      "D": "Misses a deadline: early notice helps customers, but the first regulator must hear within 72 hours."
     },
     "references_topic": "Multi-jurisdiction breach notification",
     "version": "0.3"
@@ -822,19 +822,19 @@
     "subtopic": "Risk response and control selection",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A cyber insurance quote to transfer ransomware risk requires MFA on all remote access, which the company lacks. What should the security manager conclude?",
+    "stem": "A company wants insurance to cover the large losses that ransomware could cause. The insurer will pay claims only if MFA protects all remote access. The company does not have MFA yet and needs two months to roll it out. What should the security manager recommend?",
     "options": {
-      "A": "Implement MFA, since coverage needs it and it cuts risk",
-      "B": "Buy the policy and add MFA at the next renewal",
-      "C": "Seek another insurer that does not require MFA",
-      "D": "Accept the risk, since MFA is costly to deploy"
+      "A": "Deploy MFA, and start the policy once it is working",
+      "B": "Start the policy now, and deploy MFA over two months",
+      "C": "Deploy MFA, and drop the policy because the risk is lower",
+      "D": "Start a policy without that term, and deploy MFA next year"
     },
     "answer": "A",
-    "explanation": "Insurers increasingly require baseline controls before they will cover a risk. Implementing MFA both reduces the likelihood of compromise and makes the transfer possible. Misrepresenting controls could void coverage.",
+    "explanation": "MFA lowers the chance of an attack, and insurance covers what remains, so the company needs both. The order matters because a claim made before MFA is in place would not be paid. Buying the policy first means paying for cover that does not yet work. Relying on MFA alone leaves the large loss with the company. A policy without the condition delays a control that the company needs anyway.",
     "distractor_rationales": {
-      "B": "The quote requires MFA as a condition of coverage, so buying without it risks a denied claim or a voided policy and leaves the risk both uncovered and unmitigated.",
-      "C": "Shopping for weaker terms ignores that MFA itself reduces the ransomware risk.",
-      "D": "Remote access without MFA is a leading ransomware entry point, and MFA is generally inexpensive compared with ransomware losses."
+      "B": "Wrong order: a claim in the first two months would fail the insurer's condition.",
+      "C": "Half the answer: MFA lowers the likelihood, but a large loss would still fall on the company.",
+      "D": "Delays the control: ransomware remains more likely for a year, and such a policy may be hard to find."
     },
     "references_topic": "Insurer control requirements",
     "version": "0.3"
@@ -846,19 +846,19 @@
     "subtopic": "Threat modeling",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A threat model of a new payment microservice identifies 60 threats, and the team can address only 15 before launch. What should the security architect do?",
+    "stem": "A threat model for an online payment service lists 60 threats, each rated for likelihood and impact. The team has time to fix 15 before the launch, and the date cannot move. The head of retail is accountable for the service. What should the security architect recommend?",
     "options": {
-      "A": "Address the threats in the order they were identified",
-      "B": "Rank by risk, fix the top ones, and record owner acceptance",
-      "C": "Delay the launch until every one of the 60 identified threats is fixed",
-      "D": "Address the 15 threats that are the easiest to fix first"
+      "A": "Fix the 15 riskiest, and have the CISO accept the others",
+      "B": "Fix the 15 riskiest, and have the head of retail accept the others",
+      "C": "Fix the 15 riskiest, and have the team's lead accept the others",
+      "D": "Fix the 15 riskiest, and schedule the others for after the launch"
     },
     "answer": "B",
-    "explanation": "Rank threats by likelihood and impact, mitigate the highest risks first, and have the accountable owner formally accept, with a plan, the risks that remain at launch.",
+    "explanation": "The fixes should go to the highest risks. The rest go live with the service, so the person accountable for it has to accept them: the head of retail. The CISO advises on risk but does not own this service. The team's lead owns the work, not the business risk. A schedule is worth having, but the risk is carried from launch day.",
     "distractor_rationales": {
-      "A": "Discovery order has nothing to do with risk.",
-      "C": "Blocking the launch until every threat is fixed may be unnecessary if the remaining risks are within appetite.",
-      "D": "Easy fixes may leave the most dangerous threats open."
+      "A": "Wrong role: the CISO advises on the risk but is not accountable for this service.",
+      "C": "Wrong role: the team's lead is responsible for the fixes, not for the business risk.",
+      "D": "Leaves a gap: the others may well be fixed later, but nobody has accepted the risk until then."
     },
     "references_topic": "Prioritizing threat model findings",
     "version": "0.3"
@@ -870,19 +870,19 @@
     "subtopic": "Supply chain risk management",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "After a widely publicized vulnerability in an open-source library, a company spends weeks working out which of its 300 vendor products are affected. What is the BEST long-term improvement?",
+    "stem": "A serious flaw is found in an open-source library. A company spends weeks asking its 300 software vendors whether their products contain the library, and many answer late. What would BEST shorten this work next time?",
     "options": {
-      "A": "Subscribe to a vulnerability intelligence feed covering vendors",
-      "B": "Survey every vendor by questionnaire after each incident",
-      "C": "Require vendor SBOMs and notification terms in contracts",
-      "D": "Run vulnerability scans across all servers every week"
+      "A": "A risk rating for each vendor, so critical ones go first",
+      "B": "A contract term that sets a deadline for vendors' answers",
+      "C": "A list of parts from each vendor, kept up to date",
+      "D": "A weekly scan of the company's servers for known flaws"
     },
     "answer": "C",
-    "explanation": "Contractually required software bills of materials show which components each product contains, and notification commitments ensure vendors report affected products quickly. Together they turn weeks of guesswork into a lookup.",
+    "explanation": "The delay came from not knowing what each product contains. A software bill of materials (SBOM), kept current, turns weeks of questions into a search. A risk rating puts the questions in a better order, and a deadline speeds up the replies, but 300 vendors must still be asked. Scans may miss libraries built into products or hosted by vendors.",
     "distractor_rationales": {
-      "A": "A feed reports the vulnerability, but without SBOMs the company still cannot tell which products contain the library.",
-      "B": "Questionnaires after each incident repeat the same weeks of delay. SBOMs answer the question in advance.",
-      "D": "Scans cover only deployed hosts, give no component inventory for each vendor product, and create no vendor notification duty."
+      "A": "Better order, same work: critical vendors answer first, but all 300 must still be asked.",
+      "B": "Speeds up the old method: the company would still have to ask, wait, and trust each answer.",
+      "D": "Partial view: a scan can miss libraries inside products and in services that vendors host."
     },
     "references_topic": "SBOM requirements for vendors",
     "version": "0.3"
@@ -894,19 +894,19 @@
     "subtopic": "Professional ethics",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "The CEO pressures the CISO to certify to regulators that all controls are effective, although a critical control failed last quarter and is still unremediated. What should the CISO do?",
+    "stem": "The CEO asks the CISO to certify to a regulator that the company's key controls all work. The filing is due today, and no extension is possible. One of them broke down last quarter, and its repair will be finished next week. What should the CISO do?",
     "options": {
-      "A": "Certify as requested, since the CEO is ultimately accountable for it",
-      "B": "Delay the certification until the control is fixed",
-      "C": "Sign the certification but add a verbal caveat in the meeting",
-      "D": "Report the true control status and escalate the pressure"
+      "A": "Certify the ones that work, and leave the other one out",
+      "B": "File late, and certify once the repair has been checked",
+      "C": "Ask counsel for approval, and sign if counsel agrees",
+      "D": "File on time, and state that one of them is not working"
     },
     "answer": "D",
-    "explanation": "A false certification would violate the duties to act honestly and legally and to protect public trust. The CISO should report the control's true status and escalate through governance channels such as the audit committee or counsel.",
+    "explanation": "The certification would be false today, so the honest filing says what failed and when it will be repaired. The CISO should also report the pressure to the audit committee. Leaving the failed control out misleads the regulator by silence. Filing late breaks the deadline and hides the reason. Counsel can advise on the wording, but approval from counsel does not make a false statement true.",
     "distractor_rationales": {
-      "A": "The CEO's accountability does not make a false certification acceptable.",
-      "B": "Delaying does not address the pressure to misstate, and regulators may require a timely and truthful report of the failure.",
-      "C": "A verbal caveat does not correct a false written certification."
+      "A": "Misleads by silence: the regulator would think that every key control had been covered.",
+      "B": "Breaks the deadline: the statement would be true next week, but the regulator would not know why it was late.",
+      "C": "Useful advice, wrong test: counsel's approval does not make a false statement true."
     },
     "references_topic": "Integrity under pressure",
     "version": "0.3"
@@ -942,19 +942,19 @@
     "subtopic": "Security awareness, education, and training",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "After a phishing email leads to a breach, the CEO wants to publicly name the employee who clicked the link. What should the CISO recommend?",
+    "stem": "An employee clicked on a phishing link and reported it ten minutes later. Attackers still used the stolen password to copy customer files. The CEO wants a response that all staff will notice. What should the CISO recommend?",
     "options": {
-      "A": "Name the employee publicly to deter careless behavior",
-      "B": "Avoid blame; strengthen controls and encourage reporting",
-      "C": "Terminate the employee immediately to show that security is taken seriously",
-      "D": "Require the employee to repeat security training"
+      "A": "Repeat the phishing course for the employee's department",
+      "B": "Praise the employee's honesty and fix the weak sign-in step",
+      "C": "Issue a written warning and explain the rule to all staff",
+      "D": "Run phishing tests more often and publish team results"
     },
     "answer": "B",
-    "explanation": "Blame discourages people from reporting mistakes quickly, which is when reporting matters most. A learning-focused response strengthens technical controls and builds a culture where incidents are reported early.",
+    "explanation": "The quick report is the behavior the company wants to see again, and a stolen password should not have been enough to reach customer files. Praising one and fixing the other deals with the cause and encourages early reports. A course for the department looks like blame and leaves the sign-in weakness. A warning teaches staff to stay silent. Published results may do the same.",
     "distractor_rationales": {
-      "A": "Public shaming suppresses reporting across the organization.",
-      "C": "Termination for a single click sends the same message and ignores control gaps.",
-      "D": "Retraining one person addresses only the individual and leaves the control gaps in place. The lasting fix is stronger controls and a culture where people report mistakes."
+      "A": "Partial: training helps, but one stolen password would still open the customer files.",
+      "C": "Discourages reporting: staff would learn that an honest report leads to punishment.",
+      "D": "Measures clicks, not the cause: public results can shame teams and leave the weak control in place."
     },
     "references_topic": "Just culture in security",
     "version": "0.3"

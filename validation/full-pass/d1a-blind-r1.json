@@ -1,0 +1,7 @@
+{"gate": "haiku shuffle 1, named before it ran",
+"haiku_options": {
+"d1a-r1-1": "ABBCDBACCCAACBBADCCBCDCADADACCBABAAABAAAACCABDABBBDBDABDBBAC",
+"d1a-r1-2": "BBABAAADDBDBDAADBBBBDBAAACCABBCADBABBBBBADCCBDAACACDAABBDDAB",
+"d1a-r1-3": "CDAAADBBCABDDAAAABCCABDDBACABCBBBDCABCDDBAAAAACABABACCBCBAAA"},
+"opus_showing": {"d1a-r1-b": "DBCADABCDBCBCADBCAADCBDCBCADAAADCBACAACBACACBCDCDBC"},
+"opus_issues": {"15": "Briefing the unit heads first (B) is a plausible earlier step, so FIRST is slightly arguable.", "23": "The phrase 'just before the news has been given' is awkward.", "43": "The stem does not address how the risk is handled during the two-month gap before cover starts."}}

@@ -13,8 +13,21 @@
   },
   "units": [
     {
-      "unit": "D1",
-      "status": "not started"
+      "unit": "D1a",
+      "status": "done, waiting for merge",
+      "branch": "claude/full-pass-d1",
+      "scope": "40 REWRITE and 11 LIGHT FIX, IDs up to D1-0096",
+      "bank_version": "1.2",
+      "result": {
+        "haiku_options_only": "20 of 40 (target 16 missed, ceiling 20 met); two more shuffles 11 and 20",
+        "gemini_options_only": "33, 34, 33 of 40; same questions before 40, 40, 40",
+        "question_showing": "every changed question right on both readers"
+      }
+    },
+    {
+      "unit": "D1b",
+      "status": "not started",
+      "scope": "38 REWRITE and 12 LIGHT FIX, IDs after D1-0096; reuse d1-evaluation.json and skip step 1"
     },
     {
       "unit": "D2",
@@ -53,7 +66,7 @@
       "question_showing": "medium"
     },
     "budget_usd": 5.0,
-    "total_usd": 0.417658,
+    "total_usd": 0.525039,
     "runs": {
       "cost-probe (not scored)": {
         "calls": 3,
@@ -75,6 +88,41 @@
         "output": 1782,
         "thinking": 0,
         "usd": 0.013206
+      },
+      "d1-evaluation": {
+        "calls": 4,
+        "input": 15201,
+        "output": 3775,
+        "thinking": 2652,
+        "usd": 0.035502
+      },
+      "d1a-options-r1": {
+        "calls": 6,
+        "input": 13515,
+        "output": 2691,
+        "thinking": 0,
+        "usd": 0.020229
+      },
+      "d1a-showing-r1": {
+        "calls": 2,
+        "input": 5841,
+        "output": 1219,
+        "thinking": 1417,
+        "usd": 0.014266
+      },
+      "d1a-options-r2": {
+        "calls": 6,
+        "input": 13527,
+        "output": 2451,
+        "thinking": 0,
+        "usd": 0.019338
+      },
+      "d1a-showing-r2": {
+        "calls": 1,
+        "input": 3487,
+        "output": 665,
+        "thinking": 3451,
+        "usd": 0.01805
       }
     }
   }
