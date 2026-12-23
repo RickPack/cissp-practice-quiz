@@ -1,0 +1,33 @@
+{
+ "note": "options only is for information (scope_from_d1b); question showing must reach 90%. Round 2 follows one wording change (D7-0059, memory before disk).",
+ "haiku_options": {
+  "d7-r1-1": "CADCCBBDDCCBCBADABCCCDACDDBABA",
+  "d7-r1-2": "ABBDCDAABABBDCBDBDADAADCACCDAB",
+  "d7-r1-3": "CACACBCCCAAADBCDAACADBABBBDCBB"
+ },
+ "opus_showing": {
+  "d7-r1-b": "BAACCDBCDACDCDDDDD",
+  "d7-r2-b": "CBCADDCBCDADBCCDDA"
+ },
+ "opus_issues_r1": {
+  "1": "B says 'without permission' without saying whose; the core issue is lack of legal authority or account-holder consent, though B is still clearly best.",
+  "2": "Auto-reverting unticketed changes could undo an urgent fix made before its ticket is filed, so the option should allow a grace period or a retroactive emergency ticket.",
+  "6": "The stem explicitly rules out A and B, so the 60-day uptime clue makes the answer easy.",
+  "7": "A is a sound practice many would do first, but lab sample traffic would not reliably reveal false positives on real payroll traffic, so B is better.",
+  "10": "Tests the same concept as item 13 (parallel test), so the two are near duplicates.",
+  "11": "Debatable in practice: many US classified programs do not allow Secret media to be downgraded to Unclassified by purging and require destruction, especially for SSDs; 'or else destroy it' keeps C defensible.",
+  "13": "Tests the same concept as item 10 (parallel test), so the two are near duplicates.",
+  "16": "D is clearly best for life safety, but it does not mention activating or following the site's evacuation procedure.",
+  "18": "D lists the disk snapshot before memory capture, while order of volatility puts memory first; rewording to 'capture memory and snapshot the disk' would be cleaner."
+ },
+ "opus_issues": {
+  "1": "Under actual US DoD/NSA rules, media that held Secret data often cannot be downgraded to Unclassified by purging and must be destroyed (especially SSDs), so 'reuse after an approved purge' is debatable outside generic NIST 800-88 guidance.",
+  "3": "B is a plausible partial fix, but it leaves local admin rights and unknown software in place, so C is still best.",
+  "6": "C is a weak distractor because emails can be hearsay, though exceptions often apply; the unauthorized access is clearly the main problem.",
+  "12": "C is a reasonable practice, but lab sample traffic may not reveal false positives on real payroll traffic; the question also does not say how long the alert-only period lasts, which matters for the 'long gaps' constraint.",
+  "14": "Auto-reverting changes with no ticket could undo a legitimate urgent fix made before its ticket is filed; the question does not mention an emergency or retroactive ticket process.",
+  "15": "The answer assumes the patch needs a reboot, which is implied only by the 60-day uptime; B is directly ruled out by the stem's 'current signatures' and D by the change record.",
+  "17": "Tests nearly the same concept as question 2 (parallel test), so the two are redundant in one set.",
+  "18": "B adds separation of duties and is partly defensible, but it does not itself enforce the approved record."
+ }
+}

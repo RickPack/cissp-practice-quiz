@@ -6,17 +6,17 @@
     "subtopic": "DR plan testing",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "Which disaster recovery test activates the alternate site and processes real transactions there while the primary site continues normal operations?",
+    "stem": "Which disaster recovery test brings up the alternate site and runs workloads there while the primary site continues normal operations?",
     "options": {
-      "A": "Parallel test",
-      "B": "Full-interruption test",
+      "A": "Parallel testing",
+      "B": "Interruption testing",
       "C": "Tabletop exercise",
       "D": "Checklist review"
     },
     "answer": "A",
-    "explanation": "A parallel test brings the recovery site online and runs processing there alongside the primary site, without disrupting production.",
+    "explanation": "A parallel test brings the recovery site up and runs processing there while the primary site carries on, so the results can be compared without disrupting production. Some organizations use copies of real transactions, and others use test data.",
     "distractor_rationales": {
-      "B": "A full-interruption test actually shuts down the primary site and moves operations to the alternate site.",
+      "B": "A full-interruption test shuts down the primary site and moves operations to the alternate site.",
       "C": "A tabletop exercise is a facilitated discussion of a scenario. No systems are activated.",
       "D": "A checklist review distributes the plan for people to review. Nothing is activated."
     },

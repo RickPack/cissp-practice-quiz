@@ -222,19 +222,19 @@
     "subtopic": "Personnel safety",
     "difficulty": "easy",
     "type": "managerial_best_first_most",
-    "stem": "A fire alarm sounds in the data center while an engineer is partway through a critical database migration. What should the engineer do?",
+    "stem": "A fire alarm sounds in the data center. An engineer is partway through a critical database migration, and two contractors are working in the next row. What should the engineer do?",
     "options": {
-      "A": "Finish the migration first, since stopping halfway could corrupt the database",
-      "B": "Stay and try to put out the fire with the nearest extinguisher before leaving",
-      "C": "Take a final backup of the database to removable media and then leave",
-      "D": "Evacuate immediately"
+      "A": "Pause the migration, lock the console, and then leave",
+      "B": "Check the rows for smoke, and leave if there is some",
+      "C": "Call the control room to ask whether it is a drill",
+      "D": "Leave at once, and warn the contractors nearby"
     },
     "answer": "D",
-    "explanation": "Human safety always comes before assets or data. Systems can be recovered; people cannot.",
+    "explanation": "People come before data and equipment. The engineer leaves by the nearest safe exit, warns the people on the way, and reports to the assembly point so that everyone can be accounted for. Systems can be recovered from backups. People cannot.",
     "distractor_rationales": {
-      "A": "Staying to finish the work puts the engineer's life at risk.",
-      "B": "Fighting a fire should be left to trained responders unless it is tiny and escape is clear.",
-      "C": "Taking a backup first delays evacuation."
+      "A": "These steps feel quick, but they delay getting out. A migration can be repeated or restored later.",
+      "B": "Looking for the fire means walking toward it. The alarm is reason enough to leave.",
+      "C": "The call costs time, and people are expected to leave during a drill as well."
     },
     "references_topic": "Life safety first",
     "version": "0.3"
@@ -248,17 +248,17 @@
     "type": "application",
     "stem": "During an internal investigation, an analyst logs in to a suspect's personal cloud email with a password found on a sticky note and copies messages. What is the MAIN problem with this evidence?",
     "options": {
-      "A": "It may be inadmissible because it was not obtained lawfully",
+      "A": "It was taken without permission, which may be unlawful",
       "B": "It is hearsay, since emails are written outside of court",
-      "C": "It lacks a write blocker, which makes all of it unusable",
+      "C": "It was copied without a write blocker on the drive",
       "D": "It must be reviewed first by the email provider"
     },
     "answer": "A",
-    "explanation": "Evidence must be relevant, reliable, and legally obtained. Accessing a personal account without authorization may be illegal and can make the evidence unusable.",
+    "explanation": "Finding a password does not give anyone the right to use it. Logging in to a personal account without permission may break the law, a court may exclude the messages, and the company and the analyst may be liable. Rules differ by country, so an investigator involves counsel and uses a lawful request instead.",
     "distractor_rationales": {
       "B": "Emails can usually be admitted through exceptions such as party admissions or business records. The bigger problem is the unlawful access.",
-      "C": "A write blocker applies to imaging storage media. The core problem is that the access to the cloud email was unauthorized.",
-      "D": "Provider review is not a requirement. The evidence was obtained unlawfully."
+      "C": "A write blocker protects a drive while it is imaged. It has no role in reading a cloud mailbox.",
+      "D": "Evidence does not depend on a review by the provider. The problem is how the analyst got in."
     },
     "references_topic": "Lawfully obtained evidence",
     "version": "0.3"
@@ -294,19 +294,19 @@
     "subtopic": "Logging and monitoring",
     "difficulty": "medium",
     "type": "application",
-    "stem": "Database administrators can turn off auditing on the production database. Which control BEST ensures their actions remain visible?",
+    "stem": "Database administrators can turn off auditing on the production database, and they also run the server it sits on. Their actions must stay visible even if one of them tries to hide something. Which control fits BEST?",
     "options": {
-      "A": "Ask the database administrators to keep a paper log of every change",
-      "B": "Review the database audit settings once a year during external audit",
-      "C": "Stream audit logs to a SIEM they cannot change, and alert on audit changes",
-      "D": "Store the audit log in a table in the same database for easy querying"
+      "A": "Write the audit log to a protected folder on the database server",
+      "B": "Copy the audit log to a central store at the end of each day",
+      "C": "Stream the audit log to a store they cannot change, and alert on gaps",
+      "D": "Give the right to change the audit settings to one senior administrator"
     },
     "answer": "C",
-    "explanation": "Sending logs off the system to a store that the monitored administrators cannot modify, and alerting when auditing is changed, keeps privileged activity accountable.",
+    "explanation": "A log is trustworthy when the people it records cannot change it. Sending each event off the server as it happens leaves nothing to edit later. The administrators can still turn auditing off, so an alert on a gap or a changed setting tells someone else at once.",
     "distractor_rationales": {
-      "A": "Self-kept logs can be incomplete or altered.",
-      "B": "An annual check misses changes during the year.",
-      "D": "Logs in the same database are under the administrators' control."
+      "A": "The administrators run the server, so they can change the folder's protection or the log itself.",
+      "B": "Someone could edit the log or turn auditing off during the day, before the copy is made.",
+      "D": "This leaves one person who can hide their own actions, and nobody would be alerted."
     },
     "references_topic": "Monitoring privileged activity",
     "version": "0.3"
@@ -534,19 +534,19 @@
     "subtopic": "Disaster recovery",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A major outage hits the primary data center, and teams argue for two hours about whether to fail over. What should the disaster recovery plan have specified?",
+    "stem": "A major outage hits the primary data center. The recovery site is ready, the steps are documented, and the teams are trained, but managers argue for two hours about whether to fail over. What was MOST likely missing from the disaster recovery plan?",
     "options": {
-      "A": "Who has authority to declare a disaster",
-      "B": "That failover should happen automatically for every outage, however brief",
-      "C": "That the most senior engineer on shift must personally make every recovery decision",
-      "D": "That the recovery site vendor decides whether the organization should fail over"
+      "A": "Who can declare a disaster, and on what criteria",
+      "B": "How to reach the recovery team after a disaster",
+      "C": "Which systems to recover first, and in what order",
+      "D": "How long each of the recovery steps should take"
     },
     "answer": "A",
-    "explanation": "A plan should name who can declare a disaster and the criteria for doing so, so failover decisions are made quickly and with authority.",
+    "explanation": "A plan names the person who can declare a disaster, a deputy, and the criteria to use, such as an outage expected to last longer than the business can accept. With that settled in advance, the decision takes minutes, and nobody has to negotiate it during the outage.",
     "distractor_rationales": {
-      "B": "Automatic failover for every blip can cause unnecessary disruption.",
-      "C": "The shift engineer may lack the business authority for the decision.",
-      "D": "The vendor does not own the organization's business decisions."
+      "B": "A contact list matters, but the people were already there. They could not agree on a decision.",
+      "C": "The recovery order matters once the failover starts. Here nobody had the authority to start it.",
+      "D": "Step times help with planning, but they do not say who makes the decision."
     },
     "references_topic": "Disaster declaration authority",
     "version": "0.3"
@@ -558,19 +558,19 @@
     "subtopic": "DR plan testing",
     "difficulty": "medium",
     "type": "application",
-    "stem": "A bank wants to prove that its recovery site can process real transactions, without taking the primary site offline. Which test type fits?",
+    "stem": "A bank wants to show that its recovery site can carry the workload, without taking the primary site offline. Which test type fits?",
     "options": {
-      "A": "A tabletop walk-through of the plan with the recovery team in a conference room",
-      "B": "A parallel test",
-      "C": "A full-interruption test that shuts down the primary data center",
-      "D": "A checklist review of the plan's contact lists and procedures"
+      "A": "A tabletop walk-through",
+      "B": "A parallel test run",
+      "C": "A full-interruption test",
+      "D": "A checklist review"
     },
     "answer": "B",
-    "explanation": "A parallel test brings the recovery site up and processes real workloads alongside production, which keeps running normally.",
+    "explanation": "In a parallel test, the recovery site comes up and runs the workload while production carries on as usual. The bank can compare the results of the two sites. It does not prove that the final switch from one site to the other works, which takes a full-interruption test.",
     "distractor_rationales": {
-      "A": "A tabletop does not process transactions.",
-      "C": "Full interruption takes the primary site offline, which the bank wants to avoid.",
-      "D": "A checklist review does not exercise systems."
+      "A": "A tabletop is a discussion of the plan. No systems run at the recovery site.",
+      "C": "A full interruption takes the primary site offline, which the bank wants to avoid.",
+      "D": "A checklist review confirms what the plan says. It does not run any systems."
     },
     "references_topic": "Parallel testing",
     "version": "0.3"
@@ -630,19 +630,19 @@
     "subtopic": "Digital forensics",
     "difficulty": "hard",
     "type": "application",
-    "stem": "A cloud virtual machine shows signs of compromise, and the operations team wants to terminate it and launch a clean one. What should the responder do FIRST?",
+    "stem": "A cloud virtual machine shows signs of compromise, and the responder has already isolated it from the network. The operations team wants to terminate it and launch a clean one. What should the responder do FIRST?",
     "options": {
-      "A": "Snapshot the disk and capture memory before termination",
-      "B": "Terminate the instance at once to stop the attacker and then review billing logs",
-      "C": "Reboot the instance to clear the attacker's processes before collecting anything",
-      "D": "Detach the network interface, then terminate the instance"
+      "A": "Capture memory and snapshot the disk before termination",
+      "B": "Terminate it now, and rely on the cloud audit logs",
+      "C": "Reboot it to clear the malware, then copy the disk",
+      "D": "Snapshot the disk, then terminate it and start clean"
     },
     "answer": "A",
-    "explanation": "Terminating a cloud instance destroys its disk and memory. Snapshots and memory capture preserve evidence while it still exists.",
+    "explanation": "Terminating a cloud machine usually destroys its memory and often its disk. Malware may exist only in memory, so both are captured while the machine still runs. It is already isolated, so taking the time to do this adds little risk. Then the team can terminate it and launch a clean one.",
     "distractor_rationales": {
-      "B": "Terminating first destroys the evidence.",
-      "C": "Rebooting loses volatile memory.",
-      "D": "Isolating is reasonable, but terminating destroys the memory and disk evidence."
+      "B": "Audit logs show calls to the cloud provider, not what ran inside the machine. Terminating it destroys that evidence.",
+      "C": "A reboot erases what was running in memory, and it changes files on the disk.",
+      "D": "The snapshot saves the disk, but whatever was running in memory is lost."
     },
     "references_topic": "Cloud forensic acquisition",
     "version": "0.3"
@@ -654,19 +654,19 @@
     "subtopic": "Change management",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "The change advisory board is backlogged, partly because teams must submit routine monthly certificate renewals for full review. What is the BEST improvement?",
+    "stem": "The change advisory board (CAB) is three weeks behind. A third of its queue is monthly certificate renewals, which follow the same tested steps each time and have not failed in two years. What is the BEST improvement?",
     "options": {
-      "A": "Stop requiring change records for certificate renewals and let teams proceed freely",
-      "B": "Classify them as pre-approved standard changes with a tested procedure",
-      "C": "Add more members to the CAB so it can review more changes in each meeting",
-      "D": "Hold CAB meetings only once a quarter to reduce the administrative overhead"
+      "A": "Let one CAB member approve the renewals by email between meetings",
+      "B": "Make renewals a pre-approved standard change, and record each one",
+      "C": "Submit each month's renewals to the CAB as a single combined change",
+      "D": "Handle the renewals as emergency changes, and review them afterward"
     },
     "answer": "B",
-    "explanation": "Low-risk, repeatable changes can be pre-approved as standard changes. They still follow a documented procedure and are recorded, which frees the CAB to focus on risky changes.",
+    "explanation": "A low-risk change that follows a tested procedure can be approved once, as a standard change. Teams then do it without waiting, and each renewal is still recorded. The CAB gets time for changes that need judgment. If a renewal ever fails, the approval for that type of change is reviewed.",
     "distractor_rationales": {
-      "A": "Dropping records entirely removes tracking and accountability.",
-      "C": "A larger CAB does not reduce the volume of routine reviews.",
-      "D": "Less frequent meetings increase the backlog."
+      "A": "This is quicker, but a person still has to approve work whose risk is already known.",
+      "C": "The CAB gets fewer requests, but it still reviews the same routine work each month.",
+      "D": "The emergency process is for urgent fixes. Using it for planned work weakens it and adds reviews afterward."
     },
     "references_topic": "Standard changes",
     "version": "0.3"

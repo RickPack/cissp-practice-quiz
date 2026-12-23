@@ -102,19 +102,19 @@
     "subtopic": "Incident management",
     "difficulty": "easy",
     "type": "managerial_best_first_most",
-    "stem": "Two incidents are reported at the same time: a defaced internal wiki page and ransomware spreading on file servers. How should the team decide which to handle first?",
+    "stem": "Two incidents are reported at about the same time: a defaced public web page that reporters are asking about, and ransomware moving across the file servers. One team is available. Which should it handle first, and why?",
     "options": {
-      "A": "Handle them in the order the reports arrived",
-      "B": "Handle the one that is easier to fix first",
-      "C": "Handle the one reported by the most senior manager first",
-      "D": "Handle the one with the greater impact and urgency"
+      "A": "The web page, because the public can see it",
+      "B": "The web page, because it is quicker to fix",
+      "C": "The ransomware, because it is harder to fix",
+      "D": "The ransomware, because the damage is growing"
     },
     "answer": "D",
-    "explanation": "Triage ranks incidents by impact and urgency. Spreading ransomware threatens the business far more than a defaced internal page.",
+    "explanation": "Triage ranks incidents by impact and urgency. Ransomware that is still moving gets worse with each minute, so containing it comes first. The web page matters too, and the communications team can answer the reporters while the technical team works.",
     "distractor_rationales": {
-      "A": "Arrival order ignores severity.",
-      "B": "Ease of fixing does not reflect risk.",
-      "C": "Seniority of the reporter does not determine severity."
+      "A": "Public attention is one kind of impact, but the page is a small, stable problem. The ransomware is destroying more data each minute.",
+      "B": "Fixing the easy one first gives the ransomware more time to encrypt files.",
+      "C": "The order depends on impact and urgency. How hard the fix is does not decide it."
     },
     "references_topic": "Incident triage",
     "version": "0.4"
@@ -202,7 +202,7 @@
     "options": {
       "A": "They keep a continuous record of everyone who enters",
       "B": "They are harder to bypass than electronic locks",
-      "C": "They deter intruders more than visible cameras do",
+      "C": "They perform the same way throughout a long shift",
       "D": "They can use judgment to respond to unexpected situations"
     },
     "answer": "D",
@@ -210,7 +210,7 @@
     "distractor_rationales": {
       "A": "Continuous recording is a camera's strength. Guards bring judgment.",
       "B": "Guards can be distracted or deceived. Their advantage is judgment, not being unbeatable.",
-      "C": "Deterrence comes from both. The distinctive advantage of guards is judgment in unexpected situations."
+      "C": "Consistency is a strength of automated controls. Guards get tired and distracted."
     },
     "references_topic": "Security guards",
     "version": "0.4"
@@ -486,19 +486,19 @@
     "subtopic": "Change management",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "Developers can deploy straight to production without a change ticket, and several outages were traced to unreviewed changes. What is the BEST control?",
+    "stem": "Developers deploy to production through a shared pipeline. Several outages came from changes that nobody had reviewed, although the rules call for an approved change record. What is the BEST control?",
     "options": {
-      "A": "Ask developers to open change tickets after each deployment is finished",
-      "B": "Hold a monthly meeting to discuss the changes that caused problems",
-      "C": "Remove all developers' access to every environment, including their development ones",
-      "D": "Require an approved change record before the pipeline deploys to production"
+      "A": "Have the pipeline email the CAB when a change has no approved record",
+      "B": "Have the developers confirm each quarter that they know the rules",
+      "C": "Have the operations team run the deployments for the developers",
+      "D": "Have the pipeline stop a deployment that has no approved record"
     },
     "answer": "D",
-    "explanation": "Building the approval check into the deployment pipeline makes change control automatic: nothing reaches production without an approved change.",
+    "explanation": "A check inside the pipeline applies the rule to each deployment, so a change without an approved record does not reach production. It is also quick, because nobody has to look the record up by hand. Urgent fixes need a path as well, usually an emergency approval that the pipeline accepts and that is reviewed afterward.",
     "distractor_rationales": {
-      "A": "After-the-fact tickets do not prevent bad changes.",
-      "B": "Monthly discussion reacts after outages happen.",
-      "C": "Removing all access blocks development work."
+      "A": "The email reports the change, but by then it is already in production.",
+      "B": "The developers probably know the rules. A reminder still depends on people following them under pressure.",
+      "C": "This changes who deploys. Operations could still deploy a change that nobody reviewed."
     },
     "references_topic": "Enforcing change control through pipelines",
     "version": "0.4"
@@ -654,19 +654,19 @@
     "subtopic": "Detective and preventive controls",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A newly deployed inline IPS blocked legitimate payroll traffic, causing a costly outage. What is the BEST way to deploy IPS rules going forward?",
+    "stem": "A new inline IPS blocked payroll traffic and caused an outage. The vendor releases new rules each week. The company wants to avoid another outage without leaving long gaps in protection. What is the BEST way to handle new rules?",
     "options": {
-      "A": "Remove the IPS permanently and rely on the network firewall alone",
-      "B": "Enable every rule in blocking mode and fix any false positives when users complain",
-      "C": "Run new rules in detect-only mode, tune them, then enable blocking selectively",
-      "D": "Place the IPS out of band so that it can never affect production traffic"
+      "A": "Turn on blocking at once for rules the vendor rates as high confidence",
+      "B": "Test new rules in a lab with sample traffic, then turn on blocking",
+      "C": "Run new rules in alert mode on live traffic, tune, then turn on blocking",
+      "D": "Run new rules in alert mode, and turn on blocking after an attack is seen"
     },
     "answer": "C",
-    "explanation": "Observing rules in detect-only mode reveals false positives in the real environment. Blocking can then be enabled for rules proven accurate.",
+    "explanation": "Alert mode on live traffic shows what a rule would have blocked, without blocking it. The team fixes false positives and then turns on blocking for the rules that proved accurate. A short, fixed trial period keeps the gap small. A rule for a flaw under active attack may go to blocking sooner, with a quick way to undo it.",
     "distractor_rationales": {
-      "A": "Removing the IPS gives up valuable prevention.",
-      "B": "Letting users find false positives means more outages.",
-      "D": "Out-of-band placement turns the IPS into an IDS and gives up blocking."
+      "A": "The vendor's rating comes from other networks. A rule can still match this company's payroll traffic.",
+      "B": "A lab test helps, but sample traffic often leaves out in-house applications such as payroll.",
+      "D": "This waits for an attack before it protects anything, which leaves the gap the company wants to avoid."
     },
     "references_topic": "Tuning IPS before blocking",
     "version": "0.4"
@@ -678,19 +678,19 @@
     "subtopic": "Patch and vulnerability management",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "Users have local administrator rights and install their own software, so the patch team cannot keep third-party applications up to date. What is the BEST long-term fix?",
+    "stem": "Users have local administrator rights and install their own software. The patch team cannot keep it up to date, because nobody knows what is installed. Many of the applications are needed for work. What is the BEST long-term fix?",
     "options": {
-      "A": "Scan user laptops weekly and email users the list of outdated applications",
-      "B": "Allow users to keep installing software but ask them to enable auto-update",
-      "C": "Block all third-party applications, including those the business relies on",
-      "D": "Remove local admin rights and deploy approved software centrally"
+      "A": "Keep the rights, and add an agent that patches common applications",
+      "B": "Remove the rights, and have the help desk install software by hand",
+      "C": "Keep the rights, and block installers that are not on an approved list",
+      "D": "Remove the rights, and offer approved software from a central catalog"
     },
     "answer": "D",
-    "explanation": "Without local admin rights, users cannot install unmanaged software, and central deployment gives the patch team an inventory it can keep current.",
+    "explanation": "Without administrator rights, users cannot add software that nobody knows about, and malware they run has less power. A central catalog gives them the applications they need, keeps an inventory, and sends out updates. The company also needs a quick way to request something new, or people will look for workarounds.",
     "distractor_rationales": {
-      "A": "Emails put patching on users and do not scale.",
-      "B": "Auto-update is inconsistent and leaves unknown software in place.",
-      "C": "Blocking needed applications disrupts the business."
+      "A": "The agent helps with common applications, but users can still install others that it does not know about.",
+      "B": "Removing the rights is sound, but software installed by hand still has to be tracked and patched by hand.",
+      "C": "Local administrators can often get around such a block, and the approved applications would still need patching."
     },
     "references_topic": "Local admin rights and third-party patching",
     "version": "0.4"

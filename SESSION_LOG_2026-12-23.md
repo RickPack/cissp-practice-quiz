@@ -476,3 +476,34 @@ All six pass. Key length rank 20% / 32% / 17% / 31%. Extreme words, key / wrong 
 - All 19 changed questions, plus 1 untouched one to reach the 20-question minimum, opened in the app at 390 px: no sideways scrolling, no page errors. Not tested on a real iPhone.
 - Gemini cost so far: $0.82 of $5.00.
 - Review file: `validation/full-pass/D6-before-after.md`.
+
+# Full pass: D7 (all of domain 7)
+
+- **Evaluated:** all 125 domain 7 questions the pilot did not touch. A strong Claude model and Gemini 3.8 Flash each matched all 125 keys with the question showing. Gemini had no ties. The Claude model had one, D7-0104, which is now fixed. Then each question was read by hand. The sorted list is in `validation/full-pass/d7-evaluation.json`.
+- **Sorted under `scope_from_d1b`:** 107 LEAVE, 8 LIGHT FIX, 10 REWRITE, 0 ASK RICK.
+- **Rewritten:** D7-0042, D7-0045, D7-0055, D7-0060, D7-0070, D7-0086, D7-0093, D7-0094, D7-0107, D7-0118.
+- **Light fixes:** D7-0001 and D7-0056 (sources differ on whether a parallel test handles real transactions), D7-0019 (the tool now reverts only changes with no ticket, so an urgent fix survives), D7-0043 (the point is now the missing permission, because rules on excluding evidence vary), D7-0059 (the machine is already isolated; memory now comes before disk), D7-0074 (many sources call guards a stronger deterrent, so that wrong answer is replaced), D7-0104 (current signatures and 60 days without a restart rule out the second answer), D7-0113 (many programs require destruction).
+- **Left alone:** D7-0001 and D7-0056 still test nearly the same thing. Nothing in them is wrong.
+- No keyed letter changed. `bank_version` 1.8 to 1.9.
+
+## Blind tests (one revision round)
+| Test | Before | After | Target |
+|---|---|---|---|
+| Question showing, strong Claude model, 18 changed | all right, one tie | **18 of 18**, no ties, in both rounds | 90% |
+| Question showing, Gemini Flash, 18 changed | all right | **18 of 18**, no ties, in both rounds | 90% |
+| Options only, Haiku, 10 rewrites, 3 shuffles | not run | 7, 8, 7 of 10 | none |
+| Options only, Haiku, 20 control questions | not run | 17, 19, 17 of 20 | none |
+| Options only, Gemini Flash, 10 rewrites, 3 shuffles | 29 of 30 in all | 27 of 30 in all | none |
+| Options only, Gemini Flash, 20 control questions | 57 of 60 in all | 55 of 60 in all | none |
+
+- **The revision:** in round 1 the strong Claude model noted that the key of D7-0059 listed the disk before memory. The order is now memory first. All 18 were then read again by both readers. The options-only tests were not repeated, because D7-0059 is not a rewrite.
+- The round 2 notes are saved beside each question in the review file. The main ones: D7-0113 depends on the classification rules, and D7-0019 needs a quick ticket for urgent fixes. Both explanations already say so.
+
+## Gates on the 18
+All six pass. Key length rank 28% / 33% / 22% / 17%. Extreme words, key / wrong answers: 0.0% / 0.0%. The first draft failed one gate (key longest in 39%), which was fixed before any blind test.
+
+## Verification
+- JavaScript 315 pass, Python 43 pass. Validator: 0 failures, 0 warnings.
+- All 18 changed questions, plus 2 untouched ones to reach the 20-question minimum, opened in the app at 390 px: no sideways scrolling, no page errors. Not tested on a real iPhone.
+- Gemini cost so far: $0.90 of $5.00.
+- Review file: `validation/full-pass/D7-before-after.md`.

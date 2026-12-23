@@ -198,18 +198,18 @@
     "subtopic": "Configuration management",
     "difficulty": "medium",
     "type": "application",
-    "stem": "Monthly audits keep finding servers whose settings no longer match the approved baseline. Administrators must keep the ability to fix outages, and they already file change tickets, but ad hoc changes still happen on the servers. Which control BEST addresses this?",
+    "stem": "Monthly audits keep finding servers whose settings no longer match the approved baseline. Administrators must be able to make urgent fixes, and most of them file change tickets, but some settings are changed without one. Which control BEST addresses this?",
     "options": {
       "A": "Remove administrators' rights to change server settings",
-      "B": "Automated drift detection that restores the baseline",
+      "B": "Automated drift detection that reverts changes with no ticket",
       "C": "Require peer review of each change ticket before approval",
       "D": "Run the configuration audits weekly instead of monthly"
     },
     "answer": "B",
-    "explanation": "Automated configuration management continuously compares systems to the desired state, alerts on drift, and restores the approved settings.",
+    "explanation": "Automated tools compare each server with its approved settings all the time. A change that matches a ticket stays. A change without one raises an alert and is rolled back. An urgent fix needs at least a quick ticket, so that the tool leaves it in place and someone reviews it afterward.",
     "distractor_rationales": {
-      "A": "Admins still need to make legitimate changes. Drift detection with remediation keeps the baseline.",
-      "C": "Review improves the tickets, but ad hoc changes made outside them still slip through without automated detection.",
+      "A": "Administrators still need to make proper changes, including urgent ones.",
+      "C": "Review improves the tickets, but the changes that cause the drift never had a ticket.",
       "D": "More frequent audits find drift sooner but still do not correct it."
     },
     "references_topic": "Configuration drift",

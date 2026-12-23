@@ -150,7 +150,7 @@
     "subtopic": "Patch and vulnerability management",
     "difficulty": "easy",
     "type": "application",
-    "stem": "A critical patch was installed on this server last week, and the change record confirms it was the correct server. A scan run yesterday still reports the flaw. What is the MOST likely cause?",
+    "stem": "A critical patch was installed on a server last week, and the change record confirms that it was the correct server. A scan run yesterday, with current signatures, still reports the flaw. The server has been running without interruption for 60 days. What is the MOST likely cause?",
     "options": {
       "A": "The server's firewall is blocking the scanner",
       "B": "The server has not been rebooted to complete the patch",
@@ -158,11 +158,11 @@
       "D": "The scan used an outdated vulnerability signature set"
     },
     "answer": "B",
-    "explanation": "Many patches take effect only after a restart. Patch verification should confirm reboots and rescan to prove the fix is active.",
+    "explanation": "Many patches replace files on disk, but the old code stays in memory until the service or the server restarts. Sixty days without a restart means that the vulnerable version is probably still running. Checking a patch includes confirming the restart and scanning again.",
     "distractor_rationales": {
       "A": "A blocked scanner usually reports nothing at all, not a specific unpatched flaw.",
       "C": "The change record confirms the correct server was patched.",
-      "D": "Outdated signatures cause missed findings, not a report of a flaw that has already been fixed."
+      "D": "The scan used current signatures. Old signatures also tend to miss new flaws, not report fixed ones."
     },
     "references_topic": "Verifying patch installation",
     "version": "1.0"
@@ -222,19 +222,19 @@
     "subtopic": "Investigations and evidence",
     "difficulty": "medium",
     "type": "knowledge",
-    "stem": "When building a case against a suspected insider, investigators often examine means, opportunity, and what else?",
+    "stem": "Files were deleted from a server. Investigators learn that one suspect was refused a promotion the week before. When they weigh means, opportunity, and motive, what does this fact support?",
     "options": {
-      "A": "Motive",
-      "B": "Media",
-      "C": "Metadata",
-      "D": "Mitigation"
+      "A": "Motive, the reason to act",
+      "B": "Means, the ability to act",
+      "C": "Opportunity, the chance to act",
+      "D": "Proof, the evidence of the act"
     },
     "answer": "A",
-    "explanation": "Means, opportunity, and motive help investigators assess whether a suspect could and would have committed the act.",
+    "explanation": "Motive is why someone would act, means is whether they could, and opportunity is whether they had the chance. Looking at all three helps investigators narrow a list of suspects. It does not prove who did it. That takes evidence such as logs and forensic findings.",
     "distractor_rationales": {
-      "B": "Media may hold evidence but is not one of the three elements.",
-      "C": "Metadata is a type of evidence, not a case element.",
-      "D": "Mitigation relates to response, not suspect analysis."
+      "B": "Means would be the skill or access needed, such as an administrator password.",
+      "C": "Opportunity would be the chance to do it, such as being logged in when the files were deleted.",
+      "D": "A grievance suggests a reason. It does not show that this person deleted the files."
     },
     "references_topic": "Means, opportunity, and motive",
     "version": "1.0"
@@ -370,13 +370,13 @@
     "options": {
       "A": "Overwrite it once with zeros, then reuse it in the lab",
       "B": "Encrypt the drive and then move it into the lab",
-      "C": "Only reuse it after an approved purge, or destroy it",
+      "C": "Reuse it after an approved purge, or else destroy it",
       "D": "Reuse it after a supervisor signs off on the transfer"
     },
     "answer": "C",
-    "explanation": "Moving media to a lower classification requires approved sanitization, and many policies simply require destruction. A quick format leaves data recoverable.",
+    "explanation": "Moving media to a lower classification takes a method that the classification rules approve for that type of media, with a record that it was done. Many programs do not accept a purge for Secret media, especially for solid-state drives, and require physical destruction. If in doubt, destroy the drive and use a new one in the lab.",
     "distractor_rationales": {
-      "A": "A single overwrite is a clear, not the purge needed to move from Secret to Unclassified.",
+      "A": "A single overwrite protects against simple recovery tools. It is not approved for moving media from Secret to Unclassified.",
       "B": "Encryption does not remove the Secret data already on the drive.",
       "D": "A signature does not remove classified data."
     },
@@ -486,19 +486,19 @@
     "subtopic": "Disaster recovery",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "After a data center loss, teams begin restoring business applications first, but none work because authentication and DNS are still down. What should the DR plan have specified?",
+    "stem": "After a data center loss, teams restore the order system first, because the business impact analysis ranks it highest. It does not start, because authentication and DNS are still down. What should the disaster recovery plan have specified?",
     "options": {
-      "A": "Restoring the systems with the most users first",
-      "B": "Letting each team restore its systems whenever it is ready",
-      "C": "Restoring the largest systems first, since they take longest",
-      "D": "A recovery order based on dependencies, starting with core services"
+      "A": "A shorter recovery time objective for the order system",
+      "B": "A second recovery team to work on the other systems",
+      "C": "A recovery order that follows the business ranking",
+      "D": "A recovery order that follows technical dependencies"
     },
     "answer": "D",
-    "explanation": "Applications depend on core infrastructure such as identity, DNS, and networking. The plan should sequence recovery by dependency and business priority.",
+    "explanation": "Most applications need core services such as networking, DNS, and authentication, so those come back first even though no customer asks for them. After that, the business ranking decides which applications follow. A plan should map these dependencies, and a recovery test should confirm that the map is right.",
     "distractor_rationales": {
-      "A": "User count ignores dependencies. Core services such as authentication and DNS must come first.",
-      "B": "Uncoordinated recovery wastes time.",
-      "C": "Size does not determine dependency."
+      "A": "A shorter target does not help. The system cannot start without the services it needs.",
+      "B": "More people help, but without an order they would not know that authentication and DNS come first.",
+      "C": "The teams did follow the business ranking. It does not show what each system needs in order to start."
     },
     "references_topic": "Recovery sequencing",
     "version": "1.0"
