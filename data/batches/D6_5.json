@@ -152,17 +152,17 @@
     "type": "knowledge",
     "stem": "What does a restore test prove that a successful backup job log does not?",
     "options": {
-      "A": "That the backup software license is still valid for the year",
-      "B": "That the backup job ran at the scheduled time last night",
-      "C": "That the data can actually be recovered and used",
-      "D": "That the backup storage has enough free space left"
+      "A": "That the job copied the files it was told to copy",
+      "B": "That the backup finished within its nightly window",
+      "C": "That a working system can be rebuilt from the copy",
+      "D": "That a second copy was sent to the offsite location"
     },
     "answer": "C",
-    "explanation": "A job log shows that a backup ran. Only restoring and checking the data shows it is complete, uncorrupted, and usable.",
+    "explanation": "A job log shows that a backup ran. It cannot show that the copy is complete, consistent, and usable, or that the steps for rebuilding the system work. Restoring the system and checking it is the way to find out before a real outage does.",
     "distractor_rationales": {
-      "A": "License validity is unrelated.",
-      "B": "The job log already shows timing.",
-      "D": "Free space does not prove recoverability."
+      "A": "The job log already reports which files were copied. It does not show whether they are usable.",
+      "B": "The job log already shows when the backup started and finished.",
+      "D": "A transfer log shows this. A restore from the local copy says nothing about the offsite one."
     },
     "references_topic": "What restore tests prove",
     "version": "1.0"
@@ -198,19 +198,19 @@
     "subtopic": "Audits and SOC reports",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "Under which attestation standard are SOC reports issued in the United States?",
+    "stem": "Which standard is usually named as the basis for SOC reports issued in the United States?",
     "options": {
-      "A": "SSAE 18",
+      "A": "SSAE No. 18",
       "B": "ISO/IEC 27001",
-      "C": "PCI DSS",
-      "D": "NIST SP 800-53"
+      "C": "PCI DSS 4.0",
+      "D": "NIST 800-53"
     },
     "answer": "A",
-    "explanation": "SOC reports are attestation engagements performed under the AICPA's SSAE 18. ISAE 3402 is the international counterpart for service organization controls.",
+    "explanation": "SOC reports follow the attestation standards of the AICPA. SSAE 18 is the statement usually named, and later ones, such as SSAE 21, have updated parts of it. Outside the United States, ISAE 3402 is the counterpart for SOC 1 reports.",
     "distractor_rationales": {
-      "B": "ISO/IEC 27001 is a management system standard with its own certification.",
-      "C": "PCI DSS is a payment card security standard.",
-      "D": "NIST SP 800-53 is a control catalog."
+      "B": "ISO/IEC 27001 sets requirements for an information security program and has its own certification.",
+      "C": "PCI DSS sets requirements for protecting payment card data and has its own assessments.",
+      "D": "NIST SP 800-53 is a catalog of security and privacy controls, not a standard for auditors' reports."
     },
     "references_topic": "SSAE 18",
     "version": "1.0"
@@ -536,17 +536,17 @@
     "type": "knowledge",
     "stem": "In a SOC report, what does an unqualified opinion from the service auditor mean?",
     "options": {
-      "A": "The auditor's report lists no exceptions in testing at all",
-      "B": "The auditor found so many exceptions that no opinion could be given",
-      "C": "Controls were fairly described and well designed, and for Type II, effective",
-      "D": "The report covers only control design at a single point in time"
+      "A": "The auditor's tests found no exceptions in the sampled controls",
+      "B": "The auditor could not gather enough evidence to form an opinion",
+      "C": "The auditor found no material problem in the description or controls",
+      "D": "The auditor examined the design of the controls but not their operation"
     },
     "answer": "C",
-    "explanation": "An unqualified, or clean, opinion means the auditor found no material problems with the description, design, and, in a Type II, operating effectiveness.",
+    "explanation": "An unqualified, or clean, opinion means that the auditor found no material problem. The system description is fair, and the controls are suitably designed. In a Type II report, it also means that they operated effectively over the period. Customers should still read the exceptions, because some may matter to them.",
     "distractor_rationales": {
-      "A": "An unqualified opinion can still include some testing exceptions that were not material.",
-      "B": "Inability to form an opinion is a disclaimer.",
-      "D": "That describes a Type I report, not what an unqualified opinion means."
+      "A": "An unqualified opinion can still list exceptions, as long as they were not serious enough to change the conclusion.",
+      "B": "This describes a disclaimer of opinion.",
+      "D": "This describes a Type I report. An unqualified opinion can appear in a Type I or a Type II report."
     },
     "references_topic": "Unqualified audit opinions",
     "version": "1.0"
@@ -606,19 +606,19 @@
     "subtopic": "Log review",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A company collects 10 million log events per day, and two analysts are supposed to review them manually. What is the BEST approach?",
+    "stem": "A company collects 10 million log events per day, and two analysts read as many as they can by hand. A regulator requires the company to keep several of the sources. What is the BEST approach?",
     "options": {
-      "A": "Send all events to the analysts in daily summary emails",
-      "B": "Automate correlation and alerting, and focus manual review on high-risk events",
-      "C": "Stop collecting logs from all but the three most important systems",
-      "D": "Review a random sample of 100 events each day and ignore the rest"
+      "A": "Drop low-severity events before they are stored, and read the ones that remain",
+      "B": "Let correlation rules raise alerts, and focus manual review on high risk",
+      "C": "Hire more analysts, and give each one a fixed share of the sources to read",
+      "D": "Store the events, and search them when users or partners report an incident"
     },
     "answer": "B",
-    "explanation": "Automation handles volume, and people add value where judgment matters, such as high-risk alerts and privileged activity.",
+    "explanation": "Correlation rules can check each event and link related ones across sources, which people cannot do at this volume. Analysts add the most where judgment matters, such as alerts, privileged activity, and unusual patterns. The rules need regular tuning, so that false alarms do not become the new flood.",
     "distractor_rationales": {
-      "A": "Summaries of ten million events are still unreadable. Automation must pick out what matters.",
-      "C": "Dropping sources creates blind spots.",
-      "D": "Random sampling misses targeted attacks."
+      "A": "Low-severity events can reveal an attack when they are put together, and some of them may be records the regulator requires.",
+      "C": "More people help a little, but nobody can read millions of events by hand. Splitting the sources also hides attacks that cross them.",
+      "D": "Stored logs help an investigation, but waiting for a report means that attacks run unnoticed until someone else sees them."
     },
     "references_topic": "Scaling log review",
     "version": "1.0"
@@ -654,19 +654,19 @@
     "subtopic": "Breach and attack simulation",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "Breach and attack simulation shows that 60% of tested techniques are prevented. The board asks the team to reach 100%. What is the BEST response?",
+    "stem": "A breach and attack simulation shows that 60% of the tested techniques are prevented, 25% are detected but not prevented, and 15% are missed. The board wants to know what the team will improve first. What is the BEST answer?",
     "options": {
-      "A": "Commit to 100% prevention within one quarter, whatever the cost",
-      "B": "Buy more prevention tools until the 100% target is reached",
-      "C": "Report the detection rate instead, since it looks higher",
-      "D": "Prioritize gaps by real-world threat relevance, using prevention and detection"
+      "A": "The techniques that are cheapest to block, to raise the 60% quickly",
+      "B": "The techniques that are detected, so that they are prevented instead",
+      "C": "The missed techniques, in the order that MITRE ATT&CK lists them",
+      "D": "The missed techniques seen in relevant threats, to block or detect"
     },
     "answer": "D",
-    "explanation": "Perfect prevention is unrealistic. Closing the gaps most relevant to likely attackers, and making sure other techniques are detected, gives the best risk reduction.",
+    "explanation": "A missed technique is one that nobody would notice, so that group comes first. Within it, threat intelligence shows which techniques the company's likely attackers use. Some cannot be blocked without disrupting work, and for those a reliable alert is a good result. Preventing 100% of techniques is not a realistic goal.",
     "distractor_rationales": {
-      "A": "100% prevention is not achievable, and chasing it wastes resources.",
-      "B": "100% prevention is unrealistic, and buying tools without prioritizing wastes money.",
-      "C": "Changing the metric to look better misleads the board."
+      "A": "This improves the number quickly, but a cheap block may stop a technique that no likely attacker uses.",
+      "B": "These already raise an alert, so the team can respond. The missed techniques give an attacker a path that nobody sees.",
+      "C": "This is the right group, but the order of the ATT&CK matrix is not a ranking of risk."
     },
     "references_topic": "Prioritizing simulation gaps",
     "version": "1.0"

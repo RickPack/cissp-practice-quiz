@@ -174,19 +174,19 @@
     "subtopic": "Audits and SOC reports",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "Which SOC report is intended for general public distribution, for example on a provider's website?",
+    "stem": "A vendor publishes a SOC 3 report on its website. What does this report leave out that a SOC 2 Type II report on the same service would include?",
     "options": {
-      "A": "SOC 1 Type II covering controls over financial reporting",
-      "B": "SOC 2 Type II restricted to customers under a nondisclosure agreement",
-      "C": "SOC 1 Type I covering the design of controls at one point in time",
-      "D": "SOC 3"
+      "A": "The service auditor's opinion",
+      "B": "The trust services categories covered",
+      "C": "The vendor's written assertion",
+      "D": "The auditor's tests and their results"
     },
     "answer": "D",
-    "explanation": "A SOC 3 report is a general-use summary of the trust services criteria without the detailed test results, so it can be shared publicly.",
+    "explanation": "A SOC 3 report is a short, general-use report based on the same Trust Services Criteria as SOC 2. It gives the opinion but not the detailed tests and results, so it can be shared publicly. A customer who needs that detail asks for the SOC 2 Type II report, usually under a nondisclosure agreement.",
     "distractor_rationales": {
-      "A": "SOC 1 reports are restricted to customers and their financial auditors.",
-      "B": "SOC 2 reports contain detailed testing and are restricted in distribution.",
-      "C": "SOC 1 reports, of either type, are restricted."
+      "A": "A SOC 3 report includes the auditor's opinion. That is its main value to the public.",
+      "B": "A SOC 3 report names the categories that were examined, such as security or availability.",
+      "C": "A SOC 3 report includes the vendor's assertion about its controls, just as a SOC 2 report does."
     },
     "references_topic": "SOC 3 reports",
     "version": "0.3"
@@ -200,17 +200,17 @@
     "type": "managerial_best_first_most",
     "stem": "A penetration test report will go to business system owners who are not technical. What is the BEST way to write each finding?",
     "options": {
-      "A": "Business impact, affected asset, and a clear fix with an owner and due date",
-      "B": "Include the full raw tool output so owners can see exactly what the testers observed",
-      "C": "List only the CVSS score so that owners can sort the findings on their own",
-      "D": "Use the tester's technical shorthand to keep the report as short as possible"
+      "A": "State the impact, the affected asset, and a clear fix",
+      "B": "Include the raw tool output, so that owners see the evidence",
+      "C": "Give the CVSS score, so that owners can rank the findings",
+      "D": "Describe the exploit steps, so that owners can repeat the test"
     },
     "answer": "A",
-    "explanation": "Owners act on findings they understand. Business impact, the specific asset, and a concrete fix with accountability turn a finding into a remediation task.",
+    "explanation": "Owners act on findings they understand. Plain wording about the impact, the asset, and the fix lets an owner decide what to do. The client then assigns someone to do the work and sets a due date. Technical evidence can go in an appendix.",
     "distractor_rationales": {
-      "B": "Raw tool output is hard for non-technical readers to interpret.",
-      "C": "A score alone does not explain the impact or the fix.",
-      "D": "Technical shorthand makes the report unusable for its audience."
+      "B": "Raw output is evidence for technical staff. Most business owners cannot tell from it what is at stake.",
+      "C": "A score helps with sorting, but it does not explain the impact on the business or how to fix the flaw.",
+      "D": "Exploit steps help the technical team confirm a fix. They do not tell a business owner why it matters."
     },
     "references_topic": "Writing actionable findings",
     "version": "0.3"
@@ -270,19 +270,19 @@
     "subtopic": "Log review",
     "difficulty": "medium",
     "type": "application",
-    "stem": "A user's account signs in from Chicago and, twenty minutes later, from Singapore. Neither sign-in used a known VPN. What does this MOST likely indicate?",
+    "stem": "A user's account signs in from a home broadband address in Chicago and, twenty minutes later, from one in Singapore. Neither address belongs to a VPN or a mobile carrier. What does this MOST likely indicate?",
     "options": {
-      "A": "A clock synchronization issue between the organization's authentication servers",
-      "B": "A roaming mobile device that switched between two different cellular carriers",
-      "C": "Normal behavior for employees who travel frequently for customer meetings",
-      "D": "Probable credential compromise that should be investigated"
+      "A": "A clock synchronization fault between the sign-in servers",
+      "B": "A phone that switched from one mobile carrier to another",
+      "C": "An employee who travels often to meet with customers",
+      "D": "A compromised credential that calls for an investigation"
     },
     "answer": "D",
-    "explanation": "No one can travel that distance in twenty minutes. Without a VPN or proxy to explain it, the pattern points to someone else using the credentials.",
+    "explanation": "Nobody can travel that far in twenty minutes. VPNs, proxies, and mobile roaming often cause false alarms of this kind, so an analyst checks for them first. With those ruled out, the likely explanation is that someone else has the user's credentials or session.",
     "distractor_rationales": {
-      "A": "Clock skew can distort log timestamps, but it does not change the geolocation of the source IP addresses, and credential compromise is the more likely cause.",
-      "B": "Changing carriers does not move a device across continents.",
-      "C": "Even frequent travelers cannot cross the Pacific in twenty minutes."
+      "A": "Clock errors can distort the timing, but the servers would have to disagree by most of a day to explain this trip.",
+      "B": "Roaming can make a phone appear to be in another country, but neither address belongs to a mobile carrier.",
+      "C": "Even a frequent traveler cannot get from Chicago to Singapore in twenty minutes."
     },
     "references_topic": "Impossible travel",
     "version": "0.3"
@@ -510,19 +510,19 @@
     "subtopic": "Audits and SOC reports",
     "difficulty": "medium",
     "type": "application",
-    "stem": "A vendor's most recent SOC 2 Type II report covers a period that ended seven months ago. What should the customer request to cover the gap?",
+    "stem": "A vendor's latest SOC 2 Type II report covers a period that ended two months ago. The next report is not due for several months. What should the customer request to cover the gap?",
     "options": {
-      "A": "A new SOC 1 Type I report prepared quickly by the vendor's own internal audit team",
-      "B": "A bridge letter from the vendor covering the period since the report ended",
-      "C": "The vendor's SOC 3 report for the same period",
-      "D": "A completed security questionnaire from the vendor"
+      "A": "A SOC 1 Type II report that covers the same service",
+      "B": "A bridge letter that covers the time since the report",
+      "C": "A SOC 3 report that covers the same period",
+      "D": "A security questionnaire filled in by the vendor"
     },
     "answer": "B",
-    "explanation": "A bridge (gap) letter is the vendor's statement that no material changes to controls have occurred since the report period. It covers the time until the next report.",
+    "explanation": "A bridge (gap) letter is the vendor's statement about whether the audited controls have changed since the report period ended. The auditor does not check it, so customers usually accept it for a short gap, often up to about three months. A longer gap calls for a new report or other evidence.",
     "distractor_rationales": {
-      "A": "A SOC 1 addresses financial reporting controls, and an internal report lacks independence.",
-      "C": "A SOC 3 covers the same period, so it does not fill the gap.",
-      "D": "A questionnaire is self-reported and not independently attested, so it gives much weaker assurance about the months since the report ended."
+      "A": "SOC 1 covers controls that matter to financial reporting, so it does not extend the assurance about security.",
+      "C": "A SOC 3 report for the same period ends on the same date, so the gap remains.",
+      "D": "A questionnaire describes controls in general. It does not say whether the audited controls have changed since the report."
     },
     "references_topic": "Bridge letters",
     "version": "0.3"
@@ -558,19 +558,19 @@
     "subtopic": "Misuse cases and coverage analysis",
     "difficulty": "hard",
     "type": "application",
-    "stem": "A threat model notes that a shopper could tamper with the price field in the checkout request. Which test case BEST reflects this threat?",
+    "stem": "A threat model notes that a shopper could change the price field in the checkout request. The web page already checks the price with JavaScript before it sends the request. Which test BEST reflects this threat?",
     "options": {
-      "A": "Confirm that the checkout page loads within two seconds on a typical mobile network",
-      "B": "Confirm that a shopper can add ten different items to the cart and pay for all of them",
-      "C": "Confirm that prices on the product page match the prices listed in the catalog",
-      "D": "Submit a checkout request with an altered price and expect the server to reject it"
+      "A": "Type a negative price on the page and expect an error message",
+      "B": "Check out normally and expect the total to match the catalog",
+      "C": "Replay an old checkout request and expect the server to refuse it",
+      "D": "Edit the price in transit and expect the server to refuse it"
     },
     "answer": "D",
-    "explanation": "A misuse case turns the threat into a test: the tester acts as the attacker and the expected result is that the server rejects or recalculates the tampered price.",
+    "explanation": "The threat is an altered request, so the test has to send one. Checks in the browser help honest shoppers, but anyone can change a request with a proxy tool. The expected result is that the server looks up the price itself and refuses the order or corrects the total.",
     "distractor_rationales": {
-      "A": "Page load time is a performance test.",
-      "B": "Adding items tests normal functionality, not abuse.",
-      "C": "Display accuracy does not test server-side validation of submitted prices."
+      "A": "This tests the script in the browser. An attacker skips the page and edits the request itself.",
+      "B": "This confirms normal behavior. The threat is a request that was changed on purpose.",
+      "C": "This tests for replayed orders, which is a different threat. The price in the old request is unchanged."
     },
     "references_topic": "Abuse cases from threat models",
     "version": "0.3"
@@ -606,19 +606,19 @@
     "subtopic": "Penetration testing",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A company wants to penetration test its application, which runs on a cloud provider's infrastructure. Before testing begins, what is MOST important?",
+    "stem": "A company plans a penetration test of its application, which runs on virtual machines at a public cloud provider. The provider's published policy lets customers test their own machines without asking. The plan also includes a denial-of-service test and a payment API that another company runs. What should happen before testing begins?",
     "options": {
-      "A": "Ask the testers to keep their traffic volume low so the cloud provider does not notice",
-      "B": "Confirm the provider's testing policy and get written authorization for the scope",
-      "C": "Tell the cloud provider's support team by phone on the morning the test starts",
-      "D": "Have the testers sign a nondisclosure agreement and then start immediately"
+      "A": "Start as planned, because the policy already covers the company's own machines",
+      "B": "Check the policy on denial-of-service tests, and get the API owner's consent",
+      "C": "Get the provider's written consent for the whole plan, including the payment API",
+      "D": "Take the payment API out, and run the denial-of-service test under the policy"
     },
     "answer": "B",
-    "explanation": "Testing without authorization can be illegal and may violate the provider's terms. The company must own or be authorized for every target and follow the provider's rules for what may be tested.",
+    "explanation": "Each target needs permission from whoever has the authority to give it. The provider's policy gives permission for some tests on the company's machines, so its limits have to be read. The API belongs to someone else, so its owner has to agree in writing. Testing without that permission can break contracts and the law.",
     "distractor_rationales": {
-      "A": "Trying to avoid notice does not make unauthorized testing legitimate.",
-      "C": "An informal phone call is not written authorization and may not meet the provider's policy.",
-      "D": "A nondisclosure agreement does not grant permission to test."
+      "A": "The policy covers the virtual machines. It may still restrict denial-of-service tests, and it does not cover another company's API.",
+      "C": "The provider can consent for its own platform. It cannot consent for the company that runs the API.",
+      "D": "This solves the API problem, but many providers restrict denial-of-service tests even on a customer's own machines."
     },
     "references_topic": "Authorization for testing hosted systems",
     "version": "0.3"
@@ -654,19 +654,19 @@
     "subtopic": "Security process data and metrics",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "Mean time to remediate vulnerabilities improved sharply after teams began closing tickets as \"risk accepted.\" What is the BEST response?",
+    "stem": "Mean time to remediate vulnerabilities fell from 40 days to 12 in one quarter. Most of the change came from tickets that teams closed as \"risk accepted,\" and nobody has checked whether those decisions were justified. What is the BEST response?",
     "options": {
-      "A": "Celebrate the improvement and set an even tighter remediation target next year",
-      "B": "Stop tracking mean time to remediate because teams can manipulate the measure",
-      "C": "Require that every accepted risk be approved by the CEO regardless of its severity",
-      "D": "Track remediations and exceptions separately and audit the closure reasons"
+      "A": "Count the accepted risks as open tickets until the flaw itself is fixed",
+      "B": "Require a director to approve each accepted risk from now on",
+      "C": "Track the number of critical flaws still open instead of the time",
+      "D": "Report fixes and accepted risks separately, and sample the closures"
     },
     "answer": "D",
-    "explanation": "The metric improved without risk going down. Reporting fixes and accepted risks separately, and sampling closure reasons, restores the metric's meaning.",
+    "explanation": "The number improved because of how tickets were closed, not because flaws were fixed. Separate figures show how fast teams really fix things and how much risk they are accepting. A sample of closures shows whether the acceptances had a good reason and the right approval, and the unjustified ones are reopened.",
     "distractor_rationales": {
-      "A": "Celebrating rewards the behavior that distorts the metric.",
-      "B": "Dropping the metric loses useful information instead of fixing it.",
-      "C": "CEO approval for every exception is impractical and not risk-based."
+      "A": "This stops the gaming, but it also reports properly approved exceptions as failures.",
+      "B": "Better approval helps with later tickets. The metric would still mix fixes with accepted risks, and the past closures would stay unchecked.",
+      "C": "Tickets closed as accepted would drop out of this count as well, so it can be gamed in the same way."
     },
     "references_topic": "Metric gaming",
     "version": "0.3"

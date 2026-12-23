@@ -438,3 +438,41 @@ All six pass. Key length rank 31% / 31% / 22% / 16%. Extreme words, key / wrong 
 - All 16 changed questions, plus 4 untouched ones to reach the 20-question minimum, opened in the app at 390 px: no sideways scrolling, no page errors. Not tested on a real iPhone.
 - Gemini cost so far: $0.78 of $5.00.
 - Review file: `validation/full-pass/D5-before-after.md`.
+
+# First answer locks once feedback is shown (app 0.16.0)
+
+- **Approved by Rick:** with feedback on, the first answer to a question now counts in the practice exam and in review sessions, as it already did in a Quick Sprint. A miss can no longer be corrected and hidden from the score and the review deck.
+- **What locks an answer:** seeing its feedback. The lock is saved with the session, so it survives a reload, a backup, and unticking the box. With feedback off, answers can be changed until the exam is submitted.
+- **Keyboard:** the up and down arrow keys used to pick an option as they passed over it, which would now lock it. They move the focus instead, and Space picks. The number and letter keys work as before.
+- **Side effect:** with feedback on, a mis-heard voice answer cannot be corrected. The README says so.
+- **Checked in the browser at 390 px:** 11 checks, including tap, keys, arrows, unticking, ticking again, and reload. All passed.
+
+# Full pass: D6 (all of domain 6)
+
+- **Evaluated:** all 115 domain 6 questions the pilot did not touch. A strong Claude model and Gemini 3.8 Flash each matched all 115 keys with the question showing, with no ties. Then each question was read by hand. The sorted list is in `validation/full-pass/d6-evaluation.json`.
+- **Sorted under `scope_from_d1b`:** 97 LEAVE, 8 LIGHT FIX, 10 REWRITE, 0 ASK RICK.
+- **D5-0104 (birthright access):** changed with the fix Rick approved. Wrong answer B is now "Access copied from the person who held the job before". The key keeps its meaning but now says "new employees in a role receive automatically", because "every" failed the extreme-word gate.
+- **Rewritten:** D6-0038, D6-0054, D6-0056, D6-0058, D6-0069, D6-0078, D6-0080, D6-0097, D6-0116, D6-0118.
+- **Light fixes:** D6-0016 (a SOC 3 report can also cover a year, so the question now asks for the tests and results), D6-0039 (the client sets the owner and due date), D6-0042 (rules out mobile roaming), D6-0052 (a bridge letter covers a short gap, so seven months became two; it is also unaudited, and one reason implied otherwise), D6-0063 (planning is done), D6-0082 (no fixed "next year"), D6-0099 (SSAE 18 has been updated; ISAE 3402 matches SOC 1 only), D6-0113 (exact meaning of an unqualified opinion).
+- No keyed letter changed. `bank_version` 1.7 to 1.8.
+
+## Blind tests (one round, no revision needed)
+| Test | Before | After | Target |
+|---|---|---|---|
+| Question showing, strong Claude model, 19 changed | all right | **19 of 19**, no ties | 90% |
+| Question showing, Gemini Flash, 19 changed | all right | **19 of 19**, no ties | 90% |
+| Options only, Haiku, 10 rewrites, 3 shuffles | not run | 7, 9, 7 of 10 | none |
+| Options only, Haiku, 20 control questions | not run | 18, 16, 17 of 20 | none |
+| Options only, Gemini Flash, 10 rewrites, 3 shuffles | 29 of 30 in all | 25 of 30 in all | none |
+| Options only, Gemini Flash, 20 control questions | 56 of 60 in all | 55 of 60 in all | none |
+
+- The strong Claude model left five notes. Four are points the new reasons or explanations already make (D6-0052, D6-0058, D6-0099, D6-0113). The fifth only says that D5-0104 is a domain 5 question.
+
+## Gates on the 19
+All six pass. Key length rank 20% / 32% / 17% / 31%. Extreme words, key / wrong answers: 0.0% / 0.0%. Governance words: 5.3% / 3.5%. The first draft made the key the longest option too often, and the second failed two gates (key shortest in 36%, and "every" in the D5-0104 key). All were fixed before any blind test.
+
+## Verification
+- JavaScript 315 pass (two new tests for the lock), Python 43 pass. Validator: 0 failures, 0 warnings.
+- All 19 changed questions, plus 1 untouched one to reach the 20-question minimum, opened in the app at 390 px: no sideways scrolling, no page errors. Not tested on a real iPhone.
+- Gemini cost so far: $0.82 of $5.00.
+- Review file: `validation/full-pass/D6-before-after.md`.

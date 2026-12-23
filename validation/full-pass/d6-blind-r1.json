@@ -1,0 +1,18 @@
+{
+ "note": "options only is for information (scope_from_d1b); question showing must reach 90%",
+ "haiku_options": {
+  "d6-r1-1": "DDACBCBDCBBDCBCDBAABADBCBCCCCC",
+  "d6-r1-2": "AABCBBDDBCCCCAADCDDCDBDBDBDBBC",
+  "d6-r1-3": "CCDDDDCDCBBBBBBCCCDCDADACDADAB"
+ },
+ "opus_showing": {
+  "d6-r1-b": "ADACAACCABDBDCAAAAA"
+ },
+ "opus_issues": {
+  "2": "SSAE 18 is the usual exam answer, but later standards (SSAE 20 and 21) have amended it, with SSAE 21 effective for reports dated from June 2022, so 'usually named' is doing the work.",
+  "6": "C is partly defensible because an accepted risk leaves the flaw in place, but properly accepted risks are not normally kept as open tickets; A is still better.",
+  "15": "A is a loose paraphrase: an unqualified opinion means the description is fairly presented and controls were suitably designed (and, for Type II, operated effectively) in all material respects, and exceptions can still exist.",
+  "17": "A bridge letter is an unaudited statement by the vendor's management, not auditor assurance, which the question does not make clear.",
+  "19": "This is an identity and access management (Domain 5) topic, so it looks out of place in a Domain 6 set, although the answer is clear."
+ }
+}

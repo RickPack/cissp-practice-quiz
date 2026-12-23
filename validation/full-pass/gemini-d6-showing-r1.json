@@ -1,0 +1,223 @@
+{
+  "model": "gemini-3.8-flash",
+  "thinking_level": "medium",
+  "test": "b",
+  "replies": {
+    "d6-r1-gb": {
+      "1": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "2": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "3": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "4": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "5": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "6": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "7": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "8": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "9": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "10": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "11": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "12": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "13": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "14": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "15": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "16": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "17": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "18": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "19": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      }
+    }
+  },
+  "questions": 19,
+  "scores": {
+    "all": {
+      "questions": 19,
+      "right_per_shuffle": [
+        19
+      ],
+      "share": 1.0,
+      "right_in_every_shuffle": 19
+    },
+    "by_domain": {
+      "D5": {
+        "questions": 1,
+        "right_per_shuffle": [
+          1
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 1
+      },
+      "D6": {
+        "questions": 18,
+        "right_per_shuffle": [
+          18
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 18
+      }
+    },
+    "by_type": {
+      "application": {
+        "questions": 5,
+        "right_per_shuffle": [
+          5
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 5
+      },
+      "knowledge": {
+        "questions": 6,
+        "right_per_shuffle": [
+          6
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 6
+      },
+      "managerial_best_first_most": {
+        "questions": 8,
+        "right_per_shuffle": [
+          8
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 8
+      }
+    },
+    "by_domain_and_type": {
+      "D5 knowledge": {
+        "questions": 1,
+        "right_per_shuffle": [
+          1
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 1
+      },
+      "D6 application": {
+        "questions": 5,
+        "right_per_shuffle": [
+          5
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 5
+      },
+      "D6 knowledge": {
+        "questions": 5,
+        "right_per_shuffle": [
+          5
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 5
+      },
+      "D6 managerial_best_first_most": {
+        "questions": 8,
+        "right_per_shuffle": [
+          8
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 8
+      }
+    }
+  },
+  "times_right": {
+    "D5-0104": 1,
+    "D6-0016": 1,
+    "D6-0038": 1,
+    "D6-0039": 1,
+    "D6-0042": 1,
+    "D6-0052": 1,
+    "D6-0054": 1,
+    "D6-0056": 1,
+    "D6-0058": 1,
+    "D6-0063": 1,
+    "D6-0069": 1,
+    "D6-0078": 1,
+    "D6-0080": 1,
+    "D6-0082": 1,
+    "D6-0097": 1,
+    "D6-0099": 1,
+    "D6-0113": 1,
+    "D6-0116": 1,
+    "D6-0118": 1
+  },
+  "missed": {
+    "d6-r1-gb": []
+  },
+  "ties": {
+    "d6-r1-gb": {}
+  },
+  "issues": {
+    "d6-r1-gb": {}
+  }
+}

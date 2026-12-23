@@ -126,19 +126,19 @@
     "subtopic": "Audits and SOC reports",
     "difficulty": "easy",
     "type": "application",
-    "stem": "A customer asks a SaaS vendor for evidence that its security controls operated effectively over the past year. Which report should the vendor provide?",
+    "stem": "A customer's security team wants to read an auditor's tests and results showing that a SaaS vendor's security controls operated effectively over the past year. Which report should the vendor provide?",
     "options": {
-      "A": "SOC 1 Type I",
-      "B": "SOC 2 Type I",
-      "C": "SOC 2 Type II",
-      "D": "SOC 3"
+      "A": "SOC 1 Type II report",
+      "B": "SOC 2 Type I report",
+      "C": "SOC 2 Type II report",
+      "D": "SOC 3 summary report"
     },
     "answer": "C",
-    "explanation": "A SOC 2 report addresses security-related Trust Services Criteria, and Type II tests whether controls operated effectively over a period, typically 6 to 12 months.",
+    "explanation": "A SOC 2 report covers security and, if chosen, other Trust Services Criteria. Type II tests whether controls operated effectively over a period, often 6 to 12 months, and it lists the tests and their results.",
     "distractor_rationales": {
-      "A": "SOC 1 covers controls relevant to financial reporting, and Type I covers design at a single point in time.",
-      "B": "Type I evaluates control design at a point in time, not operation over a period.",
-      "D": "SOC 3 is a general-use summary without detailed test results."
+      "A": "SOC 1 covers controls that matter to customers' financial reporting, not security in general.",
+      "B": "Type I gives an opinion on how controls were designed on one date, not on how they operated over a period.",
+      "D": "A SOC 3 report can cover the same period, but it leaves out the detailed tests and results."
     },
     "references_topic": "SOC 2 Type II",
     "version": "0.2"
