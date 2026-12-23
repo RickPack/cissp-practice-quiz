@@ -835,7 +835,6 @@ function persistPrefs() {
     voiceEnabled: v ? v.saved.enabled : false,
     handsFree: v && v !== voice ? loadPrefs().handsFree : v ? v.saved.handsFree : false,
     confirm: v ? v.confirmAnswers : true,
-    bargeIn: v ? v.bargeIn : false,
     autoRead: autoReadOn,
     feedback: feedbackOn,
   });
@@ -855,8 +854,6 @@ function renderVoice(v) {
   hf.checked = v.handsFree;
   hf.disabled = !v.canSpeak;
   $('voice-confirm').checked = v.confirmAnswers;
-  $('voice-barge').checked = v.bargeIn;
-  $('voice-barge').disabled = !v.canSpeak;
   $('voice-heard').textContent = v.heard ? `Heard: \u201c${v.heard}\u201d${v.parsed ? ` \u2192 ${v.parsed}` : ''}` : v.parsed || '';
   $('voice-message').textContent = v.message;
   if (prefsReady) persistPrefs();
@@ -916,7 +913,6 @@ function setupVoice() {
     if (!voice.setHandsFree(e.target.checked)) e.target.checked = false;
   });
   $('voice-confirm').addEventListener('change', (e) => activeVoice().setConfirm(e.target.checked));
-  $('voice-barge').addEventListener('change', (e) => activeVoice().setBargeIn(e.target.checked));
   renderVoiceLog();
   const stopMic = () => voice.interrupt();
   window.addEventListener('pagehide', stopMic);
