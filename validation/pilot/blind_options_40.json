@@ -1,0 +1,282 @@
+[
+  {
+    "n": 1,
+    "A": "Test moving the data and the work to another service",
+    "B": "Review the vendor's finances and SOC 2 report quarterly",
+    "C": "Add exit terms and a longer notice period to the contract",
+    "D": "Hold the vendor's source code in escrow with an agent"
+  },
+  {
+    "n": 2,
+    "A": "The head of patient services",
+    "B": "The hospital privacy officer",
+    "C": "The chief security officer",
+    "D": "The database administrator"
+  },
+  {
+    "n": 3,
+    "A": "Have the data owner approve a disclosure limited in scope",
+    "B": "Notify the affected customers and give them time to object",
+    "C": "Ask counsel how to respond, given the duties under both laws",
+    "D": "Verify the scope of the request and send the records encrypted"
+  },
+  {
+    "n": 4,
+    "A": "Fail on new high-severity findings, and track the others",
+    "B": "Warn on findings this quarter, and fail on them from next quarter",
+    "C": "Fail on high-severity findings, whether they are new or old",
+    "D": "Fail on findings that the security team has confirmed by hand"
+  },
+  {
+    "n": 5,
+    "A": "Explain that tax law prevents erasure for the next six years",
+    "B": "Suspend use of the full record until the tax period has ended",
+    "C": "Confirm the person's identity and agree on the scope in writing",
+    "D": "Erase what tax law does not cover and restrict what remains"
+  },
+  {
+    "n": 6,
+    "A": "Baseline the backlog and show only new, reliable findings",
+    "B": "Train the developers and name a champion in each team",
+    "C": "Replace it with a tool that has fewer false positives",
+    "D": "Fix the critical findings first and defer the others"
+  },
+  {
+    "n": 7,
+    "A": "A deputy named in writing to decide during an absence",
+    "B": "An emergency access procedure with a review after each use",
+    "C": "A path that sends requests to the CISO when they are late",
+    "D": "A role-based model with access rules agreed on in advance"
+  },
+  {
+    "n": 8,
+    "A": "Freeze the list and move new requests to the next assessment",
+    "B": "Test each system more briefly so that the full list fits",
+    "C": "Keep the systems that have the most open vulnerabilities",
+    "D": "Settle the purpose with the sponsors and fit the list to it"
+  },
+  {
+    "n": 9,
+    "A": "Deploy a labeling tool that translates between the two schemes",
+    "B": "Compare the levels by the harm that disclosure would cause",
+    "C": "Adopt the stricter company's levels and retrain the other's staff",
+    "D": "Have senior management approve a combined classification policy"
+  },
+  {
+    "n": 10,
+    "A": "Limit the test to emails and leave out the phone calls",
+    "B": "Brief HR and the managers so that they can support staff",
+    "C": "Settle how results will be used with HR and counsel",
+    "D": "Have senior management sign off on the planned test"
+  },
+  {
+    "n": 11,
+    "A": "Route requests to the help desk to confirm account details",
+    "B": "Add a waiting period and alert the user before recovery",
+    "C": "Require approval from a device the user enrolled earlier",
+    "D": "Send a one-time recovery link to the user's email address"
+  },
+  {
+    "n": 12,
+    "A": "Leave it on behind a web application firewall that alerts on its use",
+    "B": "Turn it off, and move the partners to a secure file transfer service",
+    "C": "Turn it off, and serve the partners from an isolated gateway for now",
+    "D": "Leave it on under a documented exception that ends in six months"
+  },
+  {
+    "n": 13,
+    "A": "Ask counsel to define the date range and the people in scope",
+    "B": "Export the named employees' mailboxes for counsel to search",
+    "C": "Update the retention policy to add an exception for litigation",
+    "D": "Stop the automated purge until counsel has set the scope"
+  },
+  {
+    "n": 14,
+    "A": "Compare the firewall rules with a baseline after each change",
+    "B": "Add a security reviewer to the approval of such changes",
+    "C": "Have a second engineer check each change as it is made",
+    "D": "Require a tested rollback plan before a change is approved"
+  },
+  {
+    "n": 15,
+    "A": "802.1X with certificates issued to the company's laptops",
+    "B": "A patch policy that sets update deadlines for laptop users",
+    "C": "Posture checks on laptops at connection, with a repair zone",
+    "D": "Weekly scans that report missing patches to laptop owners"
+  },
+  {
+    "n": 16,
+    "A": "Block the app's domain at the proxy and warn the other users",
+    "B": "Revoke the app's grants and limit what users can authorize",
+    "C": "Require phishing-resistant MFA for the users who were affected",
+    "D": "Reset the users' passwords and end their active sign-in sessions"
+  },
+  {
+    "n": 17,
+    "A": "Map it to a local role that the company has set for partners",
+    "B": "Honor it for the session and record the user's actions for audit",
+    "C": "Honor it once the user has completed MFA with the partner",
+    "D": "Reject it and have the partner create a new local account"
+  },
+  {
+    "n": 18,
+    "A": "A new meeting link and passcode for each client session",
+    "B": "Sign-in for attendees and admission by the meeting host",
+    "C": "End-to-end encryption for the meetings that include a client",
+    "D": "A policy that forbids staff and clients to forward links"
+  },
+  {
+    "n": 19,
+    "A": "Ship it with a hardening guide for the installer",
+    "B": "Ship it with unused services off and forced password setup",
+    "C": "Ship it with a complex admin password on each model",
+    "D": "Ship it with signed firmware and encrypted updates"
+  },
+  {
+    "n": 20,
+    "A": "Give employees a guide for judging emails before reporting",
+    "B": "Rank the reports by risk and check the highest ones first",
+    "C": "Move the reports to a dedicated team with response targets",
+    "D": "Let a playbook close routine cases and pass on the rest"
+  },
+  {
+    "n": 21,
+    "A": "Hold the exit interview now and restate the NDA terms",
+    "B": "Disable the accounts today and pay out the notice period",
+    "C": "Keep the accounts as they are and record the sessions",
+    "D": "Restrict the accounts to least-privilege access and log their use"
+  },
+  {
+    "n": 22,
+    "A": "Assess the privacy impact and report it to the data owner",
+    "B": "Ask the vendor to explain the change and to supply a fix",
+    "C": "Suspend the product until the vendor removes the collection",
+    "D": "Block the outbound data and raise the breach with the vendor"
+  },
+  {
+    "n": 23,
+    "A": "Refuse it, because NAT exposes internal hosts to scanning",
+    "B": "Approve it, provided that the router's NAT logs are reviewed",
+    "C": "Refuse it, because NAT does not inspect or filter by rule",
+    "D": "Approve it, provided that internal addresses stay private"
+  },
+  {
+    "n": 24,
+    "A": "Close remote access now, and patch in a planned outage after validation",
+    "B": "Have the vendor patch remotely while plant operators stand by",
+    "C": "Patch the standby controllers, switch over, and patch the others",
+    "D": "Alert on remote connections, and patch at the yearly shutdown"
+  },
+  {
+    "n": 25,
+    "A": "Assign an owner to each segment and set up change approval",
+    "B": "Isolate the most critical systems from the rest of the network",
+    "C": "Record which systems communicate and the reason for each flow",
+    "D": "Define the segments and a policy that denies traffic by default"
+  },
+  {
+    "n": 26,
+    "A": "Test the patch in a lab and deploy it at the next shift handover",
+    "B": "Submit an emergency change and patch one workstation at a time",
+    "C": "Ask the vendor for a date and leave the workstations as they are",
+    "D": "Restrict access to them now and patch once the vendor clears it"
+  },
+  {
+    "n": 27,
+    "A": "Set a target level for each practice and begin work on each",
+    "B": "Improve a few practices tied to its main risks and defer others",
+    "C": "Bring the lowest-scoring practices up to the company's average",
+    "D": "Match the levels that similar companies have in each practice"
+  },
+  {
+    "n": 28,
+    "A": "Decide who will own the program and review its progress",
+    "B": "Send a test email and record how many employees click",
+    "C": "Train employees to recognize and report phishing emails",
+    "D": "Agree with leadership on the goal and the date to reach it"
+  },
+  {
+    "n": 29,
+    "A": "Vault and rotate the password, and alert on use outside the database",
+    "B": "Replace it with a managed identity that holds the same rights",
+    "C": "Record a business owner for it and recertify it each quarter",
+    "D": "Cut it to read access on that database and rotate its password"
+  },
+  {
+    "n": 30,
+    "A": "Rely on independent reports and duties set in the contract",
+    "B": "Encrypt stored data with keys that the company controls",
+    "C": "Make the right to test a condition of signing the contract",
+    "D": "Have the data owner accept the risk and review it yearly"
+  },
+  {
+    "n": 31,
+    "A": "Add a notice that the site is monitored and patrolled",
+    "B": "Move the sign behind the perimeter fence, next to the gate",
+    "C": "Keep the exterior plain, with nothing that shows its use",
+    "D": "Add cameras and fencing that cover the approach to the sign"
+  },
+  {
+    "n": 32,
+    "A": "Limit the message types that each service may send",
+    "B": "Check the format of each message before processing it",
+    "C": "Reissue the certificates that the services use for TLS",
+    "D": "Move the email service to a separate network segment"
+  },
+  {
+    "n": 33,
+    "A": "Assess how well the feed fits the company's environment",
+    "B": "Tune the SIEM rules to suppress indicators that misfire",
+    "C": "Ask the provider to correct the feed under the contract",
+    "D": "Require a match from a second source before an alert fires"
+  },
+  {
+    "n": 34,
+    "A": "Agree with the friend in writing on the scope and test dates",
+    "B": "Sign a nondisclosure agreement that covers the test results",
+    "C": "Study the site through public sources and report what is seen",
+    "D": "Ask who at the retailer has the authority to approve a test"
+  },
+  {
+    "n": 35,
+    "A": "Have an auditor sample the clerk's payments each month",
+    "B": "Suspend both rights until the clerk's manager responds",
+    "C": "Give one of the rights to another person on the team",
+    "D": "Record the conflict as a risk that the manager accepts"
+  },
+  {
+    "n": 36,
+    "A": "Ask the director to record the reason and set an end date",
+    "B": "Assess the privacy risk and document a one-year exception",
+    "C": "Refer the request to the data owner and record the decision",
+    "D": "Remove the personal details and keep the leads as trends"
+  },
+  {
+    "n": 37,
+    "A": "Block the attack pattern until the freeze ends",
+    "B": "Seek emergency approval to deploy the patch",
+    "C": "Assess the risk and brief the change board",
+    "D": "Patch one server and watch it for two days"
+  },
+  {
+    "n": 38,
+    "A": "Return it to the planning stage and take it through the usual steps",
+    "B": "Commission a code review and penetration test and fix the findings",
+    "C": "Plan a phased release with monitoring and a way to roll it back",
+    "D": "Assign an owner and add the product to the patch schedule"
+  },
+  {
+    "n": 39,
+    "A": "Run benign versions in production during windows agreed on in advance",
+    "B": "Hire an outside firm to run a red team exercise in production",
+    "C": "Review the detection rules against a list of known techniques",
+    "D": "Run the full set in a test environment that mirrors production"
+  },
+  {
+    "n": 40,
+    "A": "Notify the affected customers and the regulator of the theft",
+    "B": "Have senior management approve a reply to buy more time",
+    "C": "Take the decision on police to counsel and the executives",
+    "D": "Report the extortion to the police and share the evidence"
+  }
+]

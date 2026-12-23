@@ -36,10 +36,10 @@ def matches(option: str, stem: str) -> set[str]:
     return hits
 
 
-def scan(bank: dict | None = None) -> dict:
+def scan(bank: dict | None = None, ids: list[str] | None = None) -> dict:
     bank = bank or pm.load()
     out = {"echo_only_in_key": {}, "pair_only_in_key": [], "pair_only_missing_from_key": [], "word_spread_over_20_percent": {}}
-    for i in (x["id"] for x in pm.pilot()["items"]):
+    for i in ids or [x["id"] for x in pm.pilot()["items"]]:
         q = bank[i]
         key, opts = q["answer"], q["options"]
         hits = {L: matches(opts[L], q["stem"]) for L in "ABCD"}

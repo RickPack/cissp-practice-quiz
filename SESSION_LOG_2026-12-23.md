@@ -180,3 +180,43 @@ Tried together on a separate copy: all six gates pass, the validator reports 0 f
 - The key is now the shortest option in 33% of questions, close to the 35% limit. Watch this in any larger rollout.
 - Reviewer notes, none a tie: D7-0116, D6-0072, D3-0009, D6-0110, D8-0084. See `validation/pilot/review-notes.json`.
 - JavaScript 312 pass, Python 37 pass, no new failures. All six gates pass. All 40 display in the app at 390 px. Not tested on a real iPhone.
+
+# Calibration check: a model from another family
+
+- **Files:** `validation/pilot/blind_options_40.json` (options only, same order the strong model saw) and `validation/pilot/human_blind_10.md` (10 items for a human self-test). Neither holds question text, IDs, or keys.
+- The 10 were drawn at random from the 30 questions whose answers had not been discussed with the reviewer in conversation.
+- **Gemini 3.8 Flash, options only: 30 of 40.** Two more shuffles: 32 and 29. Opus scored 36 on the same file, and the two were both right on 29. Haiku scored 15, 13, and 15.
+- **This weakens the earlier pass.** The target of 16 was met only on Haiku. A small model from another family still finds most keys without the question, so the gate measured Haiku's limits as much as the questions.
+- Both models right, and picked most often across all fast-model runs: D6-0059, D3-0009, D1-0152, D8-0062, D6-0072.
+- Common thread: the key is often the one option that both reduces the risk and respects a constraint.
+- No question was edited.
+
+# Full pass: setup
+
+- **Goal (user):** evaluate the 960 questions the pilot did not touch, and rewrite the ones that need it, one domain or part of a domain per session. State is in `validation/full-pass/progress.json`.
+- **Source check:** the source text rebuilt all 40 batch files exactly before any edit. It was backed up outside the repository.
+- **Tool:** `validation/rewrite_metrics.py` works on any list of question IDs. It reuses the pilot's functions, word lists, and gates. `pilot_metrics.py` and `pilot_scan.py` gained one optional argument each. The pilot's options-only payload is byte for byte the same as before.
+
+## Baseline for the 960
+Gemini 3.8 Flash saw only the options, in 3 shuffles. Clue counts are in `baseline-metrics.json`, replies in `gemini-options-baseline.json`.
+
+| Group | Questions | Right from the options alone | Extreme words, key / wrong answers | A question word is echoed only in the key |
+|---|---|---|---|---|
+| All | 960 | 88.0% (849, 846, 840) | 8.2% / 18.0% | 240 |
+| BEST / FIRST / MOST | 357 | 99.3% | 12.3% / 25.0% | 113 |
+| Application | 291 | 89.3% | 7.2% / 19.0% | 72 |
+| Knowledge | 312 | 73.8% | 4.5% / 9.1% | 55 |
+
+- **For comparison:** the 40 rewritten pilot questions scored 31, 33, and 34 of 40 with the same settings. The earlier calibration run got 30, 32, and 29; its thinking level was not recorded.
+- A high score on knowledge questions is not a fault by itself: four terms can point to the fact being tested.
+- **Thinking level:** low for options-only tests, medium for question-showing tests. Chosen on cost, before anything was scored. Low used no thinking tokens, so these scores are quick guesses.
+- **Cost so far:** $0.42 of $5.00. Price checked on 2026-12-23: $0.75 in and $3.75 out per million tokens, doubling on 2027-01-01.
+
+## D5-0092 softened (explanation and password-reset reason only)
+- The old text said that an app's grant does not depend on the password. That is too absolute.
+- Google revokes OAuth tokens that include mail scopes when the password changes: https://support.google.com/a/answer/6328616
+- Microsoft says that resetting passwords is not effective against an illicit consent grant: https://learn.microsoft.com/en-us/defender-office-365/detect-and-remediate-illicit-consent-grants
+- The text now says that a reset may not remove the app's access. Question, options, and key are unchanged, so no blind test was needed. `bank_version` stays at 1.1.
+
+## Verification
+- JavaScript tests: 312 before and after. Python tests: 37 before, 43 after (6 new). Both banks: 0 hard failures, 0 warnings.
