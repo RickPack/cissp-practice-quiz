@@ -225,3 +225,41 @@ Gemini 3.8 Flash saw only the options, in 3 shuffles. Clue counts are in `baseli
 - **Score: 5 of 10** on 10 random application and BEST/FIRST/MOST questions from the 960, options only. Chance is 2 or 3. The same person scored 2 of 10 on rewritten questions.
 - Ten is a small sample: pure guessing scores 5 or more about 8% of the time.
 - **Decision (user):** go ahead. Rewrite questions that can be guessed from the options, as well as wrong, debatable, or badly worded ones. Next unit: D1.
+
+# Full pass: D1a (first part of domain 1)
+
+- **Evaluated:** all 155 domain 1 questions the pilot did not touch. A strong Claude model and Gemini 3.8 Flash each answered every one with the question showing: 155 of 155 each, no ties. Then each question was read by hand. The sorted list is in `validation/full-pass/d1-evaluation.json`.
+- **Sorted:** 54 LEAVE, 23 LIGHT FIX, 78 REWRITE, 0 ASK RICK. More than 40 rewrites, so the domain is split: D1a (IDs up to D1-0096: 40 rewrites, 11 light fixes) and D1b (the rest: 38 rewrites, 12 light fixes). D1b reuses the saved list.
+- **Why so many rewrites:** the user chose to rewrite guessable questions, and all 59 BEST / FIRST / MOST questions were picked from the options alone in all 3 baseline runs.
+- **Changed here:** 51 questions, `bank_version` 1.1 to 1.2. No keyed letter changed. A few keyed options now say something more specific than before, on the same point: D1-0008 asks for a current report instead of "a bridge letter or current report", because a bridge letter usually covers only a few months.
+
+## Blind tests
+The targets and word lists are the pilot's. Haiku shuffle 1 was named as the pass or fail run before each round.
+
+| Test | Before | Round 1 | Round 2 (final) | Target |
+|---|---|---|---|---|
+| Options only, Haiku, 40 rewrites | not run | 27 of 40 | **20 of 40** | 16 or fewer: **missed**; ceiling 20: met |
+| Same, two more shuffles | not run | 27 and 28 | 11 and 20 | for information |
+| Options only, Haiku, 20 control questions | not run | 18, 19, 19 | 18, 17, 19 | for information |
+| Options only, Gemini Flash, 40 rewrites | 40, 40, 40 | 111 of 120 in all | 33, 34, 33 | none |
+| Options only, Gemini Flash, 20 control questions | 20, 20, 20 | 20, 20, 20 | 19, 20, 20 | for information |
+| Question showing, strong Claude model | 155 of 155 | 51 of 51 | 28 of 28 changed since | 90% |
+| Question showing, Gemini Flash | 155 of 155 | 51 of 51 | 28 of 28 changed since | 90% |
+
+- **The one allowed revision round has been used.** Round 2 changed 27 questions that Haiku picked in at least two shuffles, plus one wording fix (D1-0014).
+- **Still picked by Haiku in all 3 final shuffles:** D1-0029, D1-0065, D1-0069, D1-0071, D1-0078.
+- **Gemini Flash still finds about 83% of the rewritten answers without the question.** The rewrites help a strong guesser only a little.
+- The control questions are D1b questions that have not been rewritten, drawn at random.
+- What worked: options that share their parts, so no option is the odd one out (D1-0008, D1-0040, D1-0053), and a plainly worded key beside wrong answers that sound like textbook keys.
+
+## Gates on the 51
+All six pass. Key length rank 23% / 23% / 30% / 25%. Extreme words, key / wrong answers: 0.0% / 3.3%. Governance words: 2.0% / 5.2%.
+
+## Reader notes, no ties
+D1-0004 (a briefing could come earlier), D1-0021 (some countries also require a transfer assessment), D1-0065 (the key joins two terms), D1-0075 (the two months before cover starts), D1-0076 (scheduling the later fixes is sensible too), D1-0078 (option A does not say whether the regulator is told about the control left out). Left as tested.
+
+## Verification
+- JavaScript 312 pass, Python 43 pass, both unchanged. Validator: 0 failures, 0 warnings.
+- 10 changed questions opened in the app at 390 px: options, explanations, and reasons shown, no sideways scrolling. Not tested on a real iPhone.
+- Gemini cost so far: $0.53 of $5.00.
+- Review file: `validation/full-pass/D1a-before-after.md`.

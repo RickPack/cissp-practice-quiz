@@ -241,6 +241,8 @@ The October CISSP run flagged 997 rows, 643 of them only because the model wrote
 
 **December 2026 pilot:** 40 BEST / FIRST / MOST questions were rewritten so that the right answer is harder to spot from the options alone (bank v1.1). `validation/pilot_metrics.py` holds the measurements and gates, and `validation/pilot/before-after.md` shows each question before and after. The audits above ran before this, so their rows for these 40 describe the old wording.
 
+**Full pass (in progress):** the other 960 CISSP questions are being evaluated and, where needed, rewritten, one part of a domain at a time. State is in `validation/full-pass/progress.json`; each part has a before-and-after file beside it. Notes in the `resolution` columns mark rows that describe old wording.
+
 **Review order (Claude only):** `validation/review-defensible.csv` lists the 222 "another option also defensible" rows from `flags.csv`, riskiest first: lowest model confidence, then the most alternatives defended, then ID, with a `rank` column in front. Start at rank 1; ranks 1–31 are the rows with confidence below 85.
 
 | Model confidence | Rows |

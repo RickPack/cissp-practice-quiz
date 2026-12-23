@@ -78,19 +78,19 @@
     "subtopic": "Security governance and roles",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A mid-size retailer's new CISO finds that security initiatives are routinely delayed because business units see them as IT projects with no business owner. What should the CISO do FIRST to improve alignment?",
+    "stem": "A retailer's new CISO finds that security projects stall. Each has funding, a project manager in IT, and a monthly report to the CIO, but the business units say the projects are not theirs. What should the CISO do FIRST?",
     "options": {
-      "A": "Mandate that every business unit complete security awareness training within the next 30 days",
-      "B": "Purchase an integrated risk management platform to track initiative status",
-      "C": "Define security KPIs for each initiative and report them monthly to the CIO",
-      "D": "Establish a governance steering committee with business leaders who own risk decisions"
+      "A": "Align each project with a framework and its list of controls",
+      "B": "Brief the unit heads on the risks that each project reduces",
+      "C": "Ask the CIO to rank the projects by the risk they reduce",
+      "D": "Form a group of unit heads to choose and sponsor projects"
     },
     "answer": "D",
-    "explanation": "The root problem is governance: no business owner is accountable. A steering committee with senior business representation gives business leaders decision rights over risk and priorities, which aligns security with business objectives. The other actions depend on that foundation.",
+    "explanation": "The projects have money, managers, and reports. What they lack is a business owner. A steering group gives unit heads a say in priorities and makes them sponsors, so governance sits with the business. A framework organizes the work, and a briefing informs people, but neither makes anyone accountable. Ranking by the CIO keeps the choice inside IT, which is how the problem began.",
     "distractor_rationales": {
-      "A": "Training raises awareness but does not create business ownership or decision rights.",
-      "B": "A tool can track delays, but it cannot fix the lack of ownership. Buying tools before establishing governance is premature.",
-      "C": "KPIs reported to the CIO keep security inside IT. Business leaders still do not own the risk decisions, which is the cause of the delays."
+      "A": "Structure without ownership: a framework organizes the work, but the units would still see it as IT's.",
+      "B": "Informs without deciding: a briefing helps the unit heads understand, but it gives them no role in the choice.",
+      "C": "Wrong role: ranking by risk is sound, but it keeps the decision inside IT."
     },
     "references_topic": "Security governance alignment with business strategy",
     "version": "0.1"
@@ -126,19 +126,19 @@
     "subtopic": "Due care and due diligence",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A healthcare clinic's risk assessment identified that backups are never tested. Six months later, leadership has not acted, and a ransomware attack reveals the backups are unusable. From a legal and governance standpoint, what did leadership MOST clearly fail to demonstrate?",
+    "stem": "A clinic's risk assessment reported that its backups had never been tested. Leadership received the report and took no action. Six months later, ransomware struck, and the backups could not be restored. What did leadership MOST clearly fail to show?",
     "options": {
-      "A": "Due diligence in selecting the backup vendor",
-      "B": "Due care in acting on a known, identified risk",
-      "C": "Separation of duties among backup administrators",
-      "D": "Adequate cyber insurance coverage for ransomware"
+      "A": "Due diligence in finding the risks to its backup data",
+      "B": "Due care in handling the risks to its backup data",
+      "C": "Separation of duties in running its backup systems",
+      "D": "Risk transfer for the losses that its backups left"
     },
     "answer": "B",
-    "explanation": "Due care means taking the reasonable, prudent action expected once a risk is known. Leadership had done the investigative work (the assessment identified the risk) but did not act on it. That failure to act is the classic lapse of due care and creates negligence exposure.",
+    "explanation": "Due diligence is finding out about a risk. Due care is acting reasonably once it is known. The assessment did the first job, and leadership then left a known risk alone for six months. Separation of duties limits what one person can do, which was not the problem. Insurance might have paid for part of the loss, but choosing not to insure is not what made the backups fail.",
     "distractor_rationales": {
-      "A": "Nothing in the scenario points to vendor selection. The failure was not acting on an internal risk that had already been identified.",
-      "C": "Separation of duties addresses fraud or error by a single person. It has nothing to do with untested backups.",
-      "D": "Insurance can transfer part of the financial impact, but it does not satisfy the duty to act on known risks, and it was not the failure described."
+      "A": "Already done: the assessment found the risk and reported it, so the failure came later.",
+      "C": "Wrong control: dividing the work among administrators would not have made anyone act on the report.",
+      "D": "Partial: insurance could cover some of the cost, but it would not answer the duty to act on a known risk."
     },
     "references_topic": "Due care versus due diligence",
     "version": "0.1"
@@ -174,19 +174,19 @@
     "subtopic": "Supply chain risk management",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A logistics company plans to outsource its customer support platform to a SaaS provider that will store customer personal data. The provider's SOC 2 Type II report is 14 months old and carves out the third-party data center the provider uses. What is the BEST action before signing the contract?",
+    "stem": "A SaaS provider will store a company's customer data. The provider's SOC 2 Type II report ended 14 months ago and leaves out the data center it rents. What should the company do before it signs the contract?",
     "options": {
-      "A": "Proceed, since a SOC 2 Type II report demonstrates the operating effectiveness of controls",
-      "B": "Accept the report and add a clause requiring next year's SOC 2 report",
-      "C": "Perform an on-site penetration test of the provider's production environment",
-      "D": "Request a bridge letter or current report, plus assurance for the carved-out data center"
+      "A": "Get a bridge letter, and add a right to audit the provider",
+      "B": "Get a current report, and a questionnaire from the provider",
+      "C": "Get a bridge letter, and a separate report on the data center",
+      "D": "Get a current report, and a separate one on the data center"
     },
     "answer": "D",
-    "explanation": "The report's age leaves a gap in the assurance period, and the carve-out means this report does not test the data center's controls. The prudent step is to close both gaps, for example with a bridge (gap) letter or a newer report and the data center's own assurance report, and then add right-to-audit and breach-notification terms to the contract.",
+    "explanation": "There are two gaps: the report is old, and it does not cover the data center. A current report closes the first, and a report on the data center closes the second. A bridge letter is the provider's own statement, usually for a gap of a few months, so it is weak support for 14. An audit right helps only after signing. A questionnaire is self-reported and tests nothing.",
     "distractor_rationales": {
-      "A": "A Type II report speaks to operating effectiveness only for the period and scope it covers. A stale report with a carve-out leaves material gaps.",
-      "B": "A future report does nothing about the 14-month gap or the carved-out data center today, before the data moves.",
-      "C": "Providers rarely permit customers to test their production environments, and a penetration test would not evaluate governance controls. It is a disproportionate first step."
+      "A": "Leaves both gaps: the letter is the provider's own word, and an audit right gives no assurance before signing.",
+      "B": "Closes one gap: the report would be current, but the data center would rest on the provider's own answers.",
+      "C": "Closes one gap: a bridge letter is the provider's own statement and usually covers a few months, not 14."
     },
     "references_topic": "Third-party assurance and SOC report scope",
     "version": "0.1"

@@ -30,19 +30,19 @@
     "subtopic": "Professional ethics",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "A colleague preparing for a security certification asks you to share the actual questions you remember from your exam. What is the appropriate response?",
+    "stem": "A colleague who is preparing for a certification exam asks for help from someone who passed it last week. Candidates agree not to disclose what is in the exam. What is the appropriate response?",
     "options": {
-      "A": "Share the questions, since helping others advance in the profession is encouraged",
-      "B": "Share only the questions that you answered incorrectly on the exam",
-      "C": "Share the questions verbally but not in writing, to avoid leaving a record",
-      "D": "Decline, and point the colleague to the official study materials instead"
+      "A": "Name the topics that came up most often, but no questions",
+      "B": "Write new practice questions and answers based on real ones",
+      "C": "Describe the questions that seemed unclear or out of date",
+      "D": "Suggest the public exam outline and share study habits"
     },
     "answer": "D",
-    "explanation": "Certification candidates agree not to disclose exam content. Sharing questions breaches that agreement and the code of ethics, and undermines the credential's value.",
+    "explanation": "The agreement covers what is in the exam, not only the exact wording of the questions. The public outline and personal study habits help the colleague without revealing anything. Naming the topics that came up, copying the style of real questions, and describing unclear ones all pass on content that candidates agreed to protect. Feedback about a poor question belongs with the exam provider.",
     "distractor_rationales": {
-      "A": "Helping peers is encouraged, but not by breaking an exam nondisclosure agreement.",
-      "B": "Disclosing any exam content breaches the agreement.",
-      "C": "The medium does not matter; disclosure is still a breach."
+      "A": "Still disclosure: which topics came up is part of what the exam contained.",
+      "B": "Still disclosure: questions modeled on real ones pass on their content in other words.",
+      "C": "Wrong audience: concerns about a question should go to the exam provider."
     },
     "references_topic": "Protecting certification exam content",
     "version": "0.4"
@@ -54,12 +54,12 @@
     "subtopic": "Security concepts",
     "difficulty": "easy",
     "type": "application",
-    "stem": "Ransomware encrypts a clinic's scheduling database. Investigators confirm that no data left the network. Which security property was MOST directly affected?",
+    "stem": "Ransomware encrypts a clinic's scheduling database. Investigators confirm that no data left the network. Which effect did the attack MOST directly have?",
     "options": {
-      "A": "Availability",
-      "B": "Confidentiality of the patient appointment records stored in the database",
-      "C": "Nonrepudiation of the staff members who booked the appointments",
-      "D": "Authenticity of the software that runs the clinic's scheduling system"
+      "A": "Loss of availability",
+      "B": "Loss of confidentiality",
+      "C": "Loss of nonrepudiation",
+      "D": "Loss of authenticity"
     },
     "answer": "A",
     "explanation": "The data was not disclosed, but staff can no longer use it. Loss of access to systems and data is an availability impact.",
@@ -104,17 +104,17 @@
     "type": "knowledge",
     "stem": "A merchant must comply with the Payment Card Industry Data Security Standard (PCI DSS). What type of obligation is this for the merchant?",
     "options": {
-      "A": "A criminal statute passed by a national legislature",
-      "B": "A regulation issued by a government agency",
-      "C": "A contractual obligation enforced through the acquirer and card brand rules",
-      "D": "A voluntary guideline with no consequences for noncompliance"
+      "A": "A law passed by a national legislature",
+      "B": "A regulation issued by a public agency",
+      "C": "A contract duty under card brand rules",
+      "D": "A voluntary guide to good practice"
     },
     "answer": "C",
     "explanation": "PCI DSS is an industry standard. Merchants are bound to it through their merchant agreements with acquiring banks, which pass down the card brands' rules and can impose fines or end card acceptance.",
     "distractor_rationales": {
       "A": "PCI DSS is not a law passed by a legislature.",
       "B": "It is not issued by a government regulator, although some laws reference it.",
-      "D": "Noncompliance carries real contractual consequences."
+      "D": "PCI DSS is not voluntary for a merchant that accepts cards. Noncompliance has real consequences under the contract."
     },
     "references_topic": "PCI DSS as a contractual obligation",
     "version": "0.4"
@@ -150,19 +150,19 @@
     "subtopic": "Intellectual property and licensing",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "Which form of intellectual property protection applies to a company's brand name and logo?",
+    "stem": "Which form of intellectual property protection mainly covers a company's brand name and logo?",
     "options": {
-      "A": "Trademark",
-      "B": "Patent covering the company's novel inventions and manufacturing processes",
-      "C": "Trade secret covering confidential formulas known only to employees",
-      "D": "Copyright covering the company's written documentation and source code"
+      "A": "Trademark protection",
+      "B": "Patent protection",
+      "C": "Trade secret protection",
+      "D": "Copyright protection"
     },
     "answer": "A",
     "explanation": "Trademarks protect names, logos, and other marks that identify the source of goods or services.",
     "distractor_rationales": {
       "B": "Patents protect inventions, not brand names.",
       "C": "Trade secrets protect confidential business information.",
-      "D": "Copyright protects original works of authorship, not brand identifiers."
+      "D": "Copyright protects original works such as documents and code. A logo's artwork may qualify too, but a brand name does not."
     },
     "references_topic": "Trademarks",
     "version": "0.4"
@@ -298,11 +298,11 @@
     "options": {
       "A": "Encrypting laptops so that data on lost devices cannot be read",
       "B": "Classifying documents so that staff know who may view them",
-      "C": "File integrity monitoring that alerts on unauthorized changes",
+      "C": "Raising an alert when system files are changed without approval",
       "D": "Privacy screens that stop onlookers from reading a display"
     },
     "answer": "C",
-    "explanation": "File integrity monitoring detects unauthorized modification of files, which is an integrity concern.",
+    "explanation": "File integrity monitoring detects unauthorized changes to files, which is an integrity concern.",
     "distractor_rationales": {
       "A": "Disk encryption protects confidentiality.",
       "B": "Classification guides who may see data, supporting confidentiality.",
@@ -318,19 +318,19 @@
     "subtopic": "Security concepts",
     "difficulty": "medium",
     "type": "application",
-    "stem": "Payment data is encrypted and access is restricted, yet an authorized clerk changed vendor bank details and diverted a payment. Which control would MOST directly have prevented this?",
+    "stem": "A clerk whose job includes updating supplier records changed one supplier's bank details and diverted a payment. The change was logged correctly and was found a month later. Which control would MOST directly have prevented the loss?",
     "options": {
-      "A": "Stronger encryption of the payment database using longer key lengths",
-      "B": "Moving the payment system to a separate network segment behind a firewall",
-      "C": "Sending the clerk to additional security awareness training on phishing",
-      "D": "Requiring a second person to approve changes to vendor bank details"
+      "A": "An alert to a manager each time bank details are changed",
+      "B": "A second sign-in step before bank details can be changed",
+      "C": "A monthly match of payments against supplier invoices",
+      "D": "A colleague's approval before new details take effect"
     },
     "answer": "D",
-    "explanation": "The failure was an integrity problem caused by an authorized insider. Dual control on sensitive changes means one person cannot alter payment details alone.",
+    "explanation": "The clerk was authorized, so the control has to stop one person from completing the change alone. Approval by a colleague does that before any money moves. An alert arrives after the change, and the payment may already have gone. A second sign-in step proves that it is the clerk. A monthly match might find the loss sooner, but it cannot prevent it.",
     "distractor_rationales": {
-      "A": "Encryption protects confidentiality, and the clerk was already authorized.",
-      "B": "Segmentation does not stop an authorized user.",
-      "C": "Awareness training is a weak, indirect control against an authorized user's fraud. It does not prevent or detect unauthorized vendor changes."
+      "A": "Detective, not preventive: the alert comes after the change and depends on a quick reaction.",
+      "B": "Wrong threat: it proves who the user is, and this user really was the clerk.",
+      "C": "Detective, not preventive: the match would find the payment after the money had gone."
     },
     "references_topic": "Protecting integrity with dual control",
     "version": "0.4"
@@ -342,19 +342,19 @@
     "subtopic": "Security governance and roles",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A CISO is asked to brief the board on security. What should the briefing focus on?",
+    "stem": "A board gives its CISO ten minutes at a meeting where it will decide how much risk the company should carry next year. What should the briefing focus on?",
     "options": {
-      "A": "Key risks in business terms, compared with the board's risk appetite",
-      "B": "The number of firewall rules changed and patches applied last quarter",
-      "C": "A detailed walk-through of the latest malware reverse-engineering results",
-      "D": "The technical specifications of the tools the security team plans to buy"
+      "A": "The events that could hurt the business most next year",
+      "B": "The results of recent audits and the plan to close gaps",
+      "C": "The maturity of the program against its target and peers",
+      "D": "The incidents of last year and the lessons they taught"
     },
     "answer": "A",
-    "explanation": "Boards govern risk. They need to understand the most important risks, their business impact, and whether the organization is within its appetite, so they can make decisions.",
+    "explanation": "The board is deciding how much risk to carry, so it needs to know what the main threats could cost the business and which go beyond its appetite. Audit results show gaps in controls, not what they could cost. Maturity scores compare the program with a target or with companies that may accept different risks. Past incidents add useful examples, but they do not show what could happen next year.",
     "distractor_rationales": {
-      "B": "Activity counts do not tell the board whether risk is acceptable.",
-      "C": "Malware analysis detail is too technical for board decisions.",
-      "D": "Tool specifications are management detail, not board-level information."
+      "B": "Partial: audits cover what was examined, and closing gaps is a matter for management.",
+      "C": "Context, not a basis: a maturity score does not say what a threat could cost the business.",
+      "D": "Looks backward: past incidents may not show the most serious risks for next year."
     },
     "references_topic": "Reporting security to the board",
     "version": "0.4"
@@ -366,19 +366,19 @@
     "subtopic": "Due care and due diligence",
     "difficulty": "medium",
     "type": "application",
-    "stem": "Before acquiring a smaller company, the buyer's security team reviews the target's breach history, security controls, and open audit findings. Which concept does this review demonstrate?",
+    "stem": "Before it agrees to buy a smaller company, a buyer has its security team study the target's past breaches, controls, and open audit findings. Which concept does this work show?",
     "options": {
-      "A": "Due care, because the buyer is fixing the target's weaknesses before the deal closes",
-      "B": "Due diligence",
-      "C": "Risk transfer, because the target's risks move to the seller's insurer",
-      "D": "Separation of duties between the two companies' security teams"
+      "A": "Due care by the buyer",
+      "B": "Due diligence by the buyer",
+      "C": "Risk transfer to the buyer",
+      "D": "Risk avoidance by the buyer"
     },
     "answer": "B",
     "explanation": "Due diligence is investigating and understanding risk before acting. Assessing the target before the deal is exactly that.",
     "distractor_rationales": {
-      "A": "Due care is acting on known risks; this review gathers information before any action.",
-      "C": "Nothing here transfers risk to an insurer.",
-      "D": "Separation of duties splits tasks among people to prevent fraud."
+      "A": "Due care is acting reasonably on known risks. This work gathers information before any action.",
+      "C": "Risk would pass to the buyer only if the deal closes, and nothing has been agreed yet.",
+      "D": "Avoidance would mean dropping the deal because of its risk. The buyer is still finding out what the risk is."
     },
     "references_topic": "Due diligence in acquisitions",
     "version": "0.4"

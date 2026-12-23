@@ -1,0 +1,1130 @@
+{
+  "readers": {
+    "claude-opus (question showing)": {
+      "right": 155,
+      "of": 155,
+      "missed": [],
+      "ties": {},
+      "issues": {
+        "D1-0103": "The keyed option is a bare term while others carry descriptions, which may cue the answer.",
+        "D1-0096": "The keyed option is a bare term while others carry descriptions, which may cue the answer.",
+        "D1-0139": "Work made for hire is US-specific and the question names no jurisdiction.",
+        "D1-0122": "The keyed option is a bare term while others carry descriptions, which may cue the answer.",
+        "D1-0008": "A bridge letter normally covers only about three months, so it is weak assurance for a 14-month-old report.",
+        "D1-0039": "Option A's $55,000 is wrong if insurance reimburses 50% of residual losses, since the combined net value is then $40,000.",
+        "D1-0087": "The keyed option is a bare term while others carry descriptions, which may cue the answer. A logo may also have copyright protection.",
+        "D1-0127": "Assumes per-install or per-seat licensing; a concurrent-use license would make D plausible.",
+        "D1-0143": "Option A (Critical) is not a rating on the scale given in the question.",
+        "D1-0067": "Joins two different actions, decline or disclose, in one option.",
+        "D1-0131": "Asks for one factor but the best option lists two.",
+        "D1-0041": "The option cites only ethics, although unauthorized testing may also be illegal."
+      }
+    },
+    "gemini-3.8-flash (question showing)": {
+      "right": 155,
+      "of": 155,
+      "missed": [],
+      "ties": {},
+      "issues": {}
+    }
+  },
+  "triage": [
+    {
+      "id": "D1-0001",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0002",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D1-0003",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D1-0004",
+      "sort": "REWRITE",
+      "reason": "only the key gives the business decision rights",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0005",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0006",
+      "sort": "REWRITE",
+      "reason": "the key repeats \"known, identified risk\" from the question",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0007",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0008",
+      "sort": "REWRITE",
+      "reason": "only the key closes both gaps; a bridge letter is also weak for a 14-month gap",
+      "part": "D1a",
+      "guessed_from_options": 3,
+      "reader_issue": "A bridge letter normally covers only about three months, so it is weak assurance for a 14-month-old report."
+    },
+    {
+      "id": "D1-0009",
+      "sort": "LEAVE",
+      "reason": "factual: the order of duties in the code of ethics",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0010",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D1-0011",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D1-0012",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0013",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D1-0014",
+      "sort": "REWRITE",
+      "reason": "the kind answer versus three late ones",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0015",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0016",
+      "sort": "LIGHT FIX",
+      "reason": "\"purpose\" is echoed only in the key",
+      "part": "D1a",
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D1-0017",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0018",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0019",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0020",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0021",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0022",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0023",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D1-0024",
+      "sort": "REWRITE",
+      "reason": "only the key names the license duty",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0025",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0026",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D1-0027",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0028",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0029",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0030",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0031",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0032",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0033",
+      "sort": "REWRITE",
+      "reason": "two options are plainly unworkable",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0034",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0035",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0036",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0037",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0038",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0039",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "Option A's $55,000 is wrong if insurance reimburses 50% of residual losses, since the combined net value is then $40,000."
+    },
+    {
+      "id": "D1-0040",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0041",
+      "sort": "REWRITE",
+      "reason": "three options are unauthorized tests; repeats the pilot scenario in D1-0081",
+      "part": "D1a",
+      "guessed_from_options": 3,
+      "reader_issue": "The option cites only ethics, although unauthorized testing may also be illegal."
+    },
+    {
+      "id": "D1-0042",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0043",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0044",
+      "sort": "LIGHT FIX",
+      "reason": "\"contract\" is echoed only in the key",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0045",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0046",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0047",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D1-0048",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0049",
+      "sort": "LIGHT FIX",
+      "reason": "the key repeats \"business\" and \"impact\" from the question",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0050",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0051",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0052",
+      "sort": "LIGHT FIX",
+      "reason": "one option is padded",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0053",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0054",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0055",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0056",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0057",
+      "sort": "LIGHT FIX",
+      "reason": "\"Copyright on the numbers\" gives itself away",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0058",
+      "sort": "LIGHT FIX",
+      "reason": "\"electronic\" is echoed in the key",
+      "part": "D1a",
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0059",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0060",
+      "sort": "REWRITE",
+      "reason": "three options skip the comparison",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0061",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0062",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0063",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0064",
+      "sort": "REWRITE",
+      "reason": "\"design\" is the textbook answer without the scenario",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0065",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0066",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0067",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3,
+      "reader_issue": "Joins two different actions, decline or disclose, in one option."
+    },
+    {
+      "id": "D1-0068",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0069",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0070",
+      "sort": "REWRITE",
+      "reason": "the other options are trivial worries",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0071",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0073",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0074",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0075",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0076",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0077",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0078",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0079",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0080",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0082",
+      "sort": "REWRITE",
+      "reason": "three options break the agreement",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0083",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0084",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0085",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the longest and one option is a throwaway",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0086",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D1-0087",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D1a",
+      "guessed_from_options": 1,
+      "reader_issue": "The keyed option is a bare term while others carry descriptions, which may cue the answer. A logo may also have copyright protection."
+    },
+    {
+      "id": "D1-0088",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0089",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0090",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0091",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D1-0092",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D1-0093",
+      "sort": "LIGHT FIX",
+      "reason": "\"integrity\" is echoed only in the key",
+      "part": "D1a",
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D1-0094",
+      "sort": "REWRITE",
+      "reason": "three options do not touch the clerk",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0095",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1a",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0096",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D1a",
+      "guessed_from_options": 3,
+      "reader_issue": "The keyed option is a bare term while others carry descriptions, which may cue the answer."
+    },
+    {
+      "id": "D1-0097",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0098",
+      "sort": "REWRITE",
+      "reason": "only the key is a real record",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0099",
+      "sort": "REWRITE",
+      "reason": "\"still needs protection\" is the cautious choice",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0100",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0102",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0103",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D1b",
+      "guessed_from_options": 3,
+      "reader_issue": "The keyed option is a bare term while others carry descriptions, which may cue the answer."
+    },
+    {
+      "id": "D1-0105",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0106",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D1-0107",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0108",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D1-0109",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0110",
+      "sort": "REWRITE",
+      "reason": "only the key pairs training with a check",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0111",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0112",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0113",
+      "sort": "REWRITE",
+      "reason": "\"none\" and \"only the vendor\" are throwaways",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0114",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0115",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0116",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0117",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0118",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0119",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0120",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0121",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0122",
+      "sort": "LIGHT FIX",
+      "reason": "bare terms mixed with padded ones",
+      "part": "D1b",
+      "guessed_from_options": 3,
+      "reader_issue": "The keyed option is a bare term while others carry descriptions, which may cue the answer."
+    },
+    {
+      "id": "D1-0123",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D1b",
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0124",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0125",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0126",
+      "sort": "LIGHT FIX",
+      "reason": "two options are throwaways",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0127",
+      "sort": "REWRITE",
+      "reason": "only the key names a violation and a remedy",
+      "part": "D1b",
+      "guessed_from_options": 3,
+      "reader_issue": "Assumes per-install or per-seat licensing; a concurrent-use license would make D plausible."
+    },
+    {
+      "id": "D1-0128",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the shortest option",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0129",
+      "sort": "LIGHT FIX",
+      "reason": "option styles differ",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0130",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0131",
+      "sort": "LIGHT FIX",
+      "reason": "asks for one factor, but the key lists two",
+      "part": "D1b",
+      "guessed_from_options": 3,
+      "reader_issue": "Asks for one factor but the best option lists two."
+    },
+    {
+      "id": "D1-0132",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0133",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0134",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0135",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0136",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0137",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0138",
+      "sort": "REWRITE",
+      "reason": "three options start without consent",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0139",
+      "sort": "LIGHT FIX",
+      "reason": "work for hire is United States law and no country is named",
+      "part": "D1b",
+      "guessed_from_options": 3,
+      "reader_issue": "Work made for hire is US-specific and the question names no jurisdiction."
+    },
+    {
+      "id": "D1-0140",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0141",
+      "sort": "REWRITE",
+      "reason": "only the key has approval, a time limit, and controls",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0142",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0143",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0,
+      "reader_issue": "Option A (Critical) is not a rating on the scale given in the question."
+    },
+    {
+      "id": "D1-0144",
+      "sort": "LEAVE",
+      "reason": "tests one fact or calculation; both readers right, no tie, nothing wrong found on reading",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0145",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only one with a spelled-out name",
+      "part": "D1b",
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D1-0146",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D1b",
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D1-0147",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0148",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0149",
+      "sort": "REWRITE",
+      "reason": "punishment and friction are throwaways",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0150",
+      "sort": "LIGHT FIX",
+      "reason": "one option says \"alone\"",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0151",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0153",
+      "sort": "REWRITE",
+      "reason": "only the key is automatic and complete",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0154",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0155",
+      "sort": "REWRITE",
+      "reason": "only the key respects both sides",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0156",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0157",
+      "sort": "REWRITE",
+      "reason": "only the key is coordinated",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0158",
+      "sort": "REWRITE",
+      "reason": "only the key explains the combination",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0159",
+      "sort": "REWRITE",
+      "reason": "only the key asks for proof",
+      "part": "D1b",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D1-0160",
+      "sort": "REWRITE",
+      "reason": "picked from the options alone in all 3 baseline runs; the key sounds the wisest",
+      "part": "D1b",
+      "guessed_from_options": 3
+    }
+  ]
+}
