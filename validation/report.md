@@ -1,6 +1,6 @@
 # Question bank validation report
 
-Bank v1.4: 1000 questions in 40 batch files.
+Bank v1.5: 1000 questions in 40 batch files.
 
 ## Result: PASS
 
@@ -48,14 +48,14 @@ Allowed range 20%-30% per letter (checked).
 
 ## Length bias
 
-Correct answer is the longest option (ties count) in 270/1000 questions (27%); warning above 35%, and below 15% once the bank has 200 questions.
+Correct answer is the longest option (ties count) in 274/1000 questions (27%); warning above 35%, and below 15% once the bank has 200 questions.
 Correct answer is the shortest option in 235/1000 (24%).
 
 | Domain | Longest | Shortest |
 |---|---|---|
 | D1 | 45/160 (28%) | 45/160 (28%) |
 | D2 | 28/100 (28%) | 23/100 (23%) |
-| D3 | 32/130 (25%) | 29/130 (22%) |
+| D3 | 36/130 (28%) | 29/130 (22%) |
 | D4 | 40/130 (31%) | 30/130 (23%) |
 | D5 | 32/130 (25%) | 19/130 (15%) |
 | D6 | 32/120 (27%) | 36/120 (30%) |

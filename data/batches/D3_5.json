@@ -78,19 +78,19 @@
     "subtopic": "Virtualization, containers, and serverless",
     "difficulty": "easy",
     "type": "managerial_best_first_most",
-    "stem": "A host runs several production VMs. Critical patches of comparable severity and exploitability are released for its hypervisor and for one application in a guest VM. Which should generally be patched FIRST?",
+    "stem": "One host runs 20 production virtual machines. On the same day, critical patches arrive for its hypervisor and for an application on one of the machines. The two flaws are equally severe and equally easy to exploit. There is time for one patch tonight. Which should be installed FIRST?",
     "options": {
-      "A": "The guest application, since users interact with it directly",
-      "B": "Both together during the next scheduled quarterly maintenance window",
-      "C": "Neither, since virtualization isolates the host from every guest",
-      "D": "The hypervisor, since compromising it affects every VM on the host"
+      "A": "The application's, because users connect to it directly",
+      "B": "The application's, because its outage affects fewer users",
+      "C": "The hypervisor's, because its patches take longer to test",
+      "D": "The hypervisor's, because the flaw exposes 20 systems"
     },
     "answer": "D",
-    "explanation": "The hypervisor controls every guest on the host. A flaw there can break isolation for all of them, so it usually carries the greater risk.",
+    "explanation": "The two flaws are equally severe and equally easy to exploit, so the number of systems at risk decides. The hypervisor controls each machine on the host, and an attacker who breaks it could reach all 20. The application's flaw puts one machine at risk. A smaller outage and direct contact with users are fair points in general, but they do not outweigh that difference here.",
     "distractor_rationales": {
-      "A": "A single guest application affects fewer systems.",
-      "B": "Waiting for a quarterly window leaves a critical flaw open.",
-      "C": "Hypervisor flaws are exactly what can break isolation."
+      "A": "Already counted: direct contact can make a flaw easier to exploit, but the two are equally easy here.",
+      "B": "Easier, not safer: a small outage is convenient, but it leaves 20 machines exposed for longer.",
+      "C": "Right patch, wrong reason: testing time affects the schedule, but it does not show which risk is greater."
     },
     "references_topic": "Prioritizing hypervisor patches",
     "version": "1.0"
@@ -150,18 +150,18 @@
     "subtopic": "Hashing, signatures, and integrity",
     "difficulty": "easy",
     "type": "application",
-    "stem": "A review of a password database shows that users with the same password have identical stored hashes. What should be added?",
+    "stem": "A review of a password database shows that users with the same password have identical stored hashes. Which change BEST fixes this?",
     "options": {
-      "A": "Switch from SHA-1 to SHA-256 for the password hashes",
-      "B": "The same fixed value appended to every password before hashing",
-      "C": "A unique random salt for each password, with a slow hashing algorithm",
-      "D": "Encrypt the whole password table with AES-256 at rest"
+      "A": "Switch the password hashing from SHA-1 to SHA-256",
+      "B": "Add one secret value to the passwords before hashing them",
+      "C": "Add a unique random salt to each password, and hash slowly",
+      "D": "Encrypt the password table at rest with AES-256"
     },
     "answer": "C",
     "explanation": "A unique salt makes identical passwords produce different hashes and defeats precomputed tables. A slow, adaptive algorithm also makes guessing expensive.",
     "distractor_rationales": {
       "A": "A stronger unsalted hash still gives identical hashes for identical passwords and is fast to attack.",
-      "B": "A fixed value applied to every password still gives identical hashes for identical passwords.",
+      "B": "A shared secret value, called a pepper, can help, but identical passwords would still give identical hashes.",
       "D": "Encryption at rest does not help once the table is read by the application or stolen with its key, and identical hashes remain."
     },
     "references_topic": "Salting password hashes",
@@ -248,17 +248,17 @@
     "type": "knowledge",
     "stem": "Which approach keeps application services invisible to unauthenticated users and opens network access only after identity and device checks succeed?",
     "options": {
-      "A": "A flat network with a single strong perimeter firewall at the internet edge",
-      "B": "A web application firewall in front of every service",
+      "A": "A stateful perimeter firewall",
+      "B": "A web application firewall",
       "C": "A software-defined perimeter",
-      "D": "A site-to-site VPN that connects every branch to the main office network"
+      "D": "A site-to-site VPN tunnel"
     },
     "answer": "C",
     "explanation": "A software-defined perimeter hides services behind a controller. Only authenticated, verified users and devices are allowed to connect, so attackers cannot even see the targets.",
     "distractor_rationales": {
-      "A": "A flat network trusts everything inside the perimeter.",
-      "B": "A WAF filters requests to services that are still visible to everyone.",
-      "D": "Site-to-site VPNs connect networks, not individual verified sessions."
+      "A": "A perimeter firewall filters by address and port. It does not check users and devices before showing a service.",
+      "B": "A web application firewall filters requests to services that anyone can still see.",
+      "D": "A site-to-site VPN connects whole networks, not individual verified users."
     },
     "references_topic": "Software-defined perimeter",
     "version": "1.0"
@@ -414,19 +414,19 @@
     "subtopic": "Database and web architecture vulnerabilities",
     "difficulty": "medium",
     "type": "application",
-    "stem": "A web application stores the user's role in an unsigned cookie. A tester changes the value from \"user\" to \"admin\" and gains administrator access. What is the BEST fix?",
+    "stem": "A web application keeps the user's role in a cookie that is marked Secure and HttpOnly. A tester edits the cookie in the browser from \"user\" to \"admin\" and gains administrator access. What is the BEST fix?",
     "options": {
-      "A": "Base64-encode the cookie value so the role is harder to read",
-      "B": "Keep authorization on the server, or sign and verify client-side state",
-      "C": "Add a hidden form field that repeats the user's role on each request",
-      "D": "Mark the role cookie as HttpOnly and Secure so that scripts cannot read it"
+      "A": "Shorten the lifetime of the cookie to a few minutes",
+      "B": "Look up the role on the server for each request",
+      "C": "Limit the cookie to the site with a SameSite setting",
+      "D": "Require a second factor before the cookie is issued"
     },
     "answer": "B",
-    "explanation": "Anything stored on the client can be changed. Authorization decisions must rely on server-side data, or on state that is cryptographically signed and checked.",
+    "explanation": "Users can change anything that is stored in their own browser. The server has to make the decision from data that it controls, so it should look up the role itself. Signing the cookie and checking the signature would also reveal the change. A short lifetime, SameSite, and a second factor protect against theft and misuse by others, but here the user is the one who edits the cookie.",
     "distractor_rationales": {
-      "A": "Encoding is not protection.",
-      "C": "A hidden field is still client-side data that the user can change.",
-      "D": "These flags stop scripts reading the cookie and keep it on HTTPS, but the user can still edit it."
+      "A": "Wrong threat: a short lifetime limits a stolen cookie, but an edited one works at once.",
+      "C": "Wrong threat: SameSite limits requests from other sites, but the tester is using the site itself.",
+      "D": "Wrong threat: a second factor proves who the user is, but the user can still edit the role."
     },
     "references_topic": "Client-side session state",
     "version": "1.0"
@@ -513,12 +513,12 @@
     "stem": "A company uses one wildcard certificate for *.example.com on 60 servers, including low-security test hosts. What is the BEST improvement?",
     "options": {
       "A": "Keep the wildcard certificate but rotate its key every 90 days",
-      "B": "Limit wildcards and give sensitive services their own certificates",
+      "B": "Retire the wildcard, and give each service its own certificate",
       "C": "Store the wildcard key in a vault each team can pull from",
-      "D": "Monitor certificate transparency logs for any misissued certificates"
+      "D": "Monitor certificate transparency logs for misissued certificates"
     },
     "answer": "B",
-    "explanation": "The same private key on 60 servers means a compromise of any one, including a weak test host, exposes every subdomain. Separate certificates limit the blast radius.",
+    "explanation": "The same private key sits on 60 servers. Someone who takes it from a weak test host can pose as any name that the wildcard covers. Giving only the sensitive services their own certificates would not fix this, because the wildcard would still match their names. With separate certificates, a stolen key affects one service.",
     "distractor_rationales": {
       "A": "Rotation shortens exposure, but one compromised test host still exposes every service.",
       "C": "A vault controls distribution but still puts the same key on low-security hosts.",
@@ -702,19 +702,19 @@
     "subtopic": "Database and web architecture vulnerabilities",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A mobile app connects directly to the company's database over the internet, using database credentials embedded in the app. What is the BEST architectural change?",
+    "stem": "A mobile app connects directly to a company's database over the internet. The connection uses TLS, and each copy of the app contains the same database account. What is the BEST architectural change?",
     "options": {
-      "A": "Obfuscate the app so the embedded credentials are harder to extract",
-      "B": "Add an API tier with per-user authorization and no database credentials in the app",
-      "C": "Change the database password every month and push an app update each time",
-      "D": "Require TLS for the app's direct connection to the database"
+      "A": "Have the app fetch the password from a vault at startup",
+      "B": "Place an API between them that authorizes each user",
+      "C": "Have the database accept known devices and no others",
+      "D": "Give each customer a separate account on the database"
     },
     "answer": "B",
-    "explanation": "Anything embedded in a distributed app can be extracted. An API layer authenticates each user and enforces authorization, while the database stays off the internet.",
+    "explanation": "Anything inside an app can be extracted by the person who holds the phone. With an API in between, the app carries no database account, each request is checked for that user, and the database is no longer reachable from the internet. A vault still delivers the password to the phone. Separate accounts and known devices narrow the exposure, but clients would still talk to the database directly.",
     "distractor_rationales": {
-      "A": "Obfuscation delays extraction but does not prevent it.",
-      "C": "Rotating a shared embedded credential does not stop extraction.",
-      "D": "TLS protects the connection, but the credentials are still in every copy of the app."
+      "A": "Moves the secret, briefly: a vault is good for servers, but the password still ends up on the phone.",
+      "C": "Narrower, still direct: device checks help, but a known phone could still send any query the account allows.",
+      "D": "Better tracking, same exposure: separate accounts help, but the database still faces the internet."
     },
     "references_topic": "Adding an API tier",
     "version": "1.0"

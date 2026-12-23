@@ -462,15 +462,15 @@
     "subtopic": "Hardware security capabilities",
     "difficulty": "medium",
     "type": "application",
-    "stem": "Malware on a laptop has modified the bootloader so that it loads before the operating system. Which technology would BEST have prevented this?",
+    "stem": "Malware on a laptop has changed the bootloader so that the malware runs before the operating system. Which technology would BEST have stopped the changed bootloader from running?",
     "options": {
       "A": "Antivirus that scans files after the OS loads",
-      "B": "Full-disk encryption without any boot verification",
+      "B": "Full-disk encryption without boot verification",
       "C": "UEFI Secure Boot verifying signed boot components",
-      "D": "A BIOS setup password"
+      "D": "A BIOS setup password set by the administrator"
     },
     "answer": "C",
-    "explanation": "Secure Boot checks the digital signature of each boot component before running it, so a modified bootloader will not load.",
+    "explanation": "Secure Boot checks the digital signature of each boot component before running it, so a changed bootloader will not run.",
     "distractor_rationales": {
       "A": "The malware runs before the antivirus starts.",
       "B": "Encryption protects data at rest but does not verify boot code.",
@@ -587,13 +587,13 @@
       "A": "A SHA-256 hash of the contract stored alongside it",
       "B": "Re-signing the contract each year with a new certificate",
       "C": "Storage of the contract in a well-protected database",
-      "D": "A trusted timestamp on the signature"
+      "D": "A trusted timestamp on the signature, renewed when needed"
     },
     "answer": "D",
-    "explanation": "A trusted timestamp from a timestamping authority proves that the signature, and therefore the document, existed at a specific time while the certificate was valid.",
+    "explanation": "A trusted timestamp from a timestamping authority proves that the signature, and therefore the document, existed at a specific time while the certificate was valid. The timestamp's own certificate also ages, so long-term archives add a fresh timestamp before the old one expires.",
     "distractor_rationales": {
       "A": "A hash proves the contract has not changed, but not when it existed.",
-      "B": "Re-signing shows the contract existed at each re-signing, not on the original date, and it relies on an unbroken chain.",
+      "B": "Re-signing shows that the contract existed at each re-signing, not on the original date.",
       "C": "A database does not provide independent proof of time."
     },
     "references_topic": "Trusted timestamping",
@@ -726,19 +726,19 @@
     "subtopic": "Site and facility design",
     "difficulty": "hard",
     "type": "application",
-    "stem": "A company is choosing between two data center sites. Site 1 is cheaper but lies in a floodplain under an airport flight path. Site 2 costs more but has low natural hazard exposure and diverse utility feeds. Which factor MOST favors Site 2?",
+    "stem": "A company needs a data center that will keep running through severe storms. Site 1 is newer and costs less, but it stands in a floodplain and draws its power from one substation. Site 2 is an older building on high ground, with feeds from two substations. Which is the STRONGEST argument for Site 2?",
     "options": {
-      "A": "Site 2's newer building and modern cooling plant",
-      "B": "Lower hazard exposure and redundant utility feeds",
-      "C": "Site 2's shorter daily commute for the operations staff",
-      "D": "Site 2's larger floor space for future growth"
+      "A": "Its extra cost can be offset by lower insurance premiums",
+      "B": "It avoids the main hazard and a single point of failure",
+      "C": "Its position on high ground makes intruders easy to see",
+      "D": "Its two power feeds remove the need for backup generators"
     },
     "answer": "B",
-    "explanation": "Site selection weighs exposure to natural and man-made hazards and the resilience of utilities. Site 2's low hazard exposure and diverse feeds directly support availability.",
+    "explanation": "The company needs to keep running through storms, so flood risk and power matter most. High ground avoids the flood, and two substations mean that one failure does not cut the power. Lower premiums may be real, but they pay for damage and do not prevent an outage. Two feeds do not replace generators, because a severe storm can bring down the wider grid.",
     "distractor_rationales": {
-      "A": "The stem does not mention the building. The deciding facts are hazard exposure and redundant utilities.",
-      "C": "Commute time matters to staff, but the stem does not mention it, and it is not the availability factor that sets the sites apart.",
-      "D": "Growth room is not mentioned. Hazard exposure and utility diversity are what favor Site 2."
+      "A": "Wrong goal: savings help the budget, but the requirement is to keep running.",
+      "C": "Wrong threat: good sight lines help security, but the stated concern is storms.",
+      "D": "Goes too far: two feeds are better than one, but a storm can take out both."
     },
     "references_topic": "Site selection hazards",
     "version": "0.3"

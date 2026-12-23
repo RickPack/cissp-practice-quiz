@@ -1,0 +1,225 @@
+{
+  "model": "gemini-3.8-flash",
+  "thinking_level": "medium",
+  "test": "b",
+  "replies": {
+    "d3-r1-gb": {
+      "1": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "2": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "3": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "4": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "5": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "6": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "7": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "8": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "9": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "10": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "11": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "12": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "13": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "14": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "15": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "16": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "17": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "18": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "19": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "20": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "21": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "22": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      }
+    }
+  },
+  "questions": 22,
+  "scores": {
+    "all": {
+      "questions": 22,
+      "right_per_shuffle": [
+        22
+      ],
+      "share": 1.0,
+      "right_in_every_shuffle": 22
+    },
+    "by_domain": {
+      "D3": {
+        "questions": 22,
+        "right_per_shuffle": [
+          22
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 22
+      }
+    },
+    "by_type": {
+      "application": {
+        "questions": 7,
+        "right_per_shuffle": [
+          7
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 7
+      },
+      "knowledge": {
+        "questions": 5,
+        "right_per_shuffle": [
+          5
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 5
+      },
+      "managerial_best_first_most": {
+        "questions": 10,
+        "right_per_shuffle": [
+          10
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 10
+      }
+    },
+    "by_domain_and_type": {
+      "D3 application": {
+        "questions": 7,
+        "right_per_shuffle": [
+          7
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 7
+      },
+      "D3 knowledge": {
+        "questions": 5,
+        "right_per_shuffle": [
+          5
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 5
+      },
+      "D3 managerial_best_first_most": {
+        "questions": 10,
+        "right_per_shuffle": [
+          10
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 10
+      }
+    }
+  },
+  "times_right": {
+    "D3-0008": 1,
+    "D3-0030": 1,
+    "D3-0032": 1,
+    "D3-0053": 1,
+    "D3-0058": 1,
+    "D3-0064": 1,
+    "D3-0067": 1,
+    "D3-0069": 1,
+    "D3-0070": 1,
+    "D3-0073": 1,
+    "D3-0074": 1,
+    "D3-0076": 1,
+    "D3-0079": 1,
+    "D3-0082": 1,
+    "D3-0089": 1,
+    "D3-0097": 1,
+    "D3-0102": 1,
+    "D3-0105": 1,
+    "D3-0109": 1,
+    "D3-0116": 1,
+    "D3-0120": 1,
+    "D3-0128": 1
+  },
+  "missed": {
+    "d3-r1-gb": []
+  },
+  "ties": {
+    "d3-r1-gb": {}
+  },
+  "issues": {
+    "d3-r1-gb": {}
+  }
+}

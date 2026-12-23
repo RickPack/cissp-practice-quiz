@@ -1,0 +1,8 @@
+{"note": "options only is for information (scope_from_d1b); question showing must reach 90%. The first reply for shuffle 3 had 29 letters, so it was voided and that shuffle was run again with a fresh reader.",
+"haiku_options": {
+"d3-r1-1": "CCCAABABABBAADDABBDCCCDABDADAB",
+"d3-r1-2": "DCACBAACACCCBABBBABBBDABDDBADA",
+"d3-r1-3": "CDBAACBACBBCBCDDDDBDCCDABAABBD"},
+"voided": {"d3-r1-3": "CDBAACBACBBCBDDDDBDCCDABAABBD"},
+"opus_showing": {"d3-r1-b": "DCCDBBADBBCBBCBCBBBDBC"},
+"opus_issues": {}}

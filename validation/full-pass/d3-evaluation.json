@@ -1,0 +1,913 @@
+{
+  "scope": "scope_from_d1b in progress.json",
+  "readers": {
+    "claude-opus (question showing)": {
+      "right": 125,
+      "of": 125,
+      "missed": [],
+      "ties": {},
+      "issues": {
+        "D3-0070": "The stem does not say whether the sensors allow the password to be changed or Telnet to be disabled, which many IoT devices do not.",
+        "D3-0064": "The correct option restates the stem almost word for word, and the other options cite Site 2 facts the stem never gives.",
+        "D3-0058": "A single timestamp may not last ten years, because the timestamp authority's certificate can expire or its algorithm weaken, so archival timestamp renewal should be mentioned.",
+        "D3-0053": "Secure Boot stops a modified bootloader from running but does not prevent the modification itself, so 'prevented this' is imprecise.",
+        "D3-0057": "'Perfect forward secrecy' is an older term, and current standards such as TLS 1.3 say 'forward secrecy'.",
+        "D3-0074": "'Mantrap' is a dated term now commonly replaced by 'access control vestibule'.",
+        "D3-0030": "Exactly 2^32 records gives about a 39% collision chance, and 50% needs about 1.18 times 2^32, so the answer holds only as a rough estimate.",
+        "D3-0105": "The options are not grammatically parallel, since B and D are full instructions that do not fit 'What should be added?'."
+      }
+    },
+    "gemini-3.8-flash (question showing)": {
+      "right": 125,
+      "of": 125,
+      "missed": [],
+      "ties": {},
+      "issues": {}
+    }
+  },
+  "triage": [
+    {
+      "id": "D3-0001",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D3-0002",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D3-0003",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0004",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0005",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0006",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D3-0007",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0008",
+      "sort": "REWRITE",
+      "reason": "throwaways: wait 30 days, or keep using the exposed certificate",
+      "part": "D3",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0010",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0011",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0012",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D3-0013",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0014",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0015",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0016",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D3-0017",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0018",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0019",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0020",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0021",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0022",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D3-0023",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0024",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0026",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0027",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D3-0028",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0029",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0030",
+      "sort": "LIGHT FIX",
+      "reason": "the explanation should say that the square root is an estimate",
+      "part": "D3",
+      "guessed_from_options": 3,
+      "reader_issue": "Exactly 2^32 records gives about a 39% collision chance, and 50% needs about 1.18 times 2^32, so the answer holds only as a rough estimate."
+    },
+    {
+      "id": "D3-0031",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0032",
+      "sort": "REWRITE",
+      "reason": "throwaways: managers know each password, one password for each laptop, or backups in the employee's own cloud",
+      "part": "D3",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0033",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D3-0034",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D3-0035",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0036",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0037",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0038",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0039",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0040",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0041",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0042",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0043",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D3-0044",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D3-0045",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0046",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0047",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0048",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0049",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0050",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0051",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D3-0052",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0053",
+      "sort": "LIGHT FIX",
+      "reason": "unclear: Secure Boot stops the changed bootloader from running, not from being changed",
+      "part": "D3",
+      "guessed_from_options": 3,
+      "reader_issue": "Secure Boot stops a modified bootloader from running but does not prevent the modification itself, so 'prevented this' is imprecise."
+    },
+    {
+      "id": "D3-0054",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0055",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0056",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0057",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "'Perfect forward secrecy' is an older term, and current standards such as TLS 1.3 say 'forward secrecy'."
+    },
+    {
+      "id": "D3-0058",
+      "sort": "LIGHT FIX",
+      "reason": "debatable: one timestamp may not hold for ten years unless it is renewed",
+      "part": "D3",
+      "guessed_from_options": 3,
+      "reader_issue": "A single timestamp may not last ten years, because the timestamp authority's certificate can expire or its algorithm weaken, so archival timestamp renewal should be mentioned."
+    },
+    {
+      "id": "D3-0059",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0060",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0061",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0062",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0063",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0064",
+      "sort": "REWRITE",
+      "reason": "throwaways: three options cite facts that the question never gives, one of them the commute",
+      "part": "D3",
+      "guessed_from_options": 3,
+      "reader_issue": "The correct option restates the stem almost word for word, and the other options cite Site 2 facts the stem never gives."
+    },
+    {
+      "id": "D3-0065",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0066",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D3-0067",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D3",
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D3-0068",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D3-0069",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D3",
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D3-0070",
+      "sort": "LIGHT FIX",
+      "reason": "unclear: the question does not say that the sensors allow these settings to be changed",
+      "part": "D3",
+      "guessed_from_options": 3,
+      "reader_issue": "The stem does not say whether the sensors allow the password to be changed or Telnet to be disabled, which many IoT devices do not."
+    },
+    {
+      "id": "D3-0071",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0072",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D3-0073",
+      "sort": "LIGHT FIX",
+      "reason": "option styles differ; a protocol name is offered as an entity",
+      "part": "D3",
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D3-0074",
+      "sort": "REWRITE",
+      "reason": "throwaways: a sign, or a camera that is reviewed the next day; also uses the dated term 'mantrap' (accuracy backlog)",
+      "part": "D3",
+      "guessed_from_options": 3,
+      "reader_issue": "'Mantrap' is a dated term now commonly replaced by 'access control vestibule'."
+    },
+    {
+      "id": "D3-0075",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0076",
+      "sort": "REWRITE",
+      "reason": "throwaways: pick the design that attackers will not understand, or run both side by side",
+      "part": "D3",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0077",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0078",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D3-0079",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D3",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0080",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0081",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0082",
+      "sort": "REWRITE",
+      "reason": "throwaways: the cheapest region, or backups abroad when the law forbids it",
+      "part": "D3",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0083",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0084",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0085",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0086",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0087",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0088",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D3-0089",
+      "sort": "REWRITE",
+      "reason": "throwaways: ask staff to keep the doors closed, or put up a sign",
+      "part": "D3",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0090",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0091",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0092",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D3-0093",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0094",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0095",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0096",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0097",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D3",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0098",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0099",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0100",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0101",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0102",
+      "sort": "REWRITE",
+      "reason": "throwaways: patch neither, or wait for the quarterly window",
+      "part": "D3",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0103",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0104",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0105",
+      "sort": "LIGHT FIX",
+      "reason": "unclear: two options do not fit the question \"What should be added?\"",
+      "part": "D3",
+      "guessed_from_options": 3,
+      "reader_issue": "The options are not grammatically parallel, since B and D are full instructions that do not fit 'What should be added?'."
+    },
+    {
+      "id": "D3-0106",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0107",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D3-0108",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0109",
+      "sort": "LIGHT FIX",
+      "reason": "the key is the only bare term",
+      "part": "D3",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0110",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D3-0111",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0112",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0113",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0115",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D3-0116",
+      "sort": "REWRITE",
+      "reason": "throwaways: encode the cookie, or repeat the role in a hidden field",
+      "part": "D3",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0117",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0118",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0119",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0120",
+      "sort": "LIGHT FIX",
+      "reason": "wrong (accuracy backlog): sensitive services with their own certificates can still be impersonated while the wildcard key sits on weak hosts",
+      "part": "D3",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0121",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0122",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D3-0124",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0125",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D3-0127",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0128",
+      "sort": "REWRITE",
+      "reason": "throwaways: hide the credentials better, or push an app update with each new password",
+      "part": "D3",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0129",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D3-0130",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    }
+  ]
+}
