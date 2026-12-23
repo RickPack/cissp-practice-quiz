@@ -8,6 +8,7 @@ The word lists, the scoring, and the gates were fixed before any question was re
     python validation/pilot_metrics.py payload b --seed after     # question and options, no key
     python validation/pilot_metrics.py score a --seed before --replies FILE
     python validation/pilot_metrics.py check                      # gates, compared with the base commit
+    python validation/pilot_metrics.py review                     # rewrite before-after.md
 """
 from __future__ import annotations
 
@@ -176,6 +177,35 @@ def score(kind: str, seed: str, replies: dict, only=None) -> dict:
     return {"test": kind, "seed": seed, "right": len(right), "of": len(right) + len(missed), "right_ids": sorted(right), "missed_ids": sorted(missed), "also_defensible": also}
 
 
+def review() -> None:
+    """Write before-after.md from the base commit, the current bank, and the saved blind-test replies."""
+    old, new = load(pilot()["base_commit"]), load()
+    blind = json.loads((PILOT / "blind-after.json").read_text(encoding="utf-8"))
+    notes = json.loads((PILOT / "review-notes.json").read_text(encoding="utf-8"))
+    edited = blind.get("edited_after_tests", {})
+    missed = [set(blind["round 2"][k]["missed_ids"]) for k in ("fast run 1 (gate)", "fast run 2", "fast run 3")]
+    out = ["# Pilot rewrite: before and after", "",
+           "The 40 questions, for review. **Bold** marks the keyed answer. Letters are the bank's own; the app shuffles them.", "",
+           "For each one, ask: is the bold answer clearly best, and is each other option something a sensible person might choose?", ""]
+    for i in (x["id"] for x in pilot()["items"]):
+        a, b = old[i], new[i]
+        out += [f"## {i}: {b['references_topic']}", ""]
+        out += [f"**Edited after the blind tests, not retested:** {edited[i]}"] if i in edited else [
+            f"Picked from the options alone in {sum(i not in m for m in missed)} of 3 fast-model runs."]
+        out += [f"**Reviewer note:** {notes[i]}"] if i in notes else []
+        out += ["", f"**After.** {b['stem']}", ""]
+        for L in LETTERS:
+            bold = "**" if L == b["answer"] else ""
+            why = "" if bold else f"  \n  _{b['distractor_rationales'][L]}_"
+            out.append(f"- {bold}{L}. {b['options'][L]}{bold}{why}")
+        out += ["", f"Explanation: {b['explanation']}", "", "<details><summary>Before</summary>", "", a["stem"], ""]
+        for L in LETTERS:
+            bold = "**" if L == a["answer"] else ""
+            out.append(f"- {bold}{L}. {a['options'][L]}{bold}")
+        out += ["", "</details>", ""]
+    (PILOT / "before-after.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
+
+
 def check() -> int:
     p = pilot()
     ids = {i["id"] for i in p["items"]}
@@ -202,7 +232,7 @@ def check() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["select", "payload", "score", "check"])
+    ap.add_argument("command", choices=["select", "payload", "score", "check", "review"])
     ap.add_argument("kind", nargs="?", choices=["a", "b"])
     ap.add_argument("--seed", default="before")
     ap.add_argument("--only", nargs="*", help="question IDs, for a retest")
@@ -215,6 +245,8 @@ def main() -> int:
         print(payload(a.kind, a.seed, a.only))
     elif a.command == "score":
         print(json.dumps(score(a.kind, a.seed, json.loads(a.replies.read_text(encoding="utf-8")), a.only), indent=1))
+    elif a.command == "review":
+        review()
     else:
         return check()
     return 0
