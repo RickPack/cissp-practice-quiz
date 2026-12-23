@@ -1,0 +1,55 @@
+{
+  "gates": {
+    "exactly the 40 pilot questions changed": true,
+    "keyed letter, domain, subtopic, difficulty, type, and topic unchanged": true,
+    "no key length rank above 35%": true,
+    "extreme-word gap within 5 points": true,
+    "governance-word gap within 10 points": true,
+    "options within 20% of the question's mean length": true
+  },
+  "changed": 40,
+  "outside_pilot": [],
+  "not_changed_yet": [],
+  "pilot_40": {
+    "questions": 40,
+    "key_length_rank": [
+      11.33,
+      7.5,
+      8.0,
+      13.17
+    ],
+    "key_length_rank_share": [
+      0.2833,
+      0.1875,
+      0.2,
+      0.3292
+    ],
+    "extreme_words": {
+      "key": 0.025,
+      "distractors": 0.0,
+      "gap": -0.025
+    },
+    "governance_words": {
+      "key": 0.0,
+      "distractors": 0.0667,
+      "gap": 0.0667
+    },
+    "self_defeating_words": {
+      "key": 0.05,
+      "distractors": 0.0417,
+      "gap": -0.0083
+    },
+    "stem_overlap_ratio": {
+      "key": 0.1783,
+      "distractors": 0.2445
+    },
+    "questions_with_stem_words_only_in_key": 5,
+    "outside_length_band": [],
+    "explanation_words_median": 64.0
+  },
+  "tests": {
+    "javascript": "312 of 312 pass",
+    "python": "37 run, OK",
+    "new_failures_compared_with_baseline": []
+  }
+}

@@ -150,19 +150,19 @@
     "subtopic": "Privileged and service accounts",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A company discovers that a service account used by a scheduled integration job has domain administrator rights and a password unchanged for six years. The job only needs to read one database. What is the BEST remediation?",
+    "stem": "A scheduled job reads one database. Its service account has domain administrator rights and a six-year-old password, and the job has to keep running. What is the BEST remediation?",
     "options": {
-      "A": "Disable the account immediately, even though the integration job will fail",
-      "B": "Leave the rights unchanged but enable detailed logging of its activity",
-      "C": "Scope it to read-only on that database, and vault and rotate its secret",
-      "D": "Rotate its six-year-old password now and keep its current rights"
+      "A": "Vault and rotate the password, and alert on use outside the database",
+      "B": "Replace it with a managed identity that holds the same rights",
+      "C": "Cut it to read access on that database and rotate its password",
+      "D": "Record a business owner for it and recertify it each quarter"
     },
     "answer": "C",
-    "explanation": "Apply least privilege by limiting the account to read access on the one database, and manage its credential in a privileged access vault with automatic rotation (or use a managed identity). The job keeps working and the excess risk is removed.",
+    "explanation": "The greatest risk is what the account can do, so least privilege comes first: read access to one database, with a fresh password. The job keeps running. A vault with rotation and alerts protects the password but leaves domain-wide power behind it. A managed identity removes the password and keeps the same excess. An owner and regular reviews are good governance, but the rights stay as they are.",
     "distractor_rationales": {
-      "A": "Disabling the account breaks a business process when removing the excess rights would achieve the security goal without an outage.",
-      "B": "Logging helps detect misuse but leaves the excessive rights in place.",
-      "D": "Rotation fixes the stale secret, but domain admin rights for a read-only job remain a huge exposure."
+      "A": "Point fix: the password is safer, but the account can still control the domain.",
+      "B": "Modernizes the credential and keeps the excess rights, which are the main risk.",
+      "D": "Governance without remediation: ownership and reviews leave the rights as they are."
     },
     "references_topic": "Least privilege for service accounts",
     "version": "0.1"

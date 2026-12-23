@@ -198,19 +198,19 @@
     "subtopic": "Development methodologies",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A quick prototype built to demonstrate an idea was so popular that the business wants to put it straight into production. What should happen?",
+    "stem": "A prototype built in two weeks to show an idea is so popular that the business wants it live next month. Its builders skipped requirements and design reviews. What should the development manager do?",
     "options": {
-      "A": "Deploy it as is, since users are already happy with it",
-      "B": "Treat it as a prototype and apply full security design and testing",
-      "C": "Deploy it but hide it from search engines until it is reviewed",
-      "D": "Rewrite only its user interface and deploy the rest of it unchanged"
+      "A": "Commission a code review and penetration test and fix the findings",
+      "B": "Return it to the planning stage and take it through the usual steps",
+      "C": "Plan a phased release with monitoring and a way to roll it back",
+      "D": "Assign an owner and add the product to the patch schedule"
     },
     "answer": "B",
-    "explanation": "Prototypes usually skip security work. Before production, the design and code need the same reviews and testing as any other system.",
+    "explanation": "The manager's duty is due process: a product that goes live follows the same development life cycle as any other, starting from the steps that were skipped. A code review and penetration test are valuable, but they check what was built, not whether the design is sound. A phased release still exposes real users. An owner and patch schedule belong to a product that is ready to operate.",
     "distractor_rationales": {
-      "A": "Happy users do not mean the code is secure.",
-      "C": "Hiding it does not fix security weaknesses.",
-      "D": "Security flaws are often in the back end, not the interface."
+      "A": "Point fix: testing at the end finds some flaws but does not repair a weak design.",
+      "C": "Right action, wrong sequence: release planning follows design and testing.",
+      "D": "Governance too early: operating a product well does not make up for skipped design."
     },
     "references_topic": "Prototypes promoted to production",
     "version": "1.0"
@@ -558,19 +558,19 @@
     "subtopic": "Acquired software security",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A vendor's software update added telemetry that sends customer names to the vendor's servers, which the contract does not allow. What is the BEST response and prevention?",
+    "stem": "After an update, a vendor's product began sending customer names to the vendor, which the contract forbids. The transfers continue, on a connection the product does not need to work. The business relies on the product daily. What is the BEST response?",
     "options": {
-      "A": "Block the telemetry, enforce the contract, and stage future updates",
-      "B": "Accept it, since vendors decide what their products collect",
-      "C": "Stop applying any future updates from the vendor at all",
-      "D": "Uninstall the product immediately without any assessment"
+      "A": "Block the outbound data and raise the breach with the vendor",
+      "B": "Assess the privacy impact and report it to the data owner",
+      "C": "Suspend the product until the vendor removes the collection",
+      "D": "Ask the vendor to explain the change and to supply a fix"
     },
     "answer": "A",
-    "explanation": "The company must stop the unauthorized flow and hold the vendor to its terms. Testing updates in staging, including their network behavior, catches such changes earlier.",
+    "explanation": "Personal data is leaving now, so contain first and then use the contract to fix the cause, while the business keeps running. An impact assessment is needed soon, but names keep leaving while it is written. Suspending the product stops the leak at a cost the business cannot bear. Asking the vendor for a fix leaves the timing in its hands.",
     "distractor_rationales": {
-      "B": "The contract governs what data the vendor may collect.",
-      "C": "Skipping updates leaves security flaws unpatched.",
-      "D": "Removal may be needed later, but first stop the flow and assess."
+      "B": "Right action, wrong sequence: containment comes before a longer assessment.",
+      "C": "Out of proportion: the data can be blocked without stopping daily work.",
+      "D": "Remedy without containment: the transfers continue until the vendor acts."
     },
     "references_topic": "Reviewing vendor updates",
     "version": "1.0"

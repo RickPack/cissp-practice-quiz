@@ -6,19 +6,19 @@
     "subtopic": "Professional ethics",
     "difficulty": "easy",
     "type": "managerial_best_first_most",
-    "stem": "A friend asks a security professional to \"just take a quick look\" for weaknesses in the website of the company where the friend works. The friend has no authority over the site. What should the professional do?",
+    "stem": "A salesperson at a small retailer asks a friend, who is a security professional, to check the retailer's website for weaknesses. What should the professional do FIRST?",
     "options": {
-      "A": "Run a light, non-intrusive scan, since the friend works at the company and is trying to help",
-      "B": "Test the site only outside business hours so that no customers are affected by any scanning",
-      "C": "Decline unless the site owner gives written authorization",
-      "D": "Test the site, but share the results only with the friend and not with the company itself"
+      "A": "Agree with the friend in writing on the scope and test dates",
+      "B": "Study the site through public sources and report what is seen",
+      "C": "Ask who at the retailer has the authority to approve a test",
+      "D": "Sign a nondisclosure agreement that covers the test results"
     },
     "answer": "C",
-    "explanation": "Testing a system without the owner's permission can be illegal and breaks professional ethics, however good the intent. Only someone with authority over the system can authorize testing.",
+    "explanation": "This is the authorization stage, before any testing. Only someone with authority over the site can permit a test, and a salesperson does not have it. A written scope is good practice, but this one would be agreed with the wrong person. Public sources are open to anyone, but reporting weaknesses to an unauthorized employee starts work nobody approved. A nondisclosure agreement protects findings but grants no permission.",
     "distractor_rationales": {
-      "A": "Good intentions and employment do not give the friend authority to approve testing.",
-      "B": "Timing does not make unauthorized testing acceptable.",
-      "D": "Keeping results private does not fix the lack of authorization and could harm the owner."
+      "A": "Wrong role: the scope is in writing, but a salesperson cannot authorize the test.",
+      "B": "Technical care ahead of authorization: even passive reconnaissance and reporting weaknesses to an unauthorized employee start an unapproved engagement.",
+      "D": "Right action, wrong sequence: confidentiality terms matter once the test is authorized."
     },
     "references_topic": "Testing without owner authorization",
     "version": "0.4"
@@ -486,19 +486,19 @@
     "subtopic": "Investigation types",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "After customer data is stolen, the company receives an extortion demand threatening to publish the data. What should the security team do?",
+    "stem": "Attackers who copied a customer database demand payment and threaten to publish it in 72 hours. Containment is complete and evidence is preserved. The response plan does not cover extortion. What should the incident manager do NEXT?",
     "options": {
-      "A": "Pay quickly and quietly, since involving outsiders will only increase the damage",
-      "B": "Contact the attackers directly to negotiate a lower price before telling anyone",
-      "C": "Escalate to legal counsel and senior management to decide on involving law enforcement",
-      "D": "Restore from backups, since the data is still on hand"
+      "A": "Report the extortion to the police and share the evidence",
+      "B": "Notify the affected customers and the regulator of the theft",
+      "C": "Take the decision on police to counsel and the executives",
+      "D": "Have senior management approve a reply to buy more time"
     },
     "answer": "C",
-    "explanation": "Extortion is a crime, and the decision to involve law enforcement has legal and business consequences. Counsel and senior management should make it with the facts in hand.",
+    "explanation": "With no plan for extortion, the next step is to put the decision with those who hold the authority. Involving the police has legal and business consequences, so counsel and the executives decide. Reporting directly may prove right, but it is not the incident manager's call. Notices follow once counsel confirms who must be told. Replying to the attackers assumes a strategy nobody has chosen.",
     "distractor_rationales": {
-      "A": "Paying without legal input may break laws and does not guarantee deletion.",
-      "B": "Unilateral negotiation bypasses leadership and legal advice.",
-      "D": "Backups restore access but do nothing about stolen data being published. The decision on how to respond belongs to legal and leadership."
+      "A": "Wrong role: the step may be right, but the incident manager cannot decide it alone.",
+      "B": "Right action, wrong sequence: a legal deadline may already be running, but counsel first confirms who must be told, by when, and how.",
+      "D": "Action before strategy: a reply opens negotiations before anyone has decided to negotiate."
     },
     "references_topic": "Involving law enforcement",
     "version": "0.4"
@@ -558,19 +558,19 @@
     "subtopic": "Personnel security",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A senior network administrator resigns with two weeks' notice to join a competitor, and the company needs the administrator's handover to keep production running. What is the BEST approach during the notice period?",
+    "stem": "A senior network administrator gives two weeks' notice to join a competitor. Management requires the administrator to transition critical, undocumented production systems to colleagues before leaving. What is the BEST approach for the notice period?",
     "options": {
-      "A": "Leave all access in place so the administrator can finish every open project",
-      "B": "Reduce privileged access to what handover needs and increase monitoring",
-      "C": "Escort the administrator out immediately and cancel the notice period",
-      "D": "Ask the administrator to promise not to take any company data"
+      "A": "Disable the accounts today and pay out the notice period",
+      "B": "Restrict the accounts to least-privilege access and log their use",
+      "C": "Keep the accounts as they are and record the sessions",
+      "D": "Hold the exit interview now and restate the NDA terms"
     },
     "answer": "B",
-    "explanation": "A departing privileged user is a higher risk. Limiting access to what is needed for handover, with closer monitoring, balances continuity with protection.",
+    "explanation": "During a notice period the manager balances insider risk against continuity, and management has ruled that the transition must happen. Restricting the accounts to what that work needs, and logging their use, lowers the risk while it goes on. Disabling the accounts suits a hostile exit but would break management's requirement. Recording sessions shows misuse after it happens. Restating the terms is worthwhile but leaves full privileges in place.",
     "distractor_rationales": {
-      "A": "Full access leaves unnecessary exposure during a risky period.",
-      "C": "Immediate removal loses the handover that production needs, and it is not the default for a voluntary resignation.",
-      "D": "A promise is not a control."
+      "A": "Violates a management directive: cutting access today is a common choice for someone joining a competitor, but these systems are undocumented and management requires their transition first.",
+      "C": "Detective in place of preventive: full privileges remain for two weeks.",
+      "D": "Governance step that leaves the exposure: a reminder does not limit what the accounts can do."
     },
     "references_topic": "Privileged users giving notice",
     "version": "0.4"

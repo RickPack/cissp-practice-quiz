@@ -342,19 +342,19 @@
     "subtopic": "Secure design principles",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A vendor is preparing to ship a new network appliance. Which design choice BEST reflects the principle of secure defaults?",
+    "stem": "A vendor is about to ship a network appliance that customers will install themselves. Which choice BEST reflects the principle of secure defaults?",
     "options": {
-      "A": "Enable every feature so customers can choose which ones to turn off",
-      "B": "Ship with a unique default password printed on the device label",
-      "C": "Enable remote management by default, over HTTPS only",
-      "D": "Disable unneeded services and force a new admin password at setup"
+      "A": "Ship it with signed firmware and encrypted updates",
+      "B": "Ship it with a hardening guide for the installer",
+      "C": "Ship it with a complex admin password on each model",
+      "D": "Ship it with unused services off and forced password setup"
     },
     "answer": "D",
-    "explanation": "Secure by default means a minimal attack surface and strong settings out of the box: unnecessary services off and no shared default credentials.",
+    "explanation": "The product should be safe if the customer changes nothing. Leaving extra services off, and making each customer set a password, does that. Signed firmware and encrypted updates protect integrity, which is a different goal from how the product is configured on arrival. A hardening guide depends on the customer following it. A password shared by a model, however complex, fails once it leaks.",
     "distractor_rationales": {
-      "A": "Enabling everything maximizes the attack surface.",
-      "B": "A unique label password is better than a shared one, but secure defaults still force a new password at setup.",
-      "C": "HTTPS protects the session, but exposing management before setup is not a secure default."
+      "A": "Right control, wrong principle: it protects the software, not the starting configuration.",
+      "B": "Shifts the work: the product is insecure until the customer acts on the guide.",
+      "C": "Strong but shared: one leaked password opens each unit of that model."
     },
     "references_topic": "Secure defaults",
     "version": "0.2"

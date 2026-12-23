@@ -294,19 +294,19 @@
     "subtopic": "IP networking and addressing",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A team argues that NAT on the internet router makes a separate firewall unnecessary. What is the BEST response?",
+    "stem": "A branch office wants to remove its firewall because its internet router already performs NAT. What is the BEST response from the security manager?",
     "options": {
-      "A": "Agree, since NAT hides internal addresses and therefore blocks all attacks",
-      "B": "Agree, since NAT encrypts traffic that crosses the internet router",
-      "C": "Agree, since NAT drops all unsolicited inbound traffic",
-      "D": "Disagree, since NAT translates addresses but does not enforce security policy"
+      "A": "Approve it, provided that the router's NAT logs are reviewed",
+      "B": "Approve it, provided that internal addresses stay private",
+      "C": "Refuse it, because NAT exposes internal hosts to scanning",
+      "D": "Refuse it, because NAT does not inspect or filter by rule"
     },
     "answer": "D",
-    "explanation": "NAT was designed to conserve addresses. It offers some incidental hiding, but it enforces no security policy and does no inspection, and its translation logs are not security event logs, so a firewall is still needed.",
+    "explanation": "The security manager is judging whether one control can replace another. NAT translates addresses; it does not inspect traffic or enforce rules about what is allowed, so the firewall stays. Reviewing NAT logs detects problems later but blocks nothing. Private addressing is what NAT already gives, not a filter. Refusing because NAT exposes hosts reaches the right decision for a false reason.",
     "distractor_rationales": {
-      "A": "NAT does not block outbound-initiated attacks, malware callbacks, or exposed port forwards.",
-      "B": "NAT does not encrypt traffic.",
-      "C": "NAT's inbound behavior is a side effect. It does not filter outbound traffic, inspect content, or enforce policy."
+      "A": "Detective in place of preventive: reading logs does not block unwanted traffic.",
+      "B": "Mistakes hiding for filtering: private addresses do not control what traffic is allowed.",
+      "C": "Right decision, false reason: NAT tends to hide internal hosts, not expose them."
     },
     "references_topic": "NAT is not a firewall",
     "version": "0.4"
@@ -606,19 +606,19 @@
     "subtopic": "Secure protocols",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "The company plans to disable TLS 1.0 and 1.1 on its web servers, but a few partner systems support only TLS 1.0. What is the BEST approach?",
+    "stem": "A company is turning off TLS 1.0 on its public web servers. Two partners that send orders daily can change nothing on their side for six months. What is the BEST approach?",
     "options": {
-      "A": "Disable old versions, with an isolated partner exception and a deadline",
-      "B": "Keep TLS 1.0 on all servers until every partner upgrades",
-      "C": "Disable TLS 1.0 and 1.1 and block those partners until they upgrade",
-      "D": "Route partner traffic over a VPN and keep TLS 1.0 on all servers"
+      "A": "Turn it off, and serve the partners from an isolated gateway for now",
+      "B": "Leave it on under a documented exception that ends in six months",
+      "C": "Turn it off, and move the partners to a secure file transfer service",
+      "D": "Leave it on behind a web application firewall that alerts on its use"
     },
     "answer": "A",
-    "explanation": "Retiring weak protocols protects everyone, while a narrow, time-limited exception with isolation manages the business need and pushes partners to upgrade.",
+    "explanation": "The manager has to reduce risk at a cost the business can bear. An isolated gateway protects the public servers now and limits the exception to two partners. A documented exception is good governance, but it leaves the public servers weak for six months. A file transfer service needs changes the partners cannot make. A firewall can watch old connections, but the weak protocol stays.",
     "distractor_rationales": {
-      "B": "Leaving weak TLS everywhere exposes all users for a handful of partners.",
-      "C": "Cutting partners off without a transition plan disrupts the business.",
-      "D": "A VPN protects partner traffic, but every server still offers TLS 1.0 to everyone else."
+      "B": "Governance without risk reduction: a dated exception is common practice, but it exposes the public servers for six months to serve two partners.",
+      "C": "Not feasible: the partners cannot change how they send orders for six months.",
+      "D": "Detective in place of preventive: the weak protocol is still open to anyone."
     },
     "references_topic": "Retiring old TLS versions",
     "version": "0.4"

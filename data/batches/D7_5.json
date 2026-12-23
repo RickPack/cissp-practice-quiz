@@ -438,19 +438,19 @@
     "subtopic": "Change management",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A post-implementation review found that a network change quietly removed a firewall rule that blocked access to a database. What should the organization change in its process?",
+    "stem": "An audit found that a network change had removed a firewall rule that protected a database. The change had followed the normal approval process. Which process change would BEST prevent a repeat?",
     "options": {
-      "A": "Run post-implementation reviews only for failed changes",
-      "B": "Add security review at the CAB for changes to security controls",
-      "C": "Require two engineers to implement every network change",
-      "D": "Audit all firewall rules once a year instead of reviewing changes"
+      "A": "Compare the firewall rules with a baseline after each change",
+      "B": "Add a security reviewer to the approval of such changes",
+      "C": "Have a second engineer check each change as it is made",
+      "D": "Require a tested rollback plan before a change is approved"
     },
     "answer": "B",
-    "explanation": "Changes that touch security controls need security input before approval. Post-implementation reviews then confirm nothing was weakened.",
+    "explanation": "The process worked as designed and still let the change through, so the approval stage is where the gap is. A security reviewer can see the effect on a protective rule before anything is changed. A comparison with the baseline finds the loss afterward. A second engineer confirms that the change matches the plan, and here the plan was wrong. A rollback plan speeds recovery, not prevention.",
     "distractor_rationales": {
-      "A": "This change did not fail, yet it weakened security. Reviews must include security impact.",
-      "C": "Two engineers may both miss the security effect without a security review.",
-      "D": "An annual audit finds problems months later."
+      "A": "Detective in place of preventive: the database is exposed until the comparison runs.",
+      "C": "Wrong stage: the change was made as approved, so a second engineer would confirm it.",
+      "D": "Corrective in place of preventive: rollback helps only once someone notices the problem."
     },
     "references_topic": "Post-implementation reviews",
     "version": "1.0"
@@ -702,19 +702,19 @@
     "subtopic": "Patch and vulnerability management",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A holiday change freeze is in place when a critical, actively exploited vulnerability is announced for the company's web servers. What is the BEST approach?",
+    "stem": "During a holiday change freeze, a flaw in the company's public web servers is being widely exploited. The risk has been rated critical, and a tested patch is ready. What should the operations manager do NEXT?",
     "options": {
-      "A": "Use a pre-defined emergency path that allows critical patches during freezes",
-      "B": "Wait until the freeze ends in three weeks, as the change policy strictly requires",
-      "C": "Patch secretly without any record, to avoid breaking the freeze",
-      "D": "Take the web servers offline for the entire freeze period"
+      "A": "Seek emergency approval to deploy the patch",
+      "B": "Assess the risk and brief the change board",
+      "C": "Patch one server and watch it for two days",
+      "D": "Block the attack pattern until the freeze ends"
     },
     "answer": "A",
-    "explanation": "Freeze policies should include an emergency process for urgent security fixes, with approval and records, so risk is managed without abandoning control.",
+    "explanation": "The risk is known and the patch is tested, so what is missing is permission to change production. Emergency approval gives speed and a record while the freeze stays in place for other work. Assessing the risk repeats a finished step. Patching one server skips approval and leaves the others exposed. Blocking the pattern helps for hours, not weeks, when a tested patch is ready.",
     "distractor_rationales": {
-      "B": "Waiting leaves an actively exploited flaw open.",
-      "C": "Unrecorded changes undermine control and troubleshooting.",
-      "D": "Taking servers offline for weeks is disproportionate."
+      "B": "Right action, wrong sequence: the risk has already been rated critical.",
+      "C": "Right action without authorization: it breaks the freeze and leaves most servers exposed.",
+      "D": "Point fix: patterns can be bypassed, and a tested patch would sit unused."
     },
     "references_topic": "Patching during change freezes",
     "version": "1.0"

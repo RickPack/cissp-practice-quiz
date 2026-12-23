@@ -222,19 +222,19 @@
     "subtopic": "Voice, video, and collaboration",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A law firm is adopting a cloud video conferencing service for confidential client meetings. Which control would BEST reduce the risk of unauthorized parties joining meetings?",
+    "stem": "A law firm holds confidential client meetings on a cloud video service. Twice, a stranger has joined by using a forwarded link. Which control would BEST prevent this?",
     "options": {
-      "A": "Publishing meeting links only in calendar invitations",
-      "B": "Changing each recurring meeting's password every month",
-      "C": "Enabling end-to-end encryption for every client meeting",
-      "D": "Requiring signed-in attendees and a host-controlled waiting room"
+      "A": "End-to-end encryption for the meetings that include a client",
+      "B": "A new meeting link and passcode for each client session",
+      "C": "A policy that forbids staff and clients to forward links",
+      "D": "Sign-in for attendees and admission by the meeting host"
     },
     "answer": "D",
-    "explanation": "Unauthorized joining is an access control problem. Requiring attendees to authenticate and having the host admit each one from a waiting room directly controls who gets in.",
+    "explanation": "The problem is access control: the service lets in whoever holds the link. Signing in proves who is asking, and the host decides who enters. Encryption protects the stream from outsiders, but a person who joins is an insider to it. New links and passcodes can be forwarded just as easily. A policy sets expectations without stopping anyone.",
     "distractor_rationales": {
-      "A": "Invitations are easily forwarded, and a link alone does not authenticate anyone.",
-      "B": "Rotating passwords helps a little, but links and passwords get forwarded. Authenticated attendees with host admission stop unknown joiners.",
-      "C": "End-to-end encryption protects content in transit and from the provider, but anyone admitted to the meeting can still see and hear everything."
+      "A": "Wrong control: encryption does not keep out someone who has joined the meeting.",
+      "B": "Point fix: a fresh link and passcode can be forwarded in the same message.",
+      "C": "Governance without enforcement: the rule does not stop a forwarded link from working."
     },
     "references_topic": "Conferencing access control",
     "version": "0.1"

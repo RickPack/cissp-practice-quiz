@@ -366,19 +366,19 @@
     "subtopic": "Cloud and distributed systems",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A company depends entirely on one SaaS provider for its core operations and has no plan if the provider fails or raises prices sharply. What is the BEST action?",
+    "stem": "A company runs its core operations on one SaaS product, and the vendor's finances are weakening. Leadership asks how the company would keep operating if the vendor closed. What is the BEST recommendation?",
     "options": {
-      "A": "Sign a longer contract so that the provider cannot walk away from the relationship",
-      "B": "Buy insurance that covers losses from a provider outage",
-      "C": "Review the provider's SOC 2 report and financials every year",
-      "D": "Build an exit plan with tested data export, portable formats, and exit terms"
+      "A": "Add exit terms and a longer notice period to the contract",
+      "B": "Hold the vendor's source code in escrow with an agent",
+      "C": "Review the vendor's finances and SOC 2 report quarterly",
+      "D": "Test moving the data and the work to another service"
     },
     "answer": "D",
-    "explanation": "An exit strategy makes sure the company can move its data and operations if needed. Testing exports and securing contract terms for termination support makes the plan real.",
+    "explanation": "Leadership asked about continuity, so the answer must keep the business running after the vendor is gone. A tested move of data and work does that. Exit terms bind a vendor that may no longer exist to honor them. Source code alone brings no servers, staff, or running service. Regular reviews give warning, not a way out.",
     "distractor_rationales": {
-      "A": "A longer contract does not protect against failure.",
-      "B": "Insurance pays some costs but does not keep the business running or provide a way out.",
-      "C": "Annual reviews may spot trouble but do not give the company a way to leave."
+      "A": "Governance without capability: a closed vendor cannot honor its exit terms.",
+      "B": "Point fix: code in escrow is far from a running service that staff can use.",
+      "C": "Detective step: reviews may show trouble coming but leave the company with nowhere to go."
     },
     "references_topic": "Cloud exit strategy",
     "version": "1.0"
@@ -582,19 +582,19 @@
     "subtopic": "Site and facility design",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "An architect proposes a large illuminated sign with the company's name and \"Data Center\" on its new facility. What should the security team recommend?",
+    "stem": "An architect's plan for a new data center includes a lit sign with the company's name and the words \"Data Center\". What should the security team recommend?",
     "options": {
-      "A": "A low-profile building with no signage identifying its purpose",
-      "B": "A small sign with only the street number and company logo",
-      "C": "A sign that reads only \"Authorized personnel only\"",
-      "D": "A sign naming a fictitious tenant company"
+      "A": "Keep the exterior plain, with nothing that shows its use",
+      "B": "Add cameras and fencing that cover the approach to the sign",
+      "C": "Move the sign behind the perimeter fence, next to the gate",
+      "D": "Add a notice that the site is monitored and patrolled"
     },
     "answer": "A",
-    "explanation": "Advertising a data center invites targeting. Keeping sensitive facilities inconspicuous is a common physical security practice, with location shared through proper channels.",
+    "explanation": "At the design stage, the cheapest control is to avoid drawing attention. A plain building gives an attacker no reason to choose it. Cameras and fencing are sound controls, but they protect a site that has already been advertised. Moving the sign still announces the purpose. A warning notice may deter some people while confirming that something valuable is inside.",
     "distractor_rationales": {
-      "B": "A logo still identifies the owner and draws attention to the site.",
-      "C": "That wording suggests something worth protecting is inside.",
-      "D": "A fictitious tenant name still draws attention and adds complexity and risk. A plain building with no signage achieves the goal simply."
+      "B": "Right control, wrong problem: it guards the site but still advertises what is there.",
+      "C": "Point fix: a lit sign can be read from outside the fence.",
+      "D": "Deterrent that adds to the exposure: it tells people there is something to protect."
     },
     "references_topic": "Low-profile facilities",
     "version": "1.0"
@@ -654,19 +654,19 @@
     "subtopic": "Cloud and distributed systems",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "Microservices share a message queue, and any service can publish any message type. An attacker who compromised a low-value service published fake payment approvals. What is the BEST fix?",
+    "stem": "Microservices exchange messages through a shared queue over mutual TLS. An attacker who took over the email service published fake payment approvals, and they were processed. What is the BEST fix?",
     "options": {
-      "A": "Segment the low-value service onto its own isolated network zone",
-      "B": "Require mutual TLS between every service and the message broker",
-      "C": "Validate the schema of every message before consumers process it",
-      "D": "Authorize publishers per message type and verify message authenticity"
+      "A": "Move the email service to a separate network segment",
+      "B": "Check the format of each message before processing it",
+      "C": "Reissue the certificates that the services use for TLS",
+      "D": "Limit the message types that each service may send"
     },
     "answer": "D",
-    "explanation": "Each service should be allowed to publish only the messages it owns, and consumers should verify authenticity, so one compromised service cannot impersonate others.",
+    "explanation": "This is a design decision about authorization. The email service was properly authenticated, but nothing limited what it could say. Tying each service to the message types it owns fixes the root cause. A separate segment still needs a path to the queue. The fake approvals were well formed, so a format check passes them. New certificates prove identity, which was never the gap.",
     "distractor_rationales": {
-      "A": "Segmentation limits what the service can reach, but it still needs the broker, where it can still publish any message type.",
-      "B": "Mutual TLS proves which service is connected, but without per-type authorization the compromised service can still publish payment approvals.",
-      "C": "Schema validation checks a message's shape, not whether the sender may send it, so well-formed fake approvals would pass."
+      "A": "Wrong layer: the service still has to reach the queue, so it can still publish approvals.",
+      "B": "Point fix: a forged approval with the right format passes the check.",
+      "C": "Solves authentication, not authorization: a compromised service would hold a new certificate too."
     },
     "references_topic": "Securing message queues",
     "version": "1.0"

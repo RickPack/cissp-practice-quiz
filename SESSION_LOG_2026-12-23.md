@@ -27,3 +27,156 @@
 - Python tests: 37 before and after.
 - The browser checks were run again with an old saved "read back" choice in place.
 - **Not tested on a real iPhone.**
+
+# Pilot: 40 BEST / FIRST / MOST questions rewritten
+
+- **Why:** the right answer could be picked from the options alone. In a first test on 40 random questions that worked for 35, including 17 of 17 BEST/FIRST/MOST questions.
+- **Selected:** 5 per domain, by a fixed score in `validation/pilot_metrics.py`, plus D3-0114 by hand. IDs are in `validation/pilot/items.json`.
+- **Method:** edits were applied to the bank's source text and built with the usual build script, which is kept outside this repository. No keyed letter, topic, difficulty, or type changed. No key was found to be wrong.
+
+## Batches
+- **Batches 1 to 4 (10 each):** domains 1 and 2, 3 and 4, 5 and 6, 7 and 8. Each passed the bank validator with 0 failures and 0 warnings when it was built.
+- **Round 1 result:** Test B 40 of 40. Test A 28 of 40 on the fast model and 38 of 40 on the strong model, above the ceiling of 20. Removing the wording clues was not enough: the right answer still sounded the wisest.
+- **Revision, once, for the 28 questions the fast model still picked:** the deciding fact moved into the question, and each wrong answer became one that would win without that fact.
+- **Round 2 result:** Test A 19 of 40 on the fast model, Test B 28 of 28 on the revised questions.
+
+## Before and after
+| Measure | Before | After | Target |
+|---|---|---|---|
+| Test A, fast model (pass or fail) | 39 of 40 | 19 of 40 | 16 or fewer; ceiling 20 |
+| Test A, fast model, two more shuffles | not run | 17 and 14 of 40 | for information |
+| Test A, strong model | 40 of 40 | 35 of 40 | for information |
+| Test B, strong model | not run | 40 of 40, no ties | 36 or more |
+| Extreme words, key / wrong answers | 2.5% / 66.7% | 0.0% / 0.0% | gap within 5 points |
+| Governance words, key / wrong answers | 10.0% / 5.0% | 0.0% / 6.7% | gap within 10 points |
+| Key length rank, longest to shortest | 30% / 55% / 8% / 8% | 23% / 26% / 24% / 27% | none above 35% |
+| Questions with an option outside 20% of the mean length | 11 | 0 | 0 |
+| Share of option words also in the question, key / wrong answers | 19.4% / 24.4% | 23.5% / 23.9% | for information |
+| Questions where a question word appears only in the key | 18 | 21 | for information |
+| Median explanation length, words | 26 | 64 | about 70 at most |
+
+Test A shows only the options. Test B shows the question and options without the key. Each run was a fresh agent that made one read of a numbered file with no question IDs. The pass or fail run was named before it started.
+
+## What this does and does not show
+- The hard ceiling was met. The target of 16 was missed.
+- **The strong model still picks 35 of 40 from the options alone.** It knows the subject well enough to guess the scenario behind them.
+- Two flags in `validation/pilot/review-notes.json` point to possible misreadings (D3-0025, D3-0009). They were left as tested, so the scores describe the published text.
+- The tests used Claude models on questions written by a Claude model. No other model family and no person has checked the 40 yet. Rows for them in both flags files describe the old wording.
+- Keys now use no governance words, against 6.7% of wrong answers. That is inside the limit, but a larger rollout should keep some in keys, or "never pick the policy answer" becomes a new clue.
+
+## Notes from the Test B reviewer (none was a tie)
+- **D2-0006:** 'Mailboxes that may be relevant' presumes some idea of scope; pausing the whole job would be cleaner.
+- **D3-0009:** Assumes standby controllers that the question does not mention.
+- **D3-0025:** 'No preset password' could be misread as 'no password'. The option does not say that the installer must set one.
+- **D4-0058:** Isolating critical systems first is a reasonable interim step.
+- **D4-0091:** A documented exception is common in practice, but leaves the public servers exposed.
+- **D6-0072:** Management sign-off is a strong competitor.
+- **D6-0110:** Naming an owner first is arguable.
+- **D7-0046:** Tuning or a second source could be defended as immediate relief.
+- **D7-0116:** Comparing with a baseline could be argued for as a safety net.
+- **D8-0048:** Holding the encryption keys is a useful extra, and may not be possible in a SaaS product.
+- **D8-0099:** 'Filter the outgoing data' would be clearer as blocking the unneeded connection.
+
+## Verification
+- JavaScript tests: 312 before and after. Python tests: 37 before and after. No new failures compared with `validation/pilot/baseline_failures.txt`.
+- Both banks: 0 hard failures, 0 warnings. All six gates in `pilot_metrics.py check` pass.
+- All 40 opened in the app at 390 px: explanation and reason shown, no sideways scrolling, no page errors.
+- **Not tested on a real iPhone.**
+
+# Pilot polish: human review, scan, and proposals
+
+## Scan (`python validation/pilot_scan.py`)
+| Check | Before the two fixes | After |
+|---|---|---|
+| A question word is echoed only in the key | 22 | 21 |
+| Only the key has an "X and Y" pair | 1 (D7-0046) | 1 |
+| Only the key lacks an "X and Y" pair | 1 (D2-0038) | 1 |
+| An option is more than 20% from the mean word count | 5 | 5 |
+
+- **Echo, after:** D1-0072, D1-0081, D2-0070, D2-0006, D2-0085, D2-0004, D3-0009, D3-0126, D4-0091, D4-0018, D5-0092, D5-0007, D6-0059, D6-0087, D6-0110, D7-0061, D7-0018, D7-0046, D7-0116, D8-0084, D8-0036. D1-0104 was cleared by its fix.
+- **Word count:** D2-0004, D4-0010, D5-0095, D6-0110, D7-0127. The pilot's length gate measures characters, so these passed it.
+- The echo check compares the first five letters, so it also flags unrelated words. It missed "owns" / "owner" in D2-0038, which was found by reading.
+
+## Applied: two fixes confirmed by human review
+- **D1-0104:** management now requires the transition, the key no longer repeats "handover", and the reason for the "disable today" option says that it breaks that requirement. The explanation was adjusted to match.
+- **D1-0081:** the reason for the public-sources option now covers both the unapproved engagement and the unauthorized employee. The explanation was adjusted to match. Question and options unchanged.
+- No new failures against `validation/pilot/baseline_failures.txt`: JavaScript 312 pass, Python 37 pass. All six gates pass.
+- **The blind-test scores above were measured before this edit to D1-0104.** It has not been retested.
+
+## Proposed, not applied (copy in `validation/pilot/polish-proposals.md`)
+
+### High: word echoes, defensible wrong answers, unclear key (22)
+
+| Item ID | Issue Type | Current Text | Proposed Language | Why It Improves CISSP Fidelity |
+|---|---|---|---|---|
+| D3-0009 | Echo (bench); distractor relies on equipment the question never mentions | **Question:** A vendor releases a patch for a remotely exploitable flaw in the controllers that dose chemicals at a water plant. The plant runs around the clock and has a small test bench. What is the BEST course of action?<br>**A (key):** Close remote access now, and patch in an outage after bench tests | **Question:** A vendor releases a patch for a remotely exploitable flaw in the controllers that dose chemicals at a water plant. The plant runs around the clock on active and standby controllers and has a small test bench. What is the BEST course of action?<br>**A (key):** Close remote access now, and patch in a planned outage after validation | B becomes a real choice, and it still loses because untested code reaches live dosing |
+| D3-0025 | Key can be misread as "no password" | **D (key):** Ship it with extra services off and no preset password | **D (key):** Ship it with unused services off and forced password setup | States the secure default outright: the customer must set a password |
+| D4-0058 | Defensible distractor (A) | **Question:** After ransomware spread across a flat network, leadership funds a segmentation project. Nobody has a current picture of how the systems depend on each other. What should happen FIRST? | **Question:** Ransomware spread across a flat network and has since been contained. Leadership funds a segmentation project. Nobody has a current picture of how the systems depend on each other. What should happen FIRST? | With containment finished, isolating systems is no longer an emergency step, so mapping comes first |
+| D5-0065 | Defensible distractor (B) | **B:** Have the help desk call back and confirm account details | **B:** Route requests to the help desk to confirm account details | A call back to a number on file is a sound control. The new wording rests only on facts that can be learned |
+| D6-0072 | Defensible distractor (A); HR named only in the key | **Question:** A penetration test will include phishing emails and phone calls to employees. HR objects that staff may be punished for failing. No terms for the test have been written yet. What should the test manager do FIRST?<br>**C:** Brief the managers so that they can support their staff<br>**Reason A:** Right action, wrong sequence: management should approve terms that have been worked out.<br>**Explanation:** Planning comes before approval, and a test of people involves HR and counsel. Settling how results are used answers HR's concern and gives management clear terms to approve. A signature now would authorize a test whose limits nobody has set. Briefing managers risks warning the staff. Dropping the calls narrows the test but leaves the question of punishment open. | **Question:** Senior management has agreed in principle to a penetration test that will include phishing emails and phone calls to employees. HR objects that staff may be punished for failing. No terms for the test have been written yet. What should the test manager do FIRST?<br>**C:** Brief HR and the managers so that they can support staff<br>**Reason A:** Right action, wrong sequence: management has agreed in principle, and its formal sign-off should cover terms that have been worked out.<br>**Explanation:** Planning comes before formal approval, and a test of people involves HR and counsel. Settling how results are used answers HR's concern and gives management clear terms to approve. A signature now would authorize a test whose limits nobody has set. Briefing managers risks warning the staff. Dropping the calls narrows the test but leaves the question of punishment open. | Authorization normally leads. Agreement in principle makes the formal sign-off a later step |
+| D7-0046 | Echo (threat); defensible distractors (A, C); only the key has an "X and Y" pair | **Question:** A new threat intelligence feed has flooded the SIEM with alerts, and most are false positives. Nobody checked the feed before it was connected. What should the SOC manager do FIRST?<br>**D (key):** Compare the feed with the company's own systems and threats<br>**Explanation:** Assess before acting. The manager does not yet know whether the feed is poor or just a bad match for the company, and the remedy depends on that. Tuning is likely later, but done now it may hide true alerts. A request to the provider needs evidence that this comparison supplies. Requiring a second source may become a good rule, but today it is a guess. | **Question:** A new threat intelligence feed has doubled the alerts in the SIEM, and most of the new ones are false positives. The SOC can keep up for now. Nobody checked the feed before it was connected. What should the SOC manager do FIRST?<br>**D (key):** Assess how well the feed fits the company's environment<br>**Explanation:** Assess before acting. The manager does not yet know whether the feed is poor or just a bad match for the company, and the remedy depends on that. Tuning is likely later, but done now it may hide true alerts. A request to the provider needs evidence that an assessment supplies. Requiring a second source may become a good rule, but today it is a guess. | Removes the case for tuning as immediate relief |
+| D6-0110 | Echo (simulation, clicks) | **Question:** Leadership wants a goal for reducing clicks on phishing emails. The company has never run a simulation or kept data on clicks. What should happen FIRST?<br>**D (key):** Run a simulation and record how many employees click | **Question:** Leadership wants a goal for making employees less likely to fall for phishing. The company has never measured this. What should happen FIRST?<br>**D (key):** Send a test email and record how many employees click | The question used to name both halves of the key |
+| D2-0038 | Echo (owns / owner); only the key has no "X and Y" pair | **Question:** The retention schedule requires marketing leads to be deleted after two years, and it allows documented exceptions. Marketing owns the leads. A sales director wants to keep them longer for a campaign. What should the security manager do?<br>**C (key):** Pass the request to the owner of the data for a decision | **Question:** The retention schedule requires marketing leads to be deleted after two years, and it allows documented exceptions. Marketing created the leads and is accountable for them. A sales director wants to keep them longer for a campaign. What should the security manager do?<br>**C (key):** Refer the request to the data owner and record the decision | The reader must work out who the data owner is |
+| D2-0006 | Echo (deletes / deletion); key presumes a scope | **D (key):** Pause the deletion job for mailboxes that may be relevant | **D (key):** Stop the automated purge until counsel has set the scope | Preserves everything first, which is what a legal hold calls for |
+| D2-0070 | Echo (levels) | **A:** Adopt the stricter company's labels and retrain the other's staff | **A:** Adopt the stricter company's levels and retrain the other's staff | Spreads the question's word to a wrong answer |
+| D2-0085 | Echo (owner) | **B (key):** A deputy whom the owner has appointed in writing to decide | **B (key):** A deputy named in writing to decide during an absence | Tests delegation without repeating the role |
+| D3-0126 | Echo (published / publish) | **D (key):** Limit the message types that each service may publish | **D (key):** Limit the message types that each service may send | Same control in plain words |
+| D4-0018 | Echo (network); only the key leaves out laptops | **D (key):** Posture checks at connection, with a network for repairs | **D (key):** Posture checks on laptops at connection, with a repair zone | Removes a word match and an odd-one-out clue |
+| D5-0007 | Echo (database) | **A:** Vault the password, rotate it daily, and alert on interactive use | **A:** Vault and rotate the password, and alert on use outside the database | Makes A more tempting; the excess rights still remain |
+| D5-0092 | Echo (approved / approve) | **C (key):** Revoke the app's grants and limit what users can approve | **C (key):** Revoke the app's grants and limit what users can authorize | Uses the term that fits OAuth |
+| D6-0059 | Echo (reports / report) | **A (key):** Set the old findings aside and report new, reliable ones | **A (key):** Baseline the backlog and show only new, reliable findings | Uses the working term for handling old findings |
+| D6-0087 | Echo (operations) | **A (key):** Run benign versions in production at times operations accepts | **A (key):** Run benign versions in production during windows agreed on in advance | Keeps the coordination without naming the objector |
+| D7-0018 | Echo (known patterns) | **A (key):** Let a playbook close the known patterns and pass on the rest | **A (key):** Let a playbook close routine cases and pass on the rest | The reader must link routine work to automation |
+| D7-0061 | Echo (approved / approve) | **C (key):** Restrict access to them now and wait for the vendor to approve | **C (key):** Restrict access to them now and patch once the vendor clears it | Also says that the patch does get installed |
+| D7-0116 | Echo (review / reviewer) | **Question:** A review found that a network change had removed a firewall rule that protected a database. The change had followed the normal approval process. Which process change would BEST prevent a repeat? | **Question:** An audit found that a network change had removed a firewall rule that protected a database. The change had followed the normal approval process. Which process change would BEST prevent a repeat? | One word in the question removes the match |
+| D8-0036 | Echo (improvement / improve) | **Question:** A SAMM assessment scores a company low in most practices. The budget covers a modest improvement program this year. What is the BEST use of this year's budget? | **Question:** A SAMM assessment scores a company low in most practices. The budget allows modest progress this year. What is the BEST use of this year's budget? | Keeps the budget limit without the key's verb |
+| D8-0084 | Echo (design) | **B (key):** Return it to the design stage and take it through the usual steps | **B (key):** Return it to the planning stage and take it through the usual steps | The reader must recognize the skipped life cycle steps |
+
+### Medium: reasons, clarity, option length (7)
+
+| Item ID | Issue Type | Current Text | Proposed Language | Why It Improves CISSP Fidelity |
+|---|---|---|---|---|
+| D8-0099 | Unclear key | **A (key):** Filter the outgoing data and raise the breach with the vendor | **A (key):** Block the outbound data and raise the breach with the vendor | "Filter" could mean that some names still leave |
+| D1-0101 | Rationale skips a likely objection (B) | **Reason B:** Right action, wrong sequence: counsel first confirms who must be told, when, and how. | **Reason B:** Right action, wrong sequence: a legal deadline may already be running, but counsel first confirms who must be told, by when, and how. | Answers the point that breach notices have deadlines |
+| D4-0091 | Rationale skips a likely objection (B) | **Reason B:** Governance without risk reduction: the paperwork is right, but the public servers stay exposed. | **Reason B:** Governance without risk reduction: a dated exception is common practice, but it exposes the public servers for six months to serve two partners. | Admits that the choice is common, then says why it loses |
+| D8-0048 | Rationale skips a likely objection (D) | **Reason D:** Point fix: it protects one part and leaves the vendor's own security unexamined. | **Reason D:** Point fix: holding the keys is a useful extra where the product allows it, but it leaves the vendor's own security unexamined. | Separates an added control from assurance about the vendor |
+| D4-0010 | Word-count spread | **A:** End-to-end encryption for meetings that include clients | **A:** End-to-end encryption for the meetings that include a client | Brings A in line with the other options |
+| D5-0095 | Word-count spread; key is the longest | **B (key):** Give one of the two rights to someone else on the team | **B (key):** Give one of the rights to another person on the team | Shortens the key |
+| D7-0127 | Word-count spread | **C:** Patch one server and watch it for a few days | **C:** Patch one server and watch it for two days | Shortens the longest option |
+
+### Flagged or read, no change proposed (11)
+
+- **D1-0081 (retailer):** the word is in the key, but the review said to keep the question and options.
+- **D1-0072 (erase):** option D already says "erasure".
+- **D2-0004 (patient services):** the options are job titles, and the question has to say who is accountable. Its word-count flag comes from options of three to five words.
+- **D4-0091 (servers / serve):** two different words.
+- The other seven questions had no flag and no edit worth making: D1-0152, D3-0114, D3-0123, D4-0078, D5-0058, D8-0062, and D1-0104, which is already fixed.
+
+### Trial run
+
+Tried together on a separate copy: all six gates pass, the validator reports 0 failures and 0 warnings, and the JavaScript and Python tests pass. Echo flags fall from 21 to 5, pair flags from 2 to 0, and word-count flags from 5 to 1. The key would be the shortest option 33% of the time, close to the 35% limit.
+
+**Not blind-tested.** Applying any question or option change means rerunning Test A on all 40 and Test B on the changed questions.
+
+# Pilot polish: all 29 edits applied and retested
+
+- The user approved all 29. They were applied with the usual build script. No keyed letter changed.
+- Test A was rerun on all 40. Test B was rerun on the 27 questions whose question or options changed since their last test, including D1-0104: 27 of 27, no ties. The other 13 keep their earlier passes.
+
+| Measure | Original | After rewrite | After polish (final) | Target |
+|---|---|---|---|---|
+| Test A, fast model (pass or fail) | 39 of 40 | 19 of 40 | **15 of 40** | 16 or fewer; ceiling 20 |
+| Test A, fast model, two more shuffles | not run | 17 and 14 | 13 and 15 | for information |
+| Test A, strong model | 40 of 40 | 35 of 40 | **36 of 40** | for information |
+| Test B, strong model | not run | 40 of 40, no ties | 40 of 40, no ties | 36 or more |
+| Extreme words, key / wrong answers | 2.5% / 66.7% | 0.0% / 0.0% | 2.5% / 0.0% | gap within 5 points |
+| Governance words, key / wrong answers | 10.0% / 5.0% | 0.0% / 6.7% | 0.0% / 6.7% | gap within 10 points |
+| Key length rank, longest to shortest | 30% / 55% / 8% / 8% | 23% / 26% / 24% / 27% | 28% / 19% / 20% / 33% | none above 35% |
+| Questions where a question word appears only in the key | 18 | 21 | 5 | for information |
+
+- **The target of 16 is now met on the fast model.** A few points between runs can be chance.
+- **The strong model did not improve: 36 of 40.** The options still carry the answer for a reader who knows the subject.
+- Picked from the options in all three fast runs: D1-0104, D2-0038, D3-0009, D3-0114, D4-0018, D6-0059, D6-0072, D6-0100.
+- The key is now the shortest option in 33% of questions, close to the 35% limit. Watch this in any larger rollout.
+- Reviewer notes, none a tie: D7-0116, D6-0072, D3-0009, D6-0110, D8-0084. See `validation/pilot/review-notes.json`.
+- JavaScript 312 pass, Python 37 pass, no new failures. All six gates pass. All 40 display in the app at 390 px. Not tested on a real iPhone.

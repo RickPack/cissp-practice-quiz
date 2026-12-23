@@ -1,6 +1,6 @@
 # Question bank validation report
 
-Bank v1.0: 1000 questions in 40 batch files.
+Bank v1.1: 1000 questions in 40 batch files.
 
 ## Result: PASS
 
@@ -48,19 +48,19 @@ Allowed range 20%-30% per letter (checked).
 
 ## Length bias
 
-Correct answer is the longest option (ties count) in 255/1000 questions (26%); warning above 35%, and below 15% once the bank has 200 questions.
-Correct answer is the shortest option in 223/1000 (22%).
+Correct answer is the longest option (ties count) in 256/1000 questions (26%); warning above 35%, and below 15% once the bank has 200 questions.
+Correct answer is the shortest option in 236/1000 (24%).
 
 | Domain | Longest | Shortest |
 |---|---|---|
-| D1 | 33/160 (21%) | 42/160 (26%) |
-| D2 | 25/100 (25%) | 23/100 (23%) |
-| D3 | 32/130 (25%) | 27/130 (21%) |
-| D4 | 41/130 (32%) | 28/130 (22%) |
-| D5 | 33/130 (25%) | 17/130 (13%) |
-| D6 | 32/120 (27%) | 35/120 (29%) |
-| D7 | 33/130 (25%) | 25/130 (19%) |
-| D8 | 26/100 (26%) | 26/100 (26%) |
+| D1 | 33/160 (21%) | 43/160 (27%) |
+| D2 | 26/100 (26%) | 26/100 (26%) |
+| D3 | 32/130 (25%) | 29/130 (22%) |
+| D4 | 40/130 (31%) | 30/130 (23%) |
+| D5 | 32/130 (25%) | 19/130 (15%) |
+| D6 | 32/120 (27%) | 36/120 (30%) |
+| D7 | 32/130 (25%) | 27/130 (21%) |
+| D8 | 29/100 (29%) | 26/100 (26%) |
 
 ## Most similar stems
 
@@ -69,13 +69,13 @@ Pairs above 0.85 fail validation. Top pairs at or above 0.50:
 - D5-0011 / D5-0098: 0.83
 - D1-0042 / D1-0093: 0.77
 - D1-0010 / D1-0039: 0.70
-- D6-0006 / D6-0036: 0.69
+- D6-0006 / D6-0036: 0.68
 - D1-0056 / D2-0061: 0.68
 - D4-0005 / D4-0044: 0.67
-- D2-0036 / D2-0068: 0.65
+- D2-0036 / D2-0068: 0.64
 - D3-0045 / D3-0059: 0.62
-- D1-0041 / D1-0081: 0.61
-- D5-0028 / D5-0095: 0.60
+- D5-0041 / D4-0069: 0.59
+- D4-0052 / D1-0100: 0.57
 
 ## Subtopic coverage
 

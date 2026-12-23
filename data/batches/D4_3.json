@@ -582,19 +582,19 @@
     "subtopic": "Network segmentation",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "After ransomware spread across a flat network, leadership approves a segmentation project. The network team wants to start writing firewall rules immediately. What should happen FIRST?",
+    "stem": "Ransomware spread across a flat network and has since been contained. Leadership funds a segmentation project. Nobody has a current picture of how the systems depend on each other. What should happen FIRST?",
     "options": {
-      "A": "Buy next-generation firewalls for every floor of the office building",
-      "B": "Block all traffic between subnets starting tonight",
-      "C": "Assign new VLAN numbers to every department straight away",
-      "D": "Map required traffic flows and group systems into trust zones"
+      "A": "Isolate the most critical systems from the rest of the network",
+      "B": "Define the segments and a policy that denies traffic by default",
+      "C": "Assign an owner to each segment and set up change approval",
+      "D": "Record which systems communicate and the reason for each flow"
     },
     "answer": "D",
-    "explanation": "Segmentation rules are only as good as the understanding behind them. Mapping which systems must talk to each other, and grouping them into zones by trust and function, prevents both outages and overly permissive rules.",
+    "explanation": "The project is at the assessment stage. Until the team knows which systems depend on each other, any boundary is a guess that will either break production or leave gaps. Isolating critical systems is a sound early goal, but it could cut links they need. A default-deny policy needs a list of what to allow. Owners and approvals matter once there are segments to govern.",
     "distractor_rationales": {
-      "A": "Buying hardware before defining zones and flows is premature.",
-      "B": "Blocking everything without knowing the flows would break business processes.",
-      "C": "VLAN numbers alone do not define what traffic is allowed."
+      "A": "Right action, wrong sequence: isolation may cut links that the critical systems rely on.",
+      "B": "Right action, wrong sequence: default deny needs the list of permitted traffic first.",
+      "C": "Governance too early: there are no segments to own until the flows are known."
     },
     "references_topic": "Planning segmentation from traffic flows",
     "version": "0.3"

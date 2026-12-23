@@ -222,19 +222,19 @@
     "subtopic": "Data roles",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "The data owner for the customer database is on a month-long leave, and urgent access requests are piling up. What should have been in place?",
+    "stem": "The owner of a customer database is away for a month, and access requests are piling up. Each one needs a business judgment that the custodian is not allowed to make. Which measure would BEST have prevented the delay?",
     "options": {
-      "A": "Allow the database custodian to approve any requests that seem reasonable",
-      "B": "A documented delegate authorized to approve requests while the owner is away",
-      "C": "Escalate each request to the CISO for approval",
-      "D": "Deny every request until the owner returns, regardless of business impact"
+      "A": "An emergency access procedure with a review after each use",
+      "B": "A deputy named in writing to decide during an absence",
+      "C": "A role-based model with access rules agreed on in advance",
+      "D": "A path that sends requests to the CISO when they are late"
     },
     "answer": "B",
-    "explanation": "Owners can delegate approval authority to a named deputy in advance, so decisions continue under the same accountability.",
+    "explanation": "Judging access is the data owner's duty, and an owner can delegate it in advance while staying accountable. A deputy keeps the judgment with the business. An emergency procedure is for emergencies and grants access before anyone has judged it. Preset rules handle routine cases, but these need judgment. The CISO is senior but does not own the data.",
     "distractor_rationales": {
-      "A": "Custodians implement access but should not approve it.",
-      "C": "The CISO is not the data owner. A documented delegate of the owner should approve.",
-      "D": "Blocking all access for a month harms the business unnecessarily."
+      "A": "Wrong scope: emergency access skips the judgment that each request needs.",
+      "C": "Fits routine access only: these requests cannot be settled by a preset rule.",
+      "D": "Misplaced governance: seniority does not make the CISO accountable for this data."
     },
     "references_topic": "Delegating owner approvals",
     "version": "1.0"

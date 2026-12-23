@@ -318,19 +318,19 @@
     "subtopic": "SIEM, SOAR, and threat intelligence",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A new threat intelligence feed floods the SIEM with alerts, and most turn out to be false positives. What is the BEST response?",
+    "stem": "A new threat intelligence feed has doubled the alerts in the SIEM, and most of the new ones are false positives. The SOC can keep up for now. Nobody checked the feed before it was connected. What should the SOC manager do FIRST?",
     "options": {
-      "A": "Unsubscribe from all threat intelligence feeds and rely on the vendor signatures instead",
-      "B": "Hire more analysts so that every alert from the new feed can be investigated fully",
-      "C": "Keep the feed but lower the severity of every alert it produces to informational",
-      "D": "Assess the feed's relevance, accuracy, and timeliness, and drop low-quality indicators"
+      "A": "Tune the SIEM rules to suppress indicators that misfire",
+      "B": "Ask the provider to correct the feed under the contract",
+      "C": "Require a match from a second source before an alert fires",
+      "D": "Assess how well the feed fits the company's environment"
     },
     "answer": "D",
-    "explanation": "Threat intelligence is valuable only when it is relevant, accurate, and timely for the organization. Evaluating and filtering sources improves the signal.",
+    "explanation": "Assess before acting. The manager does not yet know whether the feed is poor or just a bad match for the company, and the remedy depends on that. Tuning is likely later, but done now it may hide true alerts. A request to the provider needs evidence that an assessment supplies. Requiring a second source may become a good rule, but today it is a guess.",
     "distractor_rationales": {
-      "A": "Dropping all intelligence discards useful context.",
-      "B": "Adding staff to chase noise does not fix the source.",
-      "C": "Downgrading everything could hide the few real hits."
+      "A": "Right action, wrong sequence: tuning without an assessment may silence true alerts.",
+      "B": "Right action, wrong sequence: the provider will need evidence that the feed is at fault.",
+      "C": "Remedy before assessment: it may discard the alerts that only this feed can provide."
     },
     "references_topic": "Evaluating threat intelligence feeds",
     "version": "0.3"
@@ -678,19 +678,19 @@
     "subtopic": "Patch and vulnerability management",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A critical patch is released for a plant's HMI operator workstations. The control system vendor has not certified it yet, and the plant runs continuously. What is the BEST approach?",
+    "stem": "A critical patch is out for the operator workstations in a plant that runs nonstop. The control system vendor has not yet approved the patch, and running unapproved software ends its support. What is the BEST approach?",
     "options": {
-      "A": "Install the patch on all HMIs tonight, because critical patches can never wait",
-      "B": "Wait for vendor certification and change nothing until then",
-      "C": "Add compensating controls now; patch after vendor certification in a window",
-      "D": "Patch one HMI tonight as a test, then the rest next week"
+      "A": "Test the patch in a lab and deploy it at the next shift handover",
+      "B": "Submit an emergency change and patch one workstation at a time",
+      "C": "Restrict access to them now and patch once the vendor clears it",
+      "D": "Ask the vendor for a date and leave the workstations as they are"
     },
     "answer": "C",
-    "explanation": "In OT, availability and safety come first. Uncertified patches can break control systems, so the risk is reduced with segmentation and monitoring until the patch is certified and can be applied in a planned window.",
+    "explanation": "Plant safety and uptime lead, so the manager reduces exposure now without putting unapproved code on control systems. Restricting access buys time until the vendor is ready. A lab test is good practice, but it does not restore the vendor's support. An emergency change gives permission, not assurance. Asking for a date is sensible, but on its own it leaves a critical flaw exposed.",
     "distractor_rationales": {
-      "A": "An uncertified patch can disrupt a continuously running process.",
-      "B": "Waiting is right for the patch, but compensating controls should reduce exposure meanwhile.",
-      "D": "Even one uncertified patch risks the running process. Certification comes first."
+      "A": "Good step, not enough: the plant would run without vendor support after a local test.",
+      "B": "Authorized but unsafe: the change process does not make the patch compatible or supported.",
+      "D": "Leaves the exposure: the flaw stays reachable while the vendor works."
     },
     "references_topic": "Patching operational technology",
     "version": "0.3"

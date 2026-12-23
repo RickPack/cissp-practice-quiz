@@ -222,19 +222,19 @@
     "subtopic": "Assessment strategy",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "Stakeholders keep adding systems to a planned security assessment, and the team cannot finish on time. What is the BEST way to set scope?",
+    "stem": "Business units keep adding systems to a security assessment that has a fixed end date. The original request never said what the assessment was meant to show. What is the BEST way to set the scope?",
     "options": {
-      "A": "Include every system anyone mentions, even if the deadline slips by several months",
-      "B": "Agree scope with stakeholders based on the assessment's objectives and risk",
-      "C": "Let the assessors pick the systems they know best",
-      "D": "Assess every system briefly instead of key ones in depth"
+      "A": "Freeze the list and move new requests to the next assessment",
+      "B": "Settle the purpose with the sponsors and fit the list to it",
+      "C": "Keep the systems that have the most open vulnerabilities",
+      "D": "Test each system more briefly so that the full list fits"
     },
     "answer": "B",
-    "explanation": "Scope should follow the assessment's purpose and the highest risks, and be agreed in writing so the work is focused and achievable.",
+    "explanation": "Scope is settled at the planning stage by asking what the assessment is for, and here nobody has said. Once the sponsors agree on the purpose, the list follows from it. Freezing the list stops the growth but locks in systems chosen for no stated reason. Open vulnerabilities are one input, not a purpose. Testing more systems for less time weakens each result.",
     "distractor_rationales": {
-      "A": "Unlimited scope leads to shallow or late results.",
-      "C": "Familiarity does not match the assessment's objectives or risk.",
-      "D": "Shallow coverage of everything can miss what matters most. Scope should follow objectives and risk."
+      "A": "Point fix: it controls growth, but the frozen list still serves no agreed purpose.",
+      "C": "Technical measure ahead of purpose: the count does not show which systems matter.",
+      "D": "Trades depth for goodwill: shallow testing may miss what the assessment should find."
     },
     "references_topic": "Scoping assessments",
     "version": "1.0"
@@ -462,19 +462,19 @@
     "subtopic": "Security process data and metrics",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "Leadership wants to set a target for reducing phishing click rates but has no historical data. What should happen FIRST?",
+    "stem": "Leadership wants a goal for making employees less likely to fall for phishing. The company has never measured this. What should happen FIRST?",
     "options": {
-      "A": "Set a target of zero clicks, since any click is unacceptable",
-      "B": "Copy another company's published target without adjustment",
-      "C": "Skip targets and simply report the number each quarter",
-      "D": "Measure a baseline before setting improvement targets"
+      "A": "Agree with leadership on the goal and the date to reach it",
+      "B": "Train employees to recognize and report phishing emails",
+      "C": "Decide who will own the program and review its progress",
+      "D": "Send a test email and record how many employees click"
     },
     "answer": "D",
-    "explanation": "Targets need a starting point. A baseline shows current performance so goals are realistic and progress is measurable.",
+    "explanation": "Measuring comes before improving. Without a starting point, no goal can be judged realistic and no progress can be shown. Agreeing on a goal now would mean picking a number without evidence. Training is the likely remedy, but doing it first erases the chance to measure its effect. Naming an owner is sound governance, but it does not supply the missing number.",
     "distractor_rationales": {
-      "A": "Zero is unrealistic and discourages reporting.",
-      "B": "Other organizations' targets may not fit this one.",
-      "C": "Numbers without targets do not show whether performance is acceptable."
+      "A": "Right action, wrong sequence: a goal set without a starting point is a guess.",
+      "B": "Right action, wrong sequence: training before measuring hides whether it worked.",
+      "C": "Misplaced governance: an owner is useful, but the goal still has nothing behind it."
     },
     "references_topic": "Establishing metric baselines",
     "version": "1.0"

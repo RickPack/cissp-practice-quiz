@@ -1,0 +1,9 @@
+{
+  "D4-0091": "A documented exception is common in practice, but leaves the public servers exposed.",
+  "D6-0110": "Some experts would settle ownership or leadership agreement first.",
+  "D3-0009": "Patching the standby controllers first is attractive, but it skips validation.",
+  "D6-0072": "Sign-off is defensible in general, but no terms exist to sign yet.",
+  "D8-0048": "Holding the encryption keys is a useful extra, and may not be possible in a SaaS product.",
+  "D7-0116": "Comparing with a baseline could be argued for as a safety net.",
+  "D8-0084": "A phased release is reasonable, but does not address the skipped requirements and design work."
+}

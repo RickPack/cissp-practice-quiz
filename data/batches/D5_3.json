@@ -606,19 +606,19 @@
     "subtopic": "Federation and SSO",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A company federates with a partner's identity provider. The partner's assertions include a role claim, and one partner user's claim says \"admin.\" How should the company's application handle claims like this?",
+    "stem": "A company accepts sign-ins from a partner's identity provider. One partner user arrives with a validly signed assertion that carries the role \"admin\". How should the company's application treat that role?",
     "options": {
-      "A": "Validate the signature, audience, and expiry, then map partner claims to local roles",
-      "B": "Trust the role claim exactly as sent, because the partner's identity provider is already federated",
-      "C": "Reject all partner users until the partner moves them into the company's directory",
-      "D": "Accept the claim but require MFA for partner administrators"
+      "A": "Map it to a local role that the company has set for partners",
+      "B": "Honor it for the session and record the user's actions for audit",
+      "C": "Honor it once the user has completed MFA with the partner",
+      "D": "Reject it and have the partner create a new local account"
     },
     "answer": "A",
-    "explanation": "Federation establishes trust in authentication, not blanket trust in every attribute. The relying party should verify the assertion and decide locally what each partner claim is allowed to mean.",
+    "explanation": "The company owns the application, so it decides what each user may do there. Federation lets the partner vouch for who someone is; mapping keeps the decision about access local. Recording the user's actions only documents excess access. MFA strengthens proof of identity but says nothing about privilege. A separate local account gives up the benefit of federation without need.",
     "distractor_rationales": {
-      "B": "Accepting privilege claims as sent lets the partner, or an attacker in the partner's tenant, grant itself admin rights.",
-      "C": "Rejecting all partner users defeats the purpose of federation.",
-      "D": "MFA proves the user's identity, not that the partner is entitled to grant admin rights in the company's application."
+      "B": "Detective in place of preventive: the partner would still be granting admin rights.",
+      "C": "Solves authentication, not authorization: a verified user can still have too much access.",
+      "D": "Out of proportion: the sign-in is valid, and only the role needs a local decision."
     },
     "references_topic": "Validating partner federation claims",
     "version": "0.3"
@@ -774,19 +774,19 @@
     "subtopic": "Identity proofing and registration",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "Account takeovers are rising because attackers find answers to the security questions used for recovery on social media. What is the BEST replacement?",
+    "stem": "Attackers who already control some users' email are taking over accounts. They answer the recovery questions with facts from social media. What is the BEST change to the recovery process?",
     "options": {
-      "A": "Add more security questions so attackers must answer five instead of three",
-      "B": "Let users write their own custom security questions instead of choosing from a fixed list",
-      "C": "Require users to change their security question answers once every year",
-      "D": "Recover accounts through a verified authenticator or re-proofing of identity"
+      "A": "Send a one-time recovery link to the user's email address",
+      "B": "Route requests to the help desk to confirm account details",
+      "C": "Add a waiting period and alert the user before recovery",
+      "D": "Require approval from a device the user enrolled earlier"
     },
     "answer": "D",
-    "explanation": "Knowledge-based answers are often public or guessable. Recovery through a previously registered authenticator, or re-proofing identity, relies on something an attacker cannot look up.",
+    "explanation": "Recovery has to rest on something these attackers do not have. They can read email and look up facts, but they do not hold the enrolled device. A one-time link is common practice, but here it goes to an inbox they control. A help desk call checks more facts that can be looked up. A waiting period and alert help only if the alert reaches the user first.",
     "distractor_rationales": {
-      "A": "More questions are still researchable.",
-      "B": "User-written questions are often just as guessable.",
-      "C": "Changing answers does not stop attackers who research new ones."
+      "A": "Good control defeated by the facts: the attackers can open the link.",
+      "B": "Same weakness, new channel: account details are also facts that can be learned.",
+      "C": "Detective step: the alert may land in the inbox that the attackers control."
     },
     "references_topic": "Weaknesses of knowledge-based verification",
     "version": "0.3"
