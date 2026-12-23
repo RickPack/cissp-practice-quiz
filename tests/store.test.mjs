@@ -34,7 +34,7 @@ const filled = () => ({
   'cissp-diagnostic:review': JSON.stringify({ 'D1-0001': card(), 'D2-0002': card(4) }),
   'cissp-diagnostic:python:session': JSON.stringify({ ...session(), submittedAt: '2026-12-21T10:00:00.000Z' }),
   'cissp-diagnostic:python:review': JSON.stringify({ 'P1-0001': card(1) }),
-  'cissp-diagnostic:prefs': JSON.stringify({ ...DEFAULT_PREFS, autoRead: true, feedback: true }),
+  'cissp-diagnostic:prefs': JSON.stringify({ ...DEFAULT_PREFS, autoRead: true }),
   'cissp-diagnostic:speech': JSON.stringify({ voiceURI: 'Sam', rate: 1.25, volume: 0.5 }),
   'cissp-diagnostic:track': 'python',
 });

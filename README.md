@@ -12,7 +12,7 @@ Results are for study planning only. They do not predict your result on the real
 
 - **Session length** from 20 to min(100, bank size), drawn by a stratified random sample that follows the 2024 domain weights and a 30/45/25 easy/medium/hard mix. If a domain or difficulty runs short, the sampler takes what exists and redistributes the rest.
 - **Option order is shuffled** per question, and sessions are reproducible with an optional seed.
-- **One question at a time**, with previous/next, flag for review, a progress bar, keyboard shortcuts (`1`–`4` or `A`–`D`, arrow keys, `F`, `R`, `V`), and no feedback until the end.
+- **One question at a time**, with previous/next, flag for review, a progress bar, keyboard shortcuts (`1`–`4` or `A`–`D`, arrow keys, `F`, `R`, `V`), and the answer with its explanation after each question. Turn that off to see results only at the end.
 - **Submit and Finish** unlocks after 20 answers. Unanswered questions are excluded from scoring and listed separately.
 - **Progress is saved** in your browser (localStorage), so a refresh does not lose your place or your answers. A resumed session opens on the question you were on if it is unanswered, otherwise on the next unanswered one (wrapping to the first unanswered one). Nothing is sent to this site; there is no backend. (The optional voice feature has its own privacy note below.)
 - **Works offline**, and installs on a phone's Home Screen. The start screen says "Offline ready: 1,000 questions cached" once everything is saved. See below.
@@ -51,13 +51,13 @@ Uses the browser's built-in speech synthesis. No network calls, keys, or depende
 - Browser notes: voice lists load asynchronously, so the picker can fill in a moment after the page loads. Chrome cuts off long utterances, so text is spoken in sentence-sized chunks. Voices, and whether some are online-only, depend on the browser and operating system.
 - Pronunciations: `lib/pronunciations.js` holds `[written, spoken]` pairs applied only to the spoken text. To add one, append a pair such as `['EDR', 'E D R']`; matching is case-sensitive and whole-word, and longer phrases go before shorter words they contain. Add a test case in `tests/speech.test.mjs` if the entry is unusual.
 
-### Immediate feedback (optional)
+### Immediate feedback
 
-Off by default, so the practice stays blind and results appear only in the report. Tick **Show feedback after each answer** and each answered question shows Correct or Not correct, the correct answer, the explanation, and why your choice was wrong. With auto-read or hands-free on, it is also read aloud: the verdict, "The correct answer is C.", then the explanation. Hands-free waits for it to finish before moving on; press Stop or Next to cut it short. Changing an answer is still allowed and updates the feedback; scoring uses your final answer. The choice is remembered across reloads and does not change scoring or the report.
+On by default. For a blind practice exam, untick **Show feedback after each answer** and results appear only in the report. While it is on, each answered question shows Correct or Not correct, the correct answer, the explanation, and why your choice was wrong. With auto-read or hands-free on, it is also read aloud: the verdict, "The correct answer is C.", then the explanation. Hands-free waits for it to finish before moving on; press Stop or Next to cut it short. Changing an answer is still allowed and updates the feedback; scoring uses your final answer. The choice is remembered across reloads and does not change scoring or the report.
 
 ### App version
 
-The footer of every screen shows the app version and build, for example "App version 0.14.0 · build 1a2b3c4". The build changes with every deployed change. **Check for updates** asks the server and says whether this is the latest version. The version is in `lib/version.js`; a test keeps it the same as `package.json`.
+The footer of every screen shows the app version and build, for example "App version 0.15.0 · build 1a2b3c4". The build changes with every deployed change. **Check for updates** asks the server and says whether this is the latest version. The version is in `lib/version.js`; a test keeps it the same as `package.json`.
 
 ### Glossary
 
@@ -129,7 +129,7 @@ Optional and off by default. Uses the browser's built-in speech recognition (`Sp
 - **If you turn voice on there anyway:** the app says "Go ahead" before listening if nothing else was just spoken, and waits up to 10 seconds for the browser to finish with your words. Neither is a cure (see the table below).
 - **Voice log:** under the voice controls, shows what the mic and read-aloud did, and when, with a copy button for reporting problems. It includes the words it heard. It is kept in memory only, never saved or sent.
 - **Commands:** `next`, `previous`, `repeat`, `flag`, `skip` (moves on, leaving the question as it is), `stop listening` (turns the mic and hands-free off), and `submit`. Submit goes through the same 20-answer gate and the same confirmation dialog as the Submit button; the dialog is always answered on screen.
-- **No feedback during the quiz (by default):** the voice flow never says or shows whether an answer is correct. Feedback appears only in the report, unless you turn on **Show feedback after each answer** (see below). Even then, the voice code is never given answer data: the app hands it a prepared line to play.
+- **Feedback is separate from voice:** the voice flow itself never works out whether an answer is correct. With **Show feedback after each answer** on, as it is by default (see below), it reads the verdict and explanation aloud. The voice code is never given answer data: the app hands it a prepared line to play.
 - **The mic stops** immediately when you change question, submit, hide the tab, or leave the page.
 - **Status:** a visible indicator shows idle, listening, or processing, and a screen-reader live region announces changes. Screen-reader users may prefer push-to-talk, since hands-free reading and a screen reader can speak over each other.
 - **Accepted answers:** letters (and mis-hearings such as "bee", "dee", "see", "sea"), "alpha / bravo / charlie / delta", "option 1" to "option 4", "first" to "fourth", "number two", and so on. "B as in boy" and "D for dog" also work: the letter and the first letter of the word must agree, or if the letter was mis-heard the word's first letter (A to D) is used. Filler such as "um", "I think", and "my answer is" is ignored. The best match across the interim and alternative transcripts wins. Two different letters in one phrase ("B or C") count as unclear.

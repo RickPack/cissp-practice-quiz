@@ -512,10 +512,10 @@ function renderNavigator() {
   );
 }
 
-// ---------- Immediate feedback (opt-in) ----------
+// ---------- Immediate feedback ----------
 
-// Off by default. The voice controller never sees any of this: it only plays the speech recordAnswer returns.
-let feedbackOn = false;
+// On by default, and can be turned off. The voice controller never sees any of this: it only plays the speech recordAnswer returns.
+let feedbackOn = true;
 const feedbackShown = () => (isSprint(state.session) ? sprintFeedback : feedbackOn);
 
 // In a sprint the first answer counts. Otherwise tapping the right answer after seeing it would hide a miss from the review deck.
@@ -525,7 +525,7 @@ function renderFeedbackToggle() {
   $('feedback-toggle').checked = feedbackShown();
   $('feedback-hint').textContent = isSprint(state.session)
     ? 'On for every sprint. Your practice exam setting is not changed.'
-    : 'Off by default. When off, results appear only in the report.';
+    : 'On by default. When off, results appear only in the report.';
 }
 
 function renderFeedback() {
@@ -565,7 +565,7 @@ function renderFeedback() {
 }
 
 function restoreFeedback() {
-  feedbackOn = loadPrefs().feedback;
+  feedbackOn = loadPrefs().showFeedback;
   $('feedback-toggle').addEventListener('change', (e) => {
     if (isSprint(state.session)) {
       sprintFeedback = e.target.checked;
@@ -835,7 +835,7 @@ function persistPrefs() {
     voiceEnabled: v ? v.saved.enabled : false,
     handsFree: v && v !== voice ? loadPrefs().handsFree : v ? v.saved.handsFree : false,
     autoRead: autoReadOn,
-    feedback: feedbackOn,
+    showFeedback: feedbackOn,
   });
 }
 
