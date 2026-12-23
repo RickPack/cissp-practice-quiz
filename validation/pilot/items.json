@@ -1,0 +1,255 @@
+{
+  "base_commit": "e91dfa4c607f5a67dd8d58a2cdf3224688506372",
+  "gates": {
+    "length_rank_share": 0.35,
+    "extreme_gap": 0.05,
+    "governance_gap": 0.1,
+    "length_band": 0.2,
+    "test_a_target": 16,
+    "test_a_ceiling": 20,
+    "test_b_target": 36
+  },
+  "items": [
+    {
+      "id": "D1-0152",
+      "domain": 1,
+      "difficulty": "hard",
+      "weakness": 10
+    },
+    {
+      "id": "D1-0072",
+      "domain": 1,
+      "difficulty": "hard",
+      "weakness": 8
+    },
+    {
+      "id": "D1-0081",
+      "domain": 1,
+      "difficulty": "easy",
+      "weakness": 8
+    },
+    {
+      "id": "D1-0104",
+      "domain": 1,
+      "difficulty": "medium",
+      "weakness": 8
+    },
+    {
+      "id": "D1-0101",
+      "domain": 1,
+      "difficulty": "medium",
+      "weakness": 7
+    },
+    {
+      "id": "D2-0070",
+      "domain": 2,
+      "difficulty": "hard",
+      "weakness": 9
+    },
+    {
+      "id": "D2-0006",
+      "domain": 2,
+      "difficulty": "medium",
+      "weakness": 7
+    },
+    {
+      "id": "D2-0038",
+      "domain": 2,
+      "difficulty": "medium",
+      "weakness": 7
+    },
+    {
+      "id": "D2-0085",
+      "domain": 2,
+      "difficulty": "medium",
+      "weakness": 7
+    },
+    {
+      "id": "D2-0004",
+      "domain": 2,
+      "difficulty": "medium",
+      "weakness": 6
+    },
+    {
+      "id": "D3-0114",
+      "domain": 3,
+      "difficulty": "medium",
+      "weakness": 3,
+      "manual": "raised by the user: 'so that the provider cannot walk away' is a caricature, and 'no plan' leads to 'exit plan'"
+    },
+    {
+      "id": "D3-0009",
+      "domain": 3,
+      "difficulty": "hard",
+      "weakness": 10
+    },
+    {
+      "id": "D3-0126",
+      "domain": 3,
+      "difficulty": "hard",
+      "weakness": 6
+    },
+    {
+      "id": "D3-0123",
+      "domain": 3,
+      "difficulty": "medium",
+      "weakness": 5
+    },
+    {
+      "id": "D3-0025",
+      "domain": 3,
+      "difficulty": "medium",
+      "weakness": 4
+    },
+    {
+      "id": "D4-0058",
+      "domain": 4,
+      "difficulty": "hard",
+      "weakness": 8
+    },
+    {
+      "id": "D4-0078",
+      "domain": 4,
+      "difficulty": "medium",
+      "weakness": 8
+    },
+    {
+      "id": "D4-0091",
+      "domain": 4,
+      "difficulty": "hard",
+      "weakness": 8
+    },
+    {
+      "id": "D4-0010",
+      "domain": 4,
+      "difficulty": "hard",
+      "weakness": 7
+    },
+    {
+      "id": "D4-0018",
+      "domain": 4,
+      "difficulty": "medium",
+      "weakness": 6
+    },
+    {
+      "id": "D5-0092",
+      "domain": 5,
+      "difficulty": "hard",
+      "weakness": 9
+    },
+    {
+      "id": "D5-0058",
+      "domain": 5,
+      "difficulty": "hard",
+      "weakness": 8
+    },
+    {
+      "id": "D5-0065",
+      "domain": 5,
+      "difficulty": "hard",
+      "weakness": 8
+    },
+    {
+      "id": "D5-0007",
+      "domain": 5,
+      "difficulty": "medium",
+      "weakness": 7
+    },
+    {
+      "id": "D5-0095",
+      "domain": 5,
+      "difficulty": "hard",
+      "weakness": 7
+    },
+    {
+      "id": "D6-0100",
+      "domain": 6,
+      "difficulty": "medium",
+      "weakness": 9
+    },
+    {
+      "id": "D6-0059",
+      "domain": 6,
+      "difficulty": "hard",
+      "weakness": 8
+    },
+    {
+      "id": "D6-0087",
+      "domain": 6,
+      "difficulty": "hard",
+      "weakness": 8
+    },
+    {
+      "id": "D6-0110",
+      "domain": 6,
+      "difficulty": "medium",
+      "weakness": 8
+    },
+    {
+      "id": "D6-0072",
+      "domain": 6,
+      "difficulty": "medium",
+      "weakness": 7
+    },
+    {
+      "id": "D7-0061",
+      "domain": 7,
+      "difficulty": "hard",
+      "weakness": 9
+    },
+    {
+      "id": "D7-0127",
+      "domain": 7,
+      "difficulty": "hard",
+      "weakness": 9
+    },
+    {
+      "id": "D7-0018",
+      "domain": 7,
+      "difficulty": "medium",
+      "weakness": 8
+    },
+    {
+      "id": "D7-0046",
+      "domain": 7,
+      "difficulty": "medium",
+      "weakness": 8
+    },
+    {
+      "id": "D7-0116",
+      "domain": 7,
+      "difficulty": "medium",
+      "weakness": 8
+    },
+    {
+      "id": "D8-0099",
+      "domain": 8,
+      "difficulty": "hard",
+      "weakness": 10
+    },
+    {
+      "id": "D8-0084",
+      "domain": 8,
+      "difficulty": "medium",
+      "weakness": 9
+    },
+    {
+      "id": "D8-0036",
+      "domain": 8,
+      "difficulty": "medium",
+      "weakness": 8
+    },
+    {
+      "id": "D8-0048",
+      "domain": 8,
+      "difficulty": "hard",
+      "weakness": 8
+    },
+    {
+      "id": "D8-0062",
+      "domain": 8,
+      "difficulty": "medium",
+      "weakness": 8
+    }
+  ]
+}

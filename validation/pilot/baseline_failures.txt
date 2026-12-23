@@ -1,0 +1,2 @@
+# Failing tests on the base commit, before any rewrite. One test ID per line; none means every test passed.
+# JavaScript: pass 312 of 312. Python: 37 run, OK.
