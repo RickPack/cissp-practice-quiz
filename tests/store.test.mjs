@@ -228,3 +228,16 @@ test('export shares the file alone when the device can, and downloads it otherwi
   assert.deepEqual(await run({ share: nav.share }), ['downloaded', 1]);
   assert.deepEqual(await run(null), ['downloaded', 1]);
 });
+
+test('answers locked by their feedback stay locked through a backup, and bad lock values are dropped', () => {
+  const s = session();
+  const id = s.items[0].id;
+  const back = (revealed) => {
+    const { data } = parseBackup(wrap({ 'cissp-diagnostic:session': { ...s, revealed } }));
+    const to = memory();
+    applyBackup(to, data);
+    return JSON.parse(to.data['cissp-diagnostic:session']);
+  };
+  assert.deepEqual(back({ [id]: true, 'D9-9999': true, [s.items[1].id]: 'yes' }).revealed, { [id]: true });
+  assert.equal('revealed' in back('x'), false);
+});
