@@ -105,15 +105,15 @@
     "stem": "A network team wants an AAA protocol for administering routers and switches that encrypts the entire payload and handles authentication, authorization, and accounting separately. Which protocol fits?",
     "options": {
       "A": "RADIUS",
-      "B": "LDAP",
+      "B": "Diameter",
       "C": "Kerberos",
       "D": "TACACS+"
     },
     "answer": "D",
-    "explanation": "TACACS+ runs over TCP, encrypts the entire packet body, and separates the AAA functions, which allows per-command authorization for device administration.",
+    "explanation": "TACACS+ runs over TCP, encrypts the entire packet body, and separates the AAA functions, which allows per-command authorization for device administration. Its built-in encryption is weak by current standards, so keep it on a protected network or run it over TLS.",
     "distractor_rationales": {
       "A": "RADIUS encrypts only the password and combines authentication and authorization.",
-      "B": "LDAP is a directory access protocol, not an AAA protocol for device administration.",
+      "B": "Diameter followed RADIUS and is used mainly in carrier networks, not for administering routers and switches. It relies on TLS or IPsec for encryption.",
       "C": "Kerberos provides ticket-based authentication but not per-command device authorization."
     },
     "references_topic": "TACACS+ versus RADIUS",
@@ -126,15 +126,15 @@
     "subtopic": "Federation and SSO",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "In OpenID Connect, which token tells the client application who the user is and how they authenticated?",
+    "stem": "In OpenID Connect, which token tells the client application who the user is?",
     "options": {
-      "A": "The ID token",
+      "A": "The identity (ID) token",
       "B": "The refresh token",
       "C": "The access token",
       "D": "The authorization code"
     },
     "answer": "A",
-    "explanation": "The ID token is a signed token (a JWT) containing claims about the authenticated user and the authentication event.",
+    "explanation": "The ID token is a signed token (a JWT) containing claims about the authenticated user and the sign-in. It can also say how the user authenticated, but that claim is optional.",
     "distractor_rationales": {
       "B": "A refresh token is used to obtain new tokens.",
       "C": "An access token authorizes API calls. It is meant for the resource server, not for identifying the user to the client.",
@@ -185,7 +185,7 @@
     "explanation": "Need to know limits access to the information required for a person's duties. Administrators can manage the database without reading its contents, for example through data masking, encryption with keys they do not hold, or separate administrative roles.",
     "distractor_rationales": {
       "A": "Adding a second administrator does not limit what either one can read.",
-      "B": "The administrator role is correctly scoped for tuning and backups. The excess is access to the data itself.",
+      "B": "Least privilege is also broken, but removing the whole role would stop the tuning and backup work. The excess is access to the data itself.",
       "D": "Transparent encryption at rest is invisible to an administrator querying the database. Encryption with keys the administrator does not hold would help, but this option does not say so."
     },
     "references_topic": "Need to know",
@@ -489,12 +489,12 @@
     "stem": "A bank will issue credentials that let customers move large sums remotely. What level of identity proofing is MOST appropriate at enrollment?",
     "options": {
       "A": "A selfie matched to a photo the customer uploads",
-      "B": "Knowledge-based questions generated from public credit bureau records",
+      "B": "Knowledge-based questions drawn from public credit records",
       "C": "A text message code sent to the customer's phone",
-      "D": "Verified strong evidence, in person or via supervised remote"
+      "D": "Verified strong evidence, in person or by live video"
     },
     "answer": "D",
-    "explanation": "High-risk transactions call for high-assurance proofing: strong identity evidence that is validated and compared with the person, in person or through a supervised remote process.",
+    "explanation": "High-risk transactions call for high-assurance proofing: strong identity evidence that is validated and compared with the person, either face to face or in a live remote session with a trained agent.",
     "distractor_rationales": {
       "A": "A selfie against an uploaded photo is weak evidence. Strong evidence is verified against trusted sources.",
       "B": "Answers to knowledge-based questions are often discoverable or exposed in breaches.",

@@ -222,19 +222,19 @@
     "subtopic": "Physical and logical access control",
     "difficulty": "medium",
     "type": "application",
-    "stem": "Factory workers share workstations and often leave sessions open because typing passwords with gloves is slow. What is the BEST solution?",
+    "stem": "Factory workers share workstations and wear gloves, so typing a password is slow and sessions are left open. Badges are sometimes lent to coworkers. The company needs to tie each action to one person. What is the BEST solution?",
     "options": {
-      "A": "Lengthen the idle timeout so that workers sign in less often",
-      "B": "Badge-tap sign-in and fast user switching, with automatic locking",
-      "C": "Allow short four-digit passwords on factory workstations",
-      "D": "Give each line one shared account with automatic locking"
+      "A": "Badge tap to sign in, with locking after two minutes",
+      "B": "Badge tap and face check, with locking after two minutes",
+      "C": "Badge tap and face check, with no automatic locking",
+      "D": "Shift password for each line, with locking after two minutes"
     },
     "answer": "B",
-    "explanation": "Badge tap authentication is fast enough for the environment, keeps individual accountability, and pairs well with automatic locking.",
+    "explanation": "The badge is fast with gloves on, and the face check ties it to its owner, so a lent badge is not enough. Automatic locking closes a session that a worker forgets. A tap alone may suit low-risk stations, but here badges change hands. Without locking, the next person works under the last person's name.",
     "distractor_rationales": {
-      "A": "A longer timeout leaves open sessions available to anyone for longer.",
-      "C": "Short passwords weaken security and are still slow with gloves.",
-      "D": "Shared accounts lose accountability for what each worker does."
+      "A": "The tap is quick, but a lent badge signs in whoever is holding it.",
+      "C": "The sign-in is strong, but the next person can work in a session that was left open.",
+      "D": "A shared password ties actions to a line, not to a person, and it still has to be typed."
     },
     "references_topic": "Tap-to-log-in on shared workstations",
     "version": "1.0"
@@ -414,19 +414,19 @@
     "subtopic": "Authorization models",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "An emergency room doctor needs a patient's records immediately, but the patient is not assigned to them in the system. What is the BEST design?",
+    "stem": "An emergency room doctor needs a patient's records at once, but the patient is not assigned to them in the system. The hospital wants no delay in care, and it wants to notice misuse. What is the BEST design?",
     "options": {
-      "A": "Deny access until an administrator reassigns the patient during business hours",
-      "B": "Allow an emergency override that requires a reason and is logged and reviewed",
-      "C": "Give every doctor permanent access to all patient records in the hospital",
-      "D": "Let the doctor ask a ward nurse to read the records aloud"
+      "A": "Give emergency doctors access to all records, and log it",
+      "B": "Let the doctor override with a reason, and review each use",
+      "C": "Let the doctor call a supervisor, who approves by phone",
+      "D": "Let the doctor override with one click, and keep a log"
     },
     "answer": "B",
-    "explanation": "Break-the-glass access balances patient safety with accountability: the override is available, but each use is justified, logged, and reviewed.",
+    "explanation": "Break-the-glass access puts care first and checks afterward. The doctor gets in at once, gives a reason, and knows that someone will look at it. Open access to all records is as fast, but unusual use gets lost in ordinary use. A phone approval can fail when seconds matter. A log is needed, but someone has to review it.",
     "distractor_rationales": {
-      "A": "Delays can harm patients.",
-      "C": "Permanent universal access violates need to know.",
-      "D": "A workaround hides who accessed the records and slows care. A logged emergency override is accountable."
+      "A": "This is fast, but it goes far beyond need to know, and misuse is hard to spot among ordinary use.",
+      "C": "A call can go unanswered, and in an emergency even a short wait can harm the patient.",
+      "D": "The doctor gets in at once, but a log shows misuse only when someone reads it."
     },
     "references_topic": "Break-the-glass access in health care",
     "version": "1.0"

@@ -1,5 +1,5 @@
 {
-  "bank_version": "1.6",
+  "bank_version": "1.7",
   "batches": [
     { "file": "batches/D1_1.json", "domain": 1, "count": 10, "added_in": "0.1" },
     { "file": "batches/D2_1.json", "domain": 2, "count": 10, "added_in": "0.1" },

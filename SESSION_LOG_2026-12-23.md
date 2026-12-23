@@ -399,3 +399,42 @@ All six pass. Key length rank 25% / 34% / 32% / 10%. Extreme words, key / wrong 
 - All 23 changed questions opened in the app at 390 px: questions, options, explanations, and reasons shown, no sideways scrolling, no page errors. Not tested on a real iPhone.
 - Gemini cost so far: $0.71 of $5.00.
 - Review file: `validation/full-pass/D4-before-after.md`.
+
+# Feedback on by default (app 0.15.0)
+
+- **Asked for by Rick:** "Show feedback after each answer" now starts ticked.
+- **Why the setting has a new name:** the app saves its settings on every iPhone page load, so "off" was stored even for people who never touched the box. Changing the default alone would have done nothing for them. The setting is now stored as `showFeedback`, and the old `feedback` value is ignored. Everyone starts with feedback on, and unticking it is remembered.
+- **Checked in the browser at 390 px:** a new visitor, and an iPhone user agent with the old setting saved as off. In both, the box is ticked, the answer appears after a tap, and unticking it survives a reload.
+- **Not changed:** in the practice exam an answer can still be changed after the feedback shows, and the final answer is the one scored. In a Quick Sprint the first answer locks.
+
+# Full pass: D5 (all of domain 5)
+
+- **Evaluated:** all 125 domain 5 questions the pilot did not touch. A strong Claude model and Gemini 3.8 Flash each matched all 125 keys with the question showing. Gemini had no ties. The Claude model had one, D5-0104. Then each question was read by hand. The sorted list is in `validation/full-pass/d5-evaluation.json`.
+- **Sorted under `scope_from_d1b`:** 108 LEAVE, 6 LIGHT FIX, 10 REWRITE, 1 ASK RICK.
+- **ASK RICK:** D5-0104 (birthright access). The key says "every new employee in a role", but many sources use the term for what everyone in the company gets, which is wrong answer B. Left as it is. A suggested fix is in the review file.
+- **Rewritten:** D5-0036, D5-0038, D5-0045, D5-0059, D5-0063, D5-0077, D5-0088, D5-0096, D5-0107, D5-0115.
+- **Light fixes:** D5-0015 (the built-in encryption of TACACS+ is weak; Diameter replaces LDAP as an option), D5-0016 (how the user authenticated is optional in an ID token), D5-0018 (least privilege is also broken, so the reason now rests on the remedy), D5-0031 (older wording), D5-0090 (the sign-in is now at the keyboard, which rules out a remote session), D5-0094 (below).
+- **Accuracy backlog:** D5-0094 is closed, and the backlog is now empty. The question now says that the company gives each person one user ID for life, so reusing the account is not the issue.
+- **Left alone:** two pairs test nearly the same thing, D5-0011 with D5-0098 and D5-0022 with D5-0124. Nothing in them is wrong.
+- No keyed letter changed. `bank_version` 1.6 to 1.7.
+
+## Blind tests (one round, no revision needed)
+| Test | Before | After | Target |
+|---|---|---|---|
+| Question showing, strong Claude model, 16 changed | all right | **16 of 16**, no ties | 90% |
+| Question showing, Gemini Flash, 16 changed | all right | **16 of 16**, no ties | 90% |
+| Options only, Haiku, 10 rewrites, 3 shuffles | not run | 8, 9, 9 of 10 | none |
+| Options only, Haiku, 20 control questions | not run | 15, 15, 15 of 20 | none |
+| Options only, Gemini Flash, 10 rewrites, 3 shuffles | 30 of 30 in all | 30 of 30 in all | none |
+| Options only, Gemini Flash, 20 control questions | 52 of 60 in all | 51 of 60 in all | none |
+
+- The strong Claude model left two notes. D5-0018 (least privilege is also broken) is what its new reason says. D5-0015 says "entire payload", which is right if it means the packet body, and the explanation says "packet body".
+
+## Gates on the 16
+All six pass. Key length rank 31% / 31% / 22% / 16%. Extreme words, key / wrong answers: 0.0% / 2.1%. Governance words: 0.0% / 0.0%. The first draft failed two gates (key second longest in 38%, and uneven option lengths in four light-fix questions). Both were fixed before any blind test.
+
+## Verification
+- JavaScript 313 pass (one new test for the feedback setting), Python 43 pass. Validator: 0 failures, 0 warnings.
+- All 16 changed questions, plus 4 untouched ones to reach the 20-question minimum, opened in the app at 390 px: no sideways scrolling, no page errors. Not tested on a real iPhone.
+- Gemini cost so far: $0.78 of $5.00.
+- Review file: `validation/full-pass/D5-before-after.md`.

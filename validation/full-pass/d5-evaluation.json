@@ -1,0 +1,921 @@
+{
+  "scope": "scope_from_d1b in progress.json",
+  "readers": {
+    "claude-opus (question showing)": {
+      "right": 125,
+      "of": 125,
+      "missed": [],
+      "ties": {
+        "D5-0104": "letters as shown to the reader: B"
+      },
+      "issues": {
+        "D5-0107": "Badge tap alone is single-factor possession, and the option does not mention a PIN or other second factor for lost or lent badges.",
+        "D5-0090": "The stem does not rule out a remote session to the headquarters workstation by the legitimate user, so the sign-in should be stated as a physical console logon.",
+        "D5-0096": "A server with unconstrained delegation can impersonate only users whose tickets it has received and who are not protected from delegation, so 'impersonate users to any service' is slightly overstated.",
+        "D5-0124": "This item tests nearly the same scenario and answer as item 22.",
+        "D5-0031": "'Supervised remote' is older NIST SP 800-63A wording; revision 4 uses 'remote attended' proofing.",
+        "D5-0045": "HttpOnly stops scripts from reading the token but does not stop XSS from riding the session, which the stem does not acknowledge.",
+        "D5-0011": "This item is a near duplicate of item 36, with the same concept and the same answer.",
+        "D5-0018": "Least privilege is also violated here, so D is wrong only because of its remedy, not because of the principle it names.",
+        "D5-0015": "TACACS+ protects only the packet body, not the header, and its MD5-based scheme is described as obfuscation rather than true encryption in RFC 8907.",
+        "D5-0016": "The ID token claims that say how the user authenticated (amr and acr) are optional, so it does not always convey this.",
+        "D5-0104": "Many IAM sources define birthright access as baseline access given to everyone in the organization regardless of role, which makes B defensible."
+      }
+    },
+    "gemini-3.8-flash (question showing)": {
+      "right": 125,
+      "of": 125,
+      "missed": [],
+      "ties": {},
+      "issues": {}
+    }
+  },
+  "triage": [
+    {
+      "id": "D5-0001",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0002",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D5-0003",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D5-0004",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0005",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D5-0006",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D5-0008",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0009",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0010",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0011",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2,
+      "reader_issue": "This item is a near duplicate of item 36, with the same concept and the same answer."
+    },
+    {
+      "id": "D5-0012",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0013",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D5-0014",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0015",
+      "sort": "LIGHT FIX",
+      "reason": "incomplete: the built-in encryption of TACACS+ is weak by current standards",
+      "part": "D5",
+      "guessed_from_options": 3,
+      "reader_issue": "TACACS+ protects only the packet body, not the header, and its MD5-based scheme is described as obfuscation rather than true encryption in RFC 8907."
+    },
+    {
+      "id": "D5-0016",
+      "sort": "LIGHT FIX",
+      "reason": "imprecise: how the user authenticated is optional in an ID token",
+      "part": "D5",
+      "guessed_from_options": 2,
+      "reader_issue": "The ID token claims that say how the user authenticated (amr and acr) are optional, so it does not always convey this."
+    },
+    {
+      "id": "D5-0017",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0018",
+      "sort": "LIGHT FIX",
+      "reason": "debatable: least privilege is also broken, so the reason has to rest on the remedy",
+      "part": "D5",
+      "guessed_from_options": 3,
+      "reader_issue": "Least privilege is also violated here, so D is wrong only because of its remedy, not because of the principle it names."
+    },
+    {
+      "id": "D5-0019",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0020",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0021",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0022",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0023",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0024",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0025",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0026",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0027",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0028",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0029",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0030",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0031",
+      "sort": "LIGHT FIX",
+      "reason": "\"supervised remote\" is older wording",
+      "part": "D5",
+      "guessed_from_options": 3,
+      "reader_issue": "'Supervised remote' is older NIST SP 800-63A wording; revision 4 uses 'remote attended' proofing."
+    },
+    {
+      "id": "D5-0032",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0033",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D5-0034",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0035",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D5-0036",
+      "sort": "REWRITE",
+      "reason": "throwaways: wait for the end of the pay period, or for the equipment to come back",
+      "part": "D5",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0037",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D5-0038",
+      "sort": "REWRITE",
+      "reason": "throwaways: a thirty-day session, or a remember-me cookie, for a high-risk console",
+      "part": "D5",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0039",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0040",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0041",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0042",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0043",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0044",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0045",
+      "sort": "REWRITE",
+      "reason": "throwaways: a hidden form field, Base64, or the token in the web address",
+      "part": "D5",
+      "guessed_from_options": 3,
+      "reader_issue": "HttpOnly stops scripts from reading the token but does not stop XSS from riding the session, which the stem does not acknowledge."
+    },
+    {
+      "id": "D5-0046",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0047",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D5-0048",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D5-0049",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0050",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0051",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0052",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0053",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0054",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0055",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0056",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0057",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0059",
+      "sort": "REWRITE",
+      "reason": "throwaways: one role for everyone, or even more roles",
+      "part": "D5",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0060",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0061",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0062",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D5-0063",
+      "sort": "REWRITE",
+      "reason": "throwaways: security questions, or a password for 30 days",
+      "part": "D5",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0064",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0066",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D5-0067",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D5-0068",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0069",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0070",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0071",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0072",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0073",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0074",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0075",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D5-0076",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0077",
+      "sort": "REWRITE",
+      "reason": "throwaways: change passwords more often, add more rules, or allow reuse",
+      "part": "D5",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0078",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0079",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0080",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0081",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D5-0082",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0083",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0084",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0085",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0086",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0087",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0088",
+      "sort": "REWRITE",
+      "reason": "throwaways: standing rights for every engineer, or self-approval with no alert or review",
+      "part": "D5",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0089",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0090",
+      "sort": "LIGHT FIX",
+      "reason": "unclear: a remote session could explain the sign-in; one reason refers to \"the stem\"",
+      "part": "D5",
+      "guessed_from_options": 3,
+      "reader_issue": "The stem does not rule out a remote session to the headquarters workstation by the legitimate user, so the sign-in should be stated as a physical console logon."
+    },
+    {
+      "id": "D5-0091",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0093",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0094",
+      "sort": "LIGHT FIX",
+      "reason": "unclear (accuracy backlog): does not say whether a returning person should reuse the old account",
+      "part": "D5",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0096",
+      "sort": "REWRITE",
+      "reason": "throwaways: extend ticket lifetimes, fall back to NTLM, or turn off Kerberos",
+      "part": "D5",
+      "guessed_from_options": 3,
+      "reader_issue": "A server with unconstrained delegation can impersonate only users whose tickets it has received and who are not protected from delegation, so 'impersonate users to any service' is slightly overstated."
+    },
+    {
+      "id": "D5-0097",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0098",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0099",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D5-0100",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0101",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0102",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 0
+    },
+    {
+      "id": "D5-0103",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 2
+    },
+    {
+      "id": "D5-0104",
+      "sort": "ASK RICK",
+      "reason": "the key is debatable: many sources define birthright access as what everyone in the company gets, which is wrong answer B; left as it is",
+      "part": "D5",
+      "guessed_from_options": 3,
+      "reader_issue": "Many IAM sources define birthright access as baseline access given to everyone in the organization regardless of role, which makes B defensible."
+    },
+    {
+      "id": "D5-0105",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0106",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0107",
+      "sort": "REWRITE",
+      "reason": "throwaways: a longer timeout, or four-digit passwords; the key was also a single factor that a lent badge defeats",
+      "part": "D5",
+      "guessed_from_options": 3,
+      "reader_issue": "Badge tap alone is single-factor possession, and the option does not mention a PIN or other second factor for lost or lent badges."
+    },
+    {
+      "id": "D5-0108",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0109",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0110",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 1
+    },
+    {
+      "id": "D5-0111",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0112",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0113",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0114",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0115",
+      "sort": "REWRITE",
+      "reason": "throwaways: make the patient wait for business hours, or give every doctor every record",
+      "part": "D5",
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0116",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0117",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0118",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0119",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0120",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0121",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0122",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0123",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0124",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3,
+      "reader_issue": "This item tests nearly the same scenario and answer as item 22."
+    },
+    {
+      "id": "D5-0125",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0126",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0127",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0128",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0129",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    },
+    {
+      "id": "D5-0130",
+      "sort": "LEAVE",
+      "reason": "no tie, nothing wrong or unclear found on reading; not among the 10 worst for throwaway options",
+      "part": null,
+      "guessed_from_options": 3
+    }
+  ]
+}

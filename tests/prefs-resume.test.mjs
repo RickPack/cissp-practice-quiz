@@ -8,22 +8,30 @@ const store = (init = {}) => {
   return { getItem: (k) => (k in data ? data[k] : null), setItem: (k, v) => { data[k] = v; }, data };
 };
 
-test('defaults: voice and feedback off', () => {
+test('defaults: voice off, feedback on', () => {
   assert.deepEqual(loadPrefs(store()), DEFAULT_PREFS);
   assert.equal(DEFAULT_PREFS.voiceEnabled, false);
-  assert.equal(DEFAULT_PREFS.feedback, false);
+  assert.equal(DEFAULT_PREFS.showFeedback, true);
+});
+
+test('feedback starts on for people whose old setting was saved as off, and a new choice of off is kept', () => {
+  const s = store({ [PREFS_KEY]: JSON.stringify({ voiceEnabled: false, handsFree: false, autoRead: true, feedback: false }) });
+  assert.deepEqual(loadPrefs(s), { ...DEFAULT_PREFS, autoRead: true });
+  savePrefs({ ...loadPrefs(s), showFeedback: false }, s);
+  assert.equal(loadPrefs(s).showFeedback, false);
+  assert.equal(readAndTapPrefs(loadPrefs(s)).showFeedback, false);
 });
 
 test('prefs round-trip, including unticked boxes', () => {
   const s = store();
-  const prefs = { voiceEnabled: true, handsFree: true, autoRead: true, feedback: true };
+  const prefs = { voiceEnabled: true, handsFree: true, autoRead: true, showFeedback: false };
   savePrefs(prefs, s);
   assert.deepEqual(loadPrefs(s), prefs);
 });
 
 test('on iPhone, saved hands-free becomes automatic reading with voice off; other choices are kept', () => {
-  const saved = { voiceEnabled: true, handsFree: true, autoRead: false, feedback: true };
-  assert.deepEqual(readAndTapPrefs(saved), { voiceEnabled: false, handsFree: false, autoRead: true, feedback: true });
+  const saved = { voiceEnabled: true, handsFree: true, autoRead: false, showFeedback: false };
+  assert.deepEqual(readAndTapPrefs(saved), { voiceEnabled: false, handsFree: false, autoRead: true, showFeedback: false });
 });
 
 test('on iPhone, reading aloud is not turned on for someone who was not using hands-free', () => {
