@@ -18,7 +18,7 @@ Results are for study planning only. They do not predict your result on the real
 - **Works offline**, and installs on a phone's Home Screen. The start screen says "Offline ready: 1,000 questions cached" once everything is saved. See below.
 - **Progress backup**: copy, export, and import your review decks, saved session, and settings. See below.
 - **Read aloud** (optional): Read aloud / Pause / Stop buttons, an auto-read toggle (off by default), and `R` to start or stop. See below.
-- **Voice answers** (optional, off by default): speak A–D, confirm by voice, and use voice commands. See below.
+- **Voice answers** (optional, off by default, unreliable on iOS): speak A–D, confirm by voice, and use voice commands. See below.
 - **Spaced review deck**: questions you miss come back after 1, 3, 7, and 14 days until you get them right. See below.
 - **Quick Sprint**: 10 questions with the answer after each one. **Daily streak**: one answered question a day keeps it going. See below.
 - **Commute mode** (separate study mode): eyes-free questions read aloud, answered by voice, with the verdict and explanation read straight back. Never scored. See below.
@@ -57,7 +57,7 @@ Off by default, so the practice stays blind and results appear only in the repor
 
 ### App version
 
-The footer of every screen shows the app version and build, for example "App version 0.12.0 · build 1a2b3c4". The build changes with every deployed change. **Check for updates** asks the server and says whether this is the latest version. The version is in `lib/version.js`; a test keeps it the same as `package.json`.
+The footer of every screen shows the app version and build, for example "App version 0.13.0 · build 1a2b3c4". The build changes with every deployed change. **Check for updates** asks the server and says whether this is the latest version. The version is in `lib/version.js`; a test keeps it the same as `package.json`.
 
 ### Glossary
 
@@ -97,7 +97,7 @@ Eyes-free study on questions you got wrong. Open it from the start screen with *
 - **Without voice recognition** (or with voice off) it still plays: question, a pause of about 8 seconds, then the answer, and on to the next. Tap an answer or press Skip to go faster.
 - **Review deck:** a correct answer moves a due card up a box; a miss sends a card back to box 1, or adds the question if it is not in the deck yet; a skip changes nothing. The run ends with a short summary of counts only (correct, missed, skipped, and deck changes).
 - **Locked screen:** browsers stop the mic and speech when the screen locks or the tab is hidden, so commute mode pauses then and reads the current question again when you come back. Keep the screen on (most phones have a setting for this) and the tab in front. This is a browser limit, not something this site can work around.
-- **iPhone:** the first start needs a tap; if the browser then refuses to restart the mic on its own, the page says "This browser needs a tap to start the microphone" and waits for you to press **Talk**. Hands-free commute mode on iPhone has not been tested by the author.
+- **iPhone and iPad:** it reads, you tap. Voice starts off each time the app opens, because voice answers are unreliable on iOS (see [Voice answers](#voice-answers)). You can still turn voice on in the commute screen.
 
 ### Python track
 
@@ -117,7 +117,7 @@ Files: `data-python/` has the same layout as `data/` (`schema.json`, `taxonomy.j
 
 Optional and off by default. Uses the browser's built-in speech recognition (`SpeechRecognition` / `webkitSpeechRecognition`). No dependencies, backend, or API keys. If the browser has no speech recognition, the voice controls are hidden and typing and tapping work as before.
 
-**Privacy.** In some browsers (Chrome and other Chromium browsers, and Safari), the audio is sent to the browser vendor's cloud service for transcription. This site cannot control that, and nothing is sent to this site. Voice is off on your first visit and stays off until you click **Enable voice answers**, which sits next to this notice. After that the choice is remembered; **Turn voice off** forgets it. The browser then asks for microphone permission when you first speak. If you refuse, the page says so and carries on with tapping and typing.
+**Privacy.** In some browsers (Chrome and other Chromium browsers, and Safari), the audio is sent to the browser vendor's cloud service for transcription. This site cannot control that, and nothing is sent to this site. Voice is off on your first visit and stays off until you click **Enable voice answers**, which sits next to this notice. After that the choice is remembered, except on iPhone and iPad, where voice starts off each time the app opens; **Turn voice off** forgets it. The browser then asks for microphone permission when you first speak. If you refuse, the page says so and carries on with tapping and typing.
 
 - **Push-to-talk:** press the **Talk** button or `V`, then say a letter. Speech is not captured until you do.
 - **Hands-free** (toggle, needs read-aloud support): reads the question and options aloud, then listens once for an answer. The mic never opens while speech is playing or paused. It opens a quarter second after the last utterance ends.
@@ -126,7 +126,8 @@ Optional and off by default. Uses the browser's built-in speech recognition (`Sp
 - **Typed or tapped answers keep hands-free going:** in hands-free mode, an answer entered by keyboard or tap is treated like a spoken one: the open mic closes and it moves to the next question, reads it, and listens.
 - **Hands-free moves on:** once an answer is saved, hands-free goes to the next question and reads it. On the last question it says so and waits for a command such as "submit".
 - **Not understood:** the app says "I didn't catch that" and listens again, up to 2 retries, then asks you to tap.
-- **On iPhone and iPad:** the app says "Go ahead" before listening if nothing else was just spoken, and waits up to 10 seconds for the browser to finish with your words. Both avoid cutting a session short, which can make the mic go deaf (see the table below).
+- **Unreliable on iOS:** after hearing one answer, an iPhone or iPad can stop hearing you for a while, even though the mic shows as listening. The main way to study there is "it reads, you tap": tick **It reads, you tap: read each question automatically**, then tap your answers. Voice starts off each time the app opens. If hands-free was on, the app switches to reading each question automatically instead.
+- **If you turn voice on there anyway:** the app says "Go ahead" before listening if nothing else was just spoken, and waits up to 10 seconds for the browser to finish with your words. Neither is a cure (see the table below).
 - **Voice log:** under the voice controls, shows what the mic and read-aloud did, and when, with a copy button for reporting problems. It includes the words it heard. It is kept in memory only, never saved or sent.
 - **Commands:** `next`, `previous`, `repeat`, `flag`, `skip` (moves on, leaving the question as it is), `stop listening` (turns the mic and hands-free off), and `submit`. Submit goes through the same 20-answer gate and the same confirmation dialog as the Submit button; the dialog is always answered on screen.
 - **No feedback during the quiz (by default):** the voice flow never says or shows whether an answer is correct. Feedback appears only in the report, unless you turn on **Show feedback after each answer** (see below). Even then, the voice code is never given answer data: the app hands it a prepared line to play.
@@ -139,9 +140,9 @@ Browser support (as of v0.3; engines change, so check your own browser):
 | Browser | Voice answers | Notes |
 |---|---|---|
 | Chrome / Edge (desktop and Android) | Yes | Speech goes to the vendor's cloud service. Sessions end on their own, so hands-free reopens the mic. |
-| Safari (macOS, iOS) | Partly | On iOS 27, a [WebKit bug](https://bugs.webkit.org/show_bug.cgi?id=321436) can leave the mic "listening" but hearing nothing after a session is cut short, for example by tapping an answer or Next while it listens. The app lets sessions end by themselves where it can, and says so when nothing is heard. Waiting a minute or two, or closing the app fully and opening it again, resets the mic. Starting the mic needs a tap or key press. If hands-free cannot restart it, the page asks you to press Talk. |
+| Safari (macOS, iOS) | Partly | Unreliable on iOS: a [WebKit bug](https://bugs.webkit.org/show_bug.cgi?id=321436) can leave the mic "listening" but hearing nothing. In two logs from one iPhone, the mic heard nothing when opened within about 47 seconds of the last answer it heard, and worked after about a minute. The app says so when nothing is heard. Waiting a minute or two, or closing the app fully and opening it again, resets the mic. Starting the mic needs a tap or key press. If hands-free cannot restart it, the page asks you to press Talk. |
 | Firefox | No | No `SpeechRecognition`; the controls are hidden. Commute mode still plays without voice answers. |
-| iPhone Home Screen app | Works, with the bug above | Hands-free has been used on an iPhone. Switching to another app can make iOS take the microphone back; voice stays on and the page says so. If it stops hearing you, tap your answers (reading aloud carries on), or close the app fully and open it again. |
+| iPhone Home Screen app | Unreliable, same bug | Use "it reads, you tap" instead. Switching to another app can make iOS take the microphone back; voice stays on and the page says so. If it stops hearing you, tap your answers (reading aloud carries on), or close the app fully and open it again. |
 
 Other quirks handled: a listen timeout, the `no-speech` error (counts as a miss), permission denial, a missing microphone, and network errors (each turns voice off with a plain message).
 

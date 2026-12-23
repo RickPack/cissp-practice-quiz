@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadPrefs, savePrefs, sanitizePrefs, PREFS_KEY, DEFAULT_PREFS } from '../lib/voice-prefs.js';
+import { loadPrefs, readAndTapPrefs, savePrefs, sanitizePrefs, PREFS_KEY, DEFAULT_PREFS } from '../lib/voice-prefs.js';
 import { resumeIndex } from '../lib/resume.js';
 
 const store = (init = {}) => {
@@ -19,6 +19,17 @@ test('prefs round-trip, including unticked boxes', () => {
   const prefs = { voiceEnabled: true, handsFree: true, confirm: false, autoRead: true, feedback: true };
   savePrefs(prefs, s);
   assert.deepEqual(loadPrefs(s), prefs);
+});
+
+test('on iPhone, saved hands-free becomes automatic reading with voice off; other choices are kept', () => {
+  const saved = { voiceEnabled: true, handsFree: true, confirm: false, autoRead: false, feedback: true };
+  assert.deepEqual(readAndTapPrefs(saved), { voiceEnabled: false, handsFree: false, confirm: false, autoRead: true, feedback: true });
+});
+
+test('on iPhone, reading aloud is not turned on for someone who was not using hands-free', () => {
+  assert.deepEqual(readAndTapPrefs(DEFAULT_PREFS), DEFAULT_PREFS);
+  assert.equal(readAndTapPrefs({ ...DEFAULT_PREFS, voiceEnabled: true }).autoRead, false);
+  assert.equal(readAndTapPrefs({ ...DEFAULT_PREFS, handsFree: true }).autoRead, false); // a leftover value while voice was off
 });
 
 test('corrupt or hostile stored prefs fall back to defaults', () => {
