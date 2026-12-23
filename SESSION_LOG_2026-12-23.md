@@ -263,3 +263,10 @@ D1-0004 (a briefing could come earlier), D1-0021 (some countries also require a 
 - 10 changed questions opened in the app at 390 px: options, explanations, and reasons shown, no sideways scrolling. Not tested on a real iPhone.
 - Gemini cost so far: $0.53 of $5.00.
 - Review file: `validation/full-pass/D1a-before-after.md`.
+
+# Full pass: scope narrowed after D1a
+
+- **Decision (user):** stop rewriting questions only because a model can guess them. After 40 rewrites, Gemini Flash still found about 83% of the answers from the options, down from 100%.
+- **From D1b on:** still evaluate every question. Fix what is wrong, debatable, or unclear. Rewrite only questions with throwaway wrong answers, at most about 10 per domain.
+- **Tests:** question showing stays at 90%. Options only is reported without a target. The gates are unchanged.
+- **D1a stays as it is,** with its missed target on record. Details are in `scope_from_d1b` in `validation/full-pass/progress.json`.
