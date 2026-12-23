@@ -130,14 +130,14 @@
     "options": {
       "A": "Lock them in a bin until the next office move",
       "B": "Use cross-cut shredding or a secure shredding service",
-      "C": "Send them to a paper recycler that pulps the paper",
+      "C": "Send them to a general recycler with other office paper",
       "D": "Strip-cut shred them with the office shredder"
     },
     "answer": "B",
     "explanation": "Cross-cut shredding, or a vetted service that provides locked bins and proof of destruction, makes paper records unreadable.",
     "distractor_rationales": {
       "A": "Storing them delays disposal and leaves sensitive files sitting around.",
-      "C": "A general recycler offers no secure chain of custody before the paper is pulped.",
+      "C": "An ordinary recycler gives no secure custody and no proof of destruction, and the files stay readable until they are processed.",
       "D": "Strip-cut shreds can be reassembled. Cross-cut shredding or a secure service is the standard for customer data."
     },
     "references_topic": "Destroying paper records",
@@ -272,9 +272,9 @@
     "type": "knowledge",
     "stem": "A policy says customer records must be kept for seven years after the customer closes their account. What type of retention is this?",
     "options": {
-      "A": "Indefinite retention with no end date for any customer records",
-      "B": "Fixed calendar retention that ends on the same date for all records",
-      "C": "Legal hold retention imposed because of pending litigation",
+      "A": "Indefinite retention",
+      "B": "Fixed calendar retention",
+      "C": "Legal hold retention",
       "D": "Event-based retention"
     },
     "answer": "D",
@@ -294,15 +294,15 @@
     "subtopic": "Data remanence and destruction",
     "difficulty": "medium",
     "type": "application",
-    "stem": "Company smartphones returned by departing staff will be reissued to new employees. How should they be sanitized?",
+    "stem": "Departing staff return company smartphones, which encrypt their storage by default. The phones will be reissued to new employees. How should they be sanitized?",
     "options": {
-      "A": "A verified factory reset on an encrypted device, which destroys the key",
+      "A": "Do a factory reset, which destroys the key, and verify it",
       "B": "Remove the user's accounts and apps through the MDM console",
       "C": "Overwrite the free storage space with a dedicated wiping app",
       "D": "Re-enroll the phone in device management under the new user"
     },
     "answer": "A",
-    "explanation": "Modern phones encrypt storage by default. A factory reset destroys the encryption key, which is a cryptographic erase, and verifying it confirms the data is gone.",
+    "explanation": "These phones encrypt their storage. A factory reset destroys the encryption key, which is a cryptographic erase, and verifying it confirms that the data is gone.",
     "distractor_rationales": {
       "B": "Removing accounts and apps can leave data behind in storage.",
       "C": "Wiping free space leaves the existing data in place.",
@@ -326,7 +326,7 @@
       "D": "It masks all but the last four digits wherever the number is displayed"
     },
     "answer": "B",
-    "explanation": "Tokenization swaps sensitive values for tokens that have no exploitable meaning. The real values live only in a tightly controlled vault.",
+    "explanation": "Tokenization swaps sensitive values for tokens that have no exploitable meaning. In the common design, the real values are kept in a tightly controlled vault. Some products can generate tokens without one.",
     "distractor_rationales": {
       "A": "Tokenization does not rely on a shared encryption key across systems.",
       "C": "Hashing is one-way. Tokenization keeps a secure mapping so authorized systems can retrieve the original.",
@@ -438,19 +438,19 @@
     "subtopic": "End-of-life assets",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "Inventory scanning reveals that one department still runs a reporting tool whose vendor ended support two years ago. What should happen?",
+    "stem": "A scan finds that finance runs a reporting tool whose vendor ended support two years ago. Finance needs the tool for the monthly close, and moving to a supported product would take about four months. What should the security manager do?",
     "options": {
-      "A": "Remove the tool and move the reports to a spreadsheet",
-      "B": "Keep it, since it is only used for internal reports",
-      "C": "Assess the risk with the owner, add controls, and plan a migration",
-      "D": "Isolate the tool and accept the risk indefinitely"
+      "A": "Remove the tool, and have finance use a spreadsheet meanwhile",
+      "B": "Isolate the tool, and have finance sign to accept the risk",
+      "C": "Agree on interim controls with finance, and plan a migration",
+      "D": "Keep the tool as it is, and put a migration in the next budget"
     },
     "answer": "C",
-    "explanation": "Unsupported software gets no fixes. The owner should understand the risk, apply compensating controls, and plan a supported replacement.",
+    "explanation": "Unsupported software gets no fixes, so it needs protection now and an end date. Interim controls, such as isolation and limited access, reduce the exposure for four months, and the migration removes it. Finance owns the process and has to agree on both. Signing to accept the risk leaves the tool in place with no end in sight. Untracked spreadsheets would bring new errors into the monthly close.",
     "distractor_rationales": {
-      "A": "Removing it without the owner can break reporting and creates untracked spreadsheets.",
-      "B": "Internal-only tools can still be a foothold for attackers. The risk needs assessing.",
-      "D": "Isolation may help in the meantime, but indefinite acceptance skips the migration plan."
+      "A": "Trades one risk for another: removal ends the exposure, but it disrupts the close and creates untracked files.",
+      "B": "Half the answer: isolation is a good interim step, but a signature does not set an end date.",
+      "D": "Half the answer: the migration is needed, but the tool would stay exposed until then."
     },
     "references_topic": "Discovering unsupported software",
     "version": "1.0"
@@ -510,11 +510,11 @@
     "subtopic": "Data remanence and destruction",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A failed disk from a database server holds sensitive data. The vendor requires the drive to be returned to replace it under warranty. What is the BEST approach?",
+    "stem": "A failed disk from a database server holds sensitive data that was never encrypted. The vendor requires the drive to be returned to replace it under warranty. What is the BEST approach?",
     "options": {
-      "A": "Return it with a sealed chain-of-custody form",
+      "A": "Return it sealed, with a signed chain-of-custody form",
       "B": "Use a keep-your-drive option, or destroy it and forgo the warranty",
-      "C": "Delete the database files through the operating system before returning it",
+      "C": "Delete the database files with vendor tools before returning it",
       "D": "Return it under the vendor's NDA covering returned media"
     },
     "answer": "B",
@@ -536,13 +536,13 @@
     "type": "application",
     "stem": "Memory-scraping malware on a retailer's point-of-sale terminals steals card numbers while they are being processed. Which control BEST protects card data at this point?",
     "options": {
-      "A": "Full-disk encryption on all of the point-of-sale terminals",
+      "A": "Full-disk encryption on the point-of-sale terminals",
       "B": "TLS between the store and the payment processor",
       "C": "Point-to-point encryption starting in the card reader",
       "D": "Application allowlisting on the POS terminals"
     },
     "answer": "C",
-    "explanation": "With point-to-point encryption, the card reader encrypts the data immediately, so the terminal's memory never holds readable card numbers.",
+    "explanation": "With point-to-point encryption, the card reader encrypts the data immediately, and the terminal has no key to decrypt it. The terminal's memory therefore holds no readable card numbers for the malware to steal.",
     "distractor_rationales": {
       "A": "Disk encryption does not protect data in memory.",
       "B": "TLS protects data in transit after it has already been in memory.",
@@ -558,19 +558,19 @@
     "subtopic": "Scoping, tailoring, and baselines",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "To save money, a project team proposes removing several high-baseline controls from a system that processes highly sensitive data, with no compensating controls. What should the security manager do?",
+    "stem": "A project team wants to remove several controls from a system that processes highly sensitive data. The system follows a high baseline. The team's proposal shows the savings, but it does not show what the change would expose. The project sponsor supports it. What should the security manager do?",
     "options": {
-      "A": "Approve the change, since tailoring allows organizations to adjust baselines freely",
-      "B": "Approve it, since the controls can be restored later",
-      "C": "Approve half of the removals as a compromise",
-      "D": "Reject it, since tailoring must reflect risk, not just cost"
+      "A": "Approve it if the sponsor signs to accept the added risk",
+      "B": "Approve it for one year, and then review the results",
+      "C": "Approve the removals that save the most, and keep the rest",
+      "D": "Send it back for a case based on the risk to the data"
     },
     "answer": "D",
-    "explanation": "Tailoring adjusts controls to fit risk and environment. Removing protections from a high-impact system without compensating controls is not justified by cost alone.",
+    "explanation": "Tailoring a baseline is normal, but each change has to rest on risk, and cost is only one part of that. This proposal says nothing about what would be exposed, so nobody can judge it yet. A sponsor cannot meaningfully accept a risk that has not been described. A one-year trial or a partial approval still removes protection from highly sensitive data without knowing the effect.",
     "distractor_rationales": {
-      "A": "Tailoring must be justified by risk, not done freely.",
-      "B": "Restoring later does not protect highly sensitive data in the meantime.",
-      "C": "Splitting the difference is still a cost-driven decision with no risk basis."
+      "A": "Wrong order: acceptance can be valid, but the risk has to be described before anyone accepts it.",
+      "B": "Wrong order: reviews are useful, but the data would be exposed for a year before the question is asked.",
+      "C": "Wrong basis: a partial change may be reasonable, but savings do not show which controls can go."
     },
     "references_topic": "Tailoring must follow risk",
     "version": "1.0"
