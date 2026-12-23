@@ -6,19 +6,19 @@
     "subtopic": "Professional ethics",
     "difficulty": "easy",
     "type": "managerial_best_first_most",
-    "stem": "A security manager joins a competitor. Their new boss asks them to share the former employer's internal incident reports \"to learn from their mistakes.\" What should the manager do?",
+    "stem": "A security manager has joined a competitor of their former employer. The new boss asks what the former employer learned from its security incidents, which were never disclosed outside the company. What should the manager do?",
     "options": {
-      "A": "Share the reports, since the information is useful and the old job has ended",
-      "B": "Share only the reports that do not name the former employer's customers",
-      "C": "Decline, since the reports remain confidential after leaving",
-      "D": "Share summaries from memory instead of the actual documents"
+      "A": "Ask the new employer to sign a confidentiality agreement",
+      "B": "Share the lessons with the former employer's name removed",
+      "C": "Decline, and point to published reports on similar attacks",
+      "D": "Share what they remember, but no reports or other records"
     },
     "answer": "C",
-    "explanation": "Confidentiality obligations survive a change of job. Using a former employer's confidential information would breach the manager's duties and professional ethics.",
+    "explanation": "The duty to protect a former employer's confidential information continues after the job ends. It covers what the manager remembers as well as documents. Removing the name does not help much, because the new boss knows where the manager worked. Only the former employer can release the information. Published reports let the manager help the new team without breaking that duty.",
     "distractor_rationales": {
-      "A": "Leaving a job does not end confidentiality obligations.",
-      "B": "Removing customer names does not make the reports non-confidential.",
-      "D": "Disclosing from memory is still disclosure."
+      "A": "Wrong party: such an agreement protects shared secrets, but only the former employer can agree to share these.",
+      "B": "Not enough: removing names often helps, but the new boss knows which company the lessons came from.",
+      "D": "Wrong test: leaving the records behind is right, but what the manager remembers is confidential too."
     },
     "references_topic": "Former employer's confidential information",
     "version": "1.0"
@@ -32,17 +32,17 @@
     "type": "application",
     "stem": "An email that appears to come from the CEO was actually sent by an attacker from a look-alike domain. Which security property does this attack MOST directly target?",
     "options": {
-      "A": "Availability",
-      "B": "Integrity of the company's email server software",
-      "C": "Confidentiality of the CEO's mailbox contents",
-      "D": "Authenticity"
+      "A": "The availability of the email service",
+      "B": "The integrity of stored email",
+      "C": "The confidentiality of the mailbox",
+      "D": "The authenticity of the message"
     },
     "answer": "D",
     "explanation": "Authenticity is assurance that a message or party is genuine. Impersonating the CEO undermines trust in who really sent the message.",
     "distractor_rationales": {
       "A": "Nothing was made unavailable.",
-      "B": "The email server's software was not altered.",
-      "C": "The CEO's mailbox was not accessed."
+      "B": "No stored email was altered. The attacker sent a new message under a false identity.",
+      "C": "The CEO's mailbox was not opened."
     },
     "references_topic": "Authenticity",
     "version": "1.0"
@@ -57,16 +57,16 @@
     "stem": "Which framework is designed mainly for the governance and management of enterprise IT, aligning IT with business goals?",
     "options": {
       "A": "COBIT",
-      "B": "The OWASP Top 10 list of web application risks",
-      "C": "The Common Vulnerability Scoring System",
-      "D": "The STRIDE threat classification model"
+      "B": "TOGAF",
+      "C": "CVSS",
+      "D": "ITIL"
     },
     "answer": "A",
     "explanation": "COBIT is a framework for governing and managing enterprise IT, linking IT processes and controls to business objectives.",
     "distractor_rationales": {
-      "B": "The OWASP Top 10 is an awareness list of web risks.",
+      "B": "TOGAF is a framework for enterprise architecture.",
       "C": "CVSS scores the severity of vulnerabilities.",
-      "D": "STRIDE classifies threats during threat modeling."
+      "D": "ITIL guides the running of IT services. It is not mainly a governance framework."
     },
     "references_topic": "COBIT",
     "version": "1.0"
@@ -126,19 +126,19 @@
     "subtopic": "Privacy and transborder data flow",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "Under common privacy laws, which condition must valid consent meet?",
+    "stem": "Under GDPR-style privacy laws, which condition must valid consent meet?",
     "options": {
-      "A": "It must be collected once and then cover all future uses",
-      "B": "It must be assumed whenever a user does not actively object",
-      "C": "It must be signed in writing on paper to be valid",
+      "A": "It must be renewed by each person at the start of a year",
+      "B": "It must be recorded on a form that a regulator approved",
+      "C": "It must be signed on paper so that it can be proven later",
       "D": "It must be freely given, specific, informed, and clear"
     },
     "answer": "D",
     "explanation": "Valid consent is a clear, affirmative choice based on understandable information about a specific purpose, and people must be able to withdraw it.",
     "distractor_rationales": {
-      "A": "Consent must be specific to a purpose. A single consent cannot cover every future use.",
-      "B": "Under GDPR-style laws, silence or inaction is not valid consent, although some regimes allow opt-out or implied consent in limited contexts.",
-      "C": "Written signatures are not generally required. Consent must be freely given, specific, informed, and clear, and it can be withdrawn."
+      "A": "No fixed yearly renewal is required. New consent is needed when the purpose changes.",
+      "B": "The organization must be able to show that consent was given, but regulators do not usually approve the form.",
+      "C": "Proof is required, but a signature on paper is not. A clear online action can count."
     },
     "references_topic": "Valid consent",
     "version": "1.0"
@@ -150,19 +150,19 @@
     "subtopic": "Intellectual property and licensing",
     "difficulty": "easy",
     "type": "application",
-    "stem": "A company bought a 50-seat license for design software but has installed it on 80 computers. What is the issue?",
+    "stem": "A company bought design software under a license that allows installation on 50 computers. It has installed the software on 80. What is the issue?",
     "options": {
       "A": "A license violation that needs a true-up or removal of extra installs",
       "B": "A copyright transfer, since the company paid for the software",
       "C": "A patent infringement claim by the software vendor against the company",
-      "D": "A violation only if the extra installs are used at once"
+      "D": "No violation, unless over 50 installs are in use at once"
     },
     "answer": "A",
-    "explanation": "The license grants use on 50 seats. Using 80 exceeds the license, which exposes the company to penalties until it buys more seats or removes installs.",
+    "explanation": "The license allows installation on 50 computers. Installing the software on 80 exceeds it, which exposes the company to penalties until it buys more licenses or removes the extra installs.",
     "distractor_rationales": {
       "B": "Buying a license does not transfer copyright.",
       "C": "Exceeding the licensed installs breaches the license terms and copyright, not patent law.",
-      "D": "A per-seat license counts installations, not simultaneous use, unless the license says it is concurrent."
+      "D": "That would fit a license based on simultaneous use. This one counts installations."
     },
     "references_topic": "License overuse",
     "version": "1.0"
@@ -176,15 +176,15 @@
     "type": "managerial_best_first_most",
     "stem": "Who should approve the organization's information security policy?",
     "options": {
-      "A": "The IT director who will implement most of its controls",
+      "A": "The IT director",
       "B": "Senior management",
-      "C": "The CISO, who writes and maintains it",
-      "D": "The legal department, which reviews its wording"
+      "C": "The company's CISO",
+      "D": "The legal department"
     },
     "answer": "B",
     "explanation": "Policy sets direction and carries management's authority, so senior management must approve it and support its enforcement.",
     "distractor_rationales": {
-      "A": "Implementers carry out the policy, but they do not have the authority to approve it.",
+      "A": "The IT director carries out much of the policy, but does not have the authority to approve it for the whole organization.",
       "C": "The CISO usually drafts and maintains the policy, but senior management approves it, giving it organizational authority.",
       "D": "Legal reviews the policy for compliance, but approval rests with senior management."
     },
@@ -198,9 +198,9 @@
     "subtopic": "Business continuity and BIA",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "How does a business continuity plan differ from a disaster recovery plan?",
+    "stem": "How does a business continuity plan differ from a disaster recovery (DR) plan?",
     "options": {
-      "A": "Business continuity covers only IT systems, while disaster recovery covers the whole business",
+      "A": "Continuity covers the IT systems; DR covers the business as a whole",
       "B": "Continuity covers natural disasters; DR covers cyberattacks",
       "C": "Continuity keeps key business functions running; DR restores IT",
       "D": "Continuity is short-term; DR covers the full return to normal"
@@ -246,18 +246,18 @@
     "subtopic": "Risk assessment and analysis",
     "difficulty": "easy",
     "type": "knowledge",
-    "stem": "When valuing an information asset for risk analysis, which factor should be included?",
+    "stem": "When valuing an information asset for risk analysis, which pair of factors BEST reflects what it is worth?",
     "options": {
       "A": "The cost to replace it and its value to competitors",
-      "B": "The purchase price recorded in the asset register only",
-      "C": "The number of users who log in to it each day",
-      "D": "The cost of the security controls that protect it"
+      "B": "The price that was paid for it and the date of purchase",
+      "C": "The number of its users and how often they log in to it",
+      "D": "The cost and the upkeep of the controls that protect it"
     },
     "answer": "A",
     "explanation": "Asset value includes replacement cost, the revenue it supports, its value to competitors, and liability if it is exposed.",
     "distractor_rationales": {
-      "B": "Purchase price misses the cost to replace or recreate it and what it is worth to others.",
-      "C": "Usage may hint at importance, but it is not a measure of the asset's value.",
+      "B": "The purchase price can miss the cost to recreate the asset and what it is worth to others.",
+      "C": "Usage may hint at importance, but it does not measure the asset's value.",
       "D": "Control cost is weighed against the asset's value. It is not part of that value."
     },
     "references_topic": "Asset valuation factors",
@@ -294,19 +294,19 @@
     "subtopic": "Professional ethics",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A security analyst is invited to present research at a conference. Most of the research was done by a junior colleague. What should the analyst do?",
+    "stem": "A security analyst is invited to present research at a conference. A junior colleague did most of the work. The colleague does not want to speak, but is happy for the analyst to present it. What should the analyst do?",
     "options": {
-      "A": "Present it as their own work, since the colleague is junior and reports to them",
-      "B": "Decline the invitation so that no one has to decide who deserves credit",
-      "C": "Credit the colleague clearly, and invite them to co-present if possible",
-      "D": "Mention the colleague only if someone in the audience asks who did the research"
+      "A": "Present it, and thank the whole team at the end of the talk",
+      "B": "Decline, and suggest that the colleague be invited to speak",
+      "C": "Present it, and name the colleague as its main contributor",
+      "D": "Present it as joint work, with both names on every slide"
     },
     "answer": "C",
-    "explanation": "Honesty requires giving credit where it is due. Recognizing the colleague's work is ethical and advances the profession.",
+    "explanation": "Honesty means giving an accurate account of who did the work. The colleague did most of it, so the audience should hear that. General thanks to a team hides the colleague's part, and equal billing overstates the analyst's. Asking the organizers to invite the colleague sounds generous, but the colleague has already chosen not to speak and is content for the talk to go ahead.",
     "distractor_rationales": {
-      "A": "Seniority does not entitle someone to take credit for others' work.",
-      "B": "Declining avoids the issue instead of acting honestly.",
-      "D": "Credit should not depend on someone asking."
+      "A": "Too vague: thanking a team is polite, but it does not tell anyone who did most of the work.",
+      "B": "Ignores a stated wish: offering the slot is generous, but the colleague does not want to speak.",
+      "D": "Not accurate: shared credit sounds fair, but it presents the analyst as an equal contributor."
     },
     "references_topic": "Giving credit for others' work",
     "version": "1.0"
@@ -368,17 +368,17 @@
     "type": "application",
     "stem": "Before outsourcing payroll processing, a company reviews the provider's SOC 2 report, security policies, and breach history. What does this review represent?",
     "options": {
-      "A": "Due care, because it fixes the provider's weaknesses before signing",
-      "B": "Due diligence",
-      "C": "Risk acceptance, because the company is taking on the provider's risk",
-      "D": "Separation of duties between the company and the provider"
+      "A": "A form of due care",
+      "B": "A form of due diligence",
+      "C": "A form of risk acceptance",
+      "D": "A form of risk transfer"
     },
     "answer": "B",
     "explanation": "Due diligence is investigating and understanding risk before committing. Reviewing the provider's controls and history is exactly that.",
     "distractor_rationales": {
-      "A": "No weaknesses are being fixed; information is being gathered.",
-      "C": "Acceptance is a decision made after assessment, not the assessment itself.",
-      "D": "Separation of duties splits tasks to prevent fraud."
+      "A": "Due care is acting on known risks. This review is still gathering information.",
+      "C": "Acceptance is a decision made after the review, not the review itself.",
+      "D": "Transfer shifts the cost of a loss to another party, for example through insurance. This review shifts nothing."
     },
     "references_topic": "Vendor due diligence before outsourcing",
     "version": "1.0"
@@ -414,19 +414,19 @@
     "subtopic": "Privacy and transborder data flow",
     "difficulty": "medium",
     "type": "application",
-    "stem": "A retailer decides to use purchase history for personalized advertising, which its privacy notice does not mention. What should it do before starting?",
+    "stem": "A retailer wants to use purchase history for personalized advertising. Its privacy notice says that the history is used to fill orders and handle returns. The privacy law that applies requires a customer's consent before data is used for a new purpose. What should the retailer do before it starts?",
     "options": {
-      "A": "Start the advertising and update the notice at the end of the year",
-      "B": "Start the advertising, since customers already agreed to the original notice",
-      "C": "Run the advertising only for customers who have not opted out",
-      "D": "Update the notice and obtain any consent the new purpose requires"
+      "A": "Update the notice and give customers a way to opt out",
+      "B": "Replace customer names with codes in the history it uses",
+      "C": "Complete a privacy impact assessment and file the result",
+      "D": "Update the notice and ask customers to agree to the ads"
     },
     "answer": "D",
-    "explanation": "People must be told about new uses of their data, and some purposes require fresh consent. The notice and any required consent should come before the processing starts.",
+    "explanation": "Advertising is a new purpose, and the current notice covers only orders and returns. This law asks for consent first, so customers must be told and must agree before the data is used. An opt-out treats silence as agreement, which some laws allow but this one does not. Codes and an impact assessment lower the risk to customers, but neither one supplies their consent.",
     "distractor_rationales": {
-      "A": "Processing first and informing later breaches transparency.",
-      "B": "Agreement to the old notice does not cover a new purpose.",
-      "C": "Opt-out depends on notice, and none was given, so no one could meaningfully opt out. Under GDPR-style regimes, consent or another lawful basis is needed first."
+      "A": "Wrong form of choice: some laws accept an opt-out, but this one requires customers to agree first.",
+      "B": "Not enough: codes reduce exposure, but ads aimed at a person still use that person's data.",
+      "C": "Supports but does not permit: the assessment is good practice, but it cannot stand in for consent."
     },
     "references_topic": "Updating privacy notices for new uses",
     "version": "1.0"
@@ -438,18 +438,18 @@
     "subtopic": "Intellectual property and licensing",
     "difficulty": "medium",
     "type": "knowledge",
-    "stem": "An employee writes software as part of their regular job duties. Who normally owns the copyright?",
+    "stem": "In the United States, an employee writes software as part of their regular job duties. Who normally owns the copyright?",
     "options": {
-      "A": "The employer, as work made for hire",
-      "B": "The employee, since they personally wrote the code",
-      "C": "The employee and employer jointly, as co-authors",
-      "D": "The client the software was written for"
+      "A": "The employer, because it is a work made for hire",
+      "B": "The employee, because they wrote the code",
+      "C": "The employee and the employer, as joint authors",
+      "D": "The client that the software was written for"
     },
     "answer": "A",
-    "explanation": "Work created by an employee within the scope of employment is generally owned by the employer, and employment agreements usually confirm this.",
+    "explanation": "Under United States law, work that an employee creates within the scope of the job is generally a work made for hire, so the employer owns the copyright. Employment agreements usually confirm this. Other countries have their own rules.",
     "distractor_rationales": {
       "B": "Authorship does not give ownership when the work is made for hire.",
-      "C": "Work written within the job is the employer's alone, not jointly owned.",
+      "C": "Work written within the job belongs to the employer alone, unless a contract says otherwise.",
       "D": "A client owns code only if a contract assigns it. By default the employer owns it as work made for hire."
     },
     "references_topic": "Work for hire",
@@ -584,17 +584,17 @@
     "type": "knowledge",
     "stem": "Which threat modeling methodology is a seven-stage, risk-centric process that starts from business objectives?",
     "options": {
-      "A": "STRIDE, which classifies threats into six categories",
-      "B": "DREAD, which scores threats on five rating factors",
-      "C": "PASTA (Process for Attack Simulation and Threat Analysis)",
-      "D": "CVSS, which scores the severity of individual vulnerabilities"
+      "A": "STRIDE",
+      "B": "DREAD",
+      "C": "PASTA",
+      "D": "CVSS"
     },
     "answer": "C",
-    "explanation": "PASTA works through seven stages, from defining business objectives to analyzing risk and impact, so threats are tied to business risk.",
+    "explanation": "PASTA, the Process for Attack Simulation and Threat Analysis, works through seven stages, from defining business objectives to analyzing risk and impact, so threats are tied to business risk.",
     "distractor_rationales": {
-      "A": "STRIDE is a classification scheme, not a seven-stage process.",
-      "B": "DREAD is a rating model.",
-      "D": "CVSS scores vulnerabilities, not whole systems."
+      "A": "STRIDE sorts threats into six categories. It is not a seven-stage process.",
+      "B": "DREAD scores threats on five rating factors.",
+      "D": "CVSS scores the severity of individual vulnerabilities."
     },
     "references_topic": "PASTA methodology",
     "version": "1.0"
@@ -606,19 +606,19 @@
     "subtopic": "Threat modeling",
     "difficulty": "medium",
     "type": "knowledge",
-    "stem": "Which threat modeling technique places an attacker's goal at the root and breaks it into alternative ways to achieve it?",
+    "stem": "Which threat modeling technique places an adversary's goal at the top and breaks it down into alternative ways to achieve it?",
     "options": {
-      "A": "A data flow diagram showing processes, stores, and flows",
-      "B": "A risk register ranked by annualized loss expectancy",
-      "C": "A business impact analysis of critical processes",
+      "A": "A kill chain",
+      "B": "A risk matrix",
+      "C": "A misuse case",
       "D": "An attack tree"
     },
     "answer": "D",
-    "explanation": "Attack trees show a goal at the root and the different paths to reach it as branches, which helps find the cheapest or likeliest attack paths.",
+    "explanation": "An attack tree shows a goal at the root and the different paths to reach it as branches, which helps find the cheapest or likeliest attack paths.",
     "distractor_rationales": {
-      "A": "Data flow diagrams model the system, not attacker goals.",
-      "B": "A risk register lists and rates risks.",
-      "C": "A BIA assesses the impact of disruptions."
+      "A": "A kill chain lists the stages of an intrusion in order. It does not branch into alternatives.",
+      "B": "A risk matrix rates risks by likelihood and impact.",
+      "C": "A misuse case describes one way that someone could abuse a function."
     },
     "references_topic": "Attack trees",
     "version": "1.0"
@@ -678,19 +678,19 @@
     "subtopic": "Security awareness, education, and training",
     "difficulty": "medium",
     "type": "application",
-    "stem": "Few employees report suspicious emails, although simulations show many recognize them. What is the BEST way to increase reporting?",
+    "stem": "In simulations, most employees recognize phishing emails, but few report them. In a survey, employees say that they do not know where to send a report and that nobody ever answers. What is the BEST way to increase reporting?",
     "options": {
-      "A": "Discipline employees who fail to report a simulated phishing email",
-      "B": "Require employees to write a detailed report for every suspicious email",
-      "C": "Provide a one-click report button and thank people who report",
-      "D": "Send reporting instructions by email once a year"
+      "A": "Run simulations more often and share each team's results",
+      "B": "Name a contact in every department to receive the reports",
+      "C": "Add a report button to the mail program and reply to each",
+      "D": "Teach the reporting steps in the yearly training course"
     },
     "answer": "C",
-    "explanation": "Making reporting easy and rewarding it with quick feedback builds the habit. Penalties and friction discourage reporting.",
+    "explanation": "Employees already recognize phishing, so more practice at spotting it does not address the problem. They gave two reasons for staying silent: they do not know where to report, and they hear nothing back. A button removes the first obstacle, and a reply removes the second. A department contact or a training lesson would explain where to report, but would leave people without an answer.",
     "distractor_rationales": {
-      "A": "Punishment discourages people from engaging.",
-      "B": "Detailed reports add friction.",
-      "D": "A yearly reminder is quickly forgotten."
+      "A": "Wrong problem: simulations build recognition, but most employees can already recognize the emails.",
+      "B": "Half the problem: a contact shows where to report, but nothing here says that anyone will answer.",
+      "D": "Half the problem: a lesson explains where to report, but employees would still hear nothing back."
     },
     "references_topic": "Encouraging incident reporting",
     "version": "1.0"
@@ -704,10 +704,10 @@
     "type": "managerial_best_first_most",
     "stem": "A company outsources its IT operations to a managed service provider. Who remains accountable for protecting the company's data?",
     "options": {
-      "A": "The provider, since it now runs the systems day to day",
-      "B": "The provider and the company equally, by contract",
-      "C": "The company's CISO alone",
-      "D": "The company's own senior management"
+      "A": "The provider that runs the systems each day",
+      "B": "The provider and the company, in equal parts",
+      "C": "The CISO who oversees the provider's work",
+      "D": "The company's own executive leadership team"
     },
     "answer": "D",
     "explanation": "A company can outsource tasks and responsibilities, but not accountability. Senior management must still oversee the provider and the risk.",
@@ -726,19 +726,19 @@
     "subtopic": "Professional ethics",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "A security engineer finds that the company's medical device has a flaw that could harm patients. Management decides to ship without fixing it or telling customers. What should the engineer do?",
+    "stem": "A security engineer finds a flaw in the company's new medical device that could harm patients. The product manager agrees that it is serious, but decides to ship without a fix or a warning. Senior executives have not been told, and no device has shipped yet. What should the engineer do FIRST?",
     "options": {
-      "A": "Escalate in writing internally, then report to regulators if unresolved",
-      "B": "Stay silent, since management has made and documented its decision",
-      "C": "Report the flaw to regulators right away, before escalating",
-      "D": "Ask a customer to report the flaw so the company must act"
+      "A": "Escalate the flaw in writing to the company's leadership",
+      "B": "Report the flaw in writing to the medical device regulator",
+      "C": "Record a written objection in the product's release file",
+      "D": "Warn the hospitals that have ordered the new device"
     },
     "answer": "A",
-    "explanation": "Protecting the public comes first. The engineer should use internal channels and, if they fail, report to the appropriate authority rather than leaking details or acting outside their authority.",
+    "explanation": "Protecting the public comes first, and the company can still stop the harm because nothing has shipped. Senior executives can overrule the product manager, so they should hear about the flaw in writing. If they do not act, or if patients were already at risk, reporting to the regulator would be the right step. An objection in a file may be read too late to help anyone.",
     "distractor_rationales": {
-      "B": "Silence puts patients at risk.",
-      "C": "Going straight to regulators skips internal escalation, which should come first unless the harm is imminent.",
-      "D": "Arranging a third-party report is a deceptive workaround. Escalate openly, in writing."
+      "B": "Wrong order: the regulator is the next step if executives do not act, or the first if patients are already at risk.",
+      "C": "Too passive: a written record is useful, but it does not reach anyone who can overrule the decision.",
+      "D": "Wrong order and channel: hospitals must know if devices ship, but the company can still prevent that."
     },
     "references_topic": "Raising safety concerns",
     "version": "1.0"
@@ -798,19 +798,19 @@
     "subtopic": "Investigation types",
     "difficulty": "hard",
     "type": "managerial_best_first_most",
-    "stem": "An internal investigation concerns possible misconduct by the head of IT operations. Who should lead it?",
+    "stem": "An internal investigation concerns possible misconduct by a company's head of IT operations. That person and the CISO both report to the CIO, who approved the work in question. Who should lead the investigation?",
     "options": {
-      "A": "The head of IT operations, who knows the systems best",
-      "B": "A senior engineer who reports to the head of IT operations",
-      "C": "The CISO, who reports to the same CIO as the head of IT",
-      "D": "An independent party, such as internal audit or an outside firm"
+      "A": "The CIO, who has authority over the whole IT department",
+      "B": "An internal audit lead who left IT operations last year",
+      "C": "The CISO, who already has the forensic tools and skills",
+      "D": "An outside firm engaged by the company's general counsel"
     },
     "answer": "D",
-    "explanation": "Investigators must be independent of the subject. People in the subject's reporting line or personal circle may have conflicts of interest, and a peer under the same executive may lack the independence the case needs.",
+    "explanation": "The lead must be independent of the person under investigation. The CIO approved the work and may be part of the story. The CISO answers to the CIO, so awkward findings would be hard to report. Internal audit is often a good choice, but this auditor recently worked in the subject's department. The outside firm has none of these ties, and the CISO's team can still supply evidence.",
     "distractor_rationales": {
-      "A": "The subject cannot investigate themselves.",
-      "B": "A direct report may be pressured or biased.",
-      "C": "The CISO reports to the same executive as the head of IT, so the CISO lacks organizational independence and may have a conflict of interest."
+      "A": "Conflict of interest: the CIO has the authority, but also approved the work in question.",
+      "B": "Conflict of interest: internal audit is often the right place, but this auditor recently worked in the subject's department.",
+      "C": "Not independent: the skills are useful, but the CISO reports to the CIO, who approved the work."
     },
     "references_topic": "Independence of internal investigators",
     "version": "1.0"

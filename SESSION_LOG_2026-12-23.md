@@ -270,3 +270,33 @@ D1-0004 (a briefing could come earlier), D1-0021 (some countries also require a 
 - **From D1b on:** still evaluate every question. Fix what is wrong, debatable, or unclear. Rewrite only questions with throwaway wrong answers, at most about 10 per domain.
 - **Tests:** question showing stays at 90%. Options only is reported without a target. The gates are unchanged.
 - **D1a stays as it is,** with its missed target on record. Details are in `scope_from_d1b` in `validation/full-pass/progress.json`.
+
+# Full pass: D1b (second part of domain 1), first unit under the narrower scope
+
+- **Sorted again before editing:** of the 38 questions marked REWRITE, 10 stay as rewrites (the worst throwaway wrong answers), 1 becomes a light fix, and 27 are left alone. With the 12 light fixes already listed, that is 23 changed questions. Both sorts are in `validation/full-pass/d1-evaluation.json`.
+- **Rewritten:** D1-0107, D1-0113, D1-0114, D1-0116, D1-0121, D1-0133, D1-0138, D1-0149, D1-0151, D1-0154.
+- **Light fixes:** D1-0103, D1-0122, D1-0123, D1-0126, D1-0127, D1-0128, D1-0129, D1-0131, D1-0136, D1-0139, D1-0145, D1-0146, D1-0150. Most made the options alike in form. D1-0127 now says that the license counts installations, D1-0131 asks for a pair of factors, and D1-0139 names the United States.
+- **ASK RICK:** none. No key looked wrong or debatable, and no keyed letter changed. Some keyed options are reworded on the same point.
+- `bank_version` 1.2 to 1.3. TOGAF added to the glossary.
+
+## Blind tests (one round, no revision needed)
+| Test | Before | After | Target |
+|---|---|---|---|
+| Question showing, strong Claude model, 23 changed | all right in the domain evaluation | **23 of 23**, no ties | 90% |
+| Question showing, Gemini Flash, 23 changed | all right in the domain evaluation | **23 of 23**, no ties | 90% |
+| Options only, Haiku, 10 rewrites, 3 shuffles | not run | 6, 4, 8 of 10 | none |
+| Options only, Haiku, 20 control questions | not run | 20, 20, 20 | none |
+| Options only, Gemini Flash, 10 rewrites, 3 shuffles | 30 of 30 in all | 27 of 30 in all | none |
+| Options only, Gemini Flash, 20 control questions | 60 of 60 in all | 60 of 60 in all | none |
+
+- The controls are 20 of the 27 questions that were left alone, drawn at random.
+- Reader notes, no ties: D1-0133 (joint credit also names the colleague), D1-0126 (GDPR says "unambiguous" where the key says "clear"). Left as tested.
+
+## Gates on the 23
+All six pass. Key length rank 22% / 25% / 30% / 23%. Extreme words, key / wrong answers: 0.0% / 2.9%. Governance words: 13.0% / 4.3%. The first draft failed the governance gate (17.4% / 0.0%). It was fixed before any blind test.
+
+## Verification
+- JavaScript 312 pass, Python 43 pass, both unchanged. Validator: 0 failures, 0 warnings.
+- All 23 changed questions opened in the app at 390 px: questions, options, explanations, and reasons shown, no sideways scrolling, no page errors. Not tested on a real iPhone.
+- Gemini cost so far: $0.54 of $5.00.
+- Review file: `validation/full-pass/D1b-before-after.md`.
