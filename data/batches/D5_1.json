@@ -5,20 +5,20 @@
     "domain_name": "Identity and Access Management",
     "subtopic": "Multi-factor and passwordless authentication",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "Which combination represents true multi-factor authentication?",
+    "type": "application",
+    "stem": "Staff sign in with a password followed by a memorized PIN. The company must reach true multi-factor authentication, and staff will keep using the password. Which replacement for the PIN meets the requirement?",
     "options": {
-      "A": "A password and a one-time code from a hardware token",
-      "B": "A password plus answers to two personal security questions",
-      "C": "A fingerprint scan and a palm-vein scan",
-      "D": "A PIN and a memorized passphrase"
+      "A": "A one-time code from a hardware token that each person carries",
+      "B": "Answers to three security questions set at enrollment",
+      "C": "A longer passphrase typed after the current password",
+      "D": "An image that the person picks out of a set at sign-in"
     },
     "answer": "A",
-    "explanation": "Multi-factor authentication requires factors from different categories. A password (something you know) plus a hardware token code (something you have) qualifies.",
+    "explanation": "A password is something you know, so the second step must come from another category. A code from a hardware token shows something you have. Security questions feel like an extra step, but the answers are also something you know, so one category still does all the work. Count categories, not steps: two secrets from memory are still one factor.",
     "distractor_rationales": {
-      "B": "A password and security answers are both knowledge factors.",
-      "C": "Both scans are biometric (something you are), so this is a single category.",
-      "D": "A PIN and a passphrase are both knowledge factors."
+      "B": "The answers are something the person knows, the same category as the password.",
+      "C": "A passphrase is a longer secret from memory. It adds strength, but no second category.",
+      "D": "Recognizing a chosen image depends on memory, so it is also something the person knows."
     },
     "references_topic": "Authentication factor categories",
     "version": "0.1"
@@ -125,20 +125,20 @@
     "domain_name": "Identity and Access Management",
     "subtopic": "Authentication protocols",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "In Kerberos, what does a client present to a service to prove it has been authenticated by the key distribution center, without sending its password over the network?",
+    "type": "application",
+    "stem": "A user signed in to a Kerberos domain this morning and holds a ticket-granting ticket. The user now opens a file share for the first time today. What must the client obtain before the file server will accept it?",
     "options": {
-      "A": "Its password hash",
-      "B": "A service ticket issued by the ticket-granting service",
-      "C": "A SAML assertion signed by the organization's identity provider",
-      "D": "A RADIUS Access-Accept message"
+      "A": "A new ticket-granting ticket from the authentication service",
+      "B": "A service ticket from the ticket-granting service",
+      "C": "A session key created by the file server itself",
+      "D": "A signed assertion from the identity provider"
     },
     "answer": "B",
-    "explanation": "After obtaining a ticket-granting ticket, the client asks the ticket-granting service for a service ticket and presents it, together with an authenticator, to the target service.",
+    "explanation": "The morning sign-in produced a ticket-granting ticket, which proves the user to the key distribution center (KDC) but not to a file server. The client shows it to the ticket-granting service and receives a service ticket for that server. A new ticket-granting ticket would repeat a step already done. In Kerberos, sign in once, then get a ticket for each service.",
     "distractor_rationales": {
-      "A": "Kerberos never sends the password or its hash to the service. The password only derives a key locally.",
-      "C": "SAML assertions belong to a different federation standard.",
-      "D": "Access-Accept is a message from a RADIUS server to a network access server."
+      "A": "The client already holds one from this morning, and a file server does not accept it.",
+      "C": "The KDC creates the session key and delivers it with the service ticket. The file server does not create it.",
+      "D": "Signed assertions belong to SAML federation. A Kerberos service expects a ticket."
     },
     "references_topic": "Kerberos ticket flow",
     "version": "0.1"

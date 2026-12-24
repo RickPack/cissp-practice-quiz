@@ -1,0 +1,167 @@
+{
+  "model": "gemini-3.8-flash",
+  "thinking_level": "medium",
+  "test": "b",
+  "replies": {
+    "1": {
+      "1": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "2": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "3": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "4": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "5": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "6": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "7": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "8": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "9": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "10": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "11": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "12": {
+        "answer": "A",
+        "also": [],
+        "issue": ""
+      },
+      "13": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "14": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "15": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      }
+    }
+  },
+  "questions": 15,
+  "scores": {
+    "all": {
+      "questions": 15,
+      "right_per_shuffle": [
+        15
+      ],
+      "share": 1.0,
+      "right_in_every_shuffle": 15
+    },
+    "by_domain": {
+      "D5": {
+        "questions": 15,
+        "right_per_shuffle": [
+          15
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 15
+      }
+    },
+    "by_type": {
+      "application": {
+        "questions": 9,
+        "right_per_shuffle": [
+          9
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 9
+      },
+      "managerial_best_first_most": {
+        "questions": 6,
+        "right_per_shuffle": [
+          6
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 6
+      }
+    },
+    "by_domain_and_type": {
+      "D5 application": {
+        "questions": 9,
+        "right_per_shuffle": [
+          9
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 9
+      },
+      "D5 managerial_best_first_most": {
+        "questions": 6,
+        "right_per_shuffle": [
+          6
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 6
+      }
+    }
+  },
+  "times_right": {
+    "D5-0001": 1,
+    "D5-0006": 1,
+    "D5-0012": 1,
+    "D5-0014": 1,
+    "D5-0026": 1,
+    "D5-0033": 1,
+    "D5-0034": 1,
+    "D5-0041": 1,
+    "D5-0068": 1,
+    "D5-0072": 1,
+    "D5-0098": 1,
+    "D5-0101": 1,
+    "D5-0108": 1,
+    "D5-0112": 1,
+    "D5-0120": 1
+  },
+  "missed": {
+    "1": []
+  },
+  "ties": {
+    "1": {}
+  },
+  "issues": {
+    "1": {}
+  }
+}

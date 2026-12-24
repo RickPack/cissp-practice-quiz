@@ -1,0 +1,19 @@
+{
+ "note": "Recall upgrade, question showing, fresh Claude subagent. Letters are as shown by payload b with the seed named. Round 2 covers the 3 questions reworded after round 1.",
+ "claude_showing": {
+  "d5-recall-r1": "DABAADDABCBBBAB",
+  "d5-recall-r2": "AAC"
+ },
+ "right": {"d5-recall-r1": "15 of 15, no ties", "d5-recall-r2": "3 of 3, no ties"},
+ "issues_fixed_after_r1": {
+  "D5-0034": "Synced passkeys are not always on the customer's own device. The key now says they stay with the customers, not with the site.",
+  "D5-0098": "Every wrong answer was a physical control. One is now a logical control that fails.",
+  "D5-0112": "A records lookup could miss a swapped photo. The lookup now includes the photo."
+ },
+ "issues_left": {
+  "D5-0034": "One wrong answer assumes that the site held fingerprints, which makes it easy to rule out.",
+  "D5-0098": "It does not say that the computers are signed out overnight.",
+  "D5-0101": "The key names the signature; the explanation adds the audience and expiry checks.",
+  "D5-0108": "Two wrong answers interrupt the user, which makes them easy to rule out."
+ }
+}

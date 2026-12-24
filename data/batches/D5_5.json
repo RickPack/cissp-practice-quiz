@@ -5,20 +5,20 @@
     "domain_name": "Identity and Access Management",
     "subtopic": "Physical and logical access control",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "Which is an example of a logical access control?",
+    "type": "application",
+    "stem": "Cleaners must enter a records office every night, so the door lock and the guard let them in. The shared computers stay in the room overnight. Which logical control would keep the cleaners from reading the files?",
     "options": {
-      "A": "File system permissions",
-      "B": "A locked server room door with a keypad entry system",
-      "C": "A security guard checking badges at the building entrance",
-      "D": "A fence with barbed wire around the parking lot"
+      "A": "File permissions tied to each staff account",
+      "B": "Locked cabinets for the computers in that office",
+      "C": "A guard who stays with the cleaners as they work",
+      "D": "Disk encryption that unlocks at startup"
     },
     "answer": "A",
-    "explanation": "Logical controls are enforced by software, such as permissions and access control lists. The other options are physical controls.",
+    "explanation": "The cleaners are allowed in, so the lock and the guard no longer separate them from the computers. A logical control works inside the system: permissions decide which accounts can open a file, wherever the person is standing. A locked cabinet would also keep them out, but it is a physical control. When physical access is allowed, rely on controls that software enforces.",
     "distractor_rationales": {
-      "B": "A locked door with a keypad is a physical control.",
-      "C": "A guard is a physical control.",
-      "D": "A fence is a physical control."
+      "B": "A locked cabinet may work, but it is a physical control, and the question asks for a logical one.",
+      "C": "An escort is a person watching the room, which is a physical control.",
+      "D": "The disk unlocks as soon as someone starts the computer, so a cleaner could still open the files."
     },
     "references_topic": "Logical access control examples",
     "version": "1.0"
@@ -77,20 +77,20 @@
     "domain_name": "Identity and Access Management",
     "subtopic": "Federation and SSO",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "In a federated sign-in, what does the relying party (service provider) trust?",
+    "type": "managerial_best_first_most",
+    "stem": "A company moves an application from local passwords to sign-in through a partner's identity provider. Developers ask what the application should rely on, now that it no longer sees passwords. What is the BEST answer?",
     "options": {
-      "A": "The user's password, which the IdP forwards to it",
-      "B": "The user's IP address range on the corporate network",
-      "C": "A cookie the relying party set during the user's last visit to the site",
-      "D": "The identity provider's signed assertions about the user"
+      "A": "The user's password hash, sent on by the identity provider",
+      "B": "The network address from which the user's request arrives",
+      "C": "The cookie that the application set at the user's last visit",
+      "D": "The identity provider's signature on each assertion"
     },
     "answer": "D",
-    "explanation": "The relying party does not authenticate the user itself. It trusts signed assertions or tokens from an identity provider it has an established trust relationship with.",
+    "explanation": "The application no longer checks passwords, so it must trust whoever does. The identity provider signs an assertion about the user, and the application accepts it after checking the signature, the intended audience, and the expiry. A forwarded password hash would spread the secret that federation is meant to contain. In federation, the relying party trusts signed statements, not shared secrets.",
     "distractor_rationales": {
-      "A": "In federation the password never reaches the relying party. It trusts the IdP's signed assertion.",
-      "B": "Network location is not identity. The relying party trusts what the IdP asserts.",
-      "C": "Its own old cookie proves only a past session, not a fresh authentication by the IdP."
+      "A": "Federation keeps the password and its hash with the identity provider. Passing them on would spread the secret.",
+      "B": "An address shows where a request came from. Several people can share it, and one person can change it.",
+      "C": "An old cookie shows that a browser visited before. It does not show who is signing in now."
     },
     "references_topic": "Relying party trust",
     "version": "1.0"
@@ -245,20 +245,20 @@
     "domain_name": "Identity and Access Management",
     "subtopic": "Identification and authentication",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "Which is an example of a behavioral biometric?",
+    "type": "managerial_best_first_most",
+    "stem": "A bank wants to keep checking, after sign-in, that the same person is using an employee's laptop. It will not buy hardware or interrupt the employee's work. Which method fits BEST?",
     "options": {
-      "A": "Iris pattern captured by a camera at a close distance",
-      "B": "Fingerprint minutiae recorded by a capacitive sensor",
-      "C": "Keystroke dynamics, such as typing rhythm",
-      "D": "Palm vein pattern read with near-infrared light"
+      "A": "Palm vein scans repeated at the start of each hour",
+      "B": "Fingerprint prompts before each sensitive transaction",
+      "C": "Analysis of typing rhythm compared with the usual pattern",
+      "D": "Checks that the laptop keeps the same network address"
     },
     "answer": "C",
-    "explanation": "Behavioral biometrics measure how a person does something, such as typing or walking. Physiological biometrics measure physical traits.",
+    "explanation": "The check must run quietly and use what the laptop already has. Typing rhythm is a behavioral biometric, and the keyboard supplies it while the person works. A fingerprint prompt is a stronger single check, but it interrupts the work. An unchanged network address points to the connection, not the person. For continuous checks that stay out of the way, look to behavior.",
     "distractor_rationales": {
-      "A": "Iris patterns are physiological.",
-      "B": "Fingerprints are physiological.",
-      "D": "Palm veins are physiological."
+      "A": "Palm vein scans need a special reader, and a scan each hour interrupts the employee.",
+      "B": "Each prompt interrupts the work, and nothing is checked between transactions.",
+      "D": "The address stays the same when another person sits down at the laptop."
     },
     "references_topic": "Behavioral biometrics",
     "version": "1.0"
@@ -341,20 +341,20 @@
     "domain_name": "Identity and Access Management",
     "subtopic": "Identity proofing and registration",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "During identity proofing, what does checking a driver's license against the issuing authority's records confirm?",
+    "type": "managerial_best_first_most",
+    "stem": "An applicant for a remote job uploads a driver's license. The photo matches the applicant's live video, and the license looks flawless, but the company fears a skilled forgery. Which check addresses that fear BEST?",
     "options": {
-      "A": "That the person holding the license is physically present right now",
-      "B": "That the license photo is a good likeness of the person",
-      "C": "That the document is genuine and its details are current",
-      "D": "That the person is entitled to the credential requested"
+      "A": "A second live video call in which the applicant turns and speaks",
+      "B": "A closer comparison of the photo with the applicant's face",
+      "C": "A lookup of the license and its photo in the issuer's records",
+      "D": "A request for a signed statement that the license is real"
     },
     "answer": "C",
-    "explanation": "Validation against an authoritative source confirms the document exists and its details are accurate. Verification, such as a liveness check, then links it to the person presenting it.",
+    "explanation": "A forger can print the applicant's own photo on a false license, so a matching face proves nothing about the document. The issuer knows whether that license exists and whose photo is on file. A second video call shows again that the person is live, which is not in doubt. Separate two questions: is the document genuine, and does it belong to this person?",
     "distractor_rationales": {
-      "A": "Presence is confirmed by liveness checks, not record lookups.",
-      "B": "Photo matching is a separate verification step.",
-      "D": "Entitlement is decided separately. The issuer check confirms the document is genuine and current."
+      "A": "This shows that the applicant is a live person. The doubt is about the document.",
+      "B": "The photo already matches. A forger would use the applicant's own photo, so a closer look adds nothing.",
+      "D": "A person who would present a forged license would also sign a false statement."
     },
     "references_topic": "Validating evidence with authoritative sources",
     "version": "1.0"
@@ -533,20 +533,20 @@
     "domain_name": "Identity and Access Management",
     "subtopic": "Authentication protocols",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "In 802.1X port-based authentication, which component is the switch or wireless access point?",
+    "type": "managerial_best_first_most",
+    "stem": "A laptop on a wired network using 802.1X sends its credentials, yet the port stays closed. The RADIUS server works for other sites and shows no request from this office. Which component should be checked FIRST?",
     "options": {
-      "A": "The supplicant",
-      "B": "The authentication server",
-      "C": "The authenticator",
-      "D": "The certificate authority"
+      "A": "The supplicant software on that laptop",
+      "B": "The authentication server that makes the decision",
+      "C": "The authenticator, which is the local switch",
+      "D": "The certificate authority that issued the certificates"
     },
     "answer": "C",
-    "explanation": "The authenticator controls the port and relays credentials between the supplicant, the device requesting access, and the authentication server, usually RADIUS.",
+    "explanation": "The laptop sends credentials and the server never receives them, so the break lies between the two. In 802.1X that is the authenticator, here the switch, which holds the port closed and relays messages to the RADIUS server. The server decides who gets in, but it cannot answer a request that never arrives. Trace the path and check the point that failed to pass the message on.",
     "distractor_rationales": {
-      "A": "The supplicant is the client device.",
-      "B": "The authentication server, such as RADIUS, makes the decision.",
-      "D": "A CA may issue certificates but is not an 802.1X role."
+      "A": "The supplicant has done its part, because the laptop is sending its credentials.",
+      "B": "The server works for other sites and has received no request from this office to decide on.",
+      "D": "A certificate problem would show up as a rejected request. Here no request reached the server."
     },
     "references_topic": "802.1X components",
     "version": "1.0"

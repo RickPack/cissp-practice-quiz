@@ -29,20 +29,20 @@
     "domain_name": "Identity and Access Management",
     "subtopic": "Identification and authentication",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "In biometric systems, what is the crossover error rate (CER)?",
+    "type": "application",
+    "stem": "Two vendors offer fingerprint readers. One quotes its false acceptance rate at a strict setting, and the other quotes its false rejection rate at a loose setting. Which figure lets the buyer compare accuracy fairly?",
     "options": {
-      "A": "Where false acceptance and false rejection rates are equal",
-      "B": "The rate at which impostors are wrongly accepted by the system",
-      "C": "The rate at which legitimate users are wrongly rejected",
-      "D": "The rate at which new users fail to enroll at all"
+      "A": "The crossover error rate measured for each reader",
+      "B": "The false acceptance rate at each vendor's default setting",
+      "C": "The failure-to-enroll rate during a short trial on site",
+      "D": "The average time each reader takes per scan"
     },
     "answer": "A",
-    "explanation": "The CER (also called the equal error rate) is where the false acceptance and false rejection curves meet. A lower CER indicates a more accurate system.",
+    "explanation": "Each vendor picked the setting that flatters its reader, so the quoted figures cannot be compared. The crossover error rate is the point where false acceptance and false rejection are equal, so it does not depend on the setting a vendor chose. Default settings differ, so comparing them repeats the problem. Compare biometric accuracy by crossover error rate; lower is better.",
     "distractor_rationales": {
-      "B": "That is the false acceptance rate (a Type II error).",
-      "C": "That is the false rejection rate (a Type I error).",
-      "D": "That is the failure-to-enroll rate, a usability measure."
+      "B": "Default settings differ between vendors. A strict default would look safer without being more accurate.",
+      "C": "This shows how many people cannot be registered, not how often the reader decides wrongly.",
+      "D": "Speed affects queues at the door. It says nothing about accuracy."
     },
     "references_topic": "Crossover error rate",
     "version": "0.2"
@@ -77,20 +77,20 @@
     "domain_name": "Identity and Access Management",
     "subtopic": "Authorization models",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "In role-based access control (RBAC), how are permissions typically granted?",
+    "type": "managerial_best_first_most",
+    "stem": "A call center has 600 agents in four jobs, and about 40 people join or leave each month. Administrators spend days granting permissions one person at a time. Which approach BEST reduces that work and keeps access consistent?",
     "options": {
-      "A": "Directly to each individual user by the resource owner",
-      "B": "According to security labels and user clearances",
-      "C": "To job-function roles, which users are then assigned",
-      "D": "According to the time of day of each request"
+      "A": "Let each team leader grant access to the files the team owns",
+      "B": "Give each file a label and each agent a matching clearance",
+      "C": "Set up a role for each job, then place agents in roles",
+      "D": "Copy the access of a current agent whenever a new one joins"
     },
     "answer": "C",
-    "explanation": "In RBAC, permissions attach to roles that reflect job functions, and users receive permissions by being assigned to roles.",
+    "explanation": "There are four jobs, so 600 people need four sets of access. With role-based access control, permissions attach to a role, and a joiner or leaver means one change of membership. Copying a current agent is quick, but it also copies extra rights that person has collected. When many people share a few jobs, grant access to the job.",
     "distractor_rationales": {
-      "A": "Owner-granted, per-user permissions describe discretionary access control.",
-      "B": "Labels and clearances describe mandatory access control.",
-      "D": "Time-of-day conditions are rules or attributes, not the basis of RBAC."
+      "A": "Each leader would decide differently, so agents in the same job would end up with different access.",
+      "B": "Labels and clearances sort access by sensitivity, not by job, and each file would need a label.",
+      "D": "Copying also passes on extra rights the current agent has collected, so access drifts apart over time."
     },
     "references_topic": "Role-based access control",
     "version": "0.2"
@@ -365,20 +365,20 @@
     "domain_name": "Identity and Access Management",
     "subtopic": "Federation and SSO",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "A mobile app uses OAuth 2.0 to call an API on the user's behalf. Which flow is recommended for this kind of public client?",
+    "type": "application",
+    "stem": "A mobile app must call an API on the user's behalf through OAuth 2.0. Attackers can unpack the app and read what is inside it, so it cannot hold a secret. Which grant should it use?",
     "options": {
-      "A": "Resource owner password credentials grant",
-      "B": "Implicit grant",
-      "C": "Authorization code grant with PKCE",
-      "D": "Client credentials grant"
+      "A": "Resource owner password credentials grant, sent over TLS",
+      "B": "Implicit grant, with a short lifetime set for tokens",
+      "C": "Authorization code grant, with a PKCE check on the exchange",
+      "D": "Client credentials grant, with a secret stored in the app"
     },
     "answer": "C",
-    "explanation": "Public clients cannot keep secrets. The authorization code flow with PKCE ensures an intercepted authorization code cannot be exchanged by anyone but the app that started the flow.",
+    "explanation": "The app cannot keep a secret, so its safety cannot rest on one. The authorization code grant with Proof Key for Code Exchange (PKCE) creates a fresh value for each sign-in, so a stolen code is useless to another app. The client credentials grant needs a stored secret and involves no user. For public clients, choose authorization code with PKCE.",
     "distractor_rationales": {
-      "A": "The password grant makes the app collect the user's password and is deprecated.",
-      "B": "The implicit grant exposes tokens in the redirect and is deprecated.",
-      "D": "The client credentials grant is for machine-to-machine access with no user involved."
+      "A": "The app would handle the user's password itself, which OAuth is meant to avoid. Current guidance rules this grant out.",
+      "B": "Tokens come back in the redirect, where they can leak. A short lifetime limits the harm but not the leak.",
+      "D": "Attackers could unpack the app and read the secret, and this grant does not act for a user."
     },
     "references_topic": "OAuth authorization code with PKCE",
     "version": "0.2"

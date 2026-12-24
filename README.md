@@ -243,7 +243,7 @@ The October CISSP run flagged 997 rows, 643 of them only because the model wrote
 
 **Full pass (done, December 2026):** the other 960 CISSP questions were evaluated and, where needed, rewritten, one part of a domain at a time (bank v2.0). State is in `validation/full-pass/progress.json`; each part has a before-and-after file beside it. Notes in the `resolution` columns mark rows that describe old wording.
 
-**Recall upgrade (in progress):** 264 `knowledge` questions had not been rewritten when this began. Domain 7 is done: 15 of them are now scenarios (bank v2.1). `python validation/recall_queue.py` ranks them, and the most useful ones, up to about 15 per domain, become short scenarios. State is under `recall_upgrade` in the same `progress.json`; the working rules are in `CLAUDE.md`.
+**Recall upgrade (in progress):** 264 `knowledge` questions had not been rewritten when this began. Domains 7 and 5 are done: 30 of them are now scenarios (bank v2.2). `python validation/recall_queue.py` ranks them, and the most useful ones, up to about 15 per domain, become short scenarios. State is under `recall_upgrade` in the same `progress.json`; the working rules are in `CLAUDE.md`.
 
 **Review order (Claude only):** `validation/review-defensible.csv` lists the 222 "another option also defensible" rows from `flags.csv`, riskiest first: lowest model confidence, then the most alternatives defended, then ID, with a `rank` column in front. Start at rank 1; ranks 1–31 are the rows with confidence below 85.
 
