@@ -9,6 +9,7 @@ The word lists and gates are the pilot's, unchanged. The 40 pilot questions are 
     python validation/rewrite_metrics.py score a --seed d1 --ids D1-0001 ... --replies FILE
     python validation/rewrite_metrics.py gemini a --name options-baseline --seeds baseline-1 baseline-2 baseline-3
     python validation/rewrite_metrics.py check --base origin/main --ids D1-0001 ...
+    python validation/rewrite_metrics.py check --allow-type --ids-file FILE    # also accept knowledge questions promoted to a judgment type
     python validation/rewrite_metrics.py human --seed human-1                  # 10 random items, options only
     python validation/rewrite_metrics.py human --seed human-1 --replies FILE   # score them
 
@@ -220,7 +221,13 @@ def run_gemini(kind: str, name: str, ids: list[str], seeds: list[str]) -> dict:
     return {"scores": {k: v for k, v in saved["scores"].items() if k != "by_domain_and_type"}, "this_run": meter.run, "total_usd": progress()["gemini"]["total_usd"]}
 
 
-def check(base: str, ids: list[str]) -> int:
+def kept(old: dict, new: dict, allow_type: bool = False) -> bool:
+    """True when nothing in FIXED changed. allow_type also accepts a knowledge question promoted to a judgment type."""
+    promoted = allow_type and old["type"] == "knowledge" and new["type"] in HUMAN_TYPES
+    return all(old[k] == new[k] for k in FIXED if not (k == "type" and promoted))
+
+
+def check(base: str, ids: list[str], allow_type: bool = False) -> int:
     before, after = pm.load(base), pm.load()
     listed = set(ids)
     changed = {i for i in before.keys() | after.keys() if before.get(i) != after.get(i)}
@@ -228,7 +235,8 @@ def check(base: str, ids: list[str]) -> int:
     g = pm.GATES
     gates = {
         "only listed questions changed": changed <= listed,
-        "keyed letter, domain, subtopic, difficulty, type, and topic unchanged": all(before[i][k] == after[i][k] for i in ids for k in FIXED),
+        "keyed letter, domain, subtopic, difficulty, and topic unchanged; type unchanged or promoted from knowledge" if allow_type
+        else "keyed letter, domain, subtopic, difficulty, type, and topic unchanged": all(kept(before[i], after[i], allow_type) for i in ids),
         "no key length rank above 35%": max(m["key_length_rank_share"]) <= g["length_rank_share"],
         "extreme-word gap within 5 points": abs(m["extreme_words"]["gap"]) <= g["extreme_gap"],
         "governance-word gap within 10 points": abs(m["governance_words"]["gap"]) <= g["governance_gap"],
@@ -271,6 +279,7 @@ def main() -> int:
     ap.add_argument("--name", help="name of the saved Gemini file")
     ap.add_argument("--replies", type=Path)
     ap.add_argument("--base", default="origin/main")
+    ap.add_argument("--allow-type", action="store_true", help="check: accept knowledge questions promoted to application or managerial")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     if a.command == "human":
@@ -292,7 +301,7 @@ def main() -> int:
             ap.error("gemini needs --name")
         print(json.dumps(run_gemini(a.kind, a.name, ids, a.seeds), indent=1))
     else:
-        return check(a.base, ids)
+        return check(a.base, ids, a.allow_type)
     return 0
 
 

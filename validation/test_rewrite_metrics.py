@@ -41,6 +41,14 @@ class RewriteMetricsTests(unittest.TestCase):
         self.assertEqual(len(ids), 10)
         self.assertTrue(all(self.bank[i]["type"] in rm.HUMAN_TYPES for i in ids))
 
+    def test_only_a_promotion_from_knowledge_may_change_the_type(self):
+        old = next(q for q in self.bank.values() if q["type"] == "knowledge")
+        up = {**old, "type": "application"}
+        self.assertFalse(rm.kept(old, up))
+        self.assertTrue(rm.kept(old, up, allow_type=True))
+        self.assertFalse(rm.kept(up, old, allow_type=True))
+        self.assertFalse(rm.kept(old, {**up, "difficulty": "other"}, allow_type=True))
+
     def test_price_doubles_in_january_2027(self):
         self.assertEqual(rm.price(date(2026, 12, 31)), (0.75, 3.75))
         self.assertEqual(rm.price(date(2027, 1, 1)), (1.50, 7.50))

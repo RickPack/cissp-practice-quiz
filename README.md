@@ -235,13 +235,15 @@ Each question has an `id` (for example `D3-0042`), `domain`, `domain_name`, `sub
 | CISSP (1,000) | December 2026, `gemini-4-neon` (high thinking), batch mode, blind and shuffled | 1,000 | 606 (`flags-gemini.csv`) | A second model family. 7 rows say another option is also defensible; 6 of them overlap with Claude's list (5 name the same alternative letter). All 606 note an item issue, mostly wording that gives the answer away. Cost $6.33. |
 | Python (60) | October 2026 | 60 | 38 (`flags-python.csv`) | Not yet re-run with the current `audit.py`. |
 
-The October CISSP run flagged 997 rows, 643 of them only because the model wrote "None significant" in the item-issue field; `audit.py` no longer counts that as an issue. The `resolution` column is still empty in both files.
+The October CISSP run flagged 997 rows, 643 of them only because the model wrote "None significant" in the item-issue field; `audit.py` no longer counts that as an issue. The `resolution` column records what changed in questions edited since the audits; a blank one means that nobody has recorded a decision on that row.
 
-**Cross-model review:** `validation/review-cross-model.csv` (from `compare_flags`) lists the 7 questions both audits care about most. All 7 were reworded with their keys unchanged; a Gemini re-audit of just those 7 found no other defensible option, and the `resolution` column in both flags files says what changed. `python validation/review_sheet.py` turns such a list into `validation/review-sheet.html`: stem, options with the key and each model's alternative marked, the explanation, and both models' reasoning side by side. `validation/accuracy-backlog.md` lists 3 possible factual fixes from Gemini's comments, not yet made.
+**Cross-model review:** `validation/review-cross-model.csv` (from `compare_flags`) lists the 7 questions both audits care about most. All 7 were reworded with their keys unchanged; a Gemini re-audit of just those 7 found no other defensible option, and the `resolution` column in both flags files says what changed. `python validation/review_sheet.py` turns such a list into `validation/review-sheet.html`: stem, options with the key and each model's alternative marked, the explanation, and both models' reasoning side by side. `validation/accuracy-backlog.md` lists 3 possible factual fixes from Gemini's comments, all made in the full pass.
 
 **December 2026 pilot:** 40 BEST / FIRST / MOST questions were rewritten so that the right answer is harder to spot from the options alone (bank v1.1). `validation/pilot_metrics.py` holds the measurements and gates, and `validation/pilot/before-after.md` shows each question before and after. The audits above ran before this, so their rows for these 40 describe the old wording.
 
-**Full pass (in progress):** the other 960 CISSP questions are being evaluated and, where needed, rewritten, one part of a domain at a time. State is in `validation/full-pass/progress.json`; each part has a before-and-after file beside it. Notes in the `resolution` columns mark rows that describe old wording.
+**Full pass (done, December 2026):** the other 960 CISSP questions were evaluated and, where needed, rewritten, one part of a domain at a time (bank v2.0). State is in `validation/full-pass/progress.json`; each part has a before-and-after file beside it. Notes in the `resolution` columns mark rows that describe old wording.
+
+**Recall upgrade (next):** 264 `knowledge` questions have not been rewritten since the pilot began. `python validation/recall_queue.py` ranks them, and the most useful ones, up to about 15 per domain, become short scenarios. State is under `recall_upgrade` in the same `progress.json`; the working rules are in `CLAUDE.md`.
 
 **Review order (Claude only):** `validation/review-defensible.csv` lists the 222 "another option also defensible" rows from `flags.csv`, riskiest first: lowest model confidence, then the most alternatives defended, then ID, with a `rank` column in front. Start at rank 1; ranks 1–31 are the rows with confidence below 85.
 
@@ -295,7 +297,7 @@ sw.js                            offline cache (service worker)
 manifest.json, icons/            name, icons, and colours for the installed app
 data/                            CISSP question bank (CC BY 4.0)
 data-python/                     Python question bank about this repository's code (CC BY 4.0)
-validation/                      validate.py, snippets.py (code checker), audit.py, sort_defensible.py, Colab notebook, reports, flags, review list
+validation/                      validate.py, snippets.py (code checker), audit.py, sort_defensible.py, recall_queue.py, Colab notebook, reports, flags, review list
 tests/                           Node unit tests
 .github/workflows/ci.yml         validate, test, and deploy to GitHub Pages from main
 ```
