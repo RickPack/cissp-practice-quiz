@@ -84,9 +84,9 @@ function codeBlock(code, label) {
   return el('pre', { class: 'code-block', tabindex: '0', 'aria-label': label }, el('code', { text: code }));
 }
 
-// The abbreviations used in an explanation, spelled out. Only ever shown next to the explanation, so after answering.
+// The abbreviations used in a question, its options, and the explanation, spelled out. Only ever shown next to the explanation, so after answering.
 function glossaryList(q, ...texts) {
-  const terms = track().glossary ? glossaryFor(texts, q.domain) : [];
+  const terms = track().glossary ? glossaryFor([q.stem, ...Object.values(q.options), ...texts], q.domain) : [];
   if (!terms.length) return null;
   return el('ul', { class: 'glossary', 'aria-label': 'Abbreviations' }, terms.map((g) => el('li', {}, el('strong', { text: `${g.abbr}: ` }), `${g.name}. ${g.meaning}`)));
 }
@@ -540,7 +540,7 @@ function renderFeedbackToggle() {
   $('feedback-toggle').checked = feedbackShown();
   $('feedback-hint').textContent = isSprint(state.session)
     ? 'On for every sprint. Your practice exam setting is not changed.'
-    : 'On by default. Your first answer counts once feedback is shown. When off, you can change answers, and results appear only in the report.';
+    : 'Your first answer counts once feedback is shown.';
 }
 
 function renderFeedback() {
