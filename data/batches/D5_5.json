@@ -11,14 +11,14 @@
       "A": "File permissions tied to each staff account",
       "B": "Locked cabinets for the computers in that office",
       "C": "A guard who stays with the cleaners as they work",
-      "D": "Privacy screens fitted to the monitors"
+      "D": "Disk encryption that unlocks at startup"
     },
     "answer": "A",
     "explanation": "The cleaners are allowed in, so the lock and the guard no longer separate them from the computers. A logical control works inside the system: permissions decide which accounts can open a file, wherever the person is standing. A locked cabinet would also keep them out, but it is a physical control. When physical access is allowed, rely on controls that software enforces.",
     "distractor_rationales": {
       "B": "A locked cabinet may work, but it is a physical control, and the question asks for a logical one.",
       "C": "An escort is a person watching the room, which is a physical control.",
-      "D": "A privacy screen is a physical filter that narrows the viewing angle. Someone at the desk can still read."
+      "D": "The disk unlocks as soon as someone starts the computer, so a cleaner could still open the files."
     },
     "references_topic": "Logical access control examples",
     "version": "1.0"
@@ -346,11 +346,11 @@
     "options": {
       "A": "A second live video call in which the applicant turns and speaks",
       "B": "A closer comparison of the photo with the applicant's face",
-      "C": "A lookup of the license details in the issuing agency's records",
+      "C": "A lookup of the license and its photo in the issuer's records",
       "D": "A request for a signed statement that the license is real"
     },
     "answer": "C",
-    "explanation": "A forger can print the applicant's own photo on a false license, so a matching face proves nothing about the document. The issuer knows whether that license exists and what it says. A second video call shows again that the person is live, which is not in doubt. Separate two questions: is the document genuine, and does it belong to this person?",
+    "explanation": "A forger can print the applicant's own photo on a false license, so a matching face proves nothing about the document. The issuer knows whether that license exists and whose photo is on file. A second video call shows again that the person is live, which is not in doubt. Separate two questions: is the document genuine, and does it belong to this person?",
     "distractor_rationales": {
       "A": "This shows that the applicant is a live person. The doubt is about the document.",
       "B": "The photo already matches. A forger would use the applicant's own photo, so a closer look adds nothing.",

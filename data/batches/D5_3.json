@@ -32,7 +32,7 @@
     "type": "application",
     "stem": "A shopping site replaced passwords with passkeys. Attackers later steal its whole credential database and plan to sign in as its customers. What stops them from using the stolen data?",
     "options": {
-      "A": "The private keys stay on the customers' own devices",
+      "A": "The private keys stay with the customers, not with the site",
       "B": "The stolen keys are encrypted with each customer's password",
       "C": "The site texts a one-time code to the customer at each sign-in",
       "D": "The stolen fingerprints had been hashed with a salt"

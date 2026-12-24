@@ -49,7 +49,7 @@ Allowed range 20%-30% per letter (checked).
 ## Length bias
 
 Correct answer is the longest option (ties count) in 278/1000 questions (28%); warning above 35%, and below 15% once the bank has 200 questions.
-Correct answer is the shortest option in 236/1000 (24%).
+Correct answer is the shortest option in 235/1000 (24%).
 
 | Domain | Longest | Shortest |
 |---|---|---|
@@ -57,7 +57,7 @@ Correct answer is the shortest option in 236/1000 (24%).
 | D2 | 28/100 (28%) | 23/100 (23%) |
 | D3 | 36/130 (28%) | 29/130 (22%) |
 | D4 | 40/130 (31%) | 30/130 (23%) |
-| D5 | 36/130 (28%) | 22/130 (17%) |
+| D5 | 36/130 (28%) | 21/130 (16%) |
 | D6 | 30/120 (25%) | 36/120 (30%) |
 | D7 | 33/130 (25%) | 25/130 (19%) |
 | D8 | 30/100 (30%) | 26/100 (26%) |
