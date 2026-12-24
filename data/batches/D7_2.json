@@ -5,20 +5,20 @@
     "domain_name": "Security Operations",
     "subtopic": "SIEM, SOAR, and threat intelligence",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "What is the primary purpose of a security information and event management (SIEM) system?",
+    "type": "managerial_best_first_most",
+    "stem": "An attacker used a stolen password on the VPN, then a file server, then a cloud application. Each system logged its part, but no single log looked alarming. Which investment would MOST improve detection of the next such attack?",
     "options": {
-      "A": "Blocking malicious traffic at the network perimeter",
-      "B": "Correlating events from many sources to detect incidents",
-      "C": "Scanning hosts for missing patches and insecure configurations",
-      "D": "Storing logs in tamper-proof archives for legal holds"
+      "A": "Endpoint agents that stop known malware on servers and laptops",
+      "B": "A platform that correlates events from the separate systems",
+      "C": "An archive that keeps the logs of each system for longer",
+      "D": "A scanner that finds missing patches on servers and applications"
     },
     "answer": "B",
-    "explanation": "A SIEM aggregates and normalizes events from many sources, correlates them to detect incidents, raises alerts, and supports investigations and log retention.",
+    "explanation": "The deciding fact is that the signs were spread across systems and looked normal one at a time. A security information and event management (SIEM) platform brings the events together and links them into one alert. Keeping logs longer helps a later investigation but still leaves nobody connecting them. When evidence is scattered, choose correlation.",
     "distractor_rationales": {
-      "A": "Blocking traffic is the job of firewalls and intrusion prevention systems.",
-      "C": "That is vulnerability scanning, not event correlation.",
-      "D": "Archiving is a supporting function. The SIEM's main purpose is correlating events to detect incidents."
+      "A": "The attacker used a stolen password, not malware, so these agents would have had nothing to stop.",
+      "C": "A longer archive helps an investigation afterward, but nothing links the entries while the attack is under way.",
+      "D": "Scanning finds missing patches. It does not notice a valid password in the wrong hands."
     },
     "references_topic": "SIEM purpose",
     "version": "0.2"
@@ -293,20 +293,20 @@
     "domain_name": "Security Operations",
     "subtopic": "Backup and recovery strategies",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "Which backup media rotation scheme uses daily, weekly, and monthly backup sets?",
+    "type": "application",
+    "stem": "A company must be able to restore data from each day of the past week, each week of the past month, and each month of the past year. It wants to buy as few tapes as possible. Which approach fits?",
     "options": {
-      "A": "Round robin",
-      "B": "Grandfather-father-son",
-      "C": "Disk mirroring",
-      "D": "Continuous replication"
+      "A": "Daily full backups with each tape kept for twelve months",
+      "B": "Grandfather-father-son rotation of the backup tapes",
+      "C": "Round robin reuse of one set of seven daily backup tapes",
+      "D": "Continuous replication to a second storage array off site"
     },
     "answer": "B",
-    "explanation": "Grandfather-father-son rotation uses daily (son), weekly (father), and monthly (grandfather) backup sets to balance media use against how far back data can be restored.",
+    "explanation": "Three retention periods and few tapes point to grandfather-father-son rotation: daily tapes are reused each week, weekly tapes each month, and monthly tapes each year. That takes roughly two dozen tapes. Keeping each daily tape for twelve months also meets the restore need but uses hundreds. When retention periods are layered, give each layer its own reuse cycle.",
     "distractor_rationales": {
-      "A": "Round robin simply cycles through the same set of media.",
-      "C": "Disk mirroring (RAID 1) is redundancy, not a media rotation scheme.",
-      "D": "Replication copies data continuously and does not rotate media sets."
+      "A": "This meets the restore need, but it takes hundreds of tapes instead of about two dozen.",
+      "C": "Seven tapes reused in turn cover the past week. The older weekly and monthly copies would be overwritten.",
+      "D": "Replication keeps a current copy. Deletions and errors are copied too, so past dates cannot be restored."
     },
     "references_topic": "Grandfather-father-son rotation",
     "version": "0.2"

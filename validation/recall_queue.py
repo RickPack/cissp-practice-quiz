@@ -34,12 +34,13 @@ ap.add_argument("--limit", type=int, default=15)
 ap.add_argument("--progress", type=Path)
 a = ap.parse_args()
 if a.progress:
-    data = json.loads(a.progress.read_text(encoding="utf-8"))["data"]
-    deck = Counter(i[:2] for i in data.get("cissp-diagnostic:review", {}))
-    replies = data.get("cissp-diagnostic:session", {}).get("responses", {})
-    seen, right = Counter(i[:2] for i in replies), Counter(i[:2] for i, r in replies.items() if i in bank and r == bank[i]["answer"])
+    data = json.loads(a.progress.read_text(encoding="utf-8")).get("data") or {}
+    deck = Counter(i[:2] for i in data.get("cissp-diagnostic:review") or {})
+    # The practice exam and the sprint are saved apart, so an answer in either one counts.
+    replies = [r for slot in ("session", "sprint") for r in ((data.get(f"cissp-diagnostic:{slot}") or {}).get("responses") or {}).items()]
+    seen, right = Counter(i[:2] for i, _ in replies), Counter(i[:2] for i, r in replies if i in bank and r == bank[i]["answer"])
     for d in sorted(set(deck) | set(seen)):
-        print(d, f"deck cards {deck[d]}, last session {right[d]} of {seen[d]} right")
+        print(d, f"deck cards {deck[d]}, last session and sprint {right[d]} of {seen[d]} right")
 elif a.domain:
     for i in sorted((i for i in ids if bank[i]["domain"] == a.domain), key=lambda i: (-len(why(i)), i))[: a.limit]:
         print(i, bank[i]["difficulty"], "|", ", ".join(why(i)) or "-", "|", bank[i]["stem"])

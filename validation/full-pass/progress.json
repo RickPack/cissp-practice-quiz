@@ -380,7 +380,16 @@
       "D2"
     ],
     "domain_order_note": "default; reorder by misses when a progress export is available",
-    "units": [],
+    "pause_note": "pause and reassess after 2 or 3 domains",
+    "units": [
+      {
+        "unit": "D7",
+        "status": "blind checks pending",
+        "branch": "claude/recall-d7",
+        "scope": "25 reviewed: 15 PROMOTE, 10 KEEP",
+        "bank_version": "2.1"
+      }
+    ],
     "flagged_to_drill": [
       "D1-0039",
       "D1-0111",
@@ -391,7 +400,6 @@
       "D4-0023",
       "D4-0024",
       "D4-0047",
-      "D5-0030",
       "D5-0051",
       "D5-0052",
       "D5-0111",

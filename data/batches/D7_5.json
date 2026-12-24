@@ -269,20 +269,20 @@
     "domain_name": "Security Operations",
     "subtopic": "SIEM, SOAR, and threat intelligence",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "Which capability detects threats by learning each user's normal behavior and flagging significant deviations?",
+    "type": "managerial_best_first_most",
+    "stem": "A salesperson who normally opens 20 customer records a day opens 3,000 on a Sunday night. The login is valid, no malware is involved, and nothing leaves the network. Which capability is MOST likely to flag this?",
     "options": {
-      "A": "Signature-based antivirus",
-      "B": "Security orchestration, automation, and response (SOAR)",
-      "C": "User and entity behavior analytics (UEBA)",
-      "D": "Data loss prevention with content inspection"
+      "A": "Signature-based scanning of files on the salesperson's laptop",
+      "B": "Automated playbooks that run once an incident is confirmed",
+      "C": "Analytics that compare activity with each user's baseline",
+      "D": "Content inspection of data sent to outside destinations"
     },
     "answer": "C",
-    "explanation": "UEBA builds baselines for users and devices and highlights unusual activity, such as odd access times or large downloads, that rules may miss.",
+    "explanation": "Nothing here matches a signature or crosses the network boundary. The one clue is that the behavior is unusual for this person. User and entity behavior analytics (UEBA) learns a baseline for each user and flags large departures from it. Data loss prevention would act if the records were sent out, but they were not. When access is valid but the pattern is wrong, think behavior.",
     "distractor_rationales": {
-      "A": "Signatures match known malware.",
-      "B": "SOAR automates response playbooks. It does not learn normal behavior.",
-      "D": "DLP inspects content leaving the organization, not behavior patterns."
+      "A": "Signature scanning finds known malware, and none is involved here.",
+      "B": "Playbooks speed up the response after something is detected. They do not notice the unusual activity.",
+      "D": "Content inspection acts on data that is leaving. These records were opened but not sent anywhere."
     },
     "references_topic": "User and entity behavior analytics",
     "version": "1.0"

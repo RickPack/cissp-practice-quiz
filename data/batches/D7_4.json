@@ -125,20 +125,20 @@
     "domain_name": "Security Operations",
     "subtopic": "Change management",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "Why should a change request include a backout plan?",
+    "type": "managerial_best_first_most",
+    "stem": "Twenty minutes before a maintenance window closes, an upgrade to the payment system fails its tests. The cause is unknown, and stores open in an hour. What should the team do FIRST?",
     "options": {
-      "A": "To restore the previous working state if the change fails",
-      "B": "To record who approved the change and when",
-      "C": "To document the budget that was approved for making the change",
-      "D": "To list the systems the change will affect"
+      "A": "Follow the backout steps prepared with the change request",
+      "B": "Extend the window so that the team can look for the cause",
+      "C": "Open the stores on the new version with extra monitoring",
+      "D": "Ask the vendor to examine the fault in a remote session"
     },
     "answer": "A",
-    "explanation": "A backout plan describes how to reverse the change quickly and safely if it causes problems, limiting downtime.",
+    "explanation": "The cause is unknown and time is short, so the priority is a working payment system when the stores open. The backout plan returns the last known good state, and the team can diagnose afterward. Extending the window gambles the opening on a fault nobody understands. When a change fails and time is limited, restore service first and investigate later.",
     "distractor_rationales": {
-      "B": "Approval records belong to the change ticket. The backout plan says how to undo a failed change.",
-      "C": "Budget is not the purpose of a backout plan.",
-      "D": "Impact analysis lists affected systems. The backout plan restores the previous state."
+      "B": "With an unknown cause, a longer window may still end with no working payment system when the stores open.",
+      "C": "Monitoring would show payments failing. It would not prevent it, and the upgrade has already failed its tests.",
+      "D": "The vendor can help find the cause later. A remote session may not finish before the stores open."
     },
     "references_topic": "Backout plans",
     "version": "0.4"
@@ -173,20 +173,20 @@
     "domain_name": "Security Operations",
     "subtopic": "Disaster recovery",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "What is the main weakness of a reciprocal agreement, in which two companies agree to host each other's operations in a disaster?",
+    "type": "managerial_best_first_most",
+    "stem": "Two retailers in the same coastal city agree to host each other's systems after a disaster. Both run their data centers near full load. Which concern should the continuity manager raise FIRST?",
     "options": {
-      "A": "Data cannot be encrypted while stored at a partner's site",
-      "B": "It needs a contract reviewed by both companies' legal teams",
-      "C": "The host may lack capacity, and a regional disaster may hit both",
-      "D": "It gives the partner access to the company's source code"
+      "A": "Moving backup tapes between the sites may expose customer records",
+      "B": "The two companies may follow different change approval steps",
+      "C": "A storm could hit both, or the host could lack room",
+      "D": "Staff may need training on the other company's equipment"
     },
     "answer": "C",
-    "explanation": "Reciprocal agreements are cheap but hard to enforce. The partner may not have spare capacity when needed, and both sites may be affected by the same event.",
+    "explanation": "Both companies share one region, so a single storm can take out both, and a host near full load has no room for a guest. Either fact means that recovery may fail outright. Exposed tapes are a real concern, but encryption can handle it. Judge a recovery site first on whether it will be available and large enough, then on the details.",
     "distractor_rationales": {
-      "A": "Data can be encrypted anywhere. The real weakness is capacity and shared regional risk.",
-      "B": "Legal review is normal for any agreement. Enforceability is a concern, but the main weakness is shared capacity in the same region.",
-      "D": "Hosting operations does not require sharing source code."
+      "A": "Tapes in transit can be encrypted. That risk has a ready fix and does not decide whether recovery works.",
+      "B": "Different approval steps cause friction that the agreement can settle. They do not stop recovery outright.",
+      "D": "Training can be scheduled in advance. It does not help if the site is flooded or full."
     },
     "references_topic": "Reciprocal agreements",
     "version": "0.4"
@@ -293,20 +293,20 @@
     "domain_name": "Security Operations",
     "subtopic": "SIEM, SOAR, and threat intelligence",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "What is threat hunting?",
+    "type": "managerial_best_first_most",
+    "stem": "A peer company was breached by attackers who used built-in administration tools and triggered no alerts for months. A security manager asks whether the same attackers are already inside. Which activity BEST answers the question?",
     "options": {
-      "A": "Waiting for the SIEM to raise alerts and then investigating each one",
-      "B": "Running a vulnerability scanner across the whole network each week",
-      "C": "Buying threat intelligence feeds from several commercial vendors",
-      "D": "Searching proactively for undetected threats based on a hypothesis"
+      "A": "Adding the file hashes reported by the peer to a block list",
+      "B": "Running a vulnerability scan of the servers with credentials",
+      "C": "Reviewing the alerts that the SIEM raised in recent months",
+      "D": "Searching logs for signs of those techniques, guided by a hypothesis"
     },
     "answer": "D",
-    "explanation": "Threat hunting assumes some threats have evaded automated detection. Hunters form hypotheses about attacker behavior and search the data for evidence.",
+    "explanation": "These attackers used legitimate tools and raised no alerts, so waiting for alerts or matching file hashes would miss them. Threat hunting starts from a hypothesis, here that the same techniques were used, and searches the data for traces. Reviewing past alerts covers what the tools already noticed. If detection may have failed, go looking instead of waiting for an alarm.",
     "distractor_rationales": {
-      "A": "Responding to alerts is reactive monitoring, not hunting.",
-      "B": "Scanning finds weaknesses, not active attackers.",
-      "C": "Buying feeds is an input to hunting, not the activity itself."
+      "A": "Built-in tools have the same hashes on a healthy system, so a block list would not reveal these attackers.",
+      "B": "A scan finds weaknesses that could be used. It does not show whether someone has already used them.",
+      "C": "These attackers triggered no alerts at the peer company, so past alerts are likely to miss them here too."
     },
     "references_topic": "Threat hunting",
     "version": "0.4"
@@ -437,20 +437,20 @@
     "domain_name": "Security Operations",
     "subtopic": "Detective and preventive controls",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "Which control is BEST suited to detecting unauthorized changes to critical system files on a single server?",
+    "type": "managerial_best_first_most",
+    "stem": "An attacker with valid administrator credentials replaced a system file on one Linux server over an encrypted session. Network sensors saw nothing unusual. Which control would BEST detect the next change of this kind?",
     "options": {
-      "A": "A network intrusion detection sensor on the core switch",
-      "B": "A host-based intrusion detection system on the server",
-      "C": "A web application firewall in front of the server",
-      "D": "A honeypot placed elsewhere in the data center"
+      "A": "A network intrusion sensor placed closer to the server",
+      "B": "A host-based agent that compares files with known good hashes",
+      "C": "A web application firewall that inspects requests to the server",
+      "D": "A log platform that collects alerts from the network sensors"
     },
     "answer": "B",
-    "explanation": "A host-based IDS monitors the server itself, including file changes, logs, and processes, which network sensors cannot see.",
+    "explanation": "The change happened on the host, inside an encrypted session and with valid credentials, so network tools had little to see. A host-based intrusion detection system with file integrity monitoring compares files with known good hashes and reports a difference. Moving a network sensor closer does not let it read encrypted content. Put detection where the event can be seen.",
     "distractor_rationales": {
-      "A": "A network sensor sees traffic, not file changes on the host.",
-      "C": "A WAF filters web requests, not file changes.",
-      "D": "A honeypot detects attackers who interact with it, not changes on other servers."
+      "A": "A closer sensor still sees an encrypted session from a valid account, not the file being replaced.",
+      "C": "This firewall inspects web requests. The attacker came in through an administrator session.",
+      "D": "The sensors raised no alerts, so collecting their alerts in one place adds nothing."
     },
     "references_topic": "Host-based intrusion detection",
     "version": "0.4"
