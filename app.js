@@ -540,7 +540,7 @@ function renderFeedbackToggle() {
   $('feedback-toggle').checked = feedbackShown();
   $('feedback-hint').textContent = isSprint(state.session)
     ? 'On for every sprint. Your practice exam setting is not changed.'
-    : 'On by default. Your first answer counts once feedback is shown. When off, you can change answers, and results appear only in the report.';
+    : 'Your first answer counts once feedback is shown.';
 }
 
 function renderFeedback() {
