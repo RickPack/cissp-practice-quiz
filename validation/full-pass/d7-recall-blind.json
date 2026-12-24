@@ -1,0 +1,20 @@
+{
+ "note": "Recall upgrade, question showing, fresh Claude subagent. Letters are as shown by payload b with the seed named. Round 2 covers the 3 questions reworded after round 1.",
+ "claude_showing": {
+  "d7-recall-r1": "AADDBBBDBACABBB",
+  "d7-recall-r2": "DDC"
+ },
+ "right": {"d7-recall-r1": "15 of 15, no ties", "d7-recall-r2": "3 of 3, no ties"},
+ "issues_fixed_after_r1": {
+  "D7-0035": "The files could have left on removable media. The question now says it is blocked.",
+  "D7-0054": "A snapshot on the same array also fits the window. The question now asks for a copy that survives an array failure.",
+  "D7-0073": "The key named two concerns and the other options one each. It now names the shared region only."
+ },
+ "issues_left": {
+  "D7-0002": "Matching hashes would answer the claim more directly, but no option offers them.",
+  "D7-0035": "It does not say outright that outbound web traffic is unfiltered.",
+  "D7-0054": "The time a full backup takes is implied, not stated.",
+  "D7-0073": "The shared city makes it easy. It is rated easy.",
+  "D7-0084": "An attacker with administrator rights could tamper with the agent."
+ }
+}

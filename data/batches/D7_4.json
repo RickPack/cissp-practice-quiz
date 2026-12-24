@@ -174,19 +174,19 @@
     "subtopic": "Disaster recovery",
     "difficulty": "easy",
     "type": "managerial_best_first_most",
-    "stem": "Two retailers in the same coastal city agree to host each other's systems after a disaster. Both run their data centers near full load. Which concern should the continuity manager raise FIRST?",
+    "stem": "Two retailers in the same coastal city agree to host each other's systems after a disaster. Each will keep spare servers ready for the other. Which concern should the continuity manager raise FIRST?",
     "options": {
       "A": "Moving backup tapes between the sites may expose customer records",
       "B": "The two companies may follow different change approval steps",
-      "C": "A storm could hit both, or the host could lack room",
+      "C": "One storm could disable both sites at the same time",
       "D": "Staff may need training on the other company's equipment"
     },
     "answer": "C",
-    "explanation": "Both companies share one region, so a single storm can take out both, and a host near full load has no room for a guest. Either fact means that recovery may fail outright. Exposed tapes are a real concern, but encryption can handle it. Judge a recovery site first on whether it will be available and large enough, then on the details.",
+    "explanation": "Both companies are in one coastal city, so a single storm can take out the home site and the backup site together. The agreement then fails exactly when it is needed. Exposed tapes are a real concern, but encryption can handle it. Judge a recovery site first on whether it will survive the event you are planning for, then on capacity and the details.",
     "distractor_rationales": {
       "A": "Tapes in transit can be encrypted. That risk has a ready fix and does not decide whether recovery works.",
       "B": "Different approval steps cause friction that the agreement can settle. They do not stop recovery outright.",
-      "D": "Training can be scheduled in advance. It does not help if the site is flooded or full."
+      "D": "Training can be scheduled in advance. It does not help if both sites are flooded."
     },
     "references_topic": "Reciprocal agreements",
     "version": "0.4"

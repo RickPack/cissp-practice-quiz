@@ -129,7 +129,7 @@
       "question_showing": "medium"
     },
     "budget_usd": 5.0,
-    "total_usd": 0.948676,
+    "total_usd": 0.957275,
     "runs": {
       "cost-probe (not scored)": {
         "calls": 3,
@@ -354,6 +354,20 @@
         "output": 498,
         "thinking": 1448,
         "usd": 0.008957
+      },
+      "d7-recall-r1": {
+        "calls": 1,
+        "input": 1784,
+        "output": 353,
+        "thinking": 978,
+        "usd": 0.006329
+      },
+      "d7-recall-r2": {
+        "calls": 1,
+        "input": 426,
+        "output": 71,
+        "thinking": 449,
+        "usd": 0.002269
       }
     }
   },
@@ -384,10 +398,13 @@
     "units": [
       {
         "unit": "D7",
-        "status": "blind checks pending",
+        "status": "done",
         "branch": "claude/recall-d7",
         "scope": "25 reviewed: 15 PROMOTE, 10 KEEP",
-        "bank_version": "2.1"
+        "bank_version": "2.1",
+        "result": {
+          "question_showing": "strong Claude model 15 of 15, Gemini Flash 15 of 15, no ties; 3 reworded and retested, 3 of 3 on both"
+        }
       }
     ],
     "flagged_to_drill": [

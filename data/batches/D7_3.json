@@ -54,7 +54,7 @@
     "subtopic": "Logging and monitoring",
     "difficulty": "easy",
     "type": "managerial_best_first_most",
-    "stem": "A manufacturer filters inbound email and web traffic well, yet a partner reports that the company's design files are for sale online. No alert was raised. Which monitoring gap should the security team close FIRST?",
+    "stem": "A manufacturer filters inbound email and web traffic well, yet a partner reports that the company's design files are for sale online. Removable media is blocked, and no alert was raised. Which monitoring gap should the security team close FIRST?",
     "options": {
       "A": "Connections from internal hosts to unfamiliar destinations",
       "B": "Connection attempts from outside against the public web servers",
@@ -510,7 +510,7 @@
     "subtopic": "Backup and recovery strategies",
     "difficulty": "medium",
     "type": "application",
-    "stem": "A company takes a full backup each Sunday. Each weeknight it has a 40-minute backup window, and copying one day's new files takes 30 minutes. A slower restore is acceptable. Which weeknight backup keeps fitting the window?",
+    "stem": "A company takes a full backup each Sunday. Its 40-minute weeknight window must produce a copy that survives a disk array failure, and copying one day's new files takes 30 minutes. A slower restore is acceptable. Which weeknight backup keeps fitting?",
     "options": {
       "A": "A full backup of the server to a second tape drive",
       "B": "A differential backup based on the last full backup on Sunday",
@@ -522,7 +522,7 @@
     "distractor_rationales": {
       "A": "A full backup copies old files as well as new ones, so it takes far longer than one day's files.",
       "B": "A differential grows each night. By Tuesday it holds two days of files and needs about 60 minutes.",
-      "C": "A snapshot is quick, but it sits on the same array and is lost if the array fails, so it is not a backup."
+      "C": "A snapshot is quick, but it sits on the same array and is lost if that array fails."
     },
     "references_topic": "Incremental backups",
     "version": "0.3"
