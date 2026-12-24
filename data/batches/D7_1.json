@@ -29,20 +29,20 @@
     "domain_name": "Security Operations",
     "subtopic": "Investigations and evidence",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "What is the primary purpose of maintaining a chain of custody for digital evidence?",
+    "type": "managerial_best_first_most",
+    "stem": "An investigator sends a seized laptop to an outside laboratory for two weeks of analysis. The defense is expected to argue that its contents were altered while it was there. Which practice BEST answers that argument?",
     "options": {
-      "A": "To speed up the forensic analysis process",
-      "B": "To document every handler and transfer, preserving admissibility",
-      "C": "To encrypt the evidence so it cannot be read by unauthorized parties",
-      "D": "To record which forensic tools were used on the evidence"
+      "A": "Keeping the laptop in a locked cabinet at the laboratory",
+      "B": "Recording each handover of the laptop, with names, dates, and reasons",
+      "C": "Listing the forensic tools and versions used on the laptop",
+      "D": "Having the laboratory sign a confidentiality agreement first"
     },
     "answer": "B",
-    "explanation": "Chain of custody records who possessed the evidence, when, and what was done with it. That record demonstrates the evidence was not altered and supports its admissibility.",
+    "explanation": "The dispute is about who handled the laptop and when, and a chain of custody record answers that. It lists each person, transfer, date, and purpose, so a gap would show. Locked storage protects the laptop but does not prove who reached it. When the integrity of evidence is challenged, look for the documentation of its handling.",
     "distractor_rationales": {
-      "A": "Chain of custody adds process steps. It does not speed up analysis.",
-      "C": "Evidence may be encrypted, but encryption is not the purpose of chain of custody.",
-      "D": "Tool records support the analysis, but chain of custody documents who held the evidence and when."
+      "A": "A locked cabinet protects the laptop, but it leaves no record of who opened it or when.",
+      "C": "A tool list supports the analysis method. It does not show who held the laptop.",
+      "D": "A confidentiality agreement limits disclosure. It does not show that the contents were left unchanged."
     },
     "references_topic": "Chain of custody",
     "version": "0.1"
@@ -125,20 +125,20 @@
     "domain_name": "Security Operations",
     "subtopic": "Detective and preventive controls",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "Which statement BEST describes the difference between an intrusion detection system (IDS) and an intrusion prevention system (IPS)?",
+    "type": "managerial_best_first_most",
+    "stem": "A hospital wants to spot attacks on the network segment that carries patient monitoring data. Clinicians cannot accept a security device that might drop legitimate traffic after a false alarm. Which deployment fits BEST?",
     "options": {
-      "A": "An IDS uses signatures, while an IPS uses only anomaly detection",
-      "B": "An IPS sits inline and can block; an IDS monitors and alerts",
-      "C": "An IDS is host-based, while an IPS is always network-based",
-      "D": "An IDS reviews logs afterward, while an IPS watches live traffic"
+      "A": "An intrusion prevention system placed inline with blocking turned on",
+      "B": "An intrusion detection system fed a copy of packets from a switch",
+      "C": "A web application firewall placed inline before the data servers",
+      "D": "A flow collector that stores connection records for weekly review"
     },
     "answer": "B",
-    "explanation": "An IPS is placed inline in the traffic path and can drop or block malicious traffic. An IDS typically watches a copy of the traffic and raises alerts.",
+    "explanation": "The deciding fact is that dropped traffic is unacceptable. An intrusion detection system reads a copy of the traffic, so a false alarm produces an alert and patient data keeps flowing. An intrusion prevention system sits inline and can block, which is its strength elsewhere. When availability or safety outweighs blocking, choose passive detection.",
     "distractor_rationales": {
-      "A": "Both IDS and IPS products can use signature-based and anomaly-based detection.",
-      "C": "Both come in host and network forms. The difference is whether they sit inline and block.",
-      "D": "Both can watch live traffic. The IPS is inline and can block."
+      "A": "An inline system that blocks can drop legitimate traffic after a false alarm, which the clinicians ruled out.",
+      "C": "This firewall is also inline and can drop traffic, and it inspects web requests rather than the whole segment.",
+      "D": "A flow collector is passive, but connection records read once a week show too little, too late."
     },
     "references_topic": "IDS versus IPS",
     "version": "0.1"

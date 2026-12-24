@@ -15,16 +15,16 @@ Current work: the recall upgrade. State: `recall_upgrade` in `validation/full-pa
 ## Save tokens
 - Never open whole: `validation/flags*.csv`, `review-defensible.csv`, `*-before-after.md`, `gemini-*.json`, `data/batches/*.json`, `README.md`, `SESSION_LOG_*.md`. Filter with grep or a short Python script.
 - Read the unit's source blocks once and edit them in one scripted pass. Run full tests once per unit, through `tail`.
-- One domain per session. Session log entry: 25 lines or fewer.
+- One domain per session. Session log entry: 25 lines or fewer, in the worklog folder, never in this repository.
 
 ## One recall unit
 Windows: set `PYTHONUTF8=1` first. `N` is the domain.
-1. **Drill the owner:** 6 questions, one at a time, question and options only (`python validation/rewrite_metrics.py payload b --seed NAME --ids ...`). Use `flagged_to_drill` first, then earlier rewrites. After each reply: the deciding fact, why the closest wrong answer loses, one general rule. A good argument for another option may mean the question is flawed. Record decisions on flagged questions in `validation/flags.csv`, `resolution` column.
-2. `python validation/recall_queue.py --domain N --limit 25`. Mark each PROMOTE (15 at most) or KEEP (the exam needs the bare fact). Show one line each and carry on.
-3. Branch `claude/recall-dN`. Write, rebuild, then `python validation/rewrite_metrics.py check --base origin/main --allow-type --ids-file FILE` until all gates pass, before any model reads the draft.
-4. Blind check, question showing: a fresh subagent (`payload b`), and `rewrite_metrics.py gemini b --name dN-recall-r1 --seeds 1 --ids-file FILE`. Each at least 90%. One revision round; if two answers are still defensible, restore the original.
-5. `python validation/validate.py --strict`, the same with `--data-dir data-python`, `python -m unittest discover -s validation -p "test_*.py"`, `npm test`. New abbreviations go in `lib/glossary.js`.
-6. Note the change in `resolution` in both flags files, raise `bank_version` by 0.1, update `progress.json`, add the log entry, open one PR. The owner merges.
+1. `python validation/recall_queue.py --domain N --limit 25`. Mark each PROMOTE (15 at most) or KEEP (the exam needs the bare fact). Show one line each and carry on.
+2. Branch `claude/recall-dN`. Write, rebuild, then `python validation/rewrite_metrics.py check --base origin/main --allow-type --ids-file FILE` until all gates pass, before any model reads the draft.
+3. Blind check, question showing: a fresh subagent (`payload b`), and `rewrite_metrics.py gemini b --name dN-recall-r1 --seeds 1 --ids-file FILE`. Each at least 90%. One revision round; if two answers are still defensible, restore the original.
+4. `python validation/validate.py --strict`, the same with `--data-dir data-python`, `python -m unittest discover -s validation -p "test_*.py"`, `npm test`. New abbreviations go in `lib/glossary.js`.
+5. Note the change in `resolution` in both flags files, raise `bank_version` by 0.1, update `progress.json`, add the log entry, open one PR. The owner merges.
+6. **Drill the owner, last:** 6 questions, one at a time, question and options only (`python validation/rewrite_metrics.py payload b --seed NAME --ids ...`). Use `flagged_to_drill` first, then earlier rewrites. After each reply: the deciding fact, why the closest wrong answer loses, one general rule. A good argument for another option may mean the question is flawed. Record decisions on flagged questions in `validation/flags.csv`, `resolution` column.
 
 ## Writing
 - **Question:** 25 to 45 words with one deciding fact (constraint, order, owner, legal duty, safety, availability). Without it, another option would win. Assume the definition is known. BEST, MOST, FIRST, or PRIMARY only when options really compete. Bold **NOT**, **EXCEPT**, **LEAST**.

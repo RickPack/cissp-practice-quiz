@@ -29,20 +29,20 @@
     "domain_name": "Security Operations",
     "subtopic": "Digital forensics",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "What is the purpose of a write blocker when imaging a suspect's hard drive?",
+    "type": "managerial_best_first_most",
+    "stem": "An examiner must copy a suspect's hard drive, using a workstation that mounts attached disks automatically. The original may be needed in court. What should the examiner do FIRST?",
     "options": {
-      "A": "To verify the drive's hash before imaging starts",
-      "B": "To bypass the drive's password so it can be read",
-      "C": "To recover deleted files during the copy",
-      "D": "To stop any writes to the source drive while it is read"
+      "A": "Calculate a hash of the drive from the workstation's desktop",
+      "B": "Attach the drive and copy its user folders to a secure share",
+      "C": "Open the drive and list the files that were changed recently",
+      "D": "Connect the drive through a hardware device that blocks writes to it"
     },
     "answer": "D",
-    "explanation": "A write blocker allows reads but blocks writes, so the original evidence is not changed during acquisition and its integrity can be shown in court.",
+    "explanation": "The workstation would mount the disk and could change timestamps or other data on the original. A write blocker lets the examiner read the drive while stopping those changes. Hashing shows whether the copy matches, but attaching the drive unprotected in order to hash it may already have altered it. Protect the original before reading, measuring, or copying it.",
     "distractor_rationales": {
-      "A": "Hashing is a separate step that proves the image matches. The blocker prevents changes to the source.",
-      "B": "A write blocker does not defeat passwords or encryption.",
-      "C": "Recovery is done later on the image, not by the blocker."
+      "A": "Hashing comes next. Attaching the drive without protection may change it before the hash is taken.",
+      "B": "Copying folders misses deleted data, and the unprotected connection may alter the original.",
+      "C": "Opening the drive can change it, and analysis belongs on a copy, not on the original."
     },
     "references_topic": "Write blockers",
     "version": "0.3"
@@ -53,20 +53,20 @@
     "domain_name": "Security Operations",
     "subtopic": "Logging and monitoring",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "What is the main purpose of monitoring egress traffic?",
+    "type": "managerial_best_first_most",
+    "stem": "A manufacturer filters inbound email and web traffic well, yet a partner reports that the company's design files are for sale online. Removable media is blocked, and no alert was raised. Which monitoring gap should the security team close FIRST?",
     "options": {
-      "A": "To spot data exfiltration and command-and-control traffic",
-      "B": "To block phishing emails before they reach users",
-      "C": "To measure bandwidth use for capacity planning",
-      "D": "To find vulnerable services exposed to the internet"
+      "A": "Connections from internal hosts to unfamiliar destinations",
+      "B": "Connection attempts from outside against the public web servers",
+      "C": "Bandwidth use on links between the company's own offices",
+      "D": "Failed logins on accounts in the product design department"
     },
     "answer": "A",
-    "explanation": "Egress monitoring watches traffic leaving the network, where data theft and malware callbacks show up.",
+    "explanation": "Files for sale mean that data left the network, and the controls described watch what comes in. Egress monitoring shows internal hosts sending data to unfamiliar destinations, including malware calling home. Failed logins might reveal password guessing, but a thief with working access causes none. When data has leaked, look first at the direction it traveled.",
     "distractor_rationales": {
-      "B": "Phishing filtering is inbound email security, not egress monitoring.",
-      "C": "Capacity planning is an operations use. Security monitors egress for exfiltration and C2.",
-      "D": "Exposed services are found by scanning inbound exposure, not by watching outbound traffic."
+      "B": "Watching the public servers covers more of the inbound side, which is already filtered. The files went out.",
+      "C": "Traffic between offices stays inside the company, and bandwidth totals would not show where files were sent.",
+      "D": "Failed logins point to password guessing. Someone with working access would copy the files without causing them."
     },
     "references_topic": "Egress monitoring",
     "version": "0.3"
@@ -125,20 +125,20 @@
     "domain_name": "Security Operations",
     "subtopic": "Foundational security operations",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "Which is an example of separation of duties?",
+    "type": "managerial_best_first_most",
+    "stem": "In a small finance team, one clerk adds new vendors, enters their invoices, and approves the payments. The company cannot hire more staff. Which change BEST reduces the risk of payments to a fake vendor?",
     "options": {
-      "A": "One administrator who holds both the backup and restore rights for every system",
-      "B": "An employee who rotates through several departments over the course of a year",
-      "C": "A single approver who signs off on all purchases regardless of amount",
-      "D": "One person requests a payment and a different person approves it"
+      "A": "Require the clerk to take a two-week vacation each year",
+      "B": "Require the clerk to record a reason for adding each vendor",
+      "C": "Have an accountant sample last year's payments for errors",
+      "D": "Have another employee release payments the clerk prepares"
     },
     "answer": "D",
-    "explanation": "Splitting a sensitive task between two people means fraud requires collusion.",
+    "explanation": "One person controls the whole payment, so one person can commit the fraud. Separation of duties splits the task: a second employee must release the payment, and a fake vendor would need two people to cooperate. Mandatory vacation may expose a fraud later, but it leaves the same clerk in control. Where one person can finish a risky task, split it.",
     "distractor_rationales": {
-      "A": "Holding both rights in one person is the opposite of separation.",
-      "B": "Rotating across departments is job rotation.",
-      "C": "A single approver concentrates control in one person."
+      "A": "Time away may expose a fraud afterward, but the clerk still controls the payment for the rest of the year.",
+      "B": "The clerk would write the reasons, so a dishonest clerk could simply invent them.",
+      "C": "A sample of last year's payments may find an old fraud, but it does not stop the next one."
     },
     "references_topic": "Separation of duties",
     "version": "0.3"
@@ -197,20 +197,20 @@
     "domain_name": "Security Operations",
     "subtopic": "Detective and preventive controls",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "What is the main purpose of a honeypot?",
+    "type": "application",
+    "stem": "A security team suspects that intruders are exploring the internal network. Its analysts are overwhelmed by alerts from production servers, where hostile and normal activity look alike. Which addition would give them the clearest warning?",
     "options": {
-      "A": "To detect insiders by tracking all employee logins",
-      "B": "To slow attackers by limiting their connection speeds",
-      "C": "To lure attackers so their activity can be observed",
-      "D": "To test the firewall rules with simulated attacks"
+      "A": "Sensors that alert on each login to the production servers",
+      "B": "A tarpit that slows repeat connections to production servers",
+      "C": "A decoy server that no employee has a reason to use",
+      "D": "A scanner that reports weak settings on internal servers"
     },
     "answer": "C",
-    "explanation": "A honeypot is a decoy with no legitimate use, so any interaction with it is suspicious and reveals attacker techniques.",
+    "explanation": "Hostile and normal activity look alike on production servers, so more alerts there add noise. A honeypot has no legitimate users, so a connection to it is suspicious by itself and shows how the intruder works. A tarpit slows connections but does not separate intruders from staff. To cut false alarms, watch something that nobody should touch.",
     "distractor_rationales": {
-      "A": "Login tracking is user monitoring. A honeypot is a decoy that attracts attackers.",
-      "B": "Slowing connections is a tarpit, a related but different technique.",
-      "D": "Firewall testing uses scanners or simulation tools, not decoys."
+      "A": "Alerts on each login would bury the analysts further, because staff log in to these servers every day.",
+      "B": "A tarpit slows connections, but it does not tell the analysts which ones are hostile.",
+      "D": "A scanner lists weaknesses that an intruder might use. It does not show that one is present."
     },
     "references_topic": "Honeypots",
     "version": "0.3"
@@ -341,20 +341,20 @@
     "domain_name": "Security Operations",
     "subtopic": "Configuration management",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "What is the main role of a configuration management database (CMDB)?",
+    "type": "managerial_best_first_most",
+    "stem": "A team plans to retire an old server on Friday. Nobody is certain which applications still rely on it, and a surprise outage would stop order processing. What should the team consult FIRST?",
     "options": {
-      "A": "To record configuration items and their relationships",
-      "B": "To store the approved security baseline settings only",
-      "C": "To track software licenses and renewal dates",
-      "D": "To collect and correlate security events from across the enterprise in real time"
+      "A": "The configuration management database, for items linked to the server",
+      "B": "The security baseline, for settings approved for that server type",
+      "C": "The software license register, for products on that server",
+      "D": "The event monitoring platform, for alerts about that server"
     },
     "answer": "A",
-    "explanation": "A CMDB tracks configuration items and how they depend on each other, so the impact of changes and incidents can be understood.",
+    "explanation": "The missing fact is what depends on the server. A configuration management database (CMDB) records configuration items and the links between them, so the team can see which applications would break. A license register shows what is installed on the server, not what relies on it. Before changing or retiring something, check its dependencies.",
     "distractor_rationales": {
-      "B": "Baselines may be referenced, but a CMDB records configuration items and how they relate.",
-      "C": "License tracking is software asset management, not the CMDB's main role.",
-      "D": "Event correlation is a SIEM function."
+      "B": "A baseline says how the server should be set up. It does not say which applications use it.",
+      "C": "The register shows what is installed on the server, not which other systems depend on it.",
+      "D": "Alerts show problems on the server. An application that uses it quietly would not appear."
     },
     "references_topic": "Configuration management database",
     "version": "0.3"
@@ -509,20 +509,20 @@
     "domain_name": "Security Operations",
     "subtopic": "Backup and recovery strategies",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "Which backup type copies only the data changed since the last backup of any kind and clears the archive bit?",
+    "type": "application",
+    "stem": "A company takes a full backup each Sunday. Its 40-minute weeknight window must produce a copy that survives a disk array failure, and copying one day's new files takes 30 minutes. A slower restore is acceptable. Which weeknight backup keeps fitting?",
     "options": {
-      "A": "Full backup of every file on the volume",
-      "B": "Differential backup since the last full backup",
-      "C": "Mirror copy that is synchronized continuously",
-      "D": "Incremental"
+      "A": "A full backup of the server to a second tape drive",
+      "B": "A differential backup based on the last full backup on Sunday",
+      "C": "A snapshot of the volume on the same disk array",
+      "D": "An incremental backup based on the previous night's job"
     },
     "answer": "D",
-    "explanation": "An incremental backup copies files changed since the last full or incremental backup and resets the archive bit, making backups fast but restores longer.",
+    "explanation": "One day's files take 30 of the 40 minutes. An incremental backup copies what is new since the last backup, so each night stays near 30. A differential copies what is new since Sunday, so Tuesday already needs about 60. The price is a slower restore, which is acceptable here. For a short window choose incremental; for a quicker restore, differential.",
     "distractor_rationales": {
-      "A": "A full backup copies every file and clears the archive bit, so it does not capture only the data changed since the last backup.",
-      "B": "A differential copies changes since the last full backup and does not clear the archive bit.",
-      "C": "A mirror is a continuous copy, not a backup type defined by the archive bit."
+      "A": "A full backup copies old files as well as new ones, so it takes far longer than one day's files.",
+      "B": "A differential grows each night. By Tuesday it holds two days of files and needs about 60 minutes.",
+      "C": "A snapshot is quick, but it sits on the same array and is lost if that array fails."
     },
     "references_topic": "Incremental backups",
     "version": "0.3"
