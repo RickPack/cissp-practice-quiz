@@ -5,14 +5,14 @@ import { GLOSSARY, ENTRY_COUNT, TERM_RE, glossaryFor } from '../lib/glossary.js'
 import { loadJSON } from './fixtures.mjs';
 
 const bank = loadJSON('data/manifest.json').batches.flatMap((b) => loadJSON(`data/${b.file}`));
-const texts = (q) => [q.explanation, ...Object.values(q.distractor_rationales)];
+const texts = (q) => [q.stem, ...Object.values(q.options), q.explanation, ...Object.values(q.distractor_rationales)];
 
 // Words in capitals or mixed case that need no entry: everyday terms, names, and emphasis.
-const PLAIN = new Set(('HR ID OS CEO DVD QR USB GPS CO2 II DevOps DevSecOps LaPadula CycloneDX OpenAPI OpenID HttpOnly SameSite STARTTLS DIGEST ' +
-  'BEST MOST FIRST NOT LEAST PRIMARY NEXT MAIN ONLY ALL TRUE FALSE GREATEST LAST EXCEPT NO AND OR IS IT IN TO').split(' '));
+const PLAIN = new Set(('HR ID OS CEO DVD QR USB GPS CO2 II DevOps DevSecOps LaPadula CycloneDX OpenAPI OpenID HttpOnly SameSite STARTTLS DIGEST MITRE BitLocker NetFlow GraphQL TXT HQ ' +
+  'BEST MOST FIRST NOT LEAST PRIMARY NEXT MAIN ONLY ALL TRUE FALSE GREATEST LAST EXCEPT HIGHEST MAXIMUM STRONGEST REQUIRED PRIMARILY EARLY BEFORE ENTITY NO AND OR IS IT IN TO').split(' '));
 const CAPS = /(?<![A-Za-z0-9])(?=[A-Za-z0-9]*[A-Z][A-Za-z0-9]*[A-Z])[A-Za-z][A-Za-z0-9]{1,8}(?![A-Za-z0-9])/g;
 
-test('every abbreviation in the CISSP explanations is in the glossary', () => {
+test('every abbreviation in the CISSP questions, options, and explanations is in the glossary', () => {
   const missing = new Map();
   for (const q of bank) {
     for (const t of texts(q)) {
@@ -41,6 +41,13 @@ test('the RPO explanation that prompted this now says what RPO is', () => {
   assert.deepEqual(glossaryFor([q.explanation], q.domain), [
     { abbr: 'RPO', name: 'Recovery Point Objective', meaning: 'The most data, measured in time, that can be lost.' },
   ]);
+});
+
+test('an abbreviation used only in an answer option is explained too', () => {
+  const q = bank.find((x) => x.id === 'D3-0053');
+  assert.ok(Object.values(q.options).some((t) => t.includes('UEFI')) && !q.explanation.includes('UEFI'));
+  assert.ok(glossaryFor(Object.values(q.options), q.domain).some((g) => g.name === 'Unified Extensible Firmware Interface'));
+  assert.match(readFileSync(new URL('../app.js', import.meta.url), 'utf8'), /glossaryFor\(\[q\.stem, \.\.\.Object\.values\(q\.options\), \.\.\.texts\]/);
 });
 
 const names = (text, domain = 1) => glossaryFor([text], domain).map((g) => g.name);

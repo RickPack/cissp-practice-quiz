@@ -61,7 +61,7 @@ The footer of every screen shows the app version and build, for example "App ver
 
 ### Glossary
 
-Under each CISSP explanation, the abbreviations it uses are spelled out with a short meaning, for example "RPO: Recovery Point Objective. The most data, measured in time, that can be lost." It appears wherever an explanation does (feedback, the report's question review, and commute mode on screen) and never before a question is answered. The entries are in `lib/glossary.js`; a test fails if an explanation uses an abbreviation that is missing. MAC and SP mean different things in different domains, so their entries depend on the domain.
+Under each CISSP explanation, the abbreviations used in the question, its options, and the explanation are spelled out with a short meaning, for example "RPO: Recovery Point Objective. The most data, measured in time, that can be lost." It appears wherever an explanation does (feedback, the report's question review, and commute mode on screen) and never before a question is answered. The entries are in `lib/glossary.js`; a test fails if a question, option, or explanation uses an abbreviation that is missing. MAC and SP mean different things in different domains, so their entries depend on the domain.
 
 ### Quick Sprint and daily streak
 
@@ -290,7 +290,7 @@ lib/rich-text.js                 **bold** and `code` runs for question text, wit
 lib/offline.js                   offline status and updates, page side (service worker injectable)
 lib/store.js                     list of saved keys, upgrades of older data, and progress export and import (no DOM)
 lib/streak.js                    daily streak (no DOM)
-lib/glossary.js                  abbreviations spelled out under explanations (no DOM)
+lib/glossary.js                  abbreviations in questions and explanations, spelled out after answering (no DOM)
 lib/version.js                   app version shown in the footer
 lib/voice-log.js                 what the microphone did, for problem reports (no DOM)
 sw.js                            offline cache (service worker)
