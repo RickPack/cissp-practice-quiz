@@ -110,7 +110,7 @@
     },
     {
       "unit": "D8",
-      "status": "done, waiting for merge",
+      "status": "done",
       "branch": "claude/full-pass-d8",
       "scope": "95 evaluated: 10 REWRITE, 11 LIGHT FIX, 74 LEAVE",
       "bank_version": "2.0",
@@ -365,5 +365,42 @@
     "rewrite": "only questions with throwaway wrong answers; at most about 10 per domain, worst first",
     "not_a_reason_to_rewrite": "a model can guess the answer from the options",
     "tests": "question showing: still 90% on both readers for every changed question. Options only: for information, no target or ceiling. Gates unchanged."
+  },
+  "recall_upgrade": {
+    "goal": "turn the most useful untouched knowledge questions into short scenarios, up to about 15 per domain",
+    "setup": "done",
+    "domain_order": [
+      "D7",
+      "D5",
+      "D4",
+      "D6",
+      "D3",
+      "D8",
+      "D1",
+      "D2"
+    ],
+    "domain_order_note": "default; reorder by misses when a progress export is available",
+    "units": [],
+    "flagged_to_drill": [
+      "D1-0039",
+      "D1-0111",
+      "D1-0120",
+      "D2-0035",
+      "D2-0036",
+      "D2-0096",
+      "D4-0023",
+      "D4-0024",
+      "D4-0047",
+      "D5-0030",
+      "D5-0051",
+      "D5-0052",
+      "D5-0111",
+      "D6-0046",
+      "D7-0057",
+      "D8-0064",
+      "D8-0068",
+      "D8-0074"
+    ],
+    "flagged_drilled": []
   }
 }
