@@ -405,6 +405,13 @@
         "result": {
           "question_showing": "strong Claude model 15 of 15, Gemini Flash 15 of 15, no ties; 3 reworded and retested, 3 of 3 on both"
         }
+      },
+      {
+        "unit": "D5",
+        "status": "blind checks pending",
+        "branch": "claude/recall-d5",
+        "scope": "25 reviewed: 15 PROMOTE, 10 KEEP",
+        "bank_version": "2.2"
       }
     ],
     "flagged_to_drill": [

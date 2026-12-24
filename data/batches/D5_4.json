@@ -53,20 +53,20 @@
     "domain_name": "Identity and Access Management",
     "subtopic": "Session management",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "Which property is MOST important for a web session identifier?",
+    "type": "application",
+    "stem": "After collecting 50 session identifiers from a web application, testers can predict the next ones and take over other users' sessions. The cookies already have the Secure and HttpOnly attributes. Which change fixes the cause?",
     "options": {
-      "A": "It should be derived from the user's ID and login time",
-      "B": "It should be encrypted with the server's private key",
-      "C": "It should be long and come from a secure random generator",
-      "D": "It should live in a cookie that page scripts are able to read"
+      "A": "Hash the user name and sign-in time to build identifiers",
+      "B": "Issue a new identifier to the user after each sign-in",
+      "C": "Generate identifiers with a cryptographically strong random source",
+      "D": "Shorten the idle timeout applied to each user's session"
     },
     "answer": "C",
-    "explanation": "A session ID must be unpredictable so attackers cannot guess or calculate valid ones. Length and a cryptographically secure random source provide that.",
+    "explanation": "The testers can predict identifiers, so the fault is in how they are made. Long values from a cryptographically strong random source leave no pattern to follow. Hashing the name and time looks random, but an attacker who knows the recipe can repeat it. If a secret can be guessed, fix how it is generated before adding other protections.",
     "distractor_rationales": {
-      "A": "Values derived from known data can be predicted. Identifiers must come from a secure random source.",
-      "B": "Encryption does not stop a predictable or stolen identifier being used. Randomness and length matter.",
-      "D": "Script-readable cookies are exposed to cross-site scripting."
+      "A": "The result looks random, but an attacker who knows a user's name and sign-in time can compute it.",
+      "B": "This stops session fixation. The new identifier would be as predictable as the old one.",
+      "D": "A shorter timeout leaves less time to use a guessed identifier, but it can still be guessed."
     },
     "references_topic": "Strong session identifiers",
     "version": "0.4"
@@ -149,20 +149,20 @@
     "domain_name": "Identity and Access Management",
     "subtopic": "Provisioning lifecycle",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "Which system should normally be the authoritative source that triggers joiner, mover, and leaver account changes?",
+    "type": "application",
+    "stem": "Accounts of former employees stay active for weeks, because managers forget to open a help desk ticket when someone leaves. The company wants account changes to start automatically for joiners, movers, and leavers. What should trigger them?",
     "options": {
-      "A": "The help desk ticketing system where users request access",
-      "B": "Each application's own local user database",
-      "C": "The HR system of record",
-      "D": "The directory service where the accounts are created"
+      "A": "Ticket reminders sent to managers at each month end",
+      "B": "Inactivity flags raised by each connected application",
+      "C": "Status updates in the human resources system of record",
+      "D": "New entries that appear in the company's directory service"
     },
     "answer": "C",
-    "explanation": "The HR system knows when people are hired, change roles, or leave, so automated provisioning driven by it keeps accounts aligned with employment status.",
+    "explanation": "Human resources records a hire, transfer, or departure as part of its own work, so its system knows first. Feeding those updates to the provisioning system starts the change without waiting for a manager. The directory holds the accounts, but it learns of a departure when someone tells it. Trigger identity changes from the system where the event is first recorded.",
     "distractor_rationales": {
-      "A": "Tickets capture requests, not authoritative employment status.",
-      "B": "Local databases are what provisioning should update, not the source.",
-      "D": "The directory holds accounts, but employment events originate in HR, which should drive changes."
+      "A": "Reminders still depend on managers acting, and a leaver could keep access until the end of the month.",
+      "B": "An unused account is noticed long after the person leaves, and an account still in use is not noticed.",
+      "D": "The directory is where the change should land. It does not know that a person has moved or left."
     },
     "references_topic": "Authoritative source for lifecycle events",
     "version": "0.4"

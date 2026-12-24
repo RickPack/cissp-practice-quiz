@@ -1,6 +1,6 @@
 # Question bank validation report
 
-Bank v2.1: 1000 questions in 40 batch files.
+Bank v2.2: 1000 questions in 40 batch files.
 
 ## Result: PASS
 
@@ -31,12 +31,12 @@ Informational only; shortfalls are not failures.
 | D2 | 29 | 31 | 40 | 40% |
 | D3 | 41 | 38 | 51 | 39% |
 | D4 | 42 | 39 | 49 | 38% |
-| D5 | 40 | 37 | 53 | 41% |
+| D5 | 25 | 46 | 59 | 45% |
 | D6 | 38 | 36 | 46 | 38% |
 | D7 | 27 | 38 | 65 | 50% |
 | D8 | 30 | 29 | 41 | 41% |
 
-Overall managerial share: 40.9% (target at least 35%).
+Overall managerial share: 41.5% (target at least 35%).
 
 ## Answer-letter distribution
 
@@ -48,8 +48,8 @@ Allowed range 20%-30% per letter (checked).
 
 ## Length bias
 
-Correct answer is the longest option (ties count) in 274/1000 questions (27%); warning above 35%, and below 15% once the bank has 200 questions.
-Correct answer is the shortest option in 235/1000 (24%).
+Correct answer is the longest option (ties count) in 278/1000 questions (28%); warning above 35%, and below 15% once the bank has 200 questions.
+Correct answer is the shortest option in 236/1000 (24%).
 
 | Domain | Longest | Shortest |
 |---|---|---|
@@ -57,7 +57,7 @@ Correct answer is the shortest option in 235/1000 (24%).
 | D2 | 28/100 (28%) | 23/100 (23%) |
 | D3 | 36/130 (28%) | 29/130 (22%) |
 | D4 | 40/130 (31%) | 30/130 (23%) |
-| D5 | 32/130 (25%) | 21/130 (16%) |
+| D5 | 36/130 (28%) | 22/130 (17%) |
 | D6 | 30/120 (25%) | 36/120 (30%) |
 | D7 | 33/130 (25%) | 25/130 (19%) |
 | D8 | 30/100 (30%) | 26/100 (26%) |
@@ -66,16 +66,16 @@ Correct answer is the shortest option in 235/1000 (24%).
 
 Pairs above 0.85 fail validation. Top pairs at or above 0.50:
 
-- D5-0011 / D5-0098: 0.82
 - D1-0042 / D1-0093: 0.78
 - D1-0010 / D1-0039: 0.70
 - D6-0006 / D6-0036: 0.69
 - D4-0005 / D4-0044: 0.68
 - D3-0045 / D3-0059: 0.62
-- D5-0041 / D4-0069: 0.59
-- D4-0093 / D5-0085: 0.57
 - D4-0052 / D1-0100: 0.57
+- D4-0093 / D5-0085: 0.57
 - D7-0049 / D7-0102: 0.54
+- D6-0043 / D6-0074: 0.53
+- D2-0072 / D2-0087: 0.52
 
 ## Subtopic coverage
 

@@ -5,20 +5,20 @@
     "domain_name": "Identity and Access Management",
     "subtopic": "Identification and authentication",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "Which activity is an example of accounting in the AAA framework?",
+    "type": "application",
+    "stem": "A router's settings were changed overnight. The access server shows which four engineers signed in and what each was permitted to do, but nobody can tell who made the change. What should be added?",
     "options": {
-      "A": "Checking a user's password against the directory",
-      "B": "Granting a user read access to a shared folder",
-      "C": "Asking a user to type a username at the login screen",
-      "D": "Recording the commands a user runs for later review"
+      "A": "A second sign-in factor for the engineers",
+      "B": "A narrower set of permitted commands for each engineer",
+      "C": "A separate admin account for each engineer",
+      "D": "A record of the commands each engineer enters"
     },
     "answer": "D",
-    "explanation": "Accounting tracks what an authenticated user does, such as logging commands and session times, so actions can be reviewed and attributed.",
+    "explanation": "Authentication shows who signed in, and authorization shows what they were allowed to do. Neither shows what was done, which is the job of accounting. Recording each engineer's commands would tie the change to one person. Narrower permissions might prevent some changes, but the next one would still be unexplained. Ask which is missing: who, what was allowed, or what was done.",
     "distractor_rationales": {
-      "A": "Checking a password is authentication.",
-      "B": "Granting read access is authorization.",
-      "C": "Entering a username is identification."
+      "A": "A second factor makes the sign-in stronger. It does not show what an engineer did afterward.",
+      "B": "Fewer permitted commands may prevent some changes, but a permitted change still could not be traced.",
+      "C": "The log already tells the four engineers apart. What is missing is what each one did."
     },
     "references_topic": "Accounting in AAA",
     "version": "0.3"
@@ -29,20 +29,20 @@
     "domain_name": "Identity and Access Management",
     "subtopic": "Multi-factor and passwordless authentication",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "When a user registers a passkey with a website, what does the user's device keep?",
+    "type": "application",
+    "stem": "A shopping site replaced passwords with passkeys. Attackers later steal its whole credential database and plan to sign in as its customers. What stops them from using the stolen data?",
     "options": {
-      "A": "A private key for that site, while the site stores only the matching public key",
-      "B": "The user's password in encrypted form, which is synced to the website's server at each login",
-      "C": "A copy of the user's fingerprint image, which is sent to the website at every sign-in",
-      "D": "A list of one-time codes that the website texts to the user in advance"
+      "A": "The private keys stay on the customers' own devices",
+      "B": "The stolen keys are encrypted with each customer's password",
+      "C": "The site texts a one-time code to the customer at each sign-in",
+      "D": "The stolen fingerprints had been hashed with a salt"
     },
     "answer": "A",
-    "explanation": "A passkey is a FIDO2 key pair. The private key stays with the user's authenticator and signs a challenge from the site, which verifies it with the public key. A biometric or PIN only unlocks the key locally.",
+    "explanation": "A passkey is a key pair. The site stores the public key, which can check a signature but cannot create one. The private key stays with the customer, so the stolen database holds nothing that can sign in. A texted code is a separate method that passkeys do not use. Ask what a breached server holds: with passkeys, it holds no reusable secret.",
     "distractor_rationales": {
-      "B": "Passkeys involve no password at all, which is the point of passwordless sign-in.",
-      "C": "Biometric data stays on the device and only unlocks the private key.",
-      "D": "Texted codes are SMS one-time passwords, not passkeys."
+      "B": "Passkeys replace the password, and the site holds public keys, which do not need to be kept secret.",
+      "C": "Texted codes are a separate sign-in method. A passkey signs a challenge instead.",
+      "D": "A fingerprint unlocks the passkey on the device. The site never receives it, so it was not in the database."
     },
     "references_topic": "Passkey key pairs",
     "version": "0.3"
@@ -197,20 +197,20 @@
     "domain_name": "Identity and Access Management",
     "subtopic": "Federation and SSO",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "What does OAuth 2.0 primarily provide?",
+    "type": "managerial_best_first_most",
+    "stem": "A photo-printing service needs to read one album from a customer's cloud storage account. The customer will not share the account password and wants to be able to withdraw access later. Which approach fits BEST?",
     "options": {
-      "A": "A signed identity assertion that proves who the user is to a relying party website",
-      "B": "A directory for storing user accounts and group memberships",
-      "C": "A ticket-granting service for authentication in a Windows domain",
-      "D": "Delegated authorization so an app can access resources on a user's behalf"
+      "A": "LDAP lookups of the customer's entry in the storage directory",
+      "B": "SAML single sign-on from the storage provider to the service",
+      "C": "A Kerberos service ticket issued by the storage provider",
+      "D": "OAuth 2.0 delegation with a narrow read scope"
     },
     "answer": "D",
-    "explanation": "OAuth 2.0 is an authorization framework. It lets a user grant a client limited access to resources through access tokens without sharing the user's password.",
+    "explanation": "The service needs limited access, not proof of who the customer is. OAuth 2.0 lets the customer approve a narrow scope, gives the service a token instead of the password, and lets the customer revoke it. SAML single sign-on would identify the customer without opening the album. Access on someone's behalf points to OAuth; identity points to SAML or OpenID Connect.",
     "distractor_rationales": {
-      "A": "Identity assertions come from SAML or from OpenID Connect built on top of OAuth.",
-      "B": "Storing accounts and groups is the job of a directory service.",
-      "C": "Ticket-granting is a Kerberos function."
+      "A": "A directory lookup returns details about the account. It does not let the customer approve access to an album.",
+      "B": "Single sign-on tells the service who the customer is. It does not grant access to stored photos.",
+      "C": "Kerberos tickets work inside a managed domain, not between a customer's cloud account and an outside service."
     },
     "references_topic": "OAuth 2.0 delegated authorization",
     "version": "0.3"
