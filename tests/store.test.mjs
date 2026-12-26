@@ -38,17 +38,19 @@ const filled = () => ({
   'cissp-diagnostic:speech': JSON.stringify({ voiceURI: 'Sam', rate: 1.25, volume: 0.5 }),
   'cissp-diagnostic:track': 'python',
 });
-// Keys added since: the sprint slots and the streak.
+// Keys added since: the sprint slots, the streak, and the running totals.
 const sprint = () => ({ ...session(), mode: 'sprint', items: session().items.slice(0, 10) });
 const current = () => ({
   ...filled(),
   'cissp-diagnostic:sprint': JSON.stringify(sprint()),
   'cissp-diagnostic:python:sprint': JSON.stringify(sprint()),
   'cissp-diagnostic:streak': JSON.stringify({ last: '2026-12-22', count: 4, best: 9 }),
+  'cissp-diagnostic:totals': JSON.stringify({ 'D1-0001': { ok: true, at: '2026-12-20T10:00:00.000Z' } }),
+  'cissp-diagnostic:python:totals': JSON.stringify({ 'P1-0001': { ok: false, at: '2026-12-20T10:00:00.000Z' } }),
 });
 const wrap = (data, extra = {}) => JSON.stringify({ format: BACKUP_FORMAT, version: STORE_VERSION, data, ...extra });
 
-test('the saved keys are the ones earlier versions used, plus the sprint slots and the streak', () => {
+test('the saved keys are the ones earlier versions used, plus the sprint slots, the streak, and the totals', () => {
   assert.deepEqual(Object.keys(KEYS).sort(), Object.keys(current()).sort());
 });
 
@@ -202,8 +204,8 @@ test('the summary says what a backup holds', () => {
   ]);
   assert.deepEqual(summarise({}), []);
   assert.deepEqual(summarise(collect(memory(current())), '2026-12-23'), [
-    'CISSP: 2 review cards, an unfinished session (1 of 20 answered), an unfinished sprint (1 of 10 answered)',
-    'Python: 1 review card, a finished report (1 of 20 answered), an unfinished sprint (1 of 10 answered)',
+    'CISSP: 2 review cards, domain totals from 1 question, an unfinished session (1 of 20 answered), an unfinished sprint (1 of 10 answered)',
+    'Python: 1 review card, topic totals from 1 question, a finished report (1 of 20 answered), an unfinished sprint (1 of 10 answered)',
     'Streak: 4 days',
   ]);
 });

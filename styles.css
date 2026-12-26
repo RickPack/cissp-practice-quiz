@@ -269,6 +269,14 @@ dialog h2 { margin-top: 0; }
 .data-table tbody tr:last-child td { border-bottom: 0; }
 .data-table thead th { font-weight: 650; color: var(--text-2); white-space: nowrap; }
 .data-table tbody th { font-weight: 600; min-width: 11rem; }
+.totals-table tbody th { min-width: 0; overflow-wrap: normal; word-break: normal; }
+@media (max-width: 480px) {
+  .totals-table { font-size: .85rem; }
+  .totals-table th, .totals-table td { padding: 8px 6px; }
+  .totals-table thead th.num { white-space: normal; overflow-wrap: normal; word-break: normal; }
+  .totals-pct { display: block; }
+}
+#totals-block .table-scroll, #totals-card .table-scroll { margin: .75rem 0; }
 
 .status { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; }
 .status-icon { font-size: 1rem; line-height: 1; }

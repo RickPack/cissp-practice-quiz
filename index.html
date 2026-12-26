@@ -68,6 +68,22 @@
         </div>
       </div>
 
+      <div id="totals-card" class="card" hidden>
+        <h2 id="totals-card-title">Your domain totals</h2>
+        <p id="totals-card-text"></p>
+        <details>
+          <summary id="totals-card-summary">Show each domain</summary>
+          <div class="table-scroll">
+            <table class="data-table totals-table" id="totals-card-table">
+              <caption class="sr-only">Totals across sessions</caption>
+              <thead><tr><th scope="col" class="totals-unit">Domain</th><th scope="col" class="num">Correct</th><th scope="col">Status</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+        <p class="hint">Finished sprints and practice exams add up here. Review-deck and commute answers do not count. Stored only in this browser.</p>
+      </div>
+
       <div id="deck-card" class="card" hidden>
         <h2>Review deck</h2>
         <p id="deck-due" class="deck-due" hidden></p>
@@ -83,7 +99,7 @@
 
       <div id="sprint-card" class="card">
         <h2>Quick Sprint</h2>
-        <p class="hint">10 questions, with the answer and explanation after each one. Your first answer counts, and misses go to your review deck. Your practice exam is not touched.</p>
+        <p class="hint">10 questions, with the answer and explanation after each one. Your first answer counts, and misses go to your review deck. A finished sprint counts toward your <span id="sprint-unit">domain</span> totals. Your practice exam is not touched.</p>
         <p id="sprint-text" hidden></p>
         <div class="actions">
           <button type="button" class="btn btn-primary" id="sprint-resume" hidden>Resume sprint</button>
@@ -123,7 +139,7 @@
 
       <div id="backup-card" class="card">
         <h2>Back up or move your progress</h2>
-        <p class="hint">Covers your review decks, your saved session or last report, your streak, and your settings. On iPhone, the Home Screen app and Safari keep separate progress: copy it in one, then paste it in the other.</p>
+        <p class="hint">Covers your review decks, your domain totals, your saved session or last report, your streak, and your settings. On iPhone, the Home Screen app and Safari keep separate progress: copy it in one, then paste it in the other.</p>
         <div class="actions">
           <button type="button" class="btn" id="copy-progress">Copy progress</button>
           <button type="button" class="btn" id="export-progress">Export progress</button>
@@ -242,11 +258,23 @@
       <div class="tiles" id="score-tiles"></div>
       <p id="deck-line" class="deck-line" role="status" hidden></p>
 
-      <h2 id="results-by-unit">Results by domain</h2>
+      <div id="totals-block" hidden>
+        <h2 id="totals-title">Your domain totals, all sessions</h2>
+        <div class="notice notice-plain" id="totals-text"></div>
+        <div class="table-scroll">
+          <table class="data-table totals-table" id="totals-table">
+            <caption class="sr-only">Totals across sessions</caption>
+            <thead><tr><th scope="col" class="totals-unit">Domain</th><th scope="col" class="num">Correct</th><th scope="col">Status</th><th scope="col" class="num">95% interval</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2 id="results-by-unit">This session by domain</h2>
       <div class="notice notice-plain" id="rule-text"></div>
       <div class="table-scroll">
         <table class="data-table" id="domain-table">
-          <caption class="sr-only" id="domain-table-caption">Results by domain</caption>
+          <caption class="sr-only" id="domain-table-caption">This session by domain</caption>
           <thead><tr><th scope="col" id="unit-col">Domain</th><th scope="col" class="num">Answered</th><th scope="col" class="num">Correct</th><th scope="col" class="num">95% interval</th><th scope="col" class="num">Weighted</th><th scope="col">Status</th></tr></thead>
           <tbody></tbody>
         </table>
@@ -254,7 +282,7 @@
 
       <figure class="viz" id="domain-chart">
         <figcaption>
-          <span class="viz-title" id="domain-chart-title">Percent correct by domain</span>
+          <span class="viz-title" id="domain-chart-title">This session: percent correct by domain</span>
           <span class="viz-sub">Bars show percent correct. Whiskers show the 95% interval. The vertical line marks the 70% target.</span>
         </figcaption>
       </figure>
@@ -275,6 +303,7 @@
       <p id="type-hint" class="type-hint" hidden></p>
 
       <h2>Where to focus</h2>
+      <p id="guidance-totals" hidden></p>
       <div id="guidance"></div>
 
       <div id="unanswered-block" hidden>

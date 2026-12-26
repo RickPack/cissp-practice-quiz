@@ -35,7 +35,7 @@ Results are for study planning only. They do not predict your result on the real
 
 ### Progress backup
 
-- **Covers** both review decks, the saved session or last report of each bank, unfinished sprints, your streak, your settings, and the chosen bank. It holds question IDs, answers, and dates, never question text.
+- **Covers** both review decks, both sets of domain totals, the saved session or last report of each bank, unfinished sprints, your streak, your settings, and the chosen bank. It holds question IDs, answers, results, and dates, never question text.
 - **Copy progress / Import pasted progress** is the quickest way to move between Safari and the Home Screen app. **Export progress** opens the share sheet on a phone or tablet and downloads a `.json` file elsewhere; **Import from file** reads it back.
 - **Importing** first shows what the backup holds and what is on this device, then asks. It replaces only what the backup holds. Every value is checked, unknown data is ignored, and if a write fails the old data is put back.
 - Nothing is sent to this site. A shared file goes only where you send it.
@@ -68,6 +68,15 @@ Under each CISSP explanation, the abbreviations used in the question, its option
 - **Quick Sprint** is 10 questions with feedback on. The first answer to each question locks, so a miss always reaches the review deck. There are no lives or lockouts.
 - **Separate from the practice exam:** a sprint has its own saved slot, leaves out the questions of an unfinished exam, and does not change the exam's feedback setting. Its report is shown once and does not replace your last report.
 - **Streak:** one answered question in any mode, in either bank, counts the day. Skipped commute questions do not. Days are local calendar dates, so daylight saving and late nights do not break a run, and flying west does not count a day twice.
+
+### Domain totals across sessions
+
+A 10-question sprint gives one or two answers per domain, too few to judge alone, so answers add up from one session to the next.
+
+- **What counts:** every answered question in a finished sprint, practice exam, or focused retake. Each question counts once, by its latest answer. Review-deck sessions and commute mode do not count, because they mostly repeat questions you missed.
+- **Where it shows:** the start screen has a totals card, and every report shows the totals above its own results. Both use the report's labels: a domain needs 4 answers for a status.
+- **Starting point:** if the last practice-exam report was still saved when this feature arrived, it is counted. Earlier sessions were never kept.
+- **Privacy:** stored only in this browser (localStorage key `cissp-diagnostic:totals`): question IDs, right or wrong, and dates. The Python bank keeps its own totals.
 
 ### Spaced review deck
 
@@ -290,6 +299,7 @@ lib/rich-text.js                 **bold** and `code` runs for question text, wit
 lib/offline.js                   offline status and updates, page side (service worker injectable)
 lib/store.js                     list of saved keys, upgrades of older data, and progress export and import (no DOM)
 lib/streak.js                    daily streak (no DOM)
+lib/totals.js                    running domain totals across sessions (no DOM)
 lib/glossary.js                  abbreviations in questions and explanations, spelled out after answering (no DOM)
 lib/version.js                   app version shown in the footer
 lib/voice-log.js                 what the microphone did, for problem reports (no DOM)
