@@ -273,7 +273,7 @@ dialog h2 { margin-top: 0; }
 @media (max-width: 480px) {
   .totals-table { font-size: .85rem; }
   .totals-table th, .totals-table td { padding: 8px 6px; }
-  .totals-table thead th.num { white-space: normal; }
+  .totals-table thead th.num { white-space: normal; overflow-wrap: normal; word-break: normal; }
   .totals-pct { display: block; }
 }
 #totals-block .table-scroll, #totals-card .table-scroll { margin: .75rem 0; }
