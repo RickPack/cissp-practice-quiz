@@ -33,6 +33,7 @@ const SHELL = [
   'lib/offline.js',
   'lib/store.js',
   'lib/streak.js',
+  'lib/totals.js',
   'lib/glossary.js',
   'lib/version.js',
   'lib/voice-log.js',

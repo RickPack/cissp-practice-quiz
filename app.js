@@ -13,7 +13,8 @@ import {
 } from './lib/review-deck.js';
 import { createCommute } from './lib/commute.js';
 import { createMediaKeys, isSupported as mediaKeysSupported } from './lib/media-keys.js';
-import { TRACKS, loadTrack, saveTrack, sanitizeTrack, trackKeys, sprintKey, unitLabel } from './lib/tracks.js';
+import { loadTotals, saveTotals, addSession, scoreTotals } from './lib/totals.js';
+import { TRACKS, loadTrack, saveTrack, sanitizeTrack, trackKeys, sprintKey, totalsKey, unitLabel } from './lib/tracks.js';
 import { inlineRuns } from './lib/rich-text.js';
 import { glossaryFor } from './lib/glossary.js';
 import { createOffline, offlineLine } from './lib/offline.js';
@@ -22,7 +23,7 @@ import { loadStreak, saveStreak, recordDay, streakLine } from './lib/streak.js';
 
 const $ = (id) => document.getElementById(id);
 
-const state = { track: 'cissp', bank: [], lookup: new Map(), taxonomy: null, bankVersion: '?', session: null, report: null, deckSummary: null };
+const state = { track: 'cissp', bank: [], lookup: new Map(), taxonomy: null, bankVersion: '?', session: null, report: null, deckSummary: null, totals: {} };
 
 const track = () => TRACKS[state.track];
 
@@ -153,6 +154,9 @@ async function loadBank() {
   state.lookup = new Map(bank.map((q) => [q.id, q]));
   state.bankVersion = String(manifest.bank_version);
   $('bank-info').textContent = `Bank v${state.bankVersion}, ${bank.length} questions`;
+  // The last report may predate the totals, or have come from a backup. Adding it twice changes nothing.
+  state.totals = loadTotals(browserStorage(), totalsKey(state.track));
+  countSession(restore(storage.load()));
 }
 
 function restore(saved) {
@@ -202,10 +206,15 @@ function applyTrackChrome() {
   $('report-title').textContent = python ? 'Python practice report' : 'Diagnostic report';
   $('report-notice').hidden = python;
   $('report-python-notice').hidden = !python;
-  $('results-by-unit').textContent = `Results by ${unit}`;
-  $('domain-table-caption').textContent = `Results by ${unit}`;
+  $('results-by-unit').textContent = `This session by ${unit}`;
+  $('domain-table-caption').textContent = `This session by ${unit}`;
   $('unit-col').textContent = capitalize(unit);
-  $('domain-chart-title').textContent = `Percent correct by ${unit}`;
+  $('domain-chart-title').textContent = `This session: percent correct by ${unit}`;
+  $('totals-card-title').textContent = `Your ${unit} totals`;
+  $('totals-card-summary').textContent = `Show each ${unit}`;
+  $('totals-title').textContent = `Your ${unit} totals, all sessions`;
+  $('sprint-unit').textContent = unit;
+  for (const th of document.querySelectorAll('.totals-unit')) th.textContent = capitalize(unit);
   $('type-chart-sub').textContent = python ? PYTHON_TYPE_SUB : CISSP_TYPE_SUB;
   $('filter-domain-label').textContent = capitalize(unit);
   $('retake-btn').textContent = `Retake focusing on weak ${unit}s`;
@@ -260,11 +269,66 @@ function setupStart() {
   if (saved && saved.submittedAt) {
     $('last-report-text').textContent = `Submitted ${new Date(saved.submittedAt).toLocaleString()}, ${core.answeredCount(saved)} of ${saved.items.length} answered.`;
   }
+  renderTotalsCard();
   renderDeckCard();
   renderSprintCard();
   renderStreak();
   renderOffline();
   show('start');
+}
+
+// ---------- Totals across sessions ----------
+
+// Adds a submitted session to the running totals. Returns false only if the browser could not save them.
+function countSession(session) {
+  if (!addSession(state.totals, session, state.lookup)) return true;
+  return saveTotals(state.totals, browserStorage(), totalsKey(state.track));
+}
+
+const scoredTotals = () => scoreTotals(state.totals, state.lookup, state.taxonomy);
+
+function totalsRows(t, { interval }) {
+  return Object.entries(t.domains).map(([d, x]) =>
+    el('tr', {},
+      el('th', { scope: 'row', text: domainLabel(d) }),
+      el('td', { class: 'num' }, x.n ? [`${x.correct} of ${x.n} `, el('span', { class: 'totals-pct', text: `(${fmtPct(x.pct)})` })] : '–'),
+      el('td', {}, x.status === 'insufficient' ? `Needs ${t.minN - x.n} more` : statusBadge(x.status)),
+      interval ? el('td', { class: 'num', text: fmtCI(x.ci) }) : null,
+    ),
+  );
+}
+
+const countedQuestions = (t) => `${t.answered} question${t.answered === 1 ? '' : 's'}`;
+
+function totalsProgress(t) {
+  const all = Object.keys(t.domains).length;
+  const units = `${track().unitName}s`;
+  return t.ready === all
+    ? `All ${all} ${units} have at least ${t.minN} answers, enough for a status.`
+    : `${t.ready} of ${all} ${units} have the ${t.minN} answers needed for a status.`;
+}
+
+const weakTotals = (t) => (t.weakDomains.length ? `Clear weaknesses across all sessions: ${t.weakDomains.map(domainLabel).join('; ')}.` : '');
+
+function renderTotalsCard() {
+  const t = scoredTotals();
+  $('totals-card').hidden = !t.answered;
+  if (!t.answered) return;
+  $('totals-card-text').textContent = [`${countedQuestions(t)} counted since ${new Date(t.since).toLocaleDateString()}.`, totalsProgress(t), weakTotals(t)].filter(Boolean).join(' ');
+  $('totals-card-table').querySelector('tbody').replaceChildren(...totalsRows(t, { interval: false }));
+}
+
+function renderTotalsBlock({ saved }) {
+  const t = scoredTotals();
+  $('totals-block').hidden = !t.answered;
+  if (!t.answered) return;
+  $('totals-text').replaceChildren(...[
+    el('p', {}, el('strong', { text: 'These add up across sessions. ' }),
+      `They cover ${countedQuestions(t)} from finished sprints and practice exams since ${new Date(t.since).toLocaleDateString()}. ${totalsProgress(t)}`),
+    el('p', { text: 'Each question counts once, by your latest answer. Review-deck and commute answers do not count, because they mostly repeat questions you missed.' }),
+    saved ? null : el('p', { text: 'This browser could not save the totals, so this session will be missing from them next time.' }),
+  ].filter(Boolean));
+  $('totals-table').querySelector('tbody').replaceChildren(...totalsRows(t, { interval: true }));
 }
 
 // ---------- Review deck ----------
@@ -982,6 +1046,7 @@ function showReport(session, { updateDeck: submitted = false } = {}) {
   state.session = session;
   state.report = core.scoreSession(session, state.lookup, state.taxonomy);
   state.deckSummary = submitted ? updateDeck(state.report) : null;
+  renderTotalsBlock({ saved: !submitted || countSession(session) });
   renderReport();
   show('report');
   $('report-title').focus();
@@ -1025,7 +1090,7 @@ function renderReport() {
       el('li', {}, el('strong', { text: 'Strength: ' }), `the whole interval is at or above ${target}%.`),
       el('li', {}, el('strong', { text: 'Weakness: ' }), `the whole interval is below ${target}%.`),
       el('li', {}, el('strong', { text: 'Adequate: ' }), `the interval crosses ${target}%, so the data cannot yet say either way.`),
-      el('li', {}, el('strong', { text: 'Insufficient data: ' }), `fewer than ${r.minN} questions answered in the ${unit}. It is never called a strength or a weakness.`),
+      el('li', {}, el('strong', { text: 'Insufficient data: ' }), `fewer than ${r.minN} questions answered in the ${unit}. It is never called a strength or a weakness. The table below covers this session only${isSprint(s) ? ', and a sprint is too short to judge most ' + unit + 's on its own' : ''}. The totals above keep adding up.`),
     ),
     el('p', { text: `${target}% is a study target chosen for this tool, not an official passing mark.` }),
   );
@@ -1111,7 +1176,7 @@ function renderReport() {
     ? 'A focused retake needs a longer session than a sprint.'
     : weak.length
     ? `The retake draws about 60% of its questions from ${weak.map(unitShort).join(', ')}.`
-    : `No ${unit} is classified as a Weakness, so a focused retake is not available. Start a new session instead.`;
+    : `No ${unit} is classified as a Weakness in this session, so a focused retake is not available. Start a new session instead.`;
 }
 
 const TYPE_LABELS = {
@@ -1138,6 +1203,9 @@ function renderTypeHint(r) {
 function renderGuidance() {
   const r = state.report;
   const box = $('guidance');
+  const overall = weakTotals(scoredTotals());
+  $('guidance-totals').hidden = !overall;
+  $('guidance-totals').textContent = overall;
   if (!r.guidance.length) {
     const adequate = Object.entries(r.domains)
       .filter(([, x]) => x.status === 'adequate')
@@ -1553,7 +1621,7 @@ function askImport(text) {
     list(describe(data, today()), 'Settings only'),
     el('p', { text: 'On this device now:' }),
     list(describe(collect(browserStorage()), today()), 'No saved progress'),
-    el('p', { text: 'Importing replaces each deck, session, and setting that the backup holds. It cannot be undone.' }),
+    el('p', { text: 'Importing replaces each deck, set of totals, session, and setting that the backup holds. It cannot be undone.' }),
   );
   $('import-dialog').showModal();
 }
