@@ -365,20 +365,20 @@
     "domain_name": "Communication and Network Security",
     "subtopic": "Cellular and satellite",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "Which 5G feature encrypts the subscriber's permanent identifier before it is sent over the air, weakening the tracking ability of fake base stations?",
+    "type": "application",
+    "stem": "Executives carry phones on a standalone 5G network. The security team fears that a fake base station could log each phone's permanent identity before sign-on completes. Which protection should the team confirm the carrier has enabled?",
     "options": {
-      "A": "Carrier aggregation",
-      "B": "Network slicing",
-      "C": "Subscription Concealed Identifier (SUCI)",
-      "D": "Enhanced Mobile Broadband (eMBB) service"
+      "A": "Mutual authentication between the phone and home network",
+      "B": "Integrity checks on data sent over the radio link",
+      "C": "Concealment of the subscriber ID with a public key",
+      "D": "A separate network slice reserved for executive phones"
     },
     "answer": "C",
-    "explanation": "5G encrypts the permanent subscriber identifier into a Subscription Concealed Identifier with the home network's public key, so a fake base station cannot simply request the identity in cleartext as it could with the IMSI in earlier generations.",
+    "explanation": "The identity is exposed before sign-on completes, so a control that works later is too late. In 5G the phone can encrypt its permanent identifier with the home network's public key and send only a Subscription Concealed Identifier (SUCI). Mutual authentication would expose a fake network, but it runs after the identifier is sent. Find the moment of exposure, then protect that moment.",
     "distractor_rationales": {
-      "A": "Carrier aggregation combines frequency bands for throughput.",
-      "B": "Network slicing creates logical networks with different service levels; it does not hide identities.",
-      "D": "eMBB is a service category for higher data rates, not a privacy feature."
+      "A": "It proves that the network is genuine, but the phone sends its identifier before this step.",
+      "B": "Integrity checks detect changed data. They hide nothing, and they start after sign-on.",
+      "D": "A slice separates traffic inside the carrier's network. The phone must still identify itself over the air first."
     },
     "references_topic": "5G subscriber concealment",
     "version": "0.3"

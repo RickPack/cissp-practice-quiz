@@ -53,20 +53,20 @@
     "domain_name": "Communication and Network Security",
     "subtopic": "Secure protocols",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "Which protocol lets email clients retrieve messages from a mail server over an encrypted TLS connection?",
+    "type": "application",
+    "stem": "Staff read one mailbox on both a phone and a laptop, and folders and read marks must match on each. A scan shows passwords crossing the network in cleartext when the devices fetch mail. Which protocol should replace the current one?",
     "options": {
-      "A": "POP3 on port 110 without any encryption",
-      "B": "SMTP relay on port 25 between mail servers",
-      "C": "IMAPS on port 993",
-      "D": "SMTP submission on port 587 with STARTTLS"
+      "A": "POP3 over TLS, using port 995",
+      "B": "SMTP with STARTTLS on port 587",
+      "C": "IMAP over TLS on port 993",
+      "D": "SMTP over TLS, port 465"
     },
     "answer": "C",
-    "explanation": "IMAPS wraps IMAP in TLS, protecting credentials and messages as clients retrieve mail.",
+    "explanation": "The devices are fetching mail, so the fix must be a retrieval protocol with encryption. IMAP keeps folders and read marks on the server, so both devices match, and port 993 wraps it in TLS. POP3 over TLS also hides the password, but it is built to download messages, not to share folders and read marks. Match the protocol to the job, then pick its encrypted form.",
     "distractor_rationales": {
-      "A": "Plain POP3 sends data in cleartext.",
-      "B": "SMTP on port 25 is for server-to-server delivery, not client retrieval.",
-      "D": "Port 587 with STARTTLS encrypts sending mail, not retrieving it from the mailbox."
+      "A": "It protects the password, but it has no shared folders or read marks, so the two devices would not match.",
+      "B": "This encrypts mail that a device sends. It does not fetch messages from a mailbox.",
+      "D": "This is also for sending mail. Fetching would stay in cleartext."
     },
     "references_topic": "IMAP over TLS",
     "version": "1.0"
@@ -77,20 +77,20 @@
     "domain_name": "Communication and Network Security",
     "subtopic": "Network segmentation",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "What does \"east-west\" traffic refer to in a data center?",
+    "type": "application",
+    "stem": "Malware spread from one application server to eleven others in the same data center over a week. The sensor at the internet edge recorded nothing unusual. Where would a new sensor BEST reveal this kind of spread?",
     "options": {
-      "A": "Traffic between the data center and the internet",
-      "B": "Traffic between two different cloud providers",
-      "C": "Traffic from users' home networks to the VPN",
-      "D": "Traffic between servers inside the data center"
+      "A": "On the link between the company and its cloud provider",
+      "B": "Outside the firewall, facing the internet provider",
+      "C": "Behind the VPN gateway that remote staff connect to",
+      "D": "On the switches that join internal systems"
     },
     "answer": "D",
-    "explanation": "East-west traffic flows laterally between systems inside the environment. North-south traffic crosses the boundary between the data center and outside networks.",
+    "explanation": "The malware moved sideways, from server to server, and never crossed the internet edge. This is east-west traffic, so a sensor must watch the internal switches that carry it. A sensor behind the VPN gateway sees remote staff coming in, which is north-south traffic. Ask which path the attacker's traffic takes, then place the sensor on that path.",
     "distractor_rationales": {
-      "A": "Traffic to and from the internet is north-south.",
-      "B": "Traffic between providers crosses external boundaries.",
-      "C": "Remote access traffic enters from outside, so it is north-south."
+      "A": "The spread stayed inside one data center, so it did not use the cloud link.",
+      "B": "This is the same blind spot as the current sensor, one step farther out.",
+      "C": "It would show traffic arriving from remote staff, not traffic from one server to the next."
     },
     "references_topic": "East-west traffic",
     "version": "1.0"
@@ -341,20 +341,20 @@
     "domain_name": "Communication and Network Security",
     "subtopic": "Wireless networks",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "Which wireless feature protects against attackers sending forged deauthentication frames to knock clients off the network?",
+    "type": "application",
+    "stem": "Warehouse scanners keep losing Wi-Fi. A capture shows disconnect frames that carry the access point's address, but the access point never sent them. All of the equipment is recent. Which change BEST stops the disconnections?",
     "options": {
-      "A": "Hiding the SSID from beacon frames",
-      "B": "MAC address filtering on the access point",
-      "C": "Protected Management Frames (802.11w)",
-      "D": "Lowering the access point's transmit power"
+      "A": "Intrusion detection that alerts on forged frames",
+      "B": "A new and longer Wi-Fi passphrase for the scanners",
+      "C": "Protected management frames turned on for every device",
+      "D": "Moving the scanners to a less crowded channel"
     },
     "answer": "C",
-    "explanation": "Protected Management Frames add integrity and replay protection to management frames such as deauthentication and disassociation, so forged ones are rejected. WPA3 requires it.",
+    "explanation": "The frames are forged, so the scanners need a way to tell a real disconnect message from a fake one. Protected management frames (802.11w) add an integrity check, and a forged message is ignored. Intrusion detection would report the attack, but the scanners would still drop. When forged control messages cause an outage, authenticate the messages instead of only watching for them.",
     "distractor_rationales": {
-      "A": "Hiding the SSID does not protect management frames.",
-      "B": "MAC filtering is easily bypassed and does not authenticate frames.",
-      "D": "Lower power shrinks the coverage area but does not stop forged frames from anyone in range."
+      "A": "It tells staff that an attack is under way. The scanners would still obey the forged frames.",
+      "B": "The attacker is not joining the network. Older disconnect frames need no passphrase, so a new one changes nothing.",
+      "D": "Crowding causes slow or lost traffic, not forged frames. The attacker can follow to the new channel."
     },
     "references_topic": "Protected management frames",
     "version": "1.0"
@@ -389,20 +389,20 @@
     "domain_name": "Communication and Network Security",
     "subtopic": "SDN, SD-WAN, and virtual networks",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "What is the defining architectural feature of software-defined networking?",
+    "type": "managerial_best_first_most",
+    "stem": "A data center has 300 switches, and each works out its own forwarding paths. The company wants one place that sees the whole network and decides every path, so traffic can be rerouted in seconds. Which approach fits BEST?",
     "options": {
-      "A": "Separating the control plane from the data plane under central control",
-      "B": "Running network functions as virtual machines on servers",
-      "C": "Steering WAN traffic across different links by application type",
-      "D": "Programming switches by hand through each device's CLI"
+      "A": "A central controller that directs simple switches",
+      "B": "Scripts that push settings to all switches each night",
+      "C": "Firewalls and routers run as virtual machines",
+      "D": "Choosing links by application at branch sites"
     },
     "answer": "A",
-    "explanation": "SDN moves forwarding decisions to a central controller, while switches simply forward traffic as instructed. This makes the controller a critical asset to protect.",
+    "explanation": "One place must decide every path, so the decision has to leave the individual switches. Software-defined networking moves that control plane to a central controller, and the switches only forward traffic as told. Nightly scripts change settings from one place, but each switch still works out its own paths. Ask where the forwarding decision is made: one central point means software-defined networking.",
     "distractor_rationales": {
-      "B": "That is network function virtualization, which often accompanies SDN but is not its defining feature.",
-      "C": "That describes SD-WAN, one application of the idea.",
-      "D": "Hand configuration per device is what SDN's central control replaces."
+      "B": "The scripts are central, but the decisions are not, and a nightly run cannot reroute traffic in seconds.",
+      "C": "This is network function virtualization. It changes what the functions run on, not where paths are decided.",
+      "D": "This describes SD-WAN, which steers traffic between sites, not across switches in a data center."
     },
     "references_topic": "Control and data plane separation",
     "version": "1.0"
