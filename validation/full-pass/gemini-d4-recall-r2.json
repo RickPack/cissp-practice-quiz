@@ -1,0 +1,101 @@
+{
+  "model": "gemini-3.8-flash",
+  "thinking_level": "medium",
+  "test": "b",
+  "replies": {
+    "1": {
+      "1": {
+        "answer": "C",
+        "also": [],
+        "issue": ""
+      },
+      "2": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      },
+      "3": {
+        "answer": "B",
+        "also": [],
+        "issue": ""
+      },
+      "4": {
+        "answer": "D",
+        "also": [],
+        "issue": ""
+      }
+    }
+  },
+  "questions": 4,
+  "scores": {
+    "all": {
+      "questions": 4,
+      "right_per_shuffle": [
+        4
+      ],
+      "share": 1.0,
+      "right_in_every_shuffle": 4
+    },
+    "by_domain": {
+      "D4": {
+        "questions": 4,
+        "right_per_shuffle": [
+          4
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 4
+      }
+    },
+    "by_type": {
+      "application": {
+        "questions": 3,
+        "right_per_shuffle": [
+          3
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 3
+      },
+      "managerial_best_first_most": {
+        "questions": 1,
+        "right_per_shuffle": [
+          1
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 1
+      }
+    },
+    "by_domain_and_type": {
+      "D4 application": {
+        "questions": 3,
+        "right_per_shuffle": [
+          3
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 3
+      },
+      "D4 managerial_best_first_most": {
+        "questions": 1,
+        "right_per_shuffle": [
+          1
+        ],
+        "share": 1.0,
+        "right_in_every_shuffle": 1
+      }
+    }
+  },
+  "times_right": {
+    "D4-0020": 1,
+    "D4-0083": 1,
+    "D4-0084": 1,
+    "D4-0090": 1
+  },
+  "missed": {
+    "1": []
+  },
+  "ties": {
+    "1": {}
+  },
+  "issues": {
+    "1": {}
+  }
+}

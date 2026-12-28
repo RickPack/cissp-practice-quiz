@@ -134,7 +134,7 @@
       "D": "Limiting outbound traffic to a short list of ports"
     },
     "answer": "A",
-    "explanation": "Web use and the banned app share port 443, so a port rule cannot tell them apart, and the daily changes defeat an address list. A next-generation firewall identifies the application from the traffic itself, so it can block one and allow the other. Stateful tracking only confirms that a connection is valid. When port and address no longer identify traffic, use application awareness.",
+    "explanation": "Web use and the banned app share port 443, so a port rule cannot tell them apart, and the daily changes defeat an address list. A next-generation firewall identifies the application from the traffic itself, sometimes after decrypting it, so it can block one and allow the other. Stateful tracking only confirms that a connection is valid. When port and address no longer identify traffic, use application awareness.",
     "distractor_rationales": {
       "B": "The addresses change every day, so the list is always out of date.",
       "C": "The current firewall already does this. The app's connections are valid, so they pass.",
@@ -414,7 +414,7 @@
     "subtopic": "Cellular and satellite",
     "difficulty": "medium",
     "type": "application",
-    "stem": "A port operator wants to run remote-controlled cranes over a carrier's public 5G service. The cranes need an agreed low delay and separation from other customers, and the operator will not build or run its own network. What should it request?",
+    "stem": "A port operator wants to run remote-controlled cranes over a carrier's public 5G service, with no new radio equipment on site. The cranes need an agreed low delay and separation from the carrier's other customers. What should the operator request?",
     "options": {
       "A": "A network slice reserved for the cranes",
       "B": "A private 5G network on the operator's site",
@@ -424,7 +424,7 @@
     "answer": "A",
     "explanation": "The operator needs an agreed delay and separation, on equipment the carrier already runs. A network slice is a logical network with its own performance and isolation on shared infrastructure. A private access point name keeps crane traffic apart on its way to the operator, but it does not reserve performance. When one shared 5G network must behave like several, ask for a slice.",
     "distractor_rationales": {
-      "B": "It could meet both needs, but the operator has ruled out running its own network.",
+      "B": "It could meet both needs, but it puts new radio equipment on site, which the operator has ruled out.",
       "C": "It controls where the traffic goes, not how quickly it gets there.",
       "D": "It keeps the traffic private, but it cannot promise a delay, and encryption adds a little."
     },
@@ -438,19 +438,19 @@
     "subtopic": "SDN, SD-WAN, and virtual networks",
     "difficulty": "medium",
     "type": "managerial_best_first_most",
-    "stem": "A company is replacing private circuits at 60 branches with ordinary internet links. Traffic between sites must stay confidential, and two engineers must be able to change policy everywhere within a day. Which approach fits BEST?",
+    "stem": "A company is replacing private circuits at 60 branches with ordinary internet links. Traffic must go directly from site to site and stay confidential, and two engineers must be able to change policy everywhere within a day. Which approach fits BEST?",
     "options": {
       "A": "IPsec tunnels set up by hand on each branch router",
       "B": "SD-WAN with encrypted tunnels for branches",
       "C": "Two internet providers per branch with automatic failover",
-      "D": "A cloud web gateway that inspects each branch's traffic"
+      "D": "A VPN hub at headquarters that carries all branch traffic"
     },
     "answer": "B",
-    "explanation": "Internet links need encryption, and two engineers cannot reconfigure 60 routers one by one in a day. SD-WAN builds encrypted tunnels over any link and applies policy from one central point. Hand-built IPsec tunnels protect the traffic equally well, but each policy change means editing every router. When two designs give the same protection, choose the one the staff can run.",
+    "explanation": "Internet links need encryption, and two engineers cannot reconfigure 60 routers one by one in a day. SD-WAN builds encrypted tunnels directly between sites and applies policy from one central point. Hand-built IPsec tunnels protect the traffic equally well, but each policy change means editing every router. When two designs give the same protection, choose the one the staff can run.",
     "distractor_rationales": {
       "A": "The encryption is sound, but every policy change would be repeated by hand on 60 routers.",
       "C": "Failover keeps branches online. It does not make the traffic confidential.",
-      "D": "A web gateway checks traffic going to websites. Traffic between sites would still cross the internet unprotected."
+      "D": "It encrypts traffic and is simple to manage, but every message detours through headquarters instead of going directly."
     },
     "references_topic": "SD-WAN security features",
     "version": "0.4"
@@ -582,7 +582,7 @@
     "subtopic": "CDN and edge networks",
     "difficulty": "medium",
     "type": "application",
-    "stem": "A content delivery network has 30 sites, and none can absorb more than a tenth of the largest attacks it expects. The attacks come from infected devices worldwide. Which design BEST keeps any single site from being overwhelmed?",
+    "stem": "A content delivery network has 30 sites, and none can absorb more than a tenth of the largest attacks it expects. The attacks come from infected devices spread across every region. Which design BEST keeps any single site from being overwhelmed?",
     "options": {
       "A": "A separate IP address for each site, rotated through DNS",
       "B": "Longer caching of pages at each of the sites",

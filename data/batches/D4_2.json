@@ -225,7 +225,7 @@
     "stem": "Outside one office, staff phones drop from 5G to 2G for a few minutes each afternoon and then recover. The carrier reports no outage and has no transmitter on that street. Which weakness is MOST likely being used?",
     "options": {
       "A": "Carrier signaling links let outsiders redirect messages",
-      "B": "Phones on older networks accept a tower without checking it",
+      "B": "Phones on older networks cannot tell if a tower is genuine",
       "C": "Store clerks move a number to a new SIM too easily",
       "D": "Phones join any Wi-Fi network that has a familiar name"
     },
