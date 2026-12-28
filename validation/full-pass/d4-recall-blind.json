@@ -1,0 +1,23 @@
+{
+  "note": "Recall upgrade, question showing, fresh Claude subagents. Letters are as shown by payload b with the seed named. Round 2 covers the 4 questions reworded after round 1.",
+  "claude_showing": {
+    "d4-r1": "ADABBBABCBAADC",
+    "d4-r2": "CDCA"
+  },
+  "right": {
+    "d4-r1": "14 of 14, no ties",
+    "d4-r2": "4 of 4, no ties"
+  },
+  "issues_fixed_after_r1": {
+    "D4-0020": "The key did not say what the phone fails to check. It now says that the phone cannot tell if a tower is genuine.",
+    "D4-0071": "Encrypted traffic may need decrypting before the app is recognized. The explanation now says so. Not retested, because readers do not see it.",
+    "D4-0083": "A private 5G network run by the carrier could have fit. The question now rules out new radio equipment on site.",
+    "D4-0084": "The key was easy to spot. One wrong answer is now a VPN hub that encrypts and is easy to manage but is not direct.",
+    "D4-0090": "Attackers in one region could still overload one site. The question now spreads them across every region."
+  },
+  "issues_left": {
+    "D4-0020": "The key says older networks. The explanation names 2G, the one that never checks the network.",
+    "D4-0084": "The reader must know that SD-WAN includes central policy. That is the point being tested.",
+    "D4-0090": "Anycast splits traffic by routing, not evenly."
+  }
+}

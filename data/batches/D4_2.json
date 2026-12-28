@@ -221,20 +221,20 @@
     "domain_name": "Communication and Network Security",
     "subtopic": "Cellular and satellite",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "What does an IMSI catcher (a fake cellular base station) primarily exploit?",
+    "type": "application",
+    "stem": "Outside one office, staff phones drop from 5G to 2G for a few minutes each afternoon and then recover. The carrier reports no outage and has no transmitter on that street. Which weakness is MOST likely being used?",
     "options": {
-      "A": "Weak passwords on nearby Wi-Fi access points",
-      "B": "Phones trusting nearby towers, especially on older protocols",
-      "C": "Insecure Bluetooth pairing between nearby devices",
-      "D": "Spoofed GPS signals that alter a phone's location"
+      "A": "Carrier signaling links let outsiders redirect messages",
+      "B": "Phones on older networks cannot tell if a tower is genuine",
+      "C": "Store clerks move a number to a new SIM too easily",
+      "D": "Phones join any Wi-Fi network that has a familiar name"
     },
     "answer": "B",
-    "explanation": "An IMSI catcher impersonates a cell tower. Older cellular generations do not authenticate the network to the phone, so attackers can force a downgrade and intercept traffic. Newer generations add mutual authentication and identifier concealment.",
+    "explanation": "The forced drop to 2G is the clue. On 2G the network checks the phone, but the phone never checks the network, so a fake base station can pose as the carrier. Signaling attacks work through links between carriers and need no transmitter nearby, so they would not cause a local drop. A sudden local downgrade points to a fake tower.",
     "distractor_rationales": {
-      "A": "IMSI catchers work on cellular radio, not Wi-Fi.",
-      "C": "Bluetooth pairing is a separate technology.",
-      "D": "GPS spoofing manipulates location data, not cellular connections."
+      "A": "Signaling attacks reach a phone through carrier links from anywhere. They do not push nearby phones down to 2G.",
+      "C": "SIM swapping takes over one number and cuts off its owner. It does not affect a group of phones in one place.",
+      "D": "A fake Wi-Fi network captures Wi-Fi traffic. It does not change the cellular generation a phone uses."
     },
     "references_topic": "IMSI catchers",
     "version": "0.2"
@@ -389,20 +389,20 @@
     "domain_name": "Communication and Network Security",
     "subtopic": "Converged and multilayer protocols",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "Which protocol encrypts and authenticates the voice media stream in a VoIP call?",
+    "type": "application",
+    "stem": "A company's internet phone service already protects call setup with TLS. A tester on the provider's path can still record calls and play the conversations back. Which change BEST closes this gap?",
     "options": {
-      "A": "SRTP",
-      "B": "SIP",
-      "C": "RTCP",
-      "D": "H.323"
+      "A": "Secure RTP for the audio stream between callers",
+      "B": "Longer keys on the TLS signaling certificates",
+      "C": "A separate voice VLAN for all of the office phones",
+      "D": "Caller sign-in before each call is connected"
     },
     "answer": "A",
-    "explanation": "Secure RTP adds encryption, message authentication, and replay protection to the RTP media stream.",
+    "explanation": "TLS covers the signaling: who calls whom, and when. The conversation travels separately over RTP, which has no encryption of its own. Secure RTP (SRTP) encrypts and authenticates that stream. A voice VLAN separates phones inside the office, but the tester is on the provider's path, beyond any VLAN. Protect both halves of a call: the setup and the media.",
     "distractor_rationales": {
-      "B": "SIP sets up and tears down calls. It carries signaling, not the voice stream.",
-      "C": "RTCP carries control and quality statistics for RTP sessions.",
-      "D": "H.323 is a legacy suite of signaling protocols."
+      "B": "Longer keys strengthen the setup messages, which were not the part exposed.",
+      "C": "A VLAN ends at the company's own switches, and it encrypts nothing.",
+      "D": "Sign-in limits who can place a call. The audio would still cross the path unencrypted."
     },
     "references_topic": "Secure RTP",
     "version": "0.2"

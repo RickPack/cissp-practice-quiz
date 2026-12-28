@@ -1,6 +1,6 @@
 # Question bank validation report
 
-Bank v2.2: 1000 questions in 40 batch files.
+Bank v2.3: 1000 questions in 40 batch files.
 
 ## Result: PASS
 
@@ -30,13 +30,13 @@ Informational only; shortfalls are not failures.
 | D1 | 50 | 46 | 64 | 40% |
 | D2 | 29 | 31 | 40 | 40% |
 | D3 | 41 | 38 | 51 | 39% |
-| D4 | 42 | 39 | 49 | 38% |
+| D4 | 28 | 51 | 51 | 39% |
 | D5 | 25 | 46 | 59 | 45% |
 | D6 | 38 | 36 | 46 | 38% |
 | D7 | 27 | 38 | 65 | 50% |
 | D8 | 30 | 29 | 41 | 41% |
 
-Overall managerial share: 41.5% (target at least 35%).
+Overall managerial share: 41.7% (target at least 35%).
 
 ## Answer-letter distribution
 
@@ -48,7 +48,7 @@ Allowed range 20%-30% per letter (checked).
 
 ## Length bias
 
-Correct answer is the longest option (ties count) in 278/1000 questions (28%); warning above 35%, and below 15% once the bank has 200 questions.
+Correct answer is the longest option (ties count) in 279/1000 questions (28%); warning above 35%, and below 15% once the bank has 200 questions.
 Correct answer is the shortest option in 235/1000 (24%).
 
 | Domain | Longest | Shortest |
@@ -56,7 +56,7 @@ Correct answer is the shortest option in 235/1000 (24%).
 | D1 | 45/160 (28%) | 45/160 (28%) |
 | D2 | 28/100 (28%) | 23/100 (23%) |
 | D3 | 36/130 (28%) | 29/130 (22%) |
-| D4 | 40/130 (31%) | 30/130 (23%) |
+| D4 | 41/130 (32%) | 30/130 (23%) |
 | D5 | 36/130 (28%) | 21/130 (16%) |
 | D6 | 30/120 (25%) | 36/120 (30%) |
 | D7 | 33/130 (25%) | 25/130 (19%) |
@@ -71,8 +71,8 @@ Pairs above 0.85 fail validation. Top pairs at or above 0.50:
 - D6-0006 / D6-0036: 0.69
 - D4-0005 / D4-0044: 0.68
 - D3-0045 / D3-0059: 0.62
-- D4-0052 / D1-0100: 0.57
 - D4-0093 / D5-0085: 0.57
+- D4-0052 / D1-0100: 0.57
 - D7-0049 / D7-0102: 0.54
 - D6-0043 / D6-0074: 0.53
 - D2-0072 / D2-0087: 0.52

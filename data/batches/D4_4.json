@@ -77,20 +77,20 @@
     "domain_name": "Communication and Network Security",
     "subtopic": "Network segmentation",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "What does a VLAN primarily provide?",
+    "type": "application",
+    "stem": "Guest devices and payroll servers sit in separate VLANs on the same switches. A tester on the guest VLAN still opened a payroll server's sign-in page, and the core router shows the traffic passing normally. What should change?",
     "options": {
-      "A": "Encryption of all traffic that passes between two switches",
-      "B": "Authentication of every user before they can access the network",
-      "C": "Logical separation of broadcast domains on shared switches",
-      "D": "Separate routing tables for each department's traffic"
+      "A": "Give the payroll VLAN a new number and a new subnet",
+      "B": "Encrypt the trunk links that carry the VLANs",
+      "C": "Add filtering rules where the VLANs meet",
+      "D": "Require 802.1X sign-in on the payroll server ports"
     },
     "answer": "C",
-    "explanation": "VLANs split one physical switch infrastructure into separate logical layer 2 networks. Traffic between them must pass through a router or firewall, where policy can be applied.",
+    "explanation": "VLANs split one switched network into separate broadcast domains. Once a router joins them, traffic passes unless a rule stops it, which is what the tester found. Renumbering the payroll VLAN changes its address, but the router would carry guest traffic to the new one too. A VLAN separates; a filter at the routing point decides what may cross.",
     "distractor_rationales": {
-      "A": "VLANs do not encrypt traffic.",
-      "B": "User authentication is handled by 802.1X and identity systems.",
-      "D": "Separate routing tables are VRFs, a layer 3 feature. VLANs separate broadcast domains at layer 2."
+      "A": "The router would learn the new subnet and keep passing guest traffic to it.",
+      "B": "Encrypted trunks stop someone from reading the links between switches. This traffic was routed normally, not intercepted.",
+      "D": "802.1X checks the device that plugs in to a port. The servers would pass, and guests could still reach them."
     },
     "references_topic": "Purpose of VLANs",
     "version": "0.4"
@@ -125,20 +125,20 @@
     "domain_name": "Communication and Network Security",
     "subtopic": "Network devices and NAC",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "What capability distinguishes a next-generation firewall from a traditional stateful firewall?",
+    "type": "application",
+    "stem": "Staff use a banned file-sharing app that switches to port 443 and changes its server addresses daily. The stateful firewall must keep allowing normal web use on that port. Which firewall capability would BEST stop the app?",
     "options": {
-      "A": "Identifying and controlling applications regardless of the port they use",
-      "B": "Filtering traffic by source and destination IP address",
-      "C": "Tracking the state of TCP connections",
-      "D": "Blocking traffic by destination port number and protocol type such as TCP or UDP"
+      "A": "Recognizing each application by its traffic, whatever the port",
+      "B": "Blocking a list of the app's known server addresses",
+      "C": "Tracking the state of every outbound web connection",
+      "D": "Limiting outbound traffic to a short list of ports"
     },
     "answer": "A",
-    "explanation": "Next-generation firewalls add application awareness, user identity, and often intrusion prevention, so they can control applications even on nonstandard ports.",
+    "explanation": "Web use and the banned app share port 443, so a port rule cannot tell them apart, and the daily changes defeat an address list. A next-generation firewall identifies the application from the traffic itself, sometimes after decrypting it, so it can block one and allow the other. Stateful tracking only confirms that a connection is valid. When port and address no longer identify traffic, use application awareness.",
     "distractor_rationales": {
-      "B": "Address filtering is basic packet filtering.",
-      "C": "Connection tracking is what stateful firewalls already do.",
-      "D": "Port blocking is a basic firewall function."
+      "B": "The addresses change every day, so the list is always out of date.",
+      "C": "The current firewall already does this. The app's connections are valid, so they pass.",
+      "D": "Port 443 must stay open for normal web use, and the app uses it too."
     },
     "references_topic": "Next-generation firewalls",
     "version": "0.4"
@@ -173,20 +173,20 @@
     "domain_name": "Communication and Network Security",
     "subtopic": "Transmission media",
     "difficulty": "easy",
-    "type": "knowledge",
-    "stem": "Why must network cable run through air-handling spaces above a drop ceiling be plenum-rated?",
+    "type": "application",
+    "stem": "New network cable will run above a drop ceiling, in the space that returns air to the ventilation system. Four products meet the speed requirement. Which property should decide the purchase?",
     "options": {
-      "A": "It carries data faster than standard cable over long distances",
-      "B": "It is shielded to prevent all electromagnetic eavesdropping",
-      "C": "It gives off less smoke and toxic fumes if it burns",
-      "D": "It cannot be tapped without cutting through the jacket"
+      "A": "Shielding against interference from ceiling lights",
+      "B": "A tough outer layer that resists cutting",
+      "C": "A jacket rated for low smoke and flame spread",
+      "D": "Extra capacity for faster equipment later"
     },
     "answer": "C",
-    "explanation": "Air-handling spaces spread smoke through a building. Plenum-rated cable uses jacket materials that produce less smoke and fewer toxic fumes in a fire.",
+    "explanation": "Air from this space moves through the whole building, so a burning cable could carry smoke and toxic fumes to people far from the fire. Plenum-rated cable has a jacket that limits both smoke and flame spread. Shielding against the lights may give a cleaner signal, but it does nothing for the people inside. When life safety is in question, it comes before performance.",
     "distractor_rationales": {
-      "A": "Plenum rating concerns fire behavior, not speed.",
-      "B": "Plenum rating is not about shielding.",
-      "D": "Plenum cable can be tapped like any other copper cable."
+      "A": "Interference can cause errors, which is a performance problem. It does not put people at risk.",
+      "B": "A tough layer slows tampering, but it may still burn and give off heavy smoke.",
+      "D": "Spare capacity saves money later. It does not make the cable safe in an air space."
     },
     "references_topic": "Plenum-rated cable",
     "version": "0.4"
@@ -413,20 +413,20 @@
     "domain_name": "Communication and Network Security",
     "subtopic": "Cellular and satellite",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "What does network slicing in 5G provide?",
+    "type": "application",
+    "stem": "A port operator wants to run remote-controlled cranes over a carrier's public 5G service, with no new radio equipment on site. The cranes need an agreed low delay and separation from the carrier's other customers. What should the operator request?",
     "options": {
-      "A": "Isolated logical networks with their own traits on shared infrastructure",
-      "B": "End-to-end encryption of every call and text message exchanged between subscribers",
-      "C": "Higher speeds by combining several frequency bands",
-      "D": "Encrypted subscriber identifiers sent over the air"
+      "A": "A network slice reserved for the cranes",
+      "B": "A private 5G network on the operator's site",
+      "C": "A private access point name for crane traffic",
+      "D": "A VPN from each crane to the control room"
     },
     "answer": "A",
-    "explanation": "Slicing creates isolated logical networks, each tuned for a use such as low latency or massive IoT, over the same physical infrastructure. Isolation between slices is a security requirement.",
+    "explanation": "The operator needs an agreed delay and separation, on equipment the carrier already runs. A network slice is a logical network with its own performance and isolation on shared infrastructure. A private access point name keeps crane traffic apart on its way to the operator, but it does not reserve performance. When one shared 5G network must behave like several, ask for a slice.",
     "distractor_rationales": {
-      "B": "Slicing does not provide end-to-end encryption between users.",
-      "C": "Combining bands is carrier aggregation, a capacity feature.",
-      "D": "Encrypted identifiers (SUCI) are a different 5G privacy feature, not slicing."
+      "B": "It could meet both needs, but it puts new radio equipment on site, which the operator has ruled out.",
+      "C": "It controls where the traffic goes, not how quickly it gets there.",
+      "D": "It keeps the traffic private, but it cannot promise a delay, and encryption adds a little."
     },
     "references_topic": "5G network slicing",
     "version": "0.4"
@@ -437,20 +437,20 @@
     "domain_name": "Communication and Network Security",
     "subtopic": "SDN, SD-WAN, and virtual networks",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "Which security feature do SD-WAN solutions typically provide for branch traffic that crosses the internet?",
+    "type": "managerial_best_first_most",
+    "stem": "A company is replacing private circuits at 60 branches with ordinary internet links. Traffic must go directly from site to site and stay confidential, and two engineers must be able to change policy everywhere within a day. Which approach fits BEST?",
     "options": {
-      "A": "Dedicated MPLS circuits leased for each branch office",
-      "B": "Encrypted overlay tunnels managed by central policy",
-      "C": "Automatic failover between two internet links",
-      "D": "Built-in endpoint protection for branch laptops"
+      "A": "IPsec tunnels set up by hand on each branch router",
+      "B": "SD-WAN with encrypted tunnels for branches",
+      "C": "Two internet providers per branch with automatic failover",
+      "D": "A VPN hub at headquarters that carries all branch traffic"
     },
     "answer": "B",
-    "explanation": "SD-WAN builds encrypted tunnels, usually IPsec, over any transport and applies routing and security policy centrally.",
+    "explanation": "Internet links need encryption, and two engineers cannot reconfigure 60 routers one by one in a day. SD-WAN builds encrypted tunnels directly between sites and applies policy from one central point. Hand-built IPsec tunnels protect the traffic equally well, but each policy change means editing every router. When two designs give the same protection, choose the one the staff can run.",
     "distractor_rationales": {
-      "A": "SD-WAN often supplements or replaces dedicated circuits, and its security comes from encrypted overlays.",
-      "C": "Link failover improves availability, but it is not the security feature asked about.",
-      "D": "Endpoint protection is not a core SD-WAN function, because SD-WAN works at the network level."
+      "A": "The encryption is sound, but every policy change would be repeated by hand on 60 routers.",
+      "C": "Failover keeps branches online. It does not make the traffic confidential.",
+      "D": "It encrypts traffic and is simple to manage, but every message detours through headquarters instead of going directly."
     },
     "references_topic": "SD-WAN security features",
     "version": "0.4"
@@ -509,20 +509,20 @@
     "domain_name": "Communication and Network Security",
     "subtopic": "Remote access and VPN",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "Which type of VPN can often be used through a web browser without installing a full client?",
+    "type": "application",
+    "stem": "Auditors from an outside firm need two internal web applications for three weeks. Their firm locks its laptops, so they cannot install software or change network settings. Which remote access method fits BEST?",
     "options": {
-      "A": "TLS (SSL) VPN",
-      "B": "IPsec VPN in tunnel mode",
-      "C": "Point-to-Point Tunneling Protocol",
-      "D": "Layer 2 Tunneling Protocol with IPsec"
+      "A": "A TLS VPN portal reached through an ordinary browser",
+      "B": "An IPsec VPN using the laptop's built-in client",
+      "C": "A split-tunnel VPN client for those two servers",
+      "D": "A remote desktop program on each auditor's laptop"
     },
     "answer": "A",
-    "explanation": "TLS VPNs run over HTTPS and can offer clientless, browser-based access to web applications, which is convenient for users on unmanaged devices.",
+    "explanation": "The laptops are locked, so anything that needs an installed client or a changed setting is out. A TLS VPN portal runs over HTTPS in the browser and can offer just the two applications. The built-in IPsec client needs no installation, but someone must still add a connection profile. When the device cannot be changed, choose access that needs only a browser.",
     "distractor_rationales": {
-      "B": "IPsec VPNs typically need a client or gateway configuration.",
-      "C": "PPTP needs a client and is insecure.",
-      "D": "L2TP/IPsec needs a client configuration."
+      "B": "The client is already there, but adding the connection changes the laptop's network settings.",
+      "C": "Limiting the tunnel to two servers is sensible, but the client must be installed first.",
+      "D": "The program would have to be installed, and it would open a whole desktop for the sake of two applications."
     },
     "references_topic": "TLS VPNs",
     "version": "0.4"
@@ -581,20 +581,20 @@
     "domain_name": "Communication and Network Security",
     "subtopic": "CDN and edge networks",
     "difficulty": "medium",
-    "type": "knowledge",
-    "stem": "Many CDNs advertise the same IP address from data centers around the world. How does this help against DDoS attacks?",
+    "type": "application",
+    "stem": "A content delivery network has 30 sites, and none can absorb more than a tenth of the largest attacks it expects. The attacks come from infected devices spread across every region. Which design BEST keeps any single site from being overwhelmed?",
     "options": {
-      "A": "It caches every page so the origin never receives traffic",
-      "B": "It filters requests by country at the origin's firewall",
-      "C": "It hides the origin server's IP address from attackers",
-      "D": "It spreads attack traffic across many edge locations"
+      "A": "A separate IP address for each site, rotated through DNS",
+      "B": "Longer caching of pages at each of the sites",
+      "C": "A country filter at the origin's own firewall",
+      "D": "The same IP address announced from all of the sites"
     },
     "answer": "D",
-    "explanation": "With anycast, traffic goes to the nearest location announcing the address, so a large attack is spread across the sites closest to its sources instead of all hitting one.",
+    "explanation": "No single site is big enough, so the attack must be divided. With anycast, every site announces the same address, and routing takes each infected device to a nearby site, so each site handles only its own region's share. Rotating addresses through DNS spreads ordinary visitors, but an attacker can aim everything at one address. When an attack comes from everywhere, absorb it everywhere.",
     "distractor_rationales": {
-      "A": "Caching helps, but dynamic requests still reach the origin. Anycast's benefit is spreading the traffic.",
-      "B": "Geographic filtering is a separate control. Anycast shares the load across many edge sites.",
-      "C": "A CDN can hide the origin only if the origin accepts traffic solely from the CDN, and the address can leak through DNS history. Spreading the attack traffic across many sites is what helps here."
+      "A": "Rotation spreads visitors who look up the name. An attacker can skip DNS and flood one site's address.",
+      "B": "Caching cuts work for the origin. The flood would still land on whichever site it targets.",
+      "C": "This acts after the delivery sites have already taken the traffic, so it cannot protect them."
     },
     "references_topic": "Anycast routing at the edge",
     "version": "0.4"
